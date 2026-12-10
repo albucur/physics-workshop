@@ -120,7 +120,7 @@
   grid.innerHTML='';let un=0,bt=0;
   const zones={};
   CH.forEach(c=>{
-   const open=c.status==='open', built=open&&PW_STORE.built(c.n);
+   const open=c.status==='open', built=open&&PW_STORE.chapterDone(c.n);
    if(open)un++; if(built)bt++;
    zones[c.zone]=built?'bt':open?'un':'';
    const d=document.createElement('div');
@@ -136,7 +136,7 @@
   });
   document.querySelectorAll('#suit .z').forEach(z=>{z.setAttribute('class','z '+(zones[z.dataset.z]||''))});
   const segs=document.getElementById('segs');segs.innerHTML='';
-  CH.forEach(c=>{const s=document.createElement('div');const open=c.status==='open';s.className='seg '+(open&&PW_STORE.built(c.n)?'bt':open?'un':'');segs.appendChild(s)});
+  CH.forEach(c=>{const s=document.createElement('div');const open=c.status==='open';s.className='seg '+(open&&PW_STORE.chapterDone(c.n)?'bt':open?'un':'');segs.appendChild(s)});
   document.getElementById('ptxt').textContent=un+' of 8 blueprints unlocked · '+bt+' of 8 parts online';
  }
  document.getElementById('reset').onclick=()=>{if(confirm('Reset all progress?')){PW_STORE.reset();render()}};

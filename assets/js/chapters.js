@@ -1,7 +1,7 @@
 /* SINGLE SOURCE OF TRUTH for the 8 chapters / suit parts.
    To unlock a chapter: set status:'open' and make sure chapters/chN/index.html exists. */
 window.PW_CHAPTERS=[
- {n:1,roman:'I',  part:'Acoustic Sensors',      people:'Pythagoras · Aristotle · Archimedes', status:'open',  icon:'sound', zone:'head'},
+ {n:1,roman:'I',  part:'Sensor Suite',          people:'Pythagoras · Archimedes · Ptolemy', status:'open',  icon:'sound', zone:'head'},
  {n:2,roman:'II', part:'Targeting & Trajectory',people:'Galileo · Kepler',                    status:'locked',icon:'target',zone:'armL'},
  {n:3,roman:'III',part:'Thrust & Flight',       people:'Newton · Huygens',                    status:'locked',icon:'rocket',zone:'boots'},
  {n:4,roman:'IV', part:'Heat Management',       people:'Rumford · Joule · Kelvin · Boltzmann',status:'locked',icon:'heat',  zone:'waist'},

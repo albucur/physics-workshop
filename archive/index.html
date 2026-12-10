@@ -12,6 +12,7 @@
  .rec{display:flex;gap:12px;align-items:center;background:var(--panel);border:1.5px dashed #2a3a5f;border-radius:12px;padding:10px 14px;margin-bottom:8px;color:#6f84ad}
  .rec b{color:#9db0d5;display:block}.rec small{display:block}
  .rec .ty{font:800 10px var(--head);letter-spacing:.14em;background:#1a2a50;color:#8fb2ff;padding:3px 7px;border-radius:5px;white-space:nowrap}
+ a.rec{text-decoration:none}.rec.open{border:1.5px solid var(--cyan);border-style:solid;color:var(--ink);box-shadow:0 0 14px rgba(59,227,255,.25)}.rec.open b{color:#fff}
  h3.sec{margin:18px 0 8px;font:800 14px var(--head);letter-spacing:.2em;color:var(--amber)}
 </style>
 </head>
@@ -21,12 +22,12 @@
  <div class="banner"><span class="chip warn">SEALED</span><div><b style="font:800 11px var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> Everything the book covers that doesn't bolt onto the suit lands here: rivalry files, deleted scenes, holo-records. It unlocks as you finish chapters. Don't touch anything.</div></div>
  <div id="recs"></div>
 </div>
+<script src="../assets/js/store.js"></script>
 <script>
-/* Planned Lab Archive records (see docs/CHAPTER-PLANS.md). Add {ch, type, title, hook, open:true, href} to unlock one. */
+/* Planned Lab Archive records (see docs/CHAPTER-PLANS.md). Record = [chapter, type, title, hook, id]; an id that exists in archive/records.js opens (chapter I: after all four files are done). */
 const R=[
- [1,'HOLO-RECORD','Eratosthenes measures the Earth','Two shadows, one stick, one very big circle.'],
- [1,'HOLO-RECORD','Hipparchus and the 26,000-year wobble','The star catalogue and the slow tilt of the sky.'],
- [1,'DELETED SCENE','The last teacher of Alexandria','Hypatia and the end of the old libraries.'],
+ [1,'COLD CASE','The 26,000-year wobble','Hipparchus finds the slow sky. Nobody can explain it. Filed for Newton.','wobble'],
+ [1,'DELETED SCENE','The last teacher of Alexandria','Hypatia, and the night the lamps went out. The close of Chapter I.','hypatia'],
  [2,'RIVALRY FILE','Galileo vs the Inquisition','The trial, the recantation, the legend of the muttered line.'],
  [2,'HOLO-RECORD','Tycho\u2019s island and the new star of 1572','The best naked-eye data ever collected.'],
  [2,'DELETED SCENE','Roger Bacon and da Vinci','Two early tinkerers in the long pause.'],
@@ -42,7 +43,12 @@ const R=[
  [8,'DELETED SCENE','Fermi\u2019s first chain reaction','A very quiet room in Chicago.']
 ];
 const el=document.getElementById('recs');let last=0;
+const done1=PW_STORE.chapterDone(1);   // chapter I records open when all four files are done
 R.forEach(r=>{if(r[0]!==last){last=r[0];const h=document.createElement('h3');h.className='sec';h.textContent='CHAPTER '+['','I','II','III','IV','V','VI','VII','VIII'][r[0]];el.appendChild(h)}
- const d=document.createElement('div');d.className='rec';d.innerHTML='<span class="ty">'+r[1]+'</span><div><b>'+r[2]+'</b><small>'+r[3]+'</small></div>';el.appendChild(d)});
+ const live=!!r[4]&&r[0]===1&&done1;
+ const d=document.createElement(live?'a':'div');d.className='rec'+(live?' open':'');
+ if(live){d.href='record.html?id='+r[4]}
+ d.innerHTML='<span class="ty">'+r[1]+'</span><div><b>'+r[2]+'</b><small>'+(live?r[3]:(r[4]&&r[0]===1?'SEALED \u00B7 finish all four files of Chapter I to open this record.':r[3]))+'</small></div>'+(live?'<span class="btn primary go" style="margin-left:auto">OPEN</span>':'');
+ el.appendChild(d)});
 </script>
 </body></html>

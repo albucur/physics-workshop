@@ -43,6 +43,7 @@ try:
    assert pg.evaluate("JSON.parse(localStorage.getItem('pw.v1')).ch[1].built")==True
    pg.click('.tab[data-s=patch]'); pg.wait_for_timeout(100)
    assert 'ONLINE' in pg.inner_text('#part-state'); pg.screenshot(path=f'tools/shots/ch1-patch-{name}.png',full_page=True)
+   pg.goto(B); pg.wait_for_timeout(300); assert pg.locator('.slot.built').count()==0, 'hub must not mark chapter I built after I.1 only'
    # ---- I.2
    pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(400)
    pg.locator('a.sub').nth(1).click(); pg.wait_for_url('**/f2/**'); pg.wait_for_timeout(900)
@@ -102,7 +103,18 @@ try:
    pg.goto(B+'chapters/ch1/preview.html?f=4'); pg.wait_for_url('**/f4/**')
    pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(300); assert pg.locator('.sub.done').count()==4
    # real drag on pulley handle (6-wheel rig already done; reset to 2)
-   pg.goto(B+'archive/index.html'); pg.wait_for_timeout(200); assert pg.locator('.rec').count()>=10
+   pg.goto(B+'archive/index.html'); pg.wait_for_timeout(300); assert pg.locator('.rec').count()>=10
+   assert pg.locator('a.rec.open').count()==2, 'archive ch1 records should be open after all 4 files'
+   pg.screenshot(path=f'tools/shots/archive-{name}.png',full_page=True)
+   for rid,n in (('hypatia',3),('wobble',3)):
+     pg.goto(B+'archive/record.html?id='+rid); pg.wait_for_timeout(900)
+     assert pg.locator('.panel').count()==n and not pg.is_visible('#sealed'), 'sealed banner visible on open record'
+     assert pg.evaluate("[...document.querySelectorAll('.panel img')].every(i=>i.complete&&i.naturalWidth>0)"), rid+' image failed'
+     pg.screenshot(path=f'tools/shots/archive-{rid}-{name}.png',full_page=True)
+   # sealed state (fresh storage)
+   pg2=br.new_context(viewport={'width':w,'height':h}).new_page(); pg2.goto(B+'archive/record.html?id=hypatia'); pg2.wait_for_timeout(300)
+   assert pg2.is_visible('#sealed') and pg2.locator('.panel').count()==0
+   pg2.goto(B+'archive/index.html'); pg2.wait_for_timeout(300); assert pg2.locator('a.rec.open').count()==0
    pg.goto(B); pg.wait_for_timeout(300); assert pg.locator('.slot.built').count()==1
    pg.screenshot(path=f'tools/shots/hub-built-{name}.png')
    # horizontal overflow check
