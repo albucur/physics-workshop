@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>The Workshop — Build the Suit</title>
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+ body{background:
+   radial-gradient(70% 45% at 50% -5%,rgba(255,184,74,.28),transparent 65%),
+   radial-gradient(50% 40% at 90% 100%,rgba(59,227,255,.10),transparent 70%),var(--bg)}
+ .wrap{max-width:1040px;margin:0 auto;padding:18px 18px 40px}
+ header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+ h1{margin:0;font-size:clamp(26px,5vw,44px);line-height:1}
+ h1 em{font-style:normal;color:var(--amber)}
+ .sub{color:var(--dim);margin-top:6px;font-size:15px}
+ .reset{background:none;color:#4d6290;font-size:12px;padding:8px}
+ /* the wall */
+ .wall{position:relative;border-radius:18px;padding:22px 16px 20px;border:2px solid #1b2c52;
+   background:
+     radial-gradient(60% 50% at 50% 0%,rgba(255,200,110,.20),transparent 70%),
+     radial-gradient(circle at 10px 10px,#1d2d52 2px,transparent 2.5px) 0 0/28px 28px,
+     linear-gradient(#0b1530,#081024);
+   box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+ .wall::before{content:"";position:absolute;left:50%;top:-2px;width:120px;height:14px;transform:translateX(-50%);
+   background:linear-gradient(#d9a24d,#8a5a1c);border-radius:0 0 40px 40px;box-shadow:0 10px 40px 14px rgba(255,190,90,.35)}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+ @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+ .slot{position:relative;aspect-ratio:3/4;border-radius:12px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;
+   align-items:center;justify-content:space-between;color:var(--ink);overflow:hidden;
+   background:
+     linear-gradient(rgba(59,227,255,.08) 1px,transparent 1px) 0 0/16px 16px,
+     linear-gradient(90deg,rgba(59,227,255,.08) 1px,transparent 1px) 0 0/16px 16px,
+     linear-gradient(160deg,#14306a,#0d2150);
+   border:2px solid #2d4f96;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+ .slot .rn{font:800 28px var(--head);letter-spacing:.1em;opacity:.9}
+ .slot .ic{width:36%;max-width:70px}
+ @media(min-aspect-ratio:1/1) and (min-width:700px){.slot{aspect-ratio:1/1}}
+ .slot .nm{font:800 14px/1.15 var(--head);letter-spacing:.1em;text-transform:uppercase}
+ .slot .pp{font-size:11px;color:#9fb4dc;margin-top:3px;line-height:1.25}
+ .slot.open{border-color:var(--cyan);color:#d8fbff;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
+ .slot.open .ic{color:var(--cyan);filter:drop-shadow(0 0 8px var(--cyan))}
+ .slot.open .go{margin-top:8px;display:inline-block;background:var(--cyan);color:#02212b;font:800 11px var(--head);letter-spacing:.14em;padding:6px 10px;border-radius:8px}
+ .slot.built{border-color:var(--ok);animation:none;box-shadow:0 0 22px rgba(93,255,176,.35)}
+ .slot.built .ic{color:var(--ok);filter:drop-shadow(0 0 8px var(--ok))}
+ .slot.built .go{background:var(--ok)}
+ .slot.locked{background:linear-gradient(160deg,#101a33,#0a1226);border:2px dashed #2a3a5f;color:#4b5e86;box-shadow:none;cursor:pointer}
+ .slot.locked .ic{color:#26365a;opacity:.9}
+ .slot.locked .lk{position:absolute;top:8px;right:8px;width:18px;color:#34466f}
+ .slot.locked .pp{color:#3f5078}
+ @keyframes pulse{0%,100%{box-shadow:0 0 14px rgba(59,227,255,.35)}50%{box-shadow:0 0 30px rgba(59,227,255,.7)}}
+ /* bench: suit progress */
+ .bench{margin-top:16px;display:flex;gap:18px;align-items:center;background:linear-gradient(#1a1409,#0e0b06);border:2px solid #4a3515;
+   border-radius:14px;padding:12px 18px}
+ .suit{width:84px;flex:none}
+ .suit .z{fill:#0d1530;stroke:#2c3d66;stroke-width:1.5;transition:all .4s}
+ .suit .base{fill:none;stroke:#26355a;stroke-width:1.5}
+ .suit .z.un{stroke:var(--amber);fill:rgba(255,184,74,.12)}
+ .suit .z.bt{stroke:var(--cyan);fill:rgba(59,227,255,.45);filter:drop-shadow(0 0 4px var(--cyan))}
+ .prog{flex:1}
+ .prog h2{margin:0 0 8px;font-size:15px;color:var(--amber)}
+ .segs{display:flex;gap:6px}
+ .seg{flex:1;height:14px;border-radius:4px;background:#121a30;border:1.5px solid #26355a}
+ .seg.un{border-color:var(--amber);background:rgba(255,184,74,.2)}
+ .seg.bt{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+ .prog p{margin:8px 0 0;color:var(--dim);font-size:13px}
+ .how{margin-top:14px;color:var(--dim);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div>
+   <h1 class="hd">The <em>Workshop</em></h1>
+   <div class="sub">Eight systems. Eight giants of physics. Build the suit from the ground up.</div>
+  </div>
+  <button class="reset" id="reset" title="Reset progress">reset</button>
+ </header>
+
+ <section class="wall" aria-label="Blueprint wall">
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="bench" aria-label="Suit progress">
+  <svg class="suit" viewBox="0 0 120 200" id="suit" aria-hidden="true">
+   <rect class="base" x="38" y="46" width="44" height="64" rx="10"/>
+   <rect class="base" x="42" y="110" width="14" height="60" rx="4"/><rect class="base" x="64" y="110" width="14" height="60" rx="4"/>
+   <circle class="z" data-z="head" cx="60" cy="24" r="16"/>
+   <rect class="z" data-z="spine" x="53" y="41" width="14" height="9" rx="2"/>
+   <circle class="z" data-z="chest" cx="60" cy="70" r="11"/>
+   <rect class="z" data-z="waist" x="42" y="92" width="36" height="14" rx="4"/>
+   <rect class="z" data-z="armL" x="12" y="50" width="20" height="36" rx="8"/>
+   <rect class="z" data-z="wrist" x="12" y="90" width="20" height="14" rx="4"/>
+   <rect class="z" data-z="armR" x="88" y="50" width="20" height="54" rx="8"/>
+   <rect class="z" data-z="boots" x="38" y="172" width="42" height="18" rx="6"/>
+  </svg>
+  <div class="prog">
+   <h2 class="hd">Suit status</h2>
+   <div class="segs" id="segs"></div>
+   <p id="ptxt"></p>
+  </div>
+ </section>
+ <div class="how">Tap a glowing blueprint to open its holo-file. Finish the toy to bring that part online.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/js/chapters.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/icons.js"></script>
+<script>
+(function(){
+ const CH=PW_CHAPTERS, grid=document.getElementById('grid');
+ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+ function render(){
+  grid.innerHTML='';let un=0,bt=0;
+  const zones={};
+  CH.forEach(c=>{
+   const open=c.status==='open', built=open&&PW_STORE.built(c.n);
+   if(open)un++; if(built)bt++;
+   zones[c.zone]=built?'bt':open?'un':'';
+   const d=document.createElement('div');
+   d.className='slot '+(built?'open built':open?'open':'locked');
+   d.setAttribute('role','button');d.tabIndex=0;
+   d.innerHTML=(open?'':'<span class="lk">'+PW_ICON('lock')+'</span>')+
+     '<div class="rn hd">'+c.roman+'</div>'+PW_ICON(c.icon)+
+     '<div><div class="nm">'+c.part+'</div><div class="pp">'+c.people+'</div>'+
+     (open?'<span class="go">'+(built?'ONLINE ✓':'OPEN FILE')+'</span>':'')+'</div>';
+   const go=()=>{ if(open) location.href='chapters/ch'+c.n+'/index.html'; else toast('Locked — '+c.part+' isn\u2019t built yet. Finish earlier files first.') };
+   d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});
+   grid.appendChild(d);
+  });
+  document.querySelectorAll('#suit .z').forEach(z=>{z.setAttribute('class','z '+(zones[z.dataset.z]||''))});
+  const segs=document.getElementById('segs');segs.innerHTML='';
+  CH.forEach(c=>{const s=document.createElement('div');const open=c.status==='open';s.className='seg '+(open&&PW_STORE.built(c.n)?'bt':open?'un':'');segs.appendChild(s)});
+  document.getElementById('ptxt').textContent=un+' of 8 blueprints unlocked · '+bt+' of 8 parts online';
+ }
+ document.getElementById('reset').onclick=()=>{if(confirm('Reset all progress?')){PW_STORE.reset();render()}};
+ render();
+ window.addEventListener('pageshow',render);
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

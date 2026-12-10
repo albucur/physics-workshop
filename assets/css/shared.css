@@ -1,0 +1,35 @@
+/* Physics Workshop — shared styles. Palette is documented in docs/HANDOVER.md */
+:root{
+  --bg:#060b18; --bg2:#0c1730; --panel:#101e3c; --line:#23365f;
+  --cyan:#3be3ff; --cyan2:#1b9fc0; --amber:#ffb84a; --amber2:#c9782a;
+  --ink:#e8f1ff; --dim:#8196bb; --lock:#2a3752; --ok:#5dffb0; --bad:#ff6b7a;
+  --font:ui-rounded,"SF Pro Rounded","Avenir Next","Trebuchet MS",system-ui,sans-serif;
+  --head:"Avenir Next Condensed","Arial Narrow",ui-rounded,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+a{color:var(--cyan)}
+.hd{font-family:var(--head);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.btn{background:linear-gradient(#1a2e5a,#122244);border:1.5px solid var(--cyan2);color:var(--ink);
+  padding:12px 18px;border-radius:12px;font-weight:700;letter-spacing:.03em;min-height:46px}
+.btn:active{transform:translateY(1px);filter:brightness(1.2)}
+.btn.primary{background:linear-gradient(#27c7e6,#1789a8);border-color:#8cf0ff;color:#02212b}
+.btn.amber{background:linear-gradient(#ffc766,#d98a2b);border-color:#ffe0a6;color:#2b1700}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:6px;font-family:var(--head)}
+/* Placeholder for painted art (replace with <img> once style swatch approved) */
+.art-placeholder{position:relative;overflow:hidden;border-radius:12px;border:1.5px dashed #46608f;
+  background:
+   radial-gradient(120% 80% at 70% 15%,rgba(59,227,255,.18),transparent 60%),
+   radial-gradient(90% 70% at 20% 90%,rgba(255,184,74,.14),transparent 60%),
+   repeating-linear-gradient(135deg,#0d1a36 0 14px,#0a1530 14px 28px)}
+.art-placeholder::after{content:"ART PENDING";position:absolute;right:8px;bottom:6px;font:700 10px var(--head);
+  letter-spacing:.2em;color:#6f88b8;opacity:.9}
+.art-placeholder img{width:100%;height:100%;object-fit:cover;display:block}
+.art-placeholder.has-img{border:none}.art-placeholder.has-img::after{display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:#16264d;border:1.5px solid var(--cyan2);padding:12px 18px;border-radius:12px;z-index:50;
+  transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
