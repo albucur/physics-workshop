@@ -26,15 +26,16 @@ const $=id=>document.getElementById(id);
   upd();window.PW_LEVER={setFx:v=>{fx=v;upd()},XL:XL,XR:XR};
  })();
 
-/* ---------------- PULLEY MINI-CHALLENGE ----------------
-   A loaded ship sits on the shore (left). A fixed frame with one wheel stands on the shore side (right).
-   Pick a rig: 1 fixed wheel (only redirects the pull), or add a moving block on the ship so that 2 or 6 rope strands hold it.
-   Drag the orange handle down. Mechanical advantage n: you pull with 1/n of the force, but the rope travels n times as far as the ship moves.
-   Work = force x distance is the same for every rig. */
+/* ---------------- PULLEY MINI-CHALLENGE (chunky redraw) ----------------
+   Layout (SVG 900x430): sand slipway on the left, sea + wooden pier on the right. A big loaded ship starts on the sand.
+   A rope from the ship's bow ring runs to a MOVING block, then n strands run horizontally between the moving block and a FIXED block
+   bolted to the pier post. The hauling end goes up over a big top wheel and down to the orange handle.
+   Mechanical advantage n (1, 2 or 6 strands): you pull with 1/n of the force, but the rope you pull is n times the distance the ship moves.
+   Work = force x distance is the same for every rig. Ship bow x = 310 + pull/n. */
 (function(){
  const root=$('pulley-root'); if(!root)return;
  const NS='http://www.w3.org/2000/svg', W=900, H=430;
- const FX=700, WY=64, SHORE=560, SHIP_DIST=300;   // ship bow starts at 300 (units), reach = 300 more
+ const POST=800, FBX=700, TWX=734, WY=64, AY=252, BOW0=310, SHIP_DIST=210, SEA=440, HY=300, SC=1.2, L=240;
  let n=2, pull=0, dragging=false, sy=0, sp=0, won=false;
  root.innerHTML=
  '<div class="tabs2" id="rigs"><button class="t2" data-n="1">1 WHEEL · REDIRECTS</button><button class="t2 on" data-n="2">2 WHEELS · ½ FORCE</button><button class="t2" data-n="6">6 WHEELS · ⅙ FORCE</button></div>'+
@@ -44,58 +45,82 @@ const $=id=>document.getElementById(id);
  '<div id="pb-msg" class="msg"></div>';
  const svg=$('pb'), rd=$('pb-read'), msg=t=>{$('pb-msg').innerHTML=t};
  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
- svg.innerHTML='<defs><linearGradient id="sea2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a5a90"/><stop offset="1" stop-color="#07203c"/></linearGradient>'+
-  '<linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a55"/><stop offset="1" stop-color="#b5714f"/></linearGradient>'+
-  '<linearGradient id="sand2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5f3c"/><stop offset="1" stop-color="#3d2d18"/></linearGradient></defs>'+
-  '<rect x="0" y="0" width="900" height="290" fill="url(#sky2)"/>'+
-  '<circle cx="120" cy="80" r="34" fill="#ffd58a" opacity=".85"/>'+
-  '<path d="M0 290 H900 V430 H0Z" fill="url(#sand2)"/>'+
-  '<path d="M'+SHORE+' 290 Q'+(SHORE+30)+' 360 '+(SHORE+10)+' 430 H900 V290Z" fill="url(#sea2)"/>'+
-  '<path d="M'+SHORE+' 290 Q'+(SHORE+30)+' 360 '+(SHORE+10)+' 430" stroke="#7ff0ff" stroke-width="3" fill="none" opacity=".6"/>'+
-  '<g id="p-frame"></g><g id="p-ropes"></g><g id="p-ship"></g><g id="p-handle"></g><g id="p-fixed"></g>';
  const G=id=>document.getElementById(id);
+ svg.innerHTML='<defs><linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6aa8"/><stop offset="1" stop-color="#06203d"/></linearGradient>'+
+  '<linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a55"/><stop offset="1" stop-color="#c0794f"/></linearGradient>'+
+  '<linearGradient id="sand2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6c42"/><stop offset="1" stop-color="#3d2d18"/></linearGradient></defs>'+
+  '<rect x="0" y="0" width="900" height="300" fill="url(#sky2)"/><circle cx="120" cy="86" r="38" fill="#ffd58a" opacity=".85"/>'+
+  '<path d="M'+(SEA-20)+' 300 H900 V430 H'+(SEA-60)+'Z" fill="url(#sea2)"/>'+                       // sea
+  '<path d="M0 300 H'+(SEA-20)+' L'+(SEA-60)+' 430 H0Z" fill="url(#sand2)"/>'+                       // sand + slipway edge
+  '<path d="M'+(SEA-20)+' 300 H900" stroke="#9ff3ff" stroke-width="4" opacity=".7"/>'+
+  '<g id="p-pier"></g><g id="p-frame"></g><g id="p-ship"></g><g id="p-ropes"></g><g id="p-handle"></g><g id="p-fixed"></g>';
+ // ---- static: pier, post, beam, arm, fixed bits
+ const pier=G('p-pier');
+ el('rect',{x:600,y:296,width:300,height:18,fill:'#8a5f2e',stroke:'#2b1808','stroke-width':4},pier);
+ [620,700,780,860].forEach(x=>el('rect',{x:x-9,y:314,width:18,height:116,fill:'#5a3d1c',stroke:'#2b1808','stroke-width':3},pier));
  const fr=G('p-frame');
- el('rect',{x:FX-14,y:30,width:28,height:400,rx:6,fill:'#6b4a26',stroke:'#2b1808','stroke-width':3},fr);
- el('rect',{x:FX-60,y:20,width:120,height:16,rx:5,fill:'#7a5630',stroke:'#2b1808','stroke-width':3},fr);
- // fixed wheel hanging under beam
- el('line',{x1:FX,y1:36,x2:FX,y2:WY-26,stroke:'#d8b26a','stroke-width':4},fr);
- function shipBow(){return 250+pull/n}
+ el('rect',{x:POST-20,y:24,width:40,height:276,rx:5,fill:'#8a5f2e',stroke:'#2b1808','stroke-width':4},fr);          // post
+ el('rect',{x:TWX-46,y:18,width:POST-TWX+66,height:22,rx:5,fill:'#9a6c36',stroke:'#2b1808','stroke-width':4},fr);    // top beam
+ el('rect',{x:FBX,y:AY-9,width:POST-FBX-20,height:18,rx:4,fill:'#8a5f2e',stroke:'#2b1808','stroke-width':4},fr);     // arm to fixed block
+ el('line',{x1:POST-20,y1:150,x2:POST-90,y2:40,stroke:'#6b4820','stroke-width':9,'stroke-linecap':'round'},fr);       // brace
+ el('line',{x1:TWX,y1:40,x2:TWX,y2:WY,stroke:'#d8b26a','stroke-width':8,'stroke-linecap':'round'},fr);               // hanger for top wheel
+ // big spoked wheel: housing colour ring, hub, 6 spokes; rot = spin angle in degrees
+ function wheel(p,cx,cy,r,rot,col){
+  el('circle',{cx:cx,cy:cy,r:r,fill:'#2a1b0a',stroke:col||'#e2bb6c','stroke-width':Math.max(5,r*.17)},p);
+  for(let k=0;k<6;k++){const a=(rot+k*60)*Math.PI/180;el('line',{x1:cx,y1:cy,x2:cx+Math.cos(a)*(r-3),y2:cy+Math.sin(a)*(r-3),stroke:col||'#e2bb6c','stroke-width':Math.max(3,r*.1),'stroke-linecap':'round'},p)}
+  el('circle',{cx:cx,cy:cy,r:Math.max(6,r*.24),fill:'#ffd98a',stroke:'#2b1808','stroke-width':3},p);   // axle / hub
+  el('circle',{cx:cx,cy:cy,r:Math.max(2.5,r*.09),fill:'#2b1808'},p);
+ }
+ // a block = housing + (m wheels fanned behind) + front wheel. dir: +1 housing opens to the right.
+ function block(p,cx,cy,m,rot){
+  el('rect',{x:cx-44,y:cy-48,width:88,height:96,rx:22,fill:'#6a4a1c',stroke:'#2b1808','stroke-width':5},p);
+  for(let k=m-1;k>=1;k--)el('circle',{cx:cx+k*7,cy:cy-k*7,r:34,fill:'#2a1b0a',stroke:'#b08a45','stroke-width':4},p);
+  wheel(p,cx,cy,34,rot);
+ }
+ function shipBow(){return BOW0+pull/n}
  function draw(){
-  const bow=shipBow();   // x of bow (right end of ship)
-  const SHIFT=-40;      // shift the whole ship left a little for a nicer start
-  // ---- ship
+  const bow=shipBow(), spin=pull*1.8;
+  // ---- ship (drawn in local coords: bow at 0,0 keel line; scaled)
   const S=G('p-ship');S.innerHTML='';
-  const hy=310, L=250;
-  el('path',{d:'M'+(bow-L)+' '+(hy)+' L'+(bow-40)+' '+hy+' Q'+(bow+10)+' '+(hy-6)+' '+(bow+34)+' '+(hy-56)+' L'+(bow+8)+' '+(hy+14)+' Q'+(bow-110)+' '+(hy+78)+' '+(bow-L-16)+' '+(hy+12)+' Z',fill:'#6b3f1f',stroke:'#2b1808','stroke-width':4},S);
-  [-170,-100,-30].forEach(dx=>{el('line',{x1:bow+dx,y1:hy,x2:bow+dx,y2:hy-130,stroke:'#3b2608','stroke-width':5},S);
-   el('path',{d:'M'+(bow+dx+3)+' '+(hy-126)+' L'+(bow+dx+52)+' '+(hy-70)+' L'+(bow+dx+3)+' '+(hy-56)+'Z',fill:'#efe3ca',stroke:'#6b5a3a','stroke-width':2},S);});
-  el('rect',{x:bow-150,y:hy-26,width:70,height:26,rx:3,fill:'#3b7bd8',stroke:'#bcd7ff','stroke-width':2},S);
-  // ---- ropes
+  const g=el('g',{transform:'translate('+bow+','+HY+') scale('+SC+')'},S);
+  el('path',{d:'M'+(-L)+' 0 L-40 0 Q10 -6 34 -56 L8 14 Q-110 78 '+(-L-16)+' 12 Z',fill:'#7a4a24',stroke:'#2b1808','stroke-width':6,'stroke-linejoin':'round'},g);
+  el('path',{d:'M'+(-L)+' 0 L-40 0 Q10 -6 34 -56',fill:'none',stroke:'#c9985a','stroke-width':6,'stroke-linecap':'round'},g);   // gunwale highlight
+  [-180,-105,-30].forEach(dx=>{el('line',{x1:dx,y1:0,x2:dx,y2:-136,stroke:'#3b2608','stroke-width':8,'stroke-linecap':'round'},g);
+   el('path',{d:'M'+(dx+4)+' -130 L'+(dx+58)+' -76 L'+(dx+4)+' -56Z',fill:'#f1e5cb',stroke:'#6b5a3a','stroke-width':4,'stroke-linejoin':'round'},g);});
+  el('rect',{x:-170,y:-34,width:88,height:34,rx:4,fill:'#3b7bd8',stroke:'#bcd7ff','stroke-width':4},g);     // cargo
+  el('rect',{x:-70,y:-26,width:44,height:26,rx:4,fill:'#e5663a',stroke:'#ffd0bd','stroke-width':4},g);
+  el('circle',{cx:22,cy:-30,r:7,fill:'#ffd98a',stroke:'#2b1808','stroke-width':3},g);                      // bow ring
+  // water foam once the bow is in the sea; speed lines while sliding on sand
+  if(bow>SEA-30){el('ellipse',{cx:bow+10,cy:HY+4,rx:46,ry:9,fill:'#d6fbff',opacity:.75},S);el('ellipse',{cx:bow-90,cy:HY+14,rx:80,ry:8,fill:'#bdeeff',opacity:.5},S)}
+  if(pull>0&&pull/n<SHIP_DIST-1){[0,1,2].forEach(i=>el('line',{x1:bow-L*SC-14-i*10,y1:HY-22+i*20,x2:bow-L*SC-46-i*10,y2:HY-22+i*20,stroke:'#fff3d6','stroke-width':4,'stroke-linecap':'round',opacity:.55},S))}
+  // ---- ropes + blocks
   const R=G('p-ropes');R.innerHTML='';
-  const rope=(d)=>el('path',{d:d,stroke:'#ecd39c','stroke-width':4,fill:'none','stroke-linecap':'round'},R);
-  const attachY=hy-40;
-  const BOW=bow; const mbx=bow+70;   // moving block just right of bow
+  const rope=(d,w)=>el('path',{d:d,stroke:'#f0d9a2',fill:'none','stroke-width':w||9,'stroke-linecap':'round','stroke-linejoin':'round'},R);
+  const ringX=bow+22*SC, ringY=HY-30*SC;
+  const mbx=bow+110;
+  const m=Math.ceil(n/2);
+  let hx=FBX, hy=AY-34;   // where the hauling rope leaves the fixed block (top of its wheel)
   if(n===1){
-   rope('M'+(bow+30)+' '+attachY+' L'+(FX-26)+' '+(WY+8));
+   // single fixed wheel on the pier: rope goes straight to it, turns up to the top wheel
+   rope('M'+ringX+' '+ringY+' L'+ringX+' '+(AY+34)+' L'+FBX+' '+(AY+34));
+   block(R,FBX,AY,1,spin);hy=AY-34;
   }else{
-   // moving block
-   el('rect',{x:mbx-16,y:attachY-30,width:34,height:62,rx:12,fill:'#4a3113',stroke:'#d8b26a','stroke-width':4},R);
-   rope('M'+(bow+30)+' '+attachY+' L'+(mbx-16)+' '+attachY);
-   const strands=n;                       // total rope segments connecting the two blocks
-   const gap=Math.min(9,46/(strands));
-   for(let i=0;i<strands;i++){
-    const off=(i-(strands-1)/2)*gap;
-    rope('M'+(mbx+off)+' '+(attachY-14)+' L'+(FX-26+off*0.3)+' '+(WY+8+off*0.2));
-   }
+   rope('M'+ringX+' '+ringY+' L'+ringX+' '+AY+' L'+(mbx-44)+' '+AY);                // bow -> moving block
+   const gap=12;
+   for(let i=0;i<n;i++){const y=AY+(i-(n-1)/2)*gap;rope('M'+(mbx+30)+' '+y+' L'+(FBX-30)+' '+y,7)}
+   block(R,mbx,AY,m,spin);block(R,FBX,AY,m,-spin);
+   for(let i=0;i<n;i++){const y=AY+(i-(n-1)/2)*gap;rope('M'+(mbx+22)+' '+y+' L'+(mbx+44)+' '+y,7);rope('M'+(FBX-44)+' '+y+' L'+(FBX-22)+' '+y,7)}
   }
-   
-  const FW=G('p-fixed');FW.innerHTML='';el('circle',{cx:FX,cy:WY,r:28,fill:'#4a3113',stroke:'#d8b26a','stroke-width':6},FW);el('circle',{cx:FX,cy:WY,r:5,fill:'#d8b26a'},FW);
-  // ---- handle: rope from right side of wheel going down
-  const hyy=170+pull*0.11;
+  // hauling end: from the top of the fixed block up the left tangent of the top wheel, over it, down to the handle
+  const hyy=150+pull*0.12;
+  rope('M'+(FBX)+' '+(AY-48)+' L'+(TWX-34)+' '+WY+' A34 34 0 0 1 '+(TWX+34)+' '+WY+' L'+(TWX+34)+' '+hyy,10);
+  const FW=G('p-fixed');FW.innerHTML='';
+  wheel(FW,TWX,WY,34,spin*.6);
+  // ---- handle
   const Hh=G('p-handle');Hh.innerHTML='';
-  el('path',{d:'M'+(FX+28)+' '+(WY)+' Q'+(FX+30)+' '+(WY+30)+' '+(FX+30)+' '+(WY+40)+' L'+(FX+30)+' '+hyy,stroke:'#ecd39c','stroke-width':5,fill:'none','stroke-linecap':'round'},Hh);
-  el('rect',{x:FX+30-28,y:hyy,width:56,height:36,rx:11,fill:'#ffb84a',stroke:'#fff3d6','stroke-width':4},Hh);
-  el('path',{d:'M'+(FX+16)+' '+(hyy+14)+'H'+(FX+44)+' M'+(FX+16)+' '+(hyy+23)+'H'+(FX+44),stroke:'#7a4300','stroke-width':4,'stroke-linecap':'round'},Hh);
+  el('rect',{x:TWX+34-34,y:hyy,width:68,height:44,rx:13,fill:'#ffb84a',stroke:'#fff3d6','stroke-width':5},Hh);
+  el('path',{d:'M'+(TWX+34-16)+' '+(hyy+16)+'H'+(TWX+34+16)+' M'+(TWX+34-16)+' '+(hyy+28)+'H'+(TWX+34+16),stroke:'#7a4300','stroke-width':5,'stroke-linecap':'round'},Hh);
+  el('path',{d:'M'+(TWX+34)+' '+(hyy+58)+' l-14 -10 h28z',fill:'#ffb84a'},Hh);   // pull-down arrow hint
   // ---- readout
   const done=pull/n>=SHIP_DIST-0.5;
   rd.innerHTML='<div><b>1/'+n+'</b><small>your pull vs. the ship\u2019s drag</small></div>'+
@@ -112,7 +137,7 @@ const $=id=>document.getElementById(id);
   msg(n===1?'One fixed wheel only <b>changes the direction</b> of your pull: same force, same rope.':'<b>'+n+' rope strands</b> hold the ship: your pull is <b>1/'+n+'</b> of the force, but you need <b>'+n+'×</b> the rope. Drag the orange handle down.');});
  const py=e=>{const b=svg.getBoundingClientRect();return (e.clientY-b.top)/b.height*H};
  svg.addEventListener('pointerdown',e=>{dragging=true;sy=py(e);sp=pull;svg.setPointerCapture(e.pointerId);e.preventDefault()});
- svg.addEventListener('pointermove',e=>{if(dragging)setPull(sp+(py(e)-sy)*(n*SHIP_DIST)/220)});
+ svg.addEventListener('pointermove',e=>{if(dragging)setPull(sp+(py(e)-sy)*(n*SHIP_DIST)/200)});
  svg.addEventListener('pointerup',()=>dragging=false);svg.addEventListener('pointercancel',()=>dragging=false);
  $('pb-reset').onclick=()=>{won=false;setPull(0)};
  $('pb-r').onclick=()=>setPull(pull+n*25);$('pb-l').onclick=()=>setPull(pull-n*25);

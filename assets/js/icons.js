@@ -1,6 +1,7 @@
 /* Simple original SVG icons for suit parts (48x48, stroke=currentColor). */
 window.PW_ICONS={
  sound:'<circle cx="12" cy="24" r="4" fill="currentColor"/><path d="M21 14a14 14 0 0 1 0 20M29 8a22 22 0 0 1 0 32M37 3a30 30 0 0 1 0 42"/>',
+ wave:'<circle cx="24" cy="14" r="9"/><path d="M15 14h18"/><path d="M3 30q5.5-6 11 0t11 0 11 0 11 0M3 40q5.5-6 11 0t11 0 11 0 11 0"/>',
  target:'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M24 3v10M24 35v10M3 24h10M35 24h10"/>',
  rocket:'<path d="M24 3c8 8 8 22 5 31H19c-3-9-3-23 5-31z"/><circle cx="24" cy="17" r="3.5"/><path d="M20 38l4 8 4-8M19 28l-7 8M29 28l7 8"/>',
  heat:'<path d="M20 6h8v22a9 9 0 1 1-8 0z"/><path d="M24 14v20" stroke-width="3"/><circle cx="24" cy="36" r="4" fill="currentColor"/>',

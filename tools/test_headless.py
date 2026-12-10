@@ -16,7 +16,7 @@ try:
    pg.screenshot(path=f'tools/shots/hub-{name}.png')
    assert pg.locator('.slot').count()==8 and pg.locator('.slot.open').count()==1 and pg.locator('.slot.locked').count()==7
    pg.locator('.slot.open').click(); pg.wait_for_url('**/chapters/ch1/**'); pg.wait_for_timeout(500)
-   assert pg.locator('.sub').count()==4 and pg.locator('.sub.play').count()==2 and pg.locator('.sub.soon').count()==2
+   assert pg.locator('.sub').count()==4 and pg.locator('.sub.play').count()==3 and pg.locator('.sub.soon').count()==1
    pg.screenshot(path=f'tools/shots/ch1-picker-{name}.png',full_page=True)
    pg.click('.sub.play'); pg.wait_for_url('**/f1/**'); pg.wait_for_timeout(800)
    assert pg.locator('.panel').count()==9
@@ -53,12 +53,35 @@ try:
    pg.evaluate('PW_LEVER.setFx(PW_LEVER.XL+(PW_LEVER.XR-PW_LEVER.XL)/4)'); pg.wait_for_timeout(100)
    assert 'BALANCED' in pg.inner_text('#lv-read'); pg.screenshot(path=f'tools/shots/i2-lever-{name}.png',full_page=True)
    for n in (1,2,6):
-     pg.click(f'#rigs .t2[data-n="{n}"]'); pg.evaluate(f'PW_PULLEY.setPull({n}*300)'); pg.wait_for_timeout(200)
+     pg.click(f'#rigs .t2[data-n="{n}"]'); pg.evaluate(f'PW_PULLEY.setPull({n}*210)'); pg.wait_for_timeout(200)
    pg.wait_for_timeout(200); pg.screenshot(path=f'tools/shots/i2-pulley-{name}.png',full_page=True)
    assert 'LAUNCHED' in pg.inner_text('#pb-read').upper(), pg.inner_text('#pb-read')
    assert pg.evaluate("JSON.parse(localStorage.getItem('pw.v1')).ch[1].subs[2]")==True
    pg.click('.tab[data-s=patch]'); pg.wait_for_timeout(100)
    assert 'ONLINE' in pg.inner_text('#part-state'); pg.screenshot(path=f'tools/shots/i2-patch-{name}.png',full_page=True)
+   # ---- I.3
+   pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(400)
+   pg.locator('a.sub').nth(2).click(); pg.wait_for_url('**/f3/**'); pg.wait_for_timeout(1200)
+   assert pg.locator('.panel').count()==11
+   assert pg.evaluate("[...document.querySelectorAll('.panel img')].every(i=>i.complete&&i.naturalWidth>0)"), 'I.3 story image failed'
+   pg.screenshot(path=f'tools/shots/i3-story-{name}.png',full_page=True)
+   pg.click('#tab-toy'); pg.wait_for_timeout(300)
+   pg.click('#cw-btns [data-d=gold]'); pg.wait_for_timeout(2300)
+   pg.click('#cw-btns [data-d=silver]'); pg.wait_for_timeout(2300)
+   pg.click('#cw-btns [data-d=crown]'); pg.wait_for_timeout(1500)
+   pg.screenshot(path=f'tools/shots/i3-toy-mid-{name}.png',full_page=True)
+   pg.wait_for_timeout(1000)
+   assert pg.is_visible('#cw-verdict'), 'verdict buttons not shown'
+   pg.click('#cw-verdict [data-v=gold]'); pg.wait_for_timeout(100); assert 'Not quite' in pg.inner_text('#cw-msg')
+   pg.click('#cw-verdict [data-v=fraud]'); pg.wait_for_timeout(200); assert 'CASE CLOSED' in pg.inner_text('#cw-msg')
+   assert pg.evaluate("JSON.parse(localStorage.getItem('pw.v1')).ch[1].subs[3]")==True
+   pg.click('#cw-again'); pg.wait_for_timeout(200); pg.evaluate('PW_CROWN.instantExtra()'); pg.wait_for_timeout(200)
+   assert pg.evaluate('PW_CROWN.guess(Math.round(PW_CROWN.extraX*20)*5)')==True
+   pg.screenshot(path=f'tools/shots/i3-toy-{name}.png',full_page=True)
+   pg.click('.tab[data-s=patch]'); pg.wait_for_timeout(100)
+   assert 'ONLINE' in pg.inner_text('#part-state'); pg.screenshot(path=f'tools/shots/i3-patch-{name}.png',full_page=True)
+   pg.goto(B+'chapters/ch1/preview.html?f=3'); pg.wait_for_url('**/f3/**')
+   pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(300); assert pg.locator('.sub.done').count()==3
    # real drag on pulley handle (6-wheel rig already done; reset to 2)
    pg.goto(B+'archive/index.html'); pg.wait_for_timeout(200); assert pg.locator('.rec').count()>=10
    pg.goto(B); pg.wait_for_timeout(300); assert pg.locator('.slot.built').count()==1
