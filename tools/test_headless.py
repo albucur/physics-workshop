@@ -16,7 +16,7 @@ try:
    pg.screenshot(path=f'tools/shots/hub-{name}.png')
    assert pg.locator('.slot').count()==8 and pg.locator('.slot.open').count()==1 and pg.locator('.slot.locked').count()==7
    pg.locator('.slot.open').click(); pg.wait_for_url('**/chapters/ch1/**'); pg.wait_for_timeout(500)
-   assert pg.locator('.sub').count()==4 and pg.locator('.sub.play').count()==3 and pg.locator('.sub.soon').count()==1
+   assert pg.locator('.sub').count()==4 and pg.locator('.sub.play').count()==4 and pg.locator('.sub.soon').count()==0
    pg.screenshot(path=f'tools/shots/ch1-picker-{name}.png',full_page=True)
    pg.click('.sub.play'); pg.wait_for_url('**/f1/**'); pg.wait_for_timeout(800)
    assert pg.locator('.panel').count()==9
@@ -82,6 +82,25 @@ try:
    assert 'ONLINE' in pg.inner_text('#part-state'); pg.screenshot(path=f'tools/shots/i3-patch-{name}.png',full_page=True)
    pg.goto(B+'chapters/ch1/preview.html?f=3'); pg.wait_for_url('**/f3/**')
    pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(300); assert pg.locator('.sub.done').count()==3
+   # ---- I.4
+   pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(400)
+   pg.locator('a.sub').nth(3).click(); pg.wait_for_url('**/f4/**'); pg.wait_for_timeout(1200)
+   assert pg.locator('.panel').count()==8
+   assert pg.evaluate("[...document.querySelectorAll('.panel img')].every(i=>i.complete&&i.naturalWidth>0)"), 'I.4 story image failed'
+   pg.screenshot(path=f'tools/shots/i4-story-{name}.png',full_page=True)
+   pg.click('#tab-toy'); pg.wait_for_timeout(300)
+   for a in (20,40,70):
+     pg.evaluate(f'PW_REFR.setA({a})'); pg.click('#rf-log'); pg.wait_for_timeout(150)
+   assert pg.is_visible('#rf-law'), 'law question not shown'
+   pg.click('#rf-law [data-law=angle]'); pg.wait_for_timeout(100); assert 'Look again' in pg.inner_text('#rf-msg')
+   pg.click('#rf-law [data-law=sine]'); pg.wait_for_timeout(200); assert 'LAW FOUND' in pg.inner_text('#rf-msg')
+   assert pg.evaluate("JSON.parse(localStorage.getItem('pw.v1')).ch[1].subs[4]")==True
+   pg.screenshot(path=f'tools/shots/i4-toy-{name}.png',full_page=True)
+   pg.click('.tab[data-s=patch]'); pg.wait_for_timeout(100)
+   assert 'ONLINE' in pg.inner_text('#part-state'); assert pg.is_visible('#chapter-done')
+   pg.screenshot(path=f'tools/shots/i4-patch-{name}.png',full_page=True)
+   pg.goto(B+'chapters/ch1/preview.html?f=4'); pg.wait_for_url('**/f4/**')
+   pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(300); assert pg.locator('.sub.done').count()==4
    # real drag on pulley handle (6-wheel rig already done; reset to 2)
    pg.goto(B+'archive/index.html'); pg.wait_for_timeout(200); assert pg.locator('.rec').count()>=10
    pg.goto(B); pg.wait_for_timeout(300); assert pg.locator('.slot.built').count()==1

@@ -48,3 +48,21 @@ The owner said: do not update the handover pack until told. Collect changes here
 - **Real-science notes to keep:** an equal-mass alloy spill is exactly linear in mass fraction (see the toy); the iron-ball line is Gamow's 7 lb -> 6 lb.
 - **Quirk:** a duck wandered into the Marcellus panel (p25); left in as a joke. Remove with a regeneration if the owner dislikes it.
 - **Patch numbers:** I.4 should start at v0.12.
+
+## 2026-12-10 — Sub-file I.4 "Alexandria Mirror Lab" built (Chapter I complete)
+### What was built
+- `chapters/ch1/f4/` (index.html, f4.css, f4.js, story.js `CH1_I4_STORY`, toys.js): **8 painted panels** p29-p36.
+  - p29 lab hook: suit visor dark, Vera holds a bronze mirror. p30 Alexandria harbor + library (Euclid, young Archimedes, later fire from Caesar's fleet). p31 Hipparchus: 1,080-star catalogue, 26,000-year precession. p32 Heron: steam-jet sphere (lawn-sprinkler comparison, ancestor of jet engines). p33 lab corner mirrors (un-flipped view, barber's back view, funhouse). p34 Ptolemy: optics, eyes-emit-rays idea, coin-in-bowl, disc, his angle table. p35 Hypatia in a dim library, calm, no violence. p36 suit with glowing visor; Chapter I wrap and teaser that Chapter II (Galileo) needs the next part of the book.
+- **Toy: Ptolemy's refraction rig** (`window.PW_REFR={setA,log,answer,logged,refr}`). Beam from air into water; drag the orange handle (or slider / arrow buttons) to set the air angle 10-80 deg in 5-deg steps; the water angle comes from Ptolemy's measured table with linear interpolation. LOG THIS PAIR adds a row to "Ptolemy's table" (air, water, angle ratio, sin ratio). After 3 different angles the question "which ratio stays the same?" appears: angle/angle (climbs 1.25 -> 1.6) or sin/sin (stays about 1.3). Correct answer sets `ch[1].subs[4]=true`, dispatches `pw-built`; part card "OPTICS HUD Mk I" -> ONLINE.
+  - Why this toy: it is the one planned in CHAPTER-PLANS and it carries the chapter's punchline (Ptolemy had the data and a sine table but missed the law). Mirror-angle puzzle and aeolipile were not built.
+- **Suit tie-in:** Optics HUD Mk I (target icon reused). **Chapter I complete banner** (`#chapter-done`) on the I.4 patch-notes tab appears only when `built` (I.1) and `subs[2]`, `subs[3]`, `subs[4]` are all true. The workshop hub still shows Chapter I "built" from I.1's flag alone (unchanged); decide later whether the hub should require all four.
+- Picker: I.4 is PLAY (image p34). `preview.html?f=2..4` all redirect to the real files. `sw.js` -> `pw-v5`, includes f4 files and art p1..p36.
+- Patch notes I.4: v0.12 Alexandria & Hipparchus, v0.13 Heron gadgets & mirrors, v0.14 Ptolemy refraction data/no formula, v0.15 servers shutting down (Hypatia, AD 415), v0.16 suit Optics HUD. Chapter II would start at v0.17.
+- Tests: `tools/test_headless.py` asserts 4 play / 0 soon, I.4 8 panels with images, refraction toy flow (wrong law rejected, right law sets subs[4]), patch card online, chapter-done banner visible, preview redirect, 4 done cards. Passes at 1024x768 and 768x1024.
+- Art: 3 sheets in `tools/sheets/ch1-I4/` (lab sheet with both Avram canonicals + swatch + model sheets; historical sheets A and B with only the historical style crop). Prompts described quadrants as "panel one/two/three/four" and said no labels: **no printed labels appeared** this time. 8 of 12 quadrants used; unused: lab refraction-tank panel, empty-library hall, Euclid teaching, astronomer with star globe (available as spares).
+
+### Lessons
+- "panel one/two" wording avoids the printed-label bug seen in I.3.
+- SVG arc sweep flags: the air-side angle arc was first drawn on the wrong side of the normal; fixed by mirroring the end point (`pt(-deg,...)`).
+- Element screenshots of the toy can include the sticky tab bar overlapping the top of the SVG; it is a screenshot artifact, not a layout bug (labels were moved down anyway).
+- Box note: the local checkout was found one commit behind origin and with older working copies of some I.3 files (probably another process restored files). Ran `git reset --hard origin/main` after confirming the working copies were older than origin; nothing newer was lost.

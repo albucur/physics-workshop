@@ -1,4 +1,4 @@
-/* "Coming next" page for I.4 (I.2 and I.3 redirect to their real files). Content = teaser cards in our own words (from docs/source-notes/ch1-gamow-notes.md).
+/* Legacy "coming next" page: I.2, I.3 and I.4 now redirect to their real files. Content = teaser cards in our own words (from docs/source-notes/ch1-gamow-notes.md).
    When a sub-file is built for real, create chapters/ch1/fN/ (copy f1/), point picker href in index.html to it, and delete its entry here. */
 (function(){
  const D={
@@ -8,7 +8,7 @@
   ['PTOLEMY AND THE 1,400-YEAR TYPO','He measured how light bends going into water and wrote down a table of angles. He even had a sine table, but never compared the two, so he missed the law of refraction for 14 centuries. The chapter ends with the library\u2019s decline and the murder of Hypatia in A.D. 415.'],
   ['COMING IN I.4','Refraction rig toy: use Ptolemy\u2019s numbers and find the law he missed.']]}
  };
- const f=+(new URLSearchParams(location.search).get('f'))||4; if(f===2||f===3){location.replace('f'+f+'/index.html');return;} const d=D[f]||D[4];
+ const f=+(new URLSearchParams(location.search).get('f'))||4; if(f>=2&&f<=4){location.replace('f'+f+'/index.html');return;} const d=D[f]||D[4];
  document.getElementById('hs').textContent=d.s;document.getElementById('ht').textContent=d.t;
  document.getElementById('vq').innerHTML='<b>VERA</b> '+d.v;
  const c=document.getElementById('cards');

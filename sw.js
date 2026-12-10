@@ -1,11 +1,12 @@
 /* Offline cache: stale-while-revalidate for same-origin GETs. Bump CACHE when you change the precache list. */
-const CACHE='pw-v4';
+const CACHE='pw-v5';
 const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','assets/js/store.js','assets/js/icons.js',
  'archive/index.html','chapters/ch1/index.html','chapters/ch1/preview.html','chapters/ch1/preview.js',
  'chapters/ch1/f1/index.html','chapters/ch1/f1/f1.css','chapters/ch1/f1/story.js','chapters/ch1/f1/toy.js','chapters/ch1/f1/f1.js',
  'chapters/ch1/f2/index.html','chapters/ch1/f2/f2.css','chapters/ch1/f2/story.js','chapters/ch1/f2/toys.js','chapters/ch1/f2/f2.js',
  'chapters/ch1/f3/index.html','chapters/ch1/f3/f3.css','chapters/ch1/f3/story.js','chapters/ch1/f3/toys.js','chapters/ch1/f3/f3.js',
- ...Array.from({length:28},(_,i)=>'assets/art/ch1/p'+(i+1)+'.jpg')];
+ 'chapters/ch1/f4/index.html','chapters/ch1/f4/f4.css','chapters/ch1/f4/story.js','chapters/ch1/f4/toys.js','chapters/ch1/f4/f4.js',
+ ...Array.from({length:36},(_,i)=>'assets/art/ch1/p'+(i+1)+'.jpg')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file I.4 — Alexandria Mirror Lab</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="f4.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File I</a>
+  <h1 class="hd"><small>HOLO-FILE I.4 · OPTICS &amp; MIRRORS</small>Alexandria Mirror Lab</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY</button>
+  <button class="tab" data-s="patch">3 · PATCH NOTES</button>
+ </nav>
+
+ <!-- 1. STORY -->
+ <section class="sec" id="s-story">
+  <h2 class="hd">Mirrors, steam and a 1,400-year typo</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the refraction rig ▶</button></div>
+ </section>
+
+ <!-- 2. TOY -->
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Ptolemy's refraction rig</h2>
+  <p class="lead">A light beam hits water and <b>bends</b> toward the straight-down line (the normal). Drag the glowing handle to change the angle in air, then press <b>LOG</b> to write the pair into Ptolemy's table. Log <b>three different angles</b>. Then try to find the hidden rule: Ptolemy had the numbers, and a table of sines, but never compared them. Find what he missed for 1,400 years.</p>
+  <div id="refr-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Sound bends too. A drum hit in warm air and in cold air travels at slightly different speeds, and waves bend when they change speed, just like this light beam. It's why sound can curve over a lake at night.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <!-- 3. PATCH NOTES -->
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · I.4 · Alexandria Mirror Lab</h2>
+  <div class="patch">
+   <div class="pn"><h3>v0.12 — ALEXANDRIA &amp; HIPPARCHUS</h3><ul>
+    <li><span class="tag note">LORE</span>Alexandria founded 332 B.C.: boom city with a university and a giant library. Euclid worked there; young Archimedes studied there. Later damaged by fire when Caesar's fleet burned in the harbor.</li>
+    <li><span class="tag new">NEW FEATURE</span>Hipparchus: star catalogue of about 1,080 stars, and the slow 26,000-year wobble of the Earth's axis (precession), explained much later by Newton.</li></ul></div>
+   <div class="pn"><h3>v0.13 — HERON: GADGETS &amp; MIRRORS</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Pulleys, gears, a siphon and the steam-jet sphere: like a lawn sprinkler, an ancestor of jet engines. Nobody builds on it.</li>
+    <li><span class="tag new">NEW FEATURE</span>Corner mirrors show you un-flipped, like seeing your own back at the barber's; other angles give funhouse faces (three eyes, two noses).</li>
+    <li><span class="tag dep">KNOWN BUG</span>Believed eyes shoot rays, "like radar", and that light is infinitely fast.</li></ul></div>
+   <div class="pn"><h3>v0.14 — PTOLEMY: REFRACTION DATA, NO FORMULA</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Measured how light bends going into water (coin-in-a-bowl, disc apparatus). Table, air to water: 10°→8°, 20°→15.5°, 30°→22.5°, 40°→29°, 50°→35°, 60°→40.5°, 70°→45.5°, 80°→50°.</li>
+    <li><span class="tag dep">BUG</span>He had a sine table himself and never compared the two. Missed Snell's law by about 1,400 years. <i>(Vera: "Ironic.")</i></li></ul></div>
+   <div class="pn"><h3>v0.15 — SERVERS SHUTTING DOWN (A.D. 415)</h3><ul>
+    <li><span class="tag dep">OUTAGE</span>Hypatia, teacher of mathematics, astronomy and philosophy, is killed by a mob. The old libraries are destroyed or scattered. Physics in Europe goes quiet for a very long time.</li></ul></div>
+   <div class="pn"><h3>v0.16 — SUIT: OPTICS HUD</h3><ul>
+    <li><span class="tag new">INSTALLED</span>Visor optics: sees, aims and reads angles. Find the law Ptolemy missed in the toy to bring it online.</li>
+    <li><span class="tag note">CHAPTER I</span>When all four files are done, the Chapter I suit is complete.</li>
+    <li><span class="tag note">NEXT</span>Chapter II: Galileo throws off Aristotle's old rulebook. Needs the next part of the book.</li></ul></div>
+  </div>
+  <div class="pcard" id="part-card">
+   <div id="part-ic"></div>
+   <div><b class="hd">OPTICS HUD Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="chapter-done" id="chapter-done" hidden><b class="hd">CHAPTER I COMPLETE ✓</b><span>All four files are done. The suit can hear, lift, float and see. Next: Chapter II, Galileo. That needs the next part of the book.</span></div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Next: file I menu ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>document.getElementById('part-ic').innerHTML=PW_ICON('target')</script>
+<script>document.getElementById('part-ic').className='pic'</script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="f4.js"></script>
+</body>
+</html>

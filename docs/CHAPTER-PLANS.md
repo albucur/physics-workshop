@@ -50,10 +50,10 @@ Each sub-file keeps the recipe (short story, ONE toy, patch notes) and takes abo
 - [x] 5 Archimedes lever: Syracuse, sand reckoner, 7 postulates joke, lever law, ship and pulleys, work = force x distance, pulleys 1/2/6: I.2 story p4 to p7, lever toy + pulley toy, patch notes
 - [x] 6 Floating bodies: crown, Eureka, gold/silver test, 7 lb iron ball: I.3 story panels 2 to 5 (p19-p22), crown-fraud tester toy, patch notes v0.8
 - [x] 7 Military consultant: screw, siege machines, death in 212 BC, Cicero finds the tomb: I.3 story panels 6 to 10 (p23-p27), patch notes v0.9 and v0.10
-- [ ] 8 Alexandrian school: Euclid, Hipparchus (precession: archive), Heron (steam sphere, mirrors), Ptolemy (refraction table, missed Snell), Hypatia (archive), decline: I.4 + archive
+- [x] 8 Alexandrian school: Euclid, Hipparchus (precession: archive), Heron (steam sphere, mirrors), Ptolemy (refraction table, missed Snell), Hypatia (archive), decline: I.4 story p30-p35, refraction-rig toy, patch notes v0.12-v0.15 (the archive records for Hipparchus and Hypatia are still sealed placeholders)
 
 #### Chapter I status
-- I.1, I.2 and I.3 done and live. I.4 has a teaser page (`chapters/ch1/preview.html?f=4`; `?f=2` and `?f=3` redirect to the real files). The lever toy lives in `chapters/ch1/f2/toys.js` (`chapters/ch1/lever.js` was deleted).
+- I.1, I.2, I.3 and I.4 done and live. All four sub-files of Chapter I are built; `preview.html?f=2..4` redirect to the real files. The lever toy lives in `chapters/ch1/f2/toys.js` (`chapters/ch1/lever.js` was deleted).
 - Patch-note numbering is ONE continuous sequence across files: I.1 v0.1-v0.3, I.2 v0.4-v0.7, I.3 v0.8-v0.11. I.4 continues at v0.12 (the version numbers in the I.3/I.4 plan paragraphs above are older plan numbers, superseded).
 
 ---
