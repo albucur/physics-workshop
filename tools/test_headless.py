@@ -15,7 +15,13 @@ try:
    pg.goto(B); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(400)
    pg.screenshot(path=f'tools/shots/hub-{name}.png')
    assert pg.locator('.slot').count()==8 and pg.locator('.slot.open').count()==1 and pg.locator('.slot.locked').count()==7
-   pg.locator('.slot.open').click(); pg.wait_for_url('**/chapters/ch1/**'); pg.wait_for_timeout(300)
+   pg.locator('.slot.open').click(); pg.wait_for_url('**/chapters/ch1/**'); pg.wait_for_timeout(500)
+   assert pg.locator('.sub').count()==4 and pg.locator('.sub.play').count()==1 and pg.locator('.sub.soon').count()==3
+   pg.screenshot(path=f'tools/shots/ch1-picker-{name}.png',full_page=True)
+   pg.click('.sub.play'); pg.wait_for_url('**/f1/**'); pg.wait_for_timeout(800)
+   assert pg.locator('.panel').count()==9
+   assert pg.evaluate("[...document.querySelectorAll('.panel img')].every(i=>i.complete&&i.naturalWidth>0)"), 'story image failed'
+   assert pg.locator('.cap.ph').count()==0, 'placeholder left'
    pg.screenshot(path=f'tools/shots/ch1-story-{name}.png',full_page=True)
    pg.click('#tab-toy'); pg.wait_for_timeout(200)
    # explore: octave snap
@@ -35,10 +41,12 @@ try:
    pg.wait_for_timeout(1800)
    assert 'CALIBRATED' in pg.inner_text('#mission').upper(), pg.inner_text('#mission')
    assert pg.evaluate("JSON.parse(localStorage.getItem('pw.v1')).ch[1].built")==True
-   pg.click('.tab[data-s=bonus]'); pg.evaluate('PW_LEVER.setFx(PW_LEVER.XL+(PW_LEVER.XR-PW_LEVER.XL)/4)'); pg.wait_for_timeout(100)
-   assert 'BALANCED' in pg.inner_text('#lv-read'); pg.screenshot(path=f'tools/shots/ch1-bonus-{name}.png',full_page=True)
    pg.click('.tab[data-s=patch]'); pg.wait_for_timeout(100)
    assert 'ONLINE' in pg.inner_text('#part-state'); pg.screenshot(path=f'tools/shots/ch1-patch-{name}.png',full_page=True)
+   pg.goto(B+'chapters/ch1/preview.html?f=2'); pg.wait_for_timeout(500)
+   pg.evaluate('PW_LEVER.setFx(PW_LEVER.XL+(PW_LEVER.XR-PW_LEVER.XL)/4)'); pg.wait_for_timeout(100)
+   assert 'BALANCED' in pg.inner_text('#lv-read'); pg.screenshot(path=f'tools/shots/ch1-preview-{name}.png',full_page=True)
+   pg.goto(B+'archive/index.html'); pg.wait_for_timeout(200); assert pg.locator('.rec').count()>=10
    pg.goto(B); pg.wait_for_timeout(300); assert pg.locator('.slot.built').count()==1
    pg.screenshot(path=f'tools/shots/hub-built-{name}.png')
    # horizontal overflow check

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file I.1 — Strings &amp; Atoms</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="f1.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File I</a>
+  <h1 class="hd"><small>HOLO-FILE I.1 · ACOUSTIC SENSORS</small>Strings &amp; Atoms</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY</button>
+  <button class="tab" data-s="patch">3 · PATCH NOTES</button>
+ </nav>
+
+ <!-- 1. STORY (placeholders) -->
+ <section class="sec" id="s-story">
+  <h2 class="hd">Why the suit can’t hear</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the string toy ▶</button></div>
+ </section>
+
+ <!-- 2. TOY -->
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Build the sensor: the monochord</h2>
+  <p class="lead">One string, one movable bridge. Slide the bridge to shorten the part of the string that rings. Short string, high note. Pythagoras noticed that the notes that blend best come from <b>simple whole-number length ratios</b>: that was the first time anyone tied pure math to something you can hear.</p>
+  <div id="toy-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A drum head is the same idea sideways: crank the lugs (more tension) or use a smaller drum (shorter span) and the pitch goes up. When you tune toms against each other you are doing interval ratios with a drum key. Your ear already knows this stuff.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <!-- 3. PATCH NOTES -->
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · I.1 · Strings &amp; Atoms</h2>
+  <div class="patch">
+   <div class="pn"><h3>v0.0 — THE LEGENDS (before the paperwork)</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Magnetism, named after Magnes the shepherd, whose iron-tipped staff stuck to a roadside rock.</li>
+    <li><span class="tag new">NEW FEATURE</span>Electricity, named after the Greek word for amber, which sparks when rubbed on wool.</li>
+    <li><span class="tag note">LORE</span>The Greek gods lived on a mountain you could climb, so Greek physics stayed practical.</li>
+    <li><span class="tag dep">SOURCES</span>Legends only. Would lose a priority dispute in any court. <i>(Vera: "Next.")</i></li></ul></div>
+   <div class="pn"><h3>v0.1 — PYTHAGORAS (mid 6th century B.C.)</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>The first law of physics written as a number: a string's pitch rises as it gets shorter (pitch is inversely proportional to length).</li>
+    <li><span class="tag note">THE NUMBERS</span>2:1 octave · 3:2 fifth · 4:3 fourth.</li>
+    <li><span class="tag note">SIDE EFFECT</span>Humanity starts suspecting the universe runs on number rules. (It kind of does.)</li>
+    <li><span class="tag fix">KNOWN QUESTION</span>Simple ratios sound pleasant, ugly ones don't. Why your brain agrees: still open. <i>(Avram: "Drummers know. Don't ask us why.")</i></li></ul></div>
+   <div class="pn"><h3>v0.1.1 — HOTFIX: PLANETS ON A LYRE</h3><ul>
+    <li><span class="tag dep">ROLLED BACK</span>Seven planets = seven strings of a cosmic lyre, "music of the heavens". The first "too much theory" feature in physics.</li>
+    <li><span class="tag note">LESSON</span>A good idea stretched too far snaps. Ship what you can test.</li></ul></div>
+   <div class="pn"><h3>v0.2 — DEMOCRITUS (~400 B.C.)</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Atoms: everything is built from tiny uncuttable bits. Zero experiments, pure thought, and a dream that came true.</li>
+    <li><span class="tag dep">DEPRECATED</span>Four atom types (stone, water, air, fire) and "add fire atoms to iron to get gold". Do not put on an exam. <i>(Vera: "F.")</i></li>
+    <li><span class="tag fix">KEPT</span>A few kinds of building block make every substance. Root of chemistry.</li>
+    <li><span class="tag note">STATUS</span>Waiting for Dalton. ETA: about 2,200 years.</li></ul></div>
+   <div class="pn"><h3>v0.3 — SUIT: ACOUSTIC SENSORS Mk I</h3><ul>
+    <li><span class="tag new">INSTALLED</span>Ear sensors tuned in ratios. Finish the Lock-in challenge to bring them online.</li>
+    <li><span class="tag note">NEXT</span>I.2: an armchair genius with bugs, and the guy with the lever.</li></ul></div>
+  </div>
+  <div class="pcard" id="part-card">
+   <div id="part-ic"></div>
+   <div><b class="hd">ACOUSTIC SENSORS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Next: file I menu ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>document.getElementById('part-ic').innerHTML=PW_ICON('sound')</script>
+<script>document.getElementById('part-ic').className='pic'</script>
+<script src="story.js"></script>
+<script src="toy.js"></script>
+<script src="f1.js"></script>
+</body>
+</html>

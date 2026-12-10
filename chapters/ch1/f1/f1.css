@@ -9,6 +9,7 @@ body{background:radial-gradient(70% 40% at 50% -5%,rgba(255,184,74,.18),transpar
 .tab.done::after{content:" ✓";color:var(--ok)}
 .sec h2{margin:4px 0 6px;font-size:20px;color:var(--amber)}
 .lead{color:#b7c6e4;margin:0 0 14px;line-height:1.5}
+.banner b{font:800 11px var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:4px}
 .banner{display:flex;gap:10px;align-items:flex-start;background:#2a1f08;border:1.5px solid #8a6a1f;border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#ffe2a0;font-size:14px;line-height:1.4}
 .chip.warn{background:var(--amber);color:#2b1700}
 /* story */
@@ -51,3 +52,10 @@ body{background:radial-gradient(70% 40% at 50% -5%,rgba(255,184,74,.18),transpar
 .pcard.online .ic{color:var(--ok);filter:drop-shadow(0 0 8px var(--ok))}
 .pcard b{display:block;font:800 13px var(--head);letter-spacing:.15em}
 .nextrow{margin-top:16px;display:flex;justify-content:flex-end}
+/* dialogue lines */
+.cap .ln{margin:0 0 7px;font-size:15px;line-height:1.4}
+.cap .ln b{font:800 11px var(--head);letter-spacing:.14em;margin-right:4px;padding:2px 6px;border-radius:5px;color:#021a22;background:var(--cyan)}
+.cap .s-a b{background:var(--amber)}
+.cap .s-n{color:#8fa3c9;font-style:italic;font-size:13px}
+.cap .s-v{color:#d6f6ff}.cap .s-a{color:#ffe6bd}
+.cap i{color:#fff}

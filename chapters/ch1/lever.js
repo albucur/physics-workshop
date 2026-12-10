@@ -1,29 +1,5 @@
-/* Chapter I page logic: tabs, story panels (placeholders), bonus lever toy, patch notes, unlock state. */
-(function(){
- const $=id=>document.getElementById(id);
- // ---- tabs
- const tabs=[...document.querySelectorAll('.tab')];
- function show(name){
-  tabs.forEach(t=>t.classList.toggle('on',t.dataset.s===name));
-  document.querySelectorAll('.sec').forEach(s=>s.hidden=(s.id!=='s-'+name));
-  history.replaceState(null,'','#'+name);window.scrollTo(0,0);
- }
- tabs.forEach(t=>t.onclick=()=>show(t.dataset.s));
- document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
-
- // ---- story (data-driven; placeholders until real text + art exist)
- const grid=$('panels');
- CH1_STORY.forEach((p,i)=>{
-  const d=document.createElement('article');d.className='panel';
-  const art=document.createElement('div');art.className='art-placeholder'+(p.img?' has-img':'');
-  if(p.img){const im=new Image();im.src=p.img;im.alt=p.who||'';art.appendChild(im)}
-  d.appendChild(art);
-  const c=document.createElement('div');c.className='cap';
-  if(p.text){c.innerHTML=(p.who?'<b>'+p.who+'</b> ':'')+p.text}
-  else{c.className+=' ph';c.innerHTML='<span class="chip warn">PLACEHOLDER</span> Panel '+(i+1)+' of '+CH1_STORY.length+' &mdash; story text not written yet.<br><small>Beat: '+p.beat+'</small>'}
-  d.appendChild(c);grid.appendChild(d);
- });
-
+/* Archimedes lever toy (sneak preview inside I.2 'coming next' page; becomes part of I.2 when built). Renders into #lever-root. */
+(function(){const $=id=>document.getElementById(id);
  // ---- bonus lever toy (Archimedes): 6 kg on the left, 2 kg on the right; drag the fulcrum
  (function(){
   const W=700,H=230,XL=60,XR=640,Y=120,mL=6,mR=2;let fx=XL+(XR-XL)/2;
@@ -49,16 +25,4 @@
   svg.addEventListener('pointermove',e=>{if(dr)mv(e)});svg.addEventListener('pointerup',()=>dr=false);
   upd();window.PW_LEVER={setFx:v=>{fx=v;upd()},XL:XL,XR:XR};
  })();
-
- // ---- unlock state for patch notes card
- function refresh(){
-  const on=PW_STORE.built(1);
-  $('part-card').classList.toggle('online',on);
-  $('part-state').textContent=on?'ONLINE':'OFFLINE';
-  $('part-msg').textContent=on?'Acoustic Sensors Mk I installed. The suit can now hear in ratios.':'Finish the Lock-in challenge in the TOY tab to bring this part online.';
-  $('tab-toy').classList.toggle('done',on);
- }
- window.addEventListener('pw-built',refresh);refresh();
- const h=location.hash.slice(1);show(['story','toy','bonus','patch'].includes(h)?h:'story');
- if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 })();

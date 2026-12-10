@@ -14,11 +14,12 @@ The real chapter is much broader than Pythagoras. It covers: origin legends (mag
 ### Proposal: split holo-file I into 4 sub-files (I.1 to I.4)
 Each sub-file keeps the recipe (short story, ONE toy, patch notes) and takes about 5 to 8 minutes. The hub's slot I opens a small "sub-file picker" with 4 pips. Suggested rule: **the Acoustic Sensors part comes online when I.1 is complete**; I.2 to I.4 each add a pip and a "module" badge (servos, flotation test rig, optics visor). OWNER DECISION NEEDED: this keeps the pilot's mapping (I = sound) but turns I into a foundations chapter; the alternative is to rename chapter I "Foundation systems" with four modules (ears, servos, buoyancy, visor). Default if not decided: first option.
 
-**Build order:** I.1 is already built as the pilot (toy + patch notes; story still placeholders). Then I.2, I.3, I.4.
+**Build order:** **I.1 is BUILT and live** (9 painted panels, monochord toy, patch notes). I.2 to I.4 show as "coming next" with teaser pages (I.2 includes the finished lever toy). Next: I.2, I.3, I.4.
+**Decision (2026-12-10):** Acoustic Sensors comes online when the I.1 toy is complete; I.2 to I.4 add modules. Lab Archive items for chapter I: Eratosthenes measures the Earth, Hipparchus and the 26,000-year wobble, Hypatia and the end of the old libraries.
 
 #### I.1 "Strings & Atoms" (Pythagoras, Democritus, origin legends)
 - Story beats (6 to 8 panels): (1) the workshop is silent, the suit has no ears; (2) physics as a great river fed by many springs, most of them Greek; joke about Greek gods living only a short climb up Olympus, so the Greeks stayed practical; (3) the shepherd whose iron-tipped staff stuck to a stone gives "magnet"; amber rubbed on wool gives "electric" (the Greek word for amber); (4) Pythagoras and the monochord, hanging weights, notes that blend; (5) the ratios 2:1, 3:2, 4:3 and the first law of physics written as a number; (6) overreach: the planets as a seven-string lyre, the first "too much theory" moment; (7) Democritus: everything is built from indivisible atoms, no experiments, pure imagination; (8) his four atom kinds and why you would fail chemistry with them, yet "few kinds of building block make all substances" is the seed of chemistry; 2,200 years until Dalton.
-- Toy (BUILT): the monochord with explore + lock-in challenge (`chapters/ch1/toy.js`). Optional extra: "Which sounds nicer?" A/B pluck of 3:2 versus an ugly ratio.
+- Toy (BUILT, shipped): the monochord with explore + lock-in challenge (`chapters/ch1/toy.js`). Optional extra: "Which sounds nicer?" A/B pluck of 3:2 versus an ugly ratio.
 - Drum tie-in: tension and size change drum pitch; tuning toms by interval. (In the pilot already.)
 - Patch notes: v0.0 "Numbers have entered the chat" (magnet and amber legends); v0.1 Pythagoras: math applies to the physical world, 2:1 octave, 3:2 fifth, 4:3 fourth; known issue: "planets play lyre music" (rolled back); v0.2 Democritus: atoms (concept only, no hardware), "four atom types" deprecated, "few building blocks make everything" kept.
 - Facts to include: pitch is inversely proportional to string length; the book shows strings at 240/48/36/32-ish vibration numbers (do not copy the figure; make our own).
@@ -41,9 +42,18 @@ Each sub-file keeps the recipe (short story, ONE toy, patch notes) and takes abo
 - Patch notes: v0.8 Hipparchus: star catalogue, precession discovered; v0.9 Heron: steam sphere prototype (nobody builds on it); v0.95 Ptolemy: refraction data logged, **bug: no formula derived** (fixed 14 centuries later by Snell); v0.99 Servers shutting down: libraries lost, Hypatia, outage begins. Next: Chapter II.
 - Data note: Ptolemy's table is historical data; publishing the numbers is fine. Check them against the book's table when possible (the reading notes record them).
 
+#### Chapter I coverage checklist (every item of `source-notes/ch1-gamow-notes.md`)
+- [x] 1 Opening: river of physics, Greek gods on Olympus joke, Magnes, amber/elektron: I.1 story p2, p3
+- [x] 2 Pythagoras: strings, ratios, inverse length, pleasure/displeasure joke, planets on a lyre: I.1 story p4 to p6, toy, patch notes
+- [x] 3 Democritus: atoms, four kinds, gold-by-fire joke, F grade, 22 centuries to Dalton: I.1 story p7, p8, patch notes
+- [ ] 4 Aristotle (bio, Lyceum, name "physics", bad motion ideas): I.2 (preview card exists)
+- [ ] 5 Archimedes lever: Syracuse, sand reckoner, 7 postulates joke, lever law, ship and pulleys, work = force x distance, pulleys 1/2/6: I.2 (lever toy exists)
+- [ ] 6 Floating bodies: crown, Eureka, gold/silver test, 7 lb iron ball: I.3
+- [ ] 7 Military consultant: screw, siege machines, death in 212 BC, Cicero finds the tomb: I.3
+- [ ] 8 Alexandrian school: Euclid, Hipparchus (precession: archive), Heron (steam sphere, mirrors), Ptolemy (refraction table, missed Snell), Hypatia (archive), decline: I.4 + archive
+
 #### Chapter I status
-- I.1: playable pilot (story panels placeholder).
-- Pilot code today still reflects the first outline-based structure (one holo-file with tabs STORY / TOY / BONUS / PATCH NOTES; Aristotle, Archimedes and Alexandria as bonus cards). To adopt the 4-sub-file split: move the lever into I.2, add `chapters/ch1/` sub-pages (see HANDOVER "Adding sub-files") and a picker.
+- I.1 done and live. I.2 to I.4 have teaser pages (`chapters/ch1/preview.html?f=N`). The lever toy already exists (`chapters/ch1/lever.js`).
 
 ---
 ## Chapter II: The Dark Ages and the Renaissance (Targeting & Trajectory): Kepler, Galileo
@@ -81,3 +91,17 @@ Each sub-file keeps the recipe (short story, ONE toy, patch notes) and takes abo
 - Beats: radioactivity; Rutherford's alpha particles on gold foil, most go straight through but a few bounce back ("like firing a shell at tissue paper and it comes back"); the tiny dense nucleus; neutron discovery; Fermi in Rome slowing neutrons, fission, the first controlled chain reaction in Chicago; the particle zoo and what comes next.
 - Toy: **Chain-reaction control**: neutron-multiplier slider with control rods; keep the reactor at exactly one (steady), under one dies, over one runs away. Bonus: gold-foil scattering shooter.
 - Patch notes: v8.0 Rutherford: atoms are mostly empty space with a tiny nucleus; v8.1 Fermi: controlled chain reaction; the suit's chest reactor goes online (final unlock: full suit).
+
+
+---
+## Lab Archive plan (all content that doesn't map to a suit part) and coverage notes
+The Lab Archive (`archive/index.html`, array `R`) lists sealed records, each a short holo-record, rivalry file or deleted scene (1 to 3 panels with Vera/Avram banter, no toy, optional patch-note entry). Unlock rule suggestion: a chapter's records unlock when that chapter's suit part is online. All items below are **verify against the book**, except chapter I.
+- **Chapter I:** Eratosthenes measures the Earth (shadows in two Egyptian cities); Hipparchus and the 26,000-year precession wobble; Hypatia and the end of the old libraries; Heron's trick mirrors (if not used in I.4).
+- **Chapter II:** Galileo vs the Inquisition (trial, recantation, the muttered-line legend); Tycho's island and the new star of 1572; Roger Bacon and Leonardo in the long pause; Stevin and the inclined plane; the Leaning Tower (probably a legend: say so); Copernicus' circles; Arab science preserving the Greek heritage (check how much Gamow covers); Galileo's pendulum-in-the-cathedral story; Kepler's other laws (equal areas, period-distance) as holo-records if not in the toy.
+- **Chapter III:** Newton vs Hooke (who had the inverse-square idea); Newton vs Leibniz (calculus fight); Huygens vs Newton (wave vs particle light), plus Huygens' pendulum clock and Saturn's rings; Romer's speed of light (maybe); Halley who made the Principia happen; Newton's later life (Mint, knighthood, Westminster Abbey); the plague years; tides and comets.
+- **Chapter IV:** Count Rumford's wild life; Carnot's engine limit; Mayer vs Joule; Helmholtz and conservation of energy; Kelvin's absolute zero; Maxwell's sorting demon; Clausius and entropy (maybe the toy); Boltzmann's tragic end (handle with care, teen-appropriate, brief and respectful if in the book).
+- **Chapter V:** Faraday the self-taught bookbinder (rivalry-free "underdog file"); lodestone and amber callbacks to chapter I (static electricity, Volta, Oersted, Ampere: check which Gamow covers); Maxwell's equations and the prediction of radio and light waves; Hertz (check).
+- **Chapter VI:** the ether and the Michelson-Morley null result; the patent clerk Einstein; time dilation and twins; E = mc^2; the 1919 eclipse test; general relativity (gravity as curved space); Einstein vs the world rivalry file.
+- **Chapter VII:** Planck's reluctant quanta; Einstein and the photoelectric effect (check); Bohr's atom; Heisenberg's uncertainty; Einstein vs Bohr debates; Schrodinger/de Broglie (check).
+- **Chapter VIII:** Rutherford's gold-foil surprise; radioactivity; neutron and positron discoveries (check); Fermi's slow neutrons and first chain reaction; the particle zoo; the ending thoughts of the book.
+**Coverage rule:** before a chapter is declared done, every numbered item of its `source-notes/chN-gamow-notes.md` must appear on a checklist line like chapter I's above (sub-file story, toy, patch note or archive record). Do not skip people or anecdotes because they are awkward fits; put them in the Archive.

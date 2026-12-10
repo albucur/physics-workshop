@@ -3,100 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#060b18">
 <link rel="icon" href="data:,">
-<title>Holo-file I — Acoustic Sensors</title>
+<title>Holo-file I — The Dawn of Physics</title>
 <link rel="stylesheet" href="../../assets/css/shared.css">
-<link rel="stylesheet" href="ch1.css">
+<link rel="stylesheet" href="f1/f1.css">
+<style>
+ .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+ @media(max-width:560px){.subs{grid-template-columns:1fr}}
+ .sub{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink)}
+ .sub .art-placeholder{aspect-ratio:4/3}
+ .sub h3{margin:10px 4px 2px;font:800 18px var(--head);letter-spacing:.08em;text-transform:uppercase}
+ .sub .who{color:var(--dim);font-size:12px;margin:0 4px 6px}
+ .sub .q{margin:0 4px 6px;font-size:14px;line-height:1.4;color:#d6f6ff}.sub .q b{font:800 11px var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:4px}
+ .sub .go{margin:auto 4px 4px;align-self:flex-start}
+ .sub.play{border-color:var(--cyan);box-shadow:0 0 22px rgba(59,227,255,.3)}
+ .sub.soon{opacity:.82;border-style:dashed}
+ .sub.done{border-color:var(--ok)}
+ .sub img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+ .sub .imgwrap{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+</style>
 </head>
 <body>
 <div class="wrap">
- <div class="top">
-  <a class="back" href="../../index.html">◀ Workshop</a>
-  <h1 class="hd"><small>HOLO-FILE I</small>Acoustic Sensors</h1>
- </div>
- <nav class="tabs">
-  <button class="tab on" data-s="story">1 · STORY</button>
-  <button class="tab" data-s="toy" id="tab-toy">2 · TOY</button>
-  <button class="tab" data-s="bonus">BONUS</button>
-  <button class="tab" data-s="patch">3 · PATCH NOTES</button>
- </nav>
-
- <!-- 1. STORY (placeholders) -->
- <section class="sec" id="s-story">
-  <h2 class="hd">The people behind the sensors</h2>
-  <div class="banner"><span class="chip warn">UNDER CONSTRUCTION</span><div>The comic for this file is being drawn. The panels below are placeholders until the art and captions land. The toy and the patch notes already work, so jump ahead.</div></div>
-  <div class="panels" id="panels"></div>
-  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the string toy ▶</button></div>
- </section>
-
- <!-- 2. TOY -->
- <section class="sec" id="s-toy" hidden>
-  <h2 class="hd">Build the sensor: the monochord</h2>
-  <p class="lead">One string, one movable bridge. Slide the bridge to shorten the part of the string that rings. Short string, high note. Pythagoras noticed that the notes that blend best come from <b>simple whole-number length ratios</b>: that was the first time anyone tied pure math to something you can hear.</p>
-  <div id="toy-root"></div>
-  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A drum head is the same idea sideways: crank the lugs (more tension) or use a smaller drum (shorter span) and the pitch goes up. When you tune toms against each other you are doing interval ratios with a drum key. Your ear already knows this stuff.</div></div>
-  <div class="nextrow"><button class="btn" data-go="bonus">Bonus ▶</button> &nbsp; <button class="btn primary" data-go="patch">Patch notes ▶</button></div>
- </section>
-
- <!-- BONUS: Archimedes lever + Aristotle + Alexandria -->
- <section class="sec" id="s-bonus" hidden>
-  <h2 class="hd">Bonus files</h2>
-  <div class="cards">
-   <div class="card"><h3>ARCHIMEDES · the lever</h3>
-    <p style="margin:0 0 8px">A light weight can balance a heavy one if it sits on a longer arm. Slide the pivot until the 6 kg block and the 2 kg block hang level. Archimedes famously boasted that with a long enough lever and somewhere to stand he could shift the Earth.</p>
-    <div id="lever-root"></div>
-   </div>
-   <div class="card"><h3>ARCHIMEDES · the crown</h3>
-    <p style="margin:0">The king suspected a goldsmith of mixing cheap metal into a crown. Archimedes realised that an object dunked in water pushes aside its own volume of water, and that gives you a test that does not damage the crown. That is the principle of buoyancy. He also worked out pulleys and the screw that carries his name, and designed machines to defend his city from a Roman siege. He died in 212 B.C. when it fell.</p></div>
-   <div class="card"><h3>ARISTOTLE · the big thinker with some bugs</h3>
-    <p style="margin:0">Aristotle (born 384 B.C.) built a huge picture of nature mostly by reasoning from everyday life, not by testing it. It had a few famous bugs:</p>
-    <ul><li>Heavier things fall faster, in proportion to weight.</li><li>Things only keep moving while something keeps pushing them.</li><li>Empty space (a vacuum) cannot exist.</li><li>Four earthly elements, plus a separate perfect stuff for the sky.</li></ul>
-    <p style="margin:8px 0 0">It took about two thousand years and Galileo to take it apart. Lesson: a famous authority can outlive its mistakes.</p></div>
-   <div class="card"><h3>ALEXANDRIA · the crew</h3>
-    <ul><li><b>Eratosthenes</b> measured the size of the Earth by comparing shadows in two Egyptian cities.</li><li><b>Aristarchus</b> suggested the Earth circles the Sun. Hardly anyone bought it.</li><li><b>Ptolemy</b> and Hipparchus kept the Earth in the middle with circles-on-circles; that model ran for about fourteen centuries.</li><li><b>Euclid and Hero</b> worked on light: it bounces at equal angles, and takes the shortest path.</li></ul></div>
-  </div>
-  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
- </section>
-
- <!-- 3. PATCH NOTES -->
- <section class="sec" id="s-patch" hidden>
-  <h2 class="hd">Patch notes · v0.x · Ancient Greece build</h2>
-  <div class="patch">
-   <div class="pn"><h3>v0.1 — PYTHAGORAS (mid 6th century B.C.)</h3><ul>
-    <li><span class="tag new">NEW FEATURE</span>Math now applies to the physical world. String lengths in simple ratios sound good together.</li>
-    <li><span class="tag note">THE NUMBERS</span>2:1 = octave · 3:2 = fifth · 4:3 = fourth.</li>
-    <li><span class="tag note">SIDE EFFECT</span>People start suspecting the universe runs on number rules. Spoiler: they are onto something.</li></ul></div>
-   <div class="pn"><h3>v0.2 — ARISTOTLE (384 B.C.)</h3><ul>
-    <li><span class="tag new">NEW FEATURE</span>A full theory of nature, built by thinking about everyday stuff.</li>
-    <li><span class="tag dep">KNOWN BUGS</span>Heavy things fall faster. Motion needs a constant push. No vacuums allowed.</li>
-    <li><span class="tag note">STATUS</span>Runs unchallenged for ~2000 years. Patch incoming: v2.0 Galileo.</li></ul></div>
-   <div class="pn"><h3>v0.3 — ARCHIMEDES (d. 212 B.C.)</h3><ul>
-    <li><span class="tag new">NEW FEATURE</span>Buoyancy: floating and sinking now follow a rule you can test.</li>
-    <li><span class="tag new">NEW FEATURE</span>Lever law: long arm × light weight = short arm × heavy weight. Plus pulleys and the screw.</li>
-    <li><span class="tag fix">BALANCE</span>First real experimenter. Mathematical physics unlocked.</li></ul></div>
-   <div class="pn"><h3>v0.4 — ALEXANDRIA</h3><ul>
-    <li><span class="tag new">NEW FEATURE</span>Earth's size measured with sticks and shadows.</li>
-    <li><span class="tag note">MISSED PATCH</span>Sun-centred model proposed, then ignored. Earth-centred epicycles win for ~14 centuries.</li>
-    <li><span class="tag new">NEW FEATURE</span>Light: reflection law and the shortest-path idea.</li></ul></div>
-   <div class="pn"><h3>v0.5 — THE LONG OUTAGE</h3><ul>
-    <li><span class="tag dep">SERVER DOWN</span>Rome loves engineering more than theory. Libraries are lost. Physics goes dormant.</li>
-    <li><span class="tag note">NEXT</span>Chapter II: Kepler and Galileo reboot the system.</li></ul></div>
-  </div>
-  <div class="pcard" id="part-card">
-   <div id="part-ic"></div>
-   <div><b class="hd">ACOUSTIC SENSORS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
-  </div>
-  <div class="nextrow"><a class="btn" href="../../index.html" style="text-decoration:none">Back to the workshop ▶</a></div>
- </section>
+ <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
+  <h1 class="hd"><small>HOLO-FILE I · THE DAWN OF PHYSICS</small>Pick a file</h1></div>
+ <p class="lead">Chapter I is big: strings, atoms, a lever that could move the world, a bathtub, a siege, and a library full of gadgets. We split it into four files. Finish <b>I.1</b> to bring the Acoustic Sensors online.</p>
+ <div class="subs" id="subs"></div>
 </div>
 <script src="../../assets/js/store.js"></script>
-<script src="../../assets/js/icons.js"></script>
-<script>document.getElementById('part-ic').innerHTML=PW_ICON('sound')</script>
-<script>document.getElementById('part-ic').className='pic'</script>
-<script src="story.js"></script>
-<script src="toy.js"></script>
-<script src="ch1.js"></script>
-</body>
-</html>
+<script>
+const SUBS=[
+ {n:1,t:'Strings & Atoms',who:'Pythagoras · Democritus',q:'Your suit can\u2019t hear. Fix that with a string and a very old idea.',href:'f1/index.html',img:'../../assets/art/ch1/p4.jpg',state:'play'},
+ {n:2,t:'The Old Rulebook & the Lever',who:'Aristotle · Archimedes',q:'The most confident wrong person in history meets the man who could move the Earth.',href:'preview.html?f=2',state:'soon'},
+ {n:3,t:'Eureka! & the War Machines',who:'Archimedes',q:'A bathtub, a fraud, and a siege where the Romans panicked at a piece of rope.',href:'preview.html?f=3',state:'soon'},
+ {n:4,t:'Alexandria Mirror Lab',who:'Euclid · Hipparchus · Heron · Ptolemy',q:'Steam engines, trick mirrors, and the 1,400-year typo.',href:'preview.html?f=4',state:'soon'}];
+const g=document.getElementById('subs'),built=PW_STORE.built(1);
+SUBS.forEach(s=>{
+ const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(s.n===1&&built?' done':'');
+ a.innerHTML=(s.img?'<div class="imgwrap"><img src="'+s.img+'" alt=""></div>':'<div class="art-placeholder"></div>')+
+  '<h3>I.'+s.n+' · '+s.t+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+
+  '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(built?'ONLINE ✓  REPLAY':'PLAY'):'COMING NEXT · PEEK')+'</span>';
+ g.appendChild(a)});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
+</script>
+</body></html>
