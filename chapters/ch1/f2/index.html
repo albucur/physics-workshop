@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file I.2 — The Old Rulebook &amp; the Lever</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="f2.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File I</a>
+  <h1 class="hd"><small>HOLO-FILE I.2 · SERVOS &amp; LEVERS</small>The Old Rulebook &amp; the Lever</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY</button>
+  <button class="tab" data-s="patch">3 · PATCH NOTES</button>
+ </nav>
+
+ <!-- 1. STORY (placeholders) -->
+ <section class="sec" id="s-story">
+  <h2 class="hd">The crate that won</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the lever and pulley toys ▶</button></div>
+ </section>
+
+ <!-- 2. TOY -->
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy 1: the lever</h2>
+  <p class="lead">A light weight can balance a heavy one if it sits on a longer arm. Slide the gold pivot until the 6 kg block and the 2 kg block hang level. Archimedes’ rule: weights balance when their distances from the pivot are <b>inversely proportional</b> to the weights.</p>
+  <div id="lever-root"></div>
+  <h2 class="hd" style="margin-top:26px">Toy 2: pull the ship</h2>
+  <p class="lead">One seated man, one loaded ship. Pick a pulley rig and drag the <b>orange handle</b> down. More wheels means less force, but more rope. <b>Work = force × distance</b>: the trade is always even.</p>
+  <div id="pulley-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A drum key is a tiny lever: a little twist of your wrist does a lot of work on the tension rod. Same deal with a crowbar or a volleyball spike: a longer swing, more speed at the end.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <!-- 3. PATCH NOTES -->
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · I.2 · The Old Rulebook &amp; the Lever</h2>
+  <div class="patch">
+   <div class="pn"><h3>v0.3 — ARISTOTLE (384 B.C.)</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>A name for the whole subject: "physics", from the Greek word for nature.</li>
+    <li><span class="tag note">BIO</span>Born in Stagira, doctor's son, in Plato's Academy at 17, tutor to the young Alexander, founded the Lyceum. The Peripatetics: they learned while walking.</li>
+    <li><span class="tag dep">KNOWN BUGS</span>Not mathematical. His ideas on motion did more harm than good. <i>(Vera: "Confident for 2,000 years. Confidence is not data.")</i></li>
+    <li><span class="tag note">STATUS</span>"The last word in knowledge." Patch incoming: v2.0 Galileo (Chapter II).</li></ul></div>
+   <div class="pn"><h3>v0.4 — ARCHIMEDES (Syracuse)</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Law of the lever: weights balance when their distances from the pivot are inversely proportional to the weights.</li>
+    <li><span class="tag note">STYLE</span>Postulates first, then propositions. Gamow's joke about the postulates: "ain't it clear?"</li>
+    <li><span class="tag new">NEW FEATURE</span>Big-number notation in the Sand Reckoner: enough to count the grains of sand filling a sphere the size of the Earth.</li>
+    <li><span class="tag note">LORE</span>Astronomer's son. Wanted a sphere inside a cylinder on his tomb. Greek math = geometry; algebra came later via the Arabs.</li></ul></div>
+   <div class="pn"><h3>v0.4.1 — THE SHIP TRICK</h3><ul>
+    <li><span class="tag new">DEMO</span>"Give me another world and I'll move this one." King Hiero called the bluff. Archimedes pulled a loaded three-masted ship into the water, alone, seated, with compound pulleys.</li>
+    <li><span class="tag note">THE NUMBERS</span>1 wheel: redirects the pull. 2 wheels: ½ the force. 6 wheels: ⅙ the force.</li>
+    <li><span class="tag fix">BALANCE</span>Work = force × distance. Crowbar at 3:1: a third of the force, three times the distance. One piano up three floors = three pianos up one floor.</li></ul></div>
+   <div class="pn"><h3>v0.5 — SUIT: SERVO ARMS</h3><ul>
+    <li><span class="tag new">INSTALLED</span>Forearm servo cuffs. Launch the ship in the pulley toy to bring them online.</li>
+    <li><span class="tag note">NEXT</span>I.3: a bathtub, a crown and a fraud.</li></ul></div>
+  </div>
+  <div class="pcard" id="part-card">
+   <div id="part-ic"></div>
+   <div><b class="hd">SERVO ARMS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Next: file I menu ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>document.getElementById('part-ic').innerHTML=PW_ICON('target')</script>
+<script>document.getElementById('part-ic').className='pic'</script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="f2.js"></script>
+</body>
+</html>

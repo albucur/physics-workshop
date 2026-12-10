@@ -35,15 +35,16 @@
 <script>
 const SUBS=[
  {n:1,t:'Strings & Atoms',who:'Pythagoras · Democritus',q:'Your suit can\u2019t hear. Fix that with a string and a very old idea.',href:'f1/index.html',img:'../../assets/art/ch1/p4.jpg',state:'play'},
- {n:2,t:'The Old Rulebook & the Lever',who:'Aristotle · Archimedes',q:'The most confident wrong person in history meets the man who could move the Earth.',href:'preview.html?f=2',state:'soon'},
+ {n:2,t:'The Old Rulebook & the Lever',who:'Aristotle · Archimedes',q:'The most confident wrong person in history meets the man who could move the Earth.',href:'f2/index.html',img:'../../assets/art/ch1/p15.jpg',state:'play'},
  {n:3,t:'Eureka! & the War Machines',who:'Archimedes',q:'A bathtub, a fraud, and a siege where the Romans panicked at a piece of rope.',href:'preview.html?f=3',state:'soon'},
  {n:4,t:'Alexandria Mirror Lab',who:'Euclid · Hipparchus · Heron · Ptolemy',q:'Steam engines, trick mirrors, and the 1,400-year typo.',href:'preview.html?f=4',state:'soon'}];
-const g=document.getElementById('subs'),built=PW_STORE.built(1);
+const g=document.getElementById('subs'),built=PW_STORE.built(1),subs=PW_STORE.chapter(1).subs||{};
+const doneOf=s=>s.n===1?built:!!subs[s.n];
 SUBS.forEach(s=>{
- const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(s.n===1&&built?' done':'');
+ const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(s.state==='play'&&doneOf(s)?' done':'');
  a.innerHTML=(s.img?'<div class="imgwrap"><img src="'+s.img+'" alt=""></div>':'<div class="art-placeholder"></div>')+
   '<h3>I.'+s.n+' · '+s.t+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+
-  '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(built?'ONLINE ✓  REPLAY':'PLAY'):'COMING NEXT · PEEK')+'</span>';
+  '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'COMING NEXT · PEEK')+'</span>';
  g.appendChild(a)});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script>

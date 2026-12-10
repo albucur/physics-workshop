@@ -14,7 +14,7 @@ The real chapter is much broader than Pythagoras. It covers: origin legends (mag
 ### Proposal: split holo-file I into 4 sub-files (I.1 to I.4)
 Each sub-file keeps the recipe (short story, ONE toy, patch notes) and takes about 5 to 8 minutes. The hub's slot I opens a small "sub-file picker" with 4 pips. Suggested rule: **the Acoustic Sensors part comes online when I.1 is complete**; I.2 to I.4 each add a pip and a "module" badge (servos, flotation test rig, optics visor). OWNER DECISION NEEDED: this keeps the pilot's mapping (I = sound) but turns I into a foundations chapter; the alternative is to rename chapter I "Foundation systems" with four modules (ears, servos, buoyancy, visor). Default if not decided: first option.
 
-**Build order:** **I.1 is BUILT and live** (9 painted panels, monochord toy, patch notes). I.2 to I.4 show as "coming next" with teaser pages (I.2 includes the finished lever toy). Next: I.2, I.3, I.4.
+**Build order:** **I.1 and I.2 are BUILT and live.** I.3 and I.4 show as "coming next" with teaser pages. Next: I.3, I.4.
 **Decision (2026-12-10):** Acoustic Sensors comes online when the I.1 toy is complete; I.2 to I.4 add modules. Lab Archive items for chapter I: Eratosthenes measures the Earth, Hipparchus and the 26,000-year wobble, Hypatia and the end of the old libraries.
 
 #### I.1 "Strings & Atoms" (Pythagoras, Democritus, origin legends)
@@ -46,14 +46,14 @@ Each sub-file keeps the recipe (short story, ONE toy, patch notes) and takes abo
 - [x] 1 Opening: river of physics, Greek gods on Olympus joke, Magnes, amber/elektron: I.1 story p2, p3
 - [x] 2 Pythagoras: strings, ratios, inverse length, pleasure/displeasure joke, planets on a lyre: I.1 story p4 to p6, toy, patch notes
 - [x] 3 Democritus: atoms, four kinds, gold-by-fire joke, F grade, 22 centuries to Dalton: I.1 story p7, p8, patch notes
-- [ ] 4 Aristotle (bio, Lyceum, name "physics", bad motion ideas): I.2 (preview card exists)
-- [ ] 5 Archimedes lever: Syracuse, sand reckoner, 7 postulates joke, lever law, ship and pulleys, work = force x distance, pulleys 1/2/6: I.2 (lever toy exists)
+- [x] 4 Aristotle (bio, Lyceum, name "physics", bad motion ideas): I.2 story p2, p3, patch notes
+- [x] 5 Archimedes lever: Syracuse, sand reckoner, 7 postulates joke, lever law, ship and pulleys, work = force x distance, pulleys 1/2/6: I.2 story p4 to p7, lever toy + pulley toy, patch notes
 - [ ] 6 Floating bodies: crown, Eureka, gold/silver test, 7 lb iron ball: I.3
 - [ ] 7 Military consultant: screw, siege machines, death in 212 BC, Cicero finds the tomb: I.3
 - [ ] 8 Alexandrian school: Euclid, Hipparchus (precession: archive), Heron (steam sphere, mirrors), Ptolemy (refraction table, missed Snell), Hypatia (archive), decline: I.4 + archive
 
 #### Chapter I status
-- I.1 done and live. I.2 to I.4 have teaser pages (`chapters/ch1/preview.html?f=N`). The lever toy already exists (`chapters/ch1/lever.js`).
+- I.1 and I.2 done and live. I.3 and I.4 have teaser pages (`chapters/ch1/preview.html?f=N`; `?f=2` now redirects to I.2). The lever toy lives in `chapters/ch1/f2/toys.js` (a copy of the earlier `chapters/ch1/lever.js`, now unused).
 
 ---
 ## Chapter II: The Dark Ages and the Renaissance (Targeting & Trajectory): Kepler, Galileo

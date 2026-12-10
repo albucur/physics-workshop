@@ -16,7 +16,7 @@
   ['PTOLEMY AND THE 1,400-YEAR TYPO','He measured how light bends going into water and wrote down a table of angles. He even had a sine table, but never compared the two, so he missed the law of refraction for 14 centuries. The chapter ends with the library\u2019s decline and the murder of Hypatia in A.D. 415.'],
   ['COMING IN I.4','Refraction rig toy: use Ptolemy\u2019s numbers and find the law he missed.']]}
  };
- const f=+(new URLSearchParams(location.search).get('f'))||2,d=D[f]||D[2];
+ const f=+(new URLSearchParams(location.search).get('f'))||3; if(f===2){location.replace('f2/index.html');} const d=D[f]||D[3];
  document.getElementById('hs').textContent=d.s;document.getElementById('ht').textContent=d.t;
  document.getElementById('vq').innerHTML='<b>VERA</b> '+d.v;
  const c=document.getElementById('cards');

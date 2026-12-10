@@ -16,7 +16,7 @@ try:
    pg.screenshot(path=f'tools/shots/hub-{name}.png')
    assert pg.locator('.slot').count()==8 and pg.locator('.slot.open').count()==1 and pg.locator('.slot.locked').count()==7
    pg.locator('.slot.open').click(); pg.wait_for_url('**/chapters/ch1/**'); pg.wait_for_timeout(500)
-   assert pg.locator('.sub').count()==4 and pg.locator('.sub.play').count()==1 and pg.locator('.sub.soon').count()==3
+   assert pg.locator('.sub').count()==4 and pg.locator('.sub.play').count()==2 and pg.locator('.sub.soon').count()==2
    pg.screenshot(path=f'tools/shots/ch1-picker-{name}.png',full_page=True)
    pg.click('.sub.play'); pg.wait_for_url('**/f1/**'); pg.wait_for_timeout(800)
    assert pg.locator('.panel').count()==9
@@ -43,9 +43,23 @@ try:
    assert pg.evaluate("JSON.parse(localStorage.getItem('pw.v1')).ch[1].built")==True
    pg.click('.tab[data-s=patch]'); pg.wait_for_timeout(100)
    assert 'ONLINE' in pg.inner_text('#part-state'); pg.screenshot(path=f'tools/shots/ch1-patch-{name}.png',full_page=True)
-   pg.goto(B+'chapters/ch1/preview.html?f=2'); pg.wait_for_timeout(500)
+   # ---- I.2
+   pg.goto(B+'chapters/ch1/index.html'); pg.wait_for_timeout(400)
+   pg.locator('a.sub').nth(1).click(); pg.wait_for_url('**/f2/**'); pg.wait_for_timeout(900)
+   assert pg.locator('.panel').count()==8
+   assert pg.evaluate("[...document.querySelectorAll('.panel img')].every(i=>i.complete&&i.naturalWidth>0)"), 'I.2 story image failed'
+   pg.screenshot(path=f'tools/shots/i2-story-{name}.png',full_page=True)
+   pg.click('#tab-toy'); pg.wait_for_timeout(300)
    pg.evaluate('PW_LEVER.setFx(PW_LEVER.XL+(PW_LEVER.XR-PW_LEVER.XL)/4)'); pg.wait_for_timeout(100)
-   assert 'BALANCED' in pg.inner_text('#lv-read'); pg.screenshot(path=f'tools/shots/ch1-preview-{name}.png',full_page=True)
+   assert 'BALANCED' in pg.inner_text('#lv-read'); pg.screenshot(path=f'tools/shots/i2-lever-{name}.png',full_page=True)
+   for n in (1,2,6):
+     pg.click(f'#rigs .t2[data-n="{n}"]'); pg.evaluate(f'PW_PULLEY.setPull({n}*300)'); pg.wait_for_timeout(200)
+   pg.wait_for_timeout(200); pg.screenshot(path=f'tools/shots/i2-pulley-{name}.png',full_page=True)
+   assert 'LAUNCHED' in pg.inner_text('#pb-read').upper(), pg.inner_text('#pb-read')
+   assert pg.evaluate("JSON.parse(localStorage.getItem('pw.v1')).ch[1].subs[2]")==True
+   pg.click('.tab[data-s=patch]'); pg.wait_for_timeout(100)
+   assert 'ONLINE' in pg.inner_text('#part-state'); pg.screenshot(path=f'tools/shots/i2-patch-{name}.png',full_page=True)
+   # real drag on pulley handle (6-wheel rig already done; reset to 2)
    pg.goto(B+'archive/index.html'); pg.wait_for_timeout(200); assert pg.locator('.rec').count()>=10
    pg.goto(B); pg.wait_for_timeout(300); assert pg.locator('.slot.built').count()==1
    pg.screenshot(path=f'tools/shots/hub-built-{name}.png')
