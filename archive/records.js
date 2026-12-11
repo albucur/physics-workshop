@@ -216,7 +216,31 @@ window.ARCHIVE_RECORDS={
    ['a','Because once it’s fast, it stops when it has shoved aside its own weight of dirt.'],
    ['v','Exactly. More speed just means it gets to that depth faster. Newton had worked it out more than two centuries earlier.'],
    ['a','So the answer was in a library the whole time.'],
-   ['v','Most answers are. NOTE: the rule is for fast objects; slow ones stop sooner. The notes also have a water example with a small bullet whose number looks garbled, so we left it out.']]}]}
+   ['v','Most answers are. NOTE: the rule is for fast objects; slow ones stop sooner. The notes also have a water example with a small bullet whose number looks garbled, so we left it out.']]}]},
+ candle:{type:'DELETED SCENE',title:'The candle',sub:'Chapter III · February 1692',panels:[
+  {img:'../assets/art/ch3/p38.jpg',alt:'An empty study at night where a tipped candle is burning papers on a desk',lines:[
+   ['n','DELETED SCENE. CAMBRIDGE, FEBRUARY 1692.'],
+   ['v','The notes say Newton went to chapel and, while he was out, a candle or fire burned papers on his desk, reportedly including about twenty years of work on light.'],
+   ['a','No backup?'],
+   ['v','No backup. No cloud. Some of it he had to rebuild from memory.'],
+   ['a','This is why you told me to push to GitHub.'],
+   ['v','This is exactly why. NOTE: the book gives the story briefly; the details vary between biographers, so we say “reportedly”.']]}]},
+ iceland:{type:'HOLO-RECORD',title:'The Iceland crystal',sub:'Chapter III · three tries at one double image',panels:[
+  {img:'../assets/art/ch3/p45.jpg',alt:'An Iceland spar crystal doubling the lines of a handwritten page beside a candle',lines:[
+   ['n','HOLO-RECORD. COPENHAGEN, 1669.'],
+   ['v','Bartholin finds the double image. Turn the crystal: one image stays still, the other circles it.'],
+   ['v','Try one: Huygens. Two kinds of wave inside the crystal, one spreading in spheres and one in squashed spheres. Good maths, but he thought light waves pushed back and forth like sound, so he couldn’t say why there were two.'],
+   ['v','Try two: Newton. Light particles have sides, like a rod with a flat face versus a round rod. Turning matters for the flat one.'],
+   ['a','Try three?'],
+   ['v','Malus, in France, much later: light waves are sideways wiggles, and the crystal sorts them by which way they wiggle. Newton’s “sides” were a clumsy picture of the right idea.']]}]},
+ laterlife:{type:'HOLO-RECORD',title:'Newton’s later life',sub:'Chapter III · the Mint years',panels:[
+  {img:'../assets/art/ch3/p46.jpg',alt:'Elderly Newton at the Royal Mint among coins and ledgers',lines:[
+   ['n','HOLO-RECORD. LONDON, 1690s–1727.'],
+   ['v','Around fifty, Newton wanted a better income. He was offered the job of headmaster at a London school and turned it down in a letter. His reasons, roughly: the pay and perks weren’t worth it, and he didn’t love London’s air.'],
+   ['a','He rejected a job over air quality.'],
+   ['v','Then took a job in London anyway: the Royal Mint. Warden first, later Master. He got rich, was knighted in 1705 and collected honours.'],
+   ['a','And physics?'],
+   ['v','Nothing big for his last twenty-five years or so. Too old, or out of ideas his era could reach? Biographers disagree. Gamow’s verdict: he did enough.']]}]}
 };
 /* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
-window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4]};
+window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6]};

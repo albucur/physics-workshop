@@ -31,6 +31,7 @@ window.CH2=(function(){
    const cd=$('chapter-done');if(cd)cd.hidden=!PW_STORE.chapterDone(2)}
   window.addEventListener('pw-built',refresh);window.addEventListener('pw-ft',refresh);refresh();
   const h=location.hash.slice(1);show(['story','toy','field','patch','code'].includes(h)?h:'story');
+  window.addEventListener('hashchange',()=>{let x=location.hash.slice(1);if(x==='sourcecode')x='code';if(['story','toy','field','patch','code'].includes(x))show(x)});
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../../sw.js').catch(()=>{});
  }
  return {el,win,ft,slider,btn,canvas,missions,stars,page};

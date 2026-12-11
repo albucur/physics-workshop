@@ -1,4 +1,28 @@
-# CHANGES: build-ch3c, v12 (on top of build-ch3b v11)
+# CHANGES: build-ch3d, v13 (on top of build-ch3c v12)
+
+Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`; screenshots are in `shots-v13.tar.gz`). Includes everything in v12 (notes below).
+Cache `pw-v13`, build label `build v13`. Admin hash unchanged. **Chapter III is complete** (PATCH-LIST #9 resolved).
+
+## What's new in v13
+- **III.5 "White Light, Hidden Palette"** (story p33–p40, patch notes v3.8–v3.9, part card PRISM FILTERS Mk I).
+  - Toy **Rebuild the Rainbow** (`#prism-root`, hook `PW_PRISM`): toy colour model (band weights ours), six 80-px band zones on the mask rail with a dead strip between bands, up to 3 masks, lens in/out, sRGB hex swatches. M1 Three Cards (pinkish white, warm yellow, ice cyan; channel hints), M2 Bow over the Tower (primary 42°, secondary 50°; angles BONUS DATA; 111 m / 84 m ±4).
+  - Field Test **Telescope Triage** (hook `PW_FT35`): drag (or tap) parts into the scope bay, 10-credit budget, crown/flint sliders, TEST ON STAR with fringes scaled to Δf; mirror route and two-glass route.
+  - Lab Archive: The candle. SOURCE CODE: dispersion, the rainbow angle, fixing colour fringes.
+- **III.6 "Wave vs Bullet"** (STRETCH, chapter finale; story p41–p48 with Vera's smile on p48, patch notes v3.10–v3.14, part card ANTI-GLARE COAT + POLARIZER Mk I, CHAPTER III COMPLETE box).
+  - Toy **Two-Hole Screen** (`#young-root`, hook `PW_YOUNG`): live band screen (pixel canvas) and brightness curve, sensor at +3 mm read only on MEASURE, readability rule (bands ≥ 0.3 mm), three rounds each with a locked control (🔒, disabled).
+  - **EXPERT · Mystery Lamp** (optional, BONUS; our design because the script has none, see PATCH-LIST #19): gap 0.50 mm, hidden 610 nm lamp; measure band spacing, dial the wavelength (±10 nm). ✦ solved, ✦✦ with ≤ 2 measures and ≤ 2 answers; saved as `ch[3].ex[6]`, ring on the toy tab, never gates progress.
+  - Field Test **Null the Glint** (hook `PW_FT36`): gap slider, yellow test, locked blue prediction, both-colours test (corrected script numbers).
+  - Lab Archive: The Iceland crystal, Newton's later life (the "MORE RECORDS" placeholder for Chapter III is gone). SOURCE CODE: Young's band spacing, thin gaps, polarisation (Malus BONUS).
+- **Same-page tab links**: lesson pages in Chapters I–III now listen for `hashchange`, so `#field`, `#toy`, `#code` (and `#sourcecode`) work when the hash changes on an open page.
+- Picker: all six Chapter III files playable. Professor Mode console links III.1–III.6. Offline cache includes f1–f6.
+
+## Files (v13)
+New: `chapters/ch3/f5/*`, `chapters/ch3/f6/*`, `tools/test_v13.py`. Changed: `chapters/ch3/{index.html,ch3.css}`, `chapters/ch3/ch3lib.js`, `chapters/ch2/ch2lib.js`, `chapters/ch1/f1–f4/fN.js` (hashchange), `assets/js/{sourcecode-data.js,admin.js,admin-console.js}`, `archive/{index.html,records.js}`, `sw.js`, `PATCH-LIST.md`, `STATUS.md`, `CHANGES.md`.
+Judgment calls: canvas instead of SVG (as before); Telescope Triage parts can be tapped as well as dragged; Null the Glint Part A ignores gaps under 100 nm and the both-colours test unlocks only after the blue prediction, so the prediction can't be peeked; the chapter-done text follows the III.6 script.
+
+---
+
+## v12 notes (build-ch3c)
 
 Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`). Includes everything in v11 (v11 notes kept below).
 Script: `content-scripts/ch3-script.md`. Cache `pw-v12`, build label `build v12`. Admin hash unchanged.

@@ -14,6 +14,8 @@ window.PW_SC_VERA={
  '2.3':'Two motions, one parabola. The ship never needed to know.',
  '2.4':'No formula this time. Just evidence. Sometimes that\u2019s the bigger file.',
  '3.1':'Three laws, one ice rink. Everything you\u2019ll build from here runs on these. No pressure.',
+ '3.6':'Light cancelled light. Newton bet on bullets and lost, a century after he died. The suit sees in colour now.',
+ '3.5':'White light is every colour at once. The prism just sorts them. Lenses were never the villain; they just needed a partner.',
  '3.4':'Push on a liquid and it pushes back everywhere. Blow on a card and it sticks. Fluids are weird; the maths is not.',
  '3.3':'Tides, a squashed planet and a 1,800-year-old case. Gravity pays all its bills.',
  '3.2':'One rule for apples, moons and cannonballs. Newton would like you to know he thought of it first.'};
@@ -356,5 +358,59 @@ PW_SC.push(
  who:'Daniel Bernoulli',when:'1738',
  limits:'Along one streamline, for a smooth flow with no friction. Wing lift needs the whole flow picture, not just this rule.',
  bonus:'the formula and the card numbers (toy model).'}
+);
+/* ===== III.5 White Light, Hidden Palette ===== */
+PW_SC.push(
+{id:'dispersion',ch:3,sub:5,topic:'Light',kind:'law',title:'White light is a mix (dispersion)',
+ plain:'Glass bends violet light more than red, so a prism spreads white light into a band of colours. A lens can gather them back into white: the colours were in the light all along.',
+ eq:'\\S{nv}{n_{\\text{violet}}}>\\S{nr}{n_{\\text{red}}}',eqFull:null,
+ sym:[['nv','n_{\\text{violet}}','how strongly glass bends violet light','no unit'],['nr','n_{\\text{red}}','how strongly glass bends red light','no unit']],
+ ex:'Rebuild the Rainbow: mask the green band and the lens makes a pinkish white; mask red and orange and you get ice cyan.',
+ who:'Isaac Newton',when:'1666 (experiments), 1704 (Opticks)',
+ limits:'The colour mixing in the toy is a simplified model; real colour vision has three kinds of cone cells.',
+ bonus:'the band weights in the toy model are ours.'},
+{id:'rainbow',ch:3,sub:5,topic:'Light',kind:'law',title:'The rainbow is an angle',
+ plain:'Raindrops send sunlight back at a fixed angle from the point opposite the Sun: about 42\u00b0 for red, 40\u00b0 for violet. A fainter second bow sits at about 50\u201353\u00b0 with its colours reversed.',
+ eq:'\\S{D}{D}=\\dfrac{\\S{h}{h}}{\\tan\\S{th}{\\theta}}',eqFull:null,
+ sym:[['D','D','how far you stand from the tower','m'],['h','h','height of the tower','m'],['th','\\theta','bow angle: 42\u00b0 for the main red edge','degree']],
+ ex:'Bow over the Tower: $D = 100/\\tan 42^\\circ \\approx 111$ m for the main bow, $100/\\tan 50^\\circ \\approx 84$ m for the second.',
+ who:'Ren\u00e9 Descartes (angles), Isaac Newton (colours)',when:'1637 / 1704',
+ limits:'Needs the Sun behind you and low; at noon in summer the bow is below the horizon.',
+ bonus:'the exact angles and the tower maths.'},
+{id:'achromat',ch:3,sub:5,topic:'Light',kind:'law',title:'Fixing colour fringes: two glasses or a mirror',
+ plain:'A single lens focuses blue a little closer than red, so stars get coloured fringes. A mirror has no such error. Two lenses of different glass can cancel each other\u2019s colour error while keeping their focus.',
+ eq:'\\dfrac{\\S{P1}{P_1}}{\\S{V1}{V_1}}+\\dfrac{\\S{P2}{P_2}}{\\S{V2}{V_2}}=0',eqFull:null,
+ sym:[['P1','P_1','power of the crown lens','diopter (D)'],['V1','V_1','colour spread number of crown glass, 60','no unit'],['P2','P_2','power of the flint lens (negative)','diopter (D)'],['V2','V_2','colour spread number of flint glass, 30','no unit']],
+ ex:'Telescope Triage: crown +2.0 D with flint \u22121.0 D gives $2/60 - 1/30 = 0$: no fringes, total power 1.0 D.',
+ who:'Isaac Newton (mirror telescope, 1668); Chester Hall and John Dollond (two-glass lens)',when:'1668 / 1730s\u20131750s',
+ limits:'Cancels two colours exactly; the rest leave a small leftover tint.',
+ bonus:'the formula and the glass numbers. The book says only that the two-glass fix came later.'}
+);
+/* ===== III.6 Wave vs Bullet (STRETCH) ===== */
+PW_SC.push(
+{id:'young',ch:3,sub:6,topic:'Light',kind:'law',title:'Young\u2019s two holes: band spacing',
+ plain:'Light through two tiny holes makes bright and dark bands. Where the two waves arrive in step they add; half a wave out of step they cancel. Farther screen, smaller gap or redder light: wider bands.',
+ eq:'\\S{dy}{\\Delta y}=\\dfrac{\\S{lam}{\\lambda}\\,\\S{L}{L}}{\\S{d}{d}}',eqFull:null,
+ sym:[['dy','\\Delta y','distance between bright bands','mm'],['lam','\\lambda','wavelength of the light','nm (yellow about 580)'],['L','L','distance to the screen','m'],['d','d','gap between the holes','mm']],
+ ex:'The book\u2019s example: $\\lambda \\approx 0.58$ \u00b5m, $d = 1$ mm, $L = 1$ m gives bands 0.58 mm apart. Two-Hole Screen round 1: $L = 1.48$ m puts a dark band right on the 3 mm sensor.',
+ who:'Thomas Young',when:'1801\u20131803',
+ limits:'For small angles and tiny holes. Real holes also make their own wider pattern on top.',
+ bonus:''},
+{id:'thinfilm',ch:3,sub:6,topic:'Light',kind:'law',title:'Thin gaps: rings and anti-glare',
+ plain:'Light bouncing off the top and the bottom of a thin gap can cancel. In Newton\u2019s rings and in the visor gap, the reflection dies when the gap is a whole number of half-wavelengths.',
+ eq:'\\S{G}{G}=\\sin^2\\!\\left(\\dfrac{2\\pi\\,\\S{t}{t}}{\\S{lam}{\\lambda}}\\right)',eqFull:null,
+ sym:[['G','G','share of light reflected (glint)','0 to 1'],['t','t','thickness of the air gap','nm'],['lam','\\lambda','wavelength','nm']],
+ ex:'Null the Glint: at 1,160 nm yellow (580) is dark and blue (470) only 4%: one gap kills both.',
+ who:'Isaac Newton (rings), Thomas Young (wave explanation)',when:'1704 / 1802',
+ limits:'Real coatings use thin solid films with their own refractive index, so the numbers shift.',
+ bonus:'the formula and the visor numbers.'},
+{id:'polar',ch:3,sub:6,topic:'Light',kind:'law',title:'Light is a sideways wave (polarisation)',
+ plain:'Light waves wiggle across the direction they travel, not along it. A crystal like Iceland spar sorts light by which way it wiggles, so it shows two images.',
+ eq:'\\S{I}{I}=\\S{I0}{I_0}\\cos^2\\S{th}{\\theta}',eqFull:null,
+ sym:[['I','I','light that gets through a second filter','fraction'],['I0','I_0','light after the first filter','fraction'],['th','\\theta','angle between the two filters','degree']],
+ ex:'Two polarising filters crossed at 90\u00b0 block everything; at 45\u00b0 half gets through. That\u2019s the visor\u2019s POLARIZER.',
+ who:'Bartholin (1669), Huygens, Newton; Malus (1809)',when:'1669\u20131809',
+ limits:'Describes ideal filters; real ones leak a little.',
+ bonus:'Malus\u2019s law. The book tells the Iceland crystal story without the formula.'}
 );
 

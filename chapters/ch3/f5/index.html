@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file III.5 — White Light, Hidden Palette</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch3.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File III</a>
+  <h1 class="hd"><small>HOLO-FILE III.5 · COLOUR</small>White Light, Hidden Palette</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">White light is a mix. And lenses are not the villain.</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Rebuild the Rainbow</h2>
+  <p class="lead">White light in, a band of six colours out. Put masks on bands, then a lens gathers what&#x27;s left back into one spot. Match the colour on the target card. Three checks per card. Then make a rainbow appear exactly over a tower.</p>
+  <div id="prism-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A drum kit is a prism for rhythm: kick, snare and hats are separate "colours" that your ear blends into one groove. Mute one and the groove changes colour, like masking a band.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Telescope Triage <span class="chip">DEBUG</span></h2>
+  <div class="ftscen">The suit&#x27;s long-range scope shows a bright star with blue and orange fringes. The repair kit has a 10-credit budget. Parts: curved mirror (5), small flat mirror (2), eyepiece (2), crown-glass lens (3), flint-glass lens (3), tube (1).</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · III.5 · White Light, Hidden Palette</h2>
+<div class="patch">
+ <div class="pn"><h3>v3.8 — OPTICKS: WHITE IS A MIX</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A prism doesn't add colour. Sunlight already contains red to violet; each colour bends by a different amount. Blue bends more than red.</li>
+  <li><span class="tag new">NEW FEATURE</span>Rainbow: one bounce inside raindrops, each colour at its own angle. Two bounces: the second bow, reversed. Halos: ice crystals in thin clouds.</li>
+  <li><span class="tag note">LORE</span>Your eye has three kinds of colour cells. "White" is the mix of sunlight because that's what we evolved under.</li>
+  <li><span class="tag dep">KNOWN BUG</span>"Lenses are defective, every glass spreads colours the same." Wrong. Fixed after the author's death with two kinds of glass.</li></ul></div>
+ <div class="pn"><h3>v3.9 — MIRROR TELESCOPE (1672)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A telescope with a curved mirror: no colour fringes. The biggest telescopes are still mirrors.</li>
+  <li><span class="tag dep">DATA LOSS</span>1692: a candle or fire reportedly destroys years of optics papers. The book on light ships only in 1704, after Hooke's death.</li>
+  <li><span class="tag note">LEDGER</span>Avram 6 (the prism paints colours). Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>PRISM FILTERS Mk I in the visor. Win the toy to bring them online.</li>
+  <li><span class="tag note">NEXT</span>III.6 (STRETCH): coloured rings, a wave war and a crystal that sees double.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">PRISM FILTERS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f6/index.html" style="text-decoration:none">Next: file III.6 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH3_K=5;window.CH3_CARD=["PRISM FILTERS Mk I", "Prism Filters Mk I installed. The visor splits light into colours and kills the glare.", "Rebuild three colours and place two rainbows to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('wave')</script>
+<script src="../ch3lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH3.page()</script>
+</body>
+</html>

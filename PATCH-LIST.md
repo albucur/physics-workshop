@@ -2,7 +2,7 @@
 
 Running list of known bugs, polish and content gaps. This file ships in every build. Read it back to the owner when he asks.
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
-Last updated: 2026-12-11 (build-ch3c, v12).
+Last updated: 2026-12-11 (build-ch3d, v13).
 
 ## Open
 
@@ -16,17 +16,19 @@ Last updated: 2026-12-11 (build-ch3c, v12).
 | 6 | content | INTRO-AND-SAVE.md example save codes are out of date | The save code now carries a timestamp (`t`), so the doc's test vectors no longer match. The checksum method is unchanged. |
 | 7 | bug | No real-iPad test yet | Check: COPY SAVE CODE / paste / SHARE…, sound starting on the first tap and the mute toggle, toy drags without page scroll, the new pulley jobs. |
 | 8 | content | Avram's intro line was cut | "So I just aim where it isn't yet" was dropped by the owner. Slot a2 (about 19.6 to 22.3 s, shot 5) is free if a better line comes up. |
-| 9 | content | Chapter III: files III.5 and III.6 not built yet | v11 shipped III.1; v12 adds III.2 (Newton's Mountain, Ghost Mass, 3 records, 4 cards), III.3 (Harbour Master, Tide Forensics, 2 records + CLOSED IN III.3 link, 3 cards) and III.4 STRETCH (Garage Jack + Expert Hold the Card, Dive Dart, armour record, 3 cards). III.5 and III.6 show as IN THE NEXT BUILD on the picker. Scripts, art and prompts are ready; build them next, one file at a time. |
 | 10 | content | Chapter I Field Tests are designed but not built | SUIT-PLAN has one per file: I.1 "Cut the Chord", I.2 "Dock Contract", I.3 "The Counterfeit Shelf", I.4 "Coin in the Pool". Chapter I pages still have three tabs. |
 | 11 | polish | Hub tiles: icons now dominate | Done in build-ch3; check on a real iPad in both orientations that the icons read well, especially the locked (dim) ones. |
 | 12 | polish | Pulley toy (I.2) rebuilt as three jobs | Done in build-ch3. Needs a playtest: is Job 3 (one coil, two ships, only 4 + 8 strands works) hard but fair? Pulley friction stays off (BONUS, NOT IN THE BOOK). |
 | 13 | polish | Chapter II Field Test scoring repeats `ft()` on every attempt | Harmless (best score kept), but the tab stars can appear after a 0-point try. |
 | 16 | content | Chapter III art: minor flaws kept | p8 Avram's backwards slide reads only loosely · p40 Vera looks at Avram, not the rainbow · p41 Avram's eyes not crossed · p32 Vera's sideways look, not a full eye-roll · p48 Avram not copying the suit's pose · p5 Newton (28) greyish hair, should be brown · p12 two drumsticks · p13 split image inside its frame. Re-roll when image budget allows. |
 | 17 | content | Intro needs more work | Owner, 2026-12-11. Details to come from the owner. (Already fixed in v11: it plays only on a fresh load or refresh.) |
-| 18 | polish | v11/v12 checks on a real iPad | Intro from the Home Screen icon (should play), and not when coming back to the hub · bigger fonts on the hub tiles and toy panels · the five lesson tabs in portrait · SOURCE CODE pop-ups scrolling with a finger, the page behind staying still · vault Back returning to the lesson tab. |
+| 18 | polish | v11–v13 checks on a real iPad | Intro from the Home Screen icon (should play), and not when coming back to the hub · bigger fonts on the hub tiles and toy panels · the five lesson tabs in portrait · SOURCE CODE pop-ups scrolling with a finger, the page behind staying still · vault Back returning to the lesson tab. |
 | 15 | polish | SOURCE CODE vault and MATH TOOL: check on a real iPad | Built in build-source (v10), tested headless only. Check: LAW DECRYPTED hologram after finishing a lesson, FILE IT animation, vault in both orientations, tapping symbols and the 44 px legend chips, the sine triangle drag with a finger, KaTeX fonts offline (Home Screen app). |
+| 19 | content | III.6 Expert mission was designed by the bot | The script gives III.6 no Expert mission, so v13 adds **EXPERT · Mystery Lamp** (our design, BONUS): gap fixed at 0.50 mm, hidden 610 nm lamp; measure the band spacing, dial in the wavelength (±10 nm); ✦ solved, ✦✦ with ≤ 2 measures and ≤ 2 answers. Owner to confirm or replace. |
 
 ## Done
+- 2026-12-11 build-ch3d (v13): **#9 resolved: Chapter III complete.** III.5 "White Light, Hidden Palette" (Rebuild the Rainbow, Telescope Triage, candle record, 3 cards) and III.6 "Wave vs Bullet" (STRETCH finale: Two-Hole Screen with locked controls, EXPERT Mystery Lamp, Null the Glint, 2 records, 3 cards, CHAPTER III COMPLETE box).
+- 2026-12-11 build-ch3d (v13): **#field / #toy / #code links now also work from the same page** (lesson pages listen for `hashchange`; Chapters I–III).
 - 2026-12-11 build-ch3c (v12): **III.4 "Pressure Points" (STRETCH)** built (Garage Jack with hold-to-pump, New Order form, Blow Card demo and the optional **EXPERT Hold the Card** mission saved as `ch[3].ex[4]` with a ✦ ring on the toy tab; Dive Dart Field Test; 3 SOURCE CODE cards; archive: The armour lab).
 - 2026-12-11 build-ch3c (v12): **III.3 "Gravity's Receipts"** built (Harbour Master toy with sandbox, Top and Planet side game and duck; Tide Forensics Field Test; 3 SOURCE CODE cards; archive: wobble CASE CLOSED + Lapland; green CLOSED IN III.3 link on the Chapter I wobble card).
 - 2026-12-11 build-ch3c (v12): **III.2 "The Apple Question"** built (Newton's Mountain toy with SKIP, Ghost Mass numeric Field Test, 4 SOURCE CODE cards incl. 2 BONUS, archive: The apple, Paper Planet, Mercury's orbit).

@@ -35,5 +35,6 @@
  }
  window.addEventListener('pw-built',refresh);refresh();
  const h=location.hash.slice(1);show(['story','toy','patch','code'].includes(h)?h:'story');
+  window.addEventListener('hashchange',()=>{let x=location.hash.slice(1);if(x==='sourcecode')x='code';if(['story','toy','patch','code'].includes(x))show(x)});
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../../sw.js').catch(()=>{});
 })();

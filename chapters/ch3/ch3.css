@@ -106,3 +106,5 @@ canvas.cv{width:100%;display:block;border-radius:14px;background:radial-gradient
 .btn.pump{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:none}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.tile{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;border:1.5px solid #2a3b5c;background:#0d1730;color:#e5ecf6;text-align:left}.tile span{color:#9fb4dc;font-size:.85rem}.tile.on{border-color:#3be3ff;box-shadow:0 0 10px rgba(59,227,255,.45)}
 .exring{color:#c89bff;margin-left:4px}
+/* III.5 Telescope Triage */
+.bay{min-height:3.4rem;border:2px dashed #3be3ff;border-radius:12px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bay .chip{cursor:pointer}
