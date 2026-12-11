@@ -8,6 +8,10 @@ window.PW_ICONS={
  clock:'<circle cx="24" cy="24" r="19"/><path d="M24 11v14l9 6"/><path d="M24 5v3M24 40v3M5 24h3M40 24h3"/>',
  chip:'<rect x="12" y="12" width="24" height="24" rx="3"/><rect x="18" y="18" width="12" height="12" fill="currentColor"/><path d="M18 5v7M24 5v7M30 5v7M18 36v7M24 36v7M30 36v7M5 18h7M5 24h7M5 30h7M36 18h7M36 24h7M36 30h7"/>',
  atom:'<circle cx="24" cy="24" r="3.5" fill="currentColor"/><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/>',
+ charge:'<path d="M27 4L12 27h10l-4 17 17-24H25l2-16z"/>',
+ power:'<rect x="8" y="14" width="28" height="20" rx="3"/><path d="M36 20h4v8h-4"/><path d="M14 24h6M17 21v6M26 24h5"/>',
+ regen:'<path d="M10 30a14 14 0 0 1 24-14"/><path d="M34 8v8h-8"/><path d="M38 18a14 14 0 0 1-24 14"/><path d="M14 40v-8h8"/><path d="M25 17l-5 8h6l-3 7"/>',
+ radio:'<path d="M24 22v22"/><path d="M18 44h12"/><circle cx="24" cy="18" r="3" fill="currentColor"/><path d="M16 10a11 11 0 0 0 0 16"/><path d="M32 10a11 11 0 0 1 0 16"/><path d="M10 5a18 18 0 0 0 0 26"/><path d="M38 5a18 18 0 0 1 0 26"/>',
  coil:'<path d="M6 24h6"/><path d="M12 24c0-8 6-8 6 0s6 8 6 0 6-8 6 0 6 8 6 0"/><path d="M36 24h6"/><circle cx="6" cy="24" r="2" fill="currentColor"/><circle cx="42" cy="24" r="2" fill="currentColor"/>',
  core:'<rect x="19" y="4" width="10" height="40" rx="5"/><path d="M24 10v28" stroke-width="3"/><path d="M14 14h5M14 24h5M14 34h5M29 14h5M29 24h5M29 34h5"/>',
  lock:'<rect x="10" y="20" width="28" height="22" rx="4" fill="currentColor"/><path d="M16 20v-6a8 8 0 0 1 16 0v6"/>'

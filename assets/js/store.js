@@ -4,7 +4,7 @@ window.PW_EXPERT_LABEL='OVERDRIVE';
 window.PW_STORE=(function(){
   const KEY='pw.v1';
   /* required sub-files per chapter (chapter I uses the legacy built flag for I.1). STRETCH cut: 3:[1,2,3,5] */
-  const REQ={2:[1,2,3,4],3:[1,2,3,4,5,6],4:[1,2,3,4,5]};
+  const REQ={2:[1,2,3,4],3:[1,2,3,4,5,6],4:[1,2,3,4,5],5:[1,2,3,4,5]};
   function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
   function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}}
   return {

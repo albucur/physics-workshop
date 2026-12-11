@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file V.5 — The Field Becomes a Wave</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch5.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File V</a>
+  <h1 class="hd"><small>HOLO-FILE V.5 · FIELDS AND WAVES</small>The Field Becomes a Wave</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Invisible rubber bands, a boy with a pin and thread, and the moment light turned out to be electric</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Tune the Station</h2>
+  <p class="lead">Three transmitters crowd one dial, and only one carries the message. The receiver only answers at an exact match, like a swing pushed in rhythm. The receiver&#x27;s battery is running out. Then build a two-sphere oscillator that swings at a target period.</p>
+  <div id="tune-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A snare's wires buzz when the bass guitar hits one particular note: resonance. Radio tuning is the same trick: answer one frequency, ignore the rest.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Moon Ping <span class="chip">FORECAST</span></h2>
+  <div class="ftscen">*Scenario.** *The Radio Link&#x27;s first range test: bounce a pulse off the Moon. The echo will be buried in noise, so you have to know WHEN to listen. Then the lab&#x27;s sensors pick up three mystery pulses: identify what each one is by its speed.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · V.5 · The Field Becomes a Wave</h2>
+<div class="patch">
+ <div class="pn"><h3>v5.14 — FARADAY / MAXWELL: THE FIELD</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>No more "action at a distance": space around charges and magnets is full of lines of force. Iron filings show them.</li>
+  <li><span class="tag new">NEW FEATURE</span>Maxwell's equations: a changing magnetic field makes an electric push; a changing electric field or a current makes a magnetic field.</li>
+  <li><span class="tag new">NEW FEATURE</span>Fields can detach and travel as waves. Two charged spheres on a wire slosh energy like a pendulum and radiate.</li>
+  <li><span class="tag note">LORE</span>Maxwell: geometry kid, oval-drawing medal at 14, first director of Cambridge's Cavendish Laboratory.</li></ul></div>
+ <div class="pn"><h3>v5.15 — LIGHT IS AN ELECTROMAGNETIC WAVE</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>The ratio between electric and magnetic units = 3×10¹⁰ cm/s = the speed of light. Light is a very short electromagnetic wave.</li>
+  <li><span class="tag fix">MERGE</span>Electricity + magnetism + light: one subject.</li></ul></div>
+ <div class="pn"><h3>v5.16 — HERTZ: WAVES CAUGHT (1888)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A spark here makes a spark over there, with nothing between. Radio shipped; an industry followed.</li>
+  <li><span class="tag note">LEDGER</span>Avram 11. Vera 0. Vera smiled (logged).</li>
+  <li><span class="tag new">INSTALLED</span>RADIO LINK Mk I: antenna fin on the helmet. Win the toy to bring it online.</li>
+  <li><span class="tag new">ONLINE</span><b>POWER SYSTEMS + COIL DRIVE + RADIO LINK. CHAPTER V COMPLETE.</b></li>
+  <li><span class="tag note">NEXT</span>Chapter VI: light has a speed, and it is the same for everyone. That shouldn't be possible.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">RADIO LINK Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="chapter-done" id="chapter-done" hidden><b class="hd">CHAPTER V COMPLETE ✓</b><span>POWER SYSTEMS + COIL DRIVE + RADIO LINK ONLINE. The suit makes, stores and steers its own power, moves its arms and talks to the lab. Next: Chapter VI, light has a speed (needs the next part of the book).</span><a class="btn primary" href="../../../index.html" style="text-decoration:none">◀ Back to the suit</a></div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Back to File V ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH5_K=5;window.CH5_CARD=["RADIO LINK Mk I", "Radio Link Mk I installed. Antenna fin on the helmet, tuned to the lab. No more shouting across the hangar.", "Tune in the voice station and build a two-sphere oscillator on time to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('radio')</script>
+<script src="../ch5lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH5.page()</script>
+</body>
+</html>

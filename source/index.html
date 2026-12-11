@@ -33,6 +33,7 @@
  if(fr){const bk=document.getElementById('vault-back');bk.href='../chapters/ch'+fr[1]+'/f'+fr[2]+'/index.html#code';bk.textContent='◀ File '+['','I','II','III','IV','V','VI','VII','VIII'][+fr[1]]+'.'+fr[2]}
  const X=PW_SCX, p=PW_STORE.get(), el=document.getElementById('cards'), fl=document.getElementById('filters');
  let topic='All';
+ fl.before(X.modeSwitch());
  ['All'].concat(PW_SC_TOPICS).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.toUpperCase();b.dataset.t=t;b.setAttribute('aria-pressed',t===topic);
   b.onclick=()=>{topic=t;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));render()};fl.appendChild(b)});
  function render(){
@@ -43,9 +44,10 @@
    const u=X.unlocked(c,p);if(u)open++;
    const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked');d.dataset.id=c.id;
    if(u){d.type='button';d.innerHTML='<span class="kind k-'+c.kind+'">'+X.KIND[c.kind]+'</span><span class="tp">'+c.topic.toUpperCase()+' · '+X.R8[c.ch]+'.'+c.sub+'</span><b>'+c.title+'</b><div class="ce"></div>';
-    const ce=d.querySelector('.ce');if(c.eq)X.tex(ce,c.eq,false);else ce.innerHTML='<i>'+X.prose(c.plain)+'</i>';d.onclick=()=>show(c)}
+    const ce=d.querySelector('.ce');if(c.eq)X.tex(ce,X.eqOf(c),false);else ce.innerHTML='<i>'+X.prose(c.plain)+'</i>';if(c.eqFull&&X.scMode()==='deep')d.classList.add('deepc');d.onclick=()=>show(c)}
    else d.innerHTML='<span class="kind">ENCRYPTED</span><div class="scr" aria-hidden="true">'+X.scramble(i*7919+13,22)+'</div><small>FINISH FILE '+X.R8[c.ch]+'.'+c.sub+' TO DECRYPT</small>';
    grid.appendChild(d)});
+  el.querySelectorAll('.ce').forEach(X.fitEq);
   const tot=list.length;document.getElementById('count').textContent=open+' of '+tot+' decrypted'+(topic==='All'?'':' in '+topic)+(window.PW_ADMIN?' · PROFESSOR MODE: all open':'');
  }
  const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
@@ -54,6 +56,8 @@
  document.getElementById('sc-x').onclick=hide;dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('sc-tool'))X.closeTool();else hide()}});
  render();
+ window.addEventListener('pw-scmode',()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)});
+ let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>el.querySelectorAll('.ce').forEach(X.fitEq),120)});
  const h=location.hash.slice(1),c=PW_SC.find(x=>x.id===h);if(c&&X.unlocked(c,p))show(c);
  window.PW_VAULT={render,show,hide};
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../sw.js').catch(()=>{});

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>File V — The Age of Electricity</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="ch5.css">
+<style>
+ .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+ @media(max-width:560px){.subs{grid-template-columns:1fr}}
+ .sub{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink)}
+ .sub .art-placeholder{aspect-ratio:4/3}
+ .sub h3{margin:10px 4px 2px;font:800 1.125rem var(--head);letter-spacing:.08em;text-transform:uppercase}
+ .sub .who{color:var(--dim);font-size:0.75rem;margin:0 4px 6px}
+ .sub .q{margin:0 4px 6px;font-size:0.875rem;line-height:1.4;color:#d6f6ff}.sub .q b{font:800 0.6875rem var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:4px}
+ .sub .go{margin:auto 4px 4px;align-self:flex-start}
+ .sub.play{border-color:var(--cyan);box-shadow:0 0 22px rgba(59,227,255,.3)}
+ .sub.soon{opacity:.82;border-style:dashed}
+ .sub.done{border-color:var(--ok)}
+ .sub img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+ .sub .imgwrap{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
+  <h1 class="hd"><small>HOLO-FILE V · THE AGE OF ELECTRICITY</small>Pick a file</h1></div>
+ <p class="lead">Chapter V: sparks, batteries, compasses that twitch, and a field that turns out to be light. Three systems: <span class="chip">POWER SYSTEMS</span> <span class="chip">COIL DRIVE</span> <span class="chip">RADIO LINK</span>. Five files, any order. Each one brings a part online: <b>V.1</b> Static Buffer, <b>V.2</b> Power Cell, <b>V.3</b> Coil Drive, <b>V.4</b> Regen Charger, <b>V.5</b> Radio Link.</p>
+ <div class="subs" id="subs"></div>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script>
+const SUBS=[
+ {n:1,t:'Sparks & Fluids',who:'Gilbert · Du Fay · Franklin · Coulomb',q:'A static zap reboots the suit. A queen’s doctor turns a rock into a tiny Earth, and a man flies a kite into a storm (do not do this).',href:'f1/index.html',img:'../../assets/art/ch5/p7.jpg',state:'play'},
+ {n:2,t:'Frog Legs & the Pile',who:'Galvani · Volta · Ohm',q:'The suit’s battery dies mid-test. To fix it: a fish that zaps, frog legs on a balcony rail, a stack of coins and salty cloth, and two men who tried to steal the credit.',href:'f2/index.html',img:'../../assets/art/ch5/p13.jpg',state:'play'},
+ {n:3,t:'The Compass Twitch',who:'Oersted · Ampère',q:'A professor shows the most important experiment of the century to students who couldn’t care less. Weeks later a man in Paris is writing equations on the back of a cab.',href:'f3/index.html',img:'../../assets/art/ch5/p20.jpg',state:'play'},
+ {n:4,t:'The Bookbinder',who:'Faraday',q:'A blacksmith’s kid binds books for seven years and reads every one. Then he washes bottles for a famous chemist, and stays forty-five years.',href:'f4/index.html',img:'../../assets/art/ch5/p31.jpg',state:'play'},
+ {n:5,t:'The Field Becomes a Wave',who:'Faraday · Maxwell · Hertz',q:'Faraday pictured lines in empty space. A maths kid from Edinburgh turned them into equations, the equations made waves, and the waves had the exact speed of light.',href:'f5/index.html',img:'../../assets/art/ch5/p41.jpg',state:'play'}];
+const c2=PW_STORE.chapter(5),subs=c2.subs||{},toy=c2.toy||{},ftb=c2.ft||{};
+const g=document.getElementById('subs');
+const doneOf=s=>!!subs[s.n];
+const st=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';
+SUBS.forEach(s=>{
+ const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(s.state==='play'&&doneOf(s)?' done':'');
+ a.innerHTML=(s.img?'<div class="imgwrap"><img src="'+s.img+'" alt=""></div>':'<div class="art-placeholder"></div>')+
+  '<h3>V.'+s.n+' · '+s.t+(s.stretch?' <span class="chip stretch">STRETCH</span>':'')+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+'<div class="who">'+(toy[s.n]?'Toy '+st(toy[s.n]):'')+(ftb[s.n]?' · Field Test '+st(ftb[s.n]):'')+'</div>'+
+  '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'IN THE NEXT BUILD')+'</span>';
+ if(s.state==='soon')a.removeAttribute('href');
+ g.appendChild(a)});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
+</script>
+</body></html>

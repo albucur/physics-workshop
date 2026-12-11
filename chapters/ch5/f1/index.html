@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file V.1 — Sparks &amp; Fluids</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch5.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File V</a>
+  <h1 class="hd"><small>HOLO-FILE V.1 · CHARGE</small>Sparks &amp; Fluids</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Two kinds of spark, one backwards arrow, and the same maths as gravity</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Coulomb&#x27;s Balance</h2>
+  <p class="lead">A bar on a hair-thin thread and a charged ball you can move. Three measurements, a twitchy dial and one question: how does the force fall off with distance? Find the law, then predict two twists you never measured. Then charge an electroscope without touching it.</p>
+  <div id="coulomb-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Halve the distance between your mic and the snare and the hit gets about four times stronger at the mic. Sound spreading out obeys the same inverse-square rule. <span class="badge-bonus">BONUS, NOT IN THE BOOK</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Levitation Contract <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">A museum wants a floating-ball display: a charged ball fixed in the base, and a charged ball hovering above it, held up by the push alone (inside a clear tube so it can&#x27;t drift sideways). The test ball weighs 0.020 N and floats at exactly 4.0 cm. The client wants three more balls floating. Set each one&#x27;s height before you load it, because a wrong height means a smashed ball.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · V.1 · Sparks & Fluids</h2>
+<div class="patch">
+ <div class="pn"><h3>v5.0 — GILBERT: EARTH IS A MAGNET (1600)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A lodestone ball makes compasses behave just like on Earth. Earth = a giant magnet.</li>
+  <li><span class="tag dep">ROLLED BACK</span>"Magnetism steers the planets." Gravity does (Newton). Overreach #2, after Pythagoras's lyre. Guericke's electric version: overreach #3.</li></ul></div>
+ <div class="pn"><h3>v5.1 — GUERICKE / DU FAY: TWO KINDS</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Charge travels along a wet string. Things charged alike push apart.</li>
+  <li><span class="tag new">NEW FEATURE</span>Two kinds: resinous (amber) and vitreous (glass). Like repels, unlike attracts. Neutral = equal amounts.</li>
+  <li><span class="tag new">NEW FEATURE</span>Induction: a charged rod pulls even neutral paper by separating its charges.</li>
+  <li><span class="tag new">HARDWARE</span>Electroscope (straws, 1705; later gold leaf). Leyden jar: charge stored on foil, blocked by glass. Today: the capacitor.</li></ul></div>
+ <div class="pn"><h3>v5.2 — FRANKLIN: ONE FLUID (1750s)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Kite in a thunderstorm charges a Leyden jar: lightning is electricity. <b>Never try this.</b></li>
+  <li><span class="tag dep">WONTFIX</span>Current drawn flowing plus → minus. The particles that actually move in wires go the other way. Too late to change.</li></ul></div>
+ <div class="pn"><h3>v5.3 — COULOMB: INVERSE SQUARE, AGAIN (1780s)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Torsion balance. Force ∝ charge × charge ÷ distance². Magnets follow the same rule.</li>
+  <li><span class="tag note">LEDGER</span>Avram 10 (neutral paper can't move). Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>STATIC BUFFER Mk I: grounding strips and a capacitor bank. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>V.2: frog legs, a fish that bites with electricity, and the first battery.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">STATIC BUFFER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f2/index.html" style="text-decoration:none">Next: file V.2 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH5_K=1;window.CH5_CARD=["STATIC BUFFER Mk I", "Static Buffer Mk I installed. Stray charge goes to ground or into the capacitor bank. Carpets are safe again.", "Find the force law, predict two twists and charge an electroscope hands-off to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('charge')</script>
+<script src="../ch5lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH5.page()</script>
+</body>
+</html>

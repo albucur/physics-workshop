@@ -16,6 +16,7 @@
  sec.innerHTML='<h2 class="hd">Source Code · '+X.R8[n]+'.'+k+'</h2><p class="lead" id="code-lead"></p><div class="sc-grid" id="code-cards"></div>'+
   '<div class="nextrow"><a class="btn" id="code-vault" href="'+X.ROOT+'source/index.html?from=ch'+n+'/f'+k+'" style="text-decoration:none">Open the full vault ▶</a></div>';
  toySec.after(sec);
+ sec.querySelector('.hd').after(X.modeSwitch());
  /* the toy section's "next" button should now lead here */
  const nx=toySec.querySelector('[data-go]');if(nx){nx.dataset.go='code';nx.textContent='Next: the source code ▶'}
  const nx2=document.createElement('div');nx2.className='nextrow';const target=document.getElementById('s-field')?'field':'patch';
@@ -33,13 +34,17 @@
   cards.forEach((c,i)=>{const u=X.unlocked(c,p);if(u)open++;
    const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked');d.dataset.id=c.id;
    if(u){d.type='button';d.innerHTML='<span class="kind k-'+c.kind+'">'+X.KIND[c.kind]+'</span><span class="tp">'+c.topic.toUpperCase()+' · '+X.R8[c.ch]+'.'+c.sub+'</span><b>'+c.title+'</b><div class="ce"></div>';
-    const ce=d.querySelector('.ce');if(c.eq)X.tex(ce,c.eq,false);else ce.innerHTML='<i>'+X.prose(c.plain)+'</i>';d.onclick=()=>show(c)}
+    const ce=d.querySelector('.ce');if(c.eq)X.tex(ce,X.eqOf(c),false);else ce.innerHTML='<i>'+X.prose(c.plain)+'</i>';if(c.eqFull&&X.scMode()==='deep')d.classList.add('deepc');d.onclick=()=>show(c)}
    else d.innerHTML='<span class="kind">ENCRYPTED</span><div class="scr" aria-hidden="true">'+X.scramble(i*7919+13+n*101+k,22)+'</div><small>FINISH THIS FILE TO DECRYPT</small>';
    g.appendChild(d)});
+  g.querySelectorAll('.ce').forEach(X.fitEq);
   document.getElementById('code-lead').textContent=!cards.length?'No laws in this file.':open===cards.length?(window.PW_ADMIN&&!X.lessonDone(p,n,k)?'PROFESSOR MODE: all open. ':'')+'Decrypted. Tap a card to see the law, its symbols and a worked example from this file.':
    'Finish this file to decrypt '+(cards.length>1?'these '+cards.length+' laws':'this law')+'. They unlock the moment you win the toy.';
   document.getElementById('tab-code').classList.toggle('done',open===cards.length&&cards.length>0)}
  render();
  window.addEventListener('pw-built',()=>setTimeout(render,0));
- window.PW_SCTAB={render,show,hide,cards:()=>cards.length};
+ window.addEventListener('pw-scmode',()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)});
+ const fitAll=()=>{if(!sec.hidden)document.querySelectorAll('#code-cards .ce').forEach(X.fitEq)};
+ if('ResizeObserver' in window)new ResizeObserver(fitAll).observe(document.getElementById('code-cards'));else window.addEventListener('resize',fitAll);
+ window.PW_SCTAB={render,show,hide,cards:()=>cards.length,fit:()=>document.querySelectorAll('#code-cards .ce').forEach(X.fitEq)};
 })();

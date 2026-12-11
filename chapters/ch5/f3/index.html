@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file V.3 — The Compass Twitch</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch5.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File V</a>
+  <h1 class="hd"><small>HOLO-FILE V.3 · ELECTROMAGNETISM</small>The Compass Twitch</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">A bored class, a twitching needle and the birth of the motor</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Motor Rhythm</h2>
+  <p class="lead">You are the motor&#x27;s switch. The coil turns toward the magnet, and you flip the current every half-turn so it never arrives. On the beat, it speeds up. Off the beat, it brakes. Three tempos; the last one hides the marker.</p>
+  <div id="motor-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A motor is a drummer with one job: hit exactly on the beat, forever. Rush it and it brakes; drag it and it brakes. A click track for magnets.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Hidden Cable <span class="chip">CASE FILE</span></h2>
+  <div class="ftscen">Somebody ran a live cable under the hangar floor and didn&#x27;t log it. Before the floor is drilled for the suit&#x27;s bay, find it. You have a compass and at most four readings. The cable runs straight north-south, about half a metre down, somewhere across a 10 m strip. Mark its position and the way its current flows.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · V.3 · The Compass Twitch</h2>
+<div class="patch">
+ <div class="pn"><h3>v5.8 — OERSTED: CURRENT MOVES MAGNETS (1820)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A wire with current swings a compass needle across it. Reverse the current, the needle flips.</li>
+  <li><span class="tag fix">FIX</span>Not air currents: cardboard in between changes nothing.</li>
+  <li><span class="tag note">LORE</span>Live demo to a bored class. The journal editors, proud of doubting extraordinary claims, congratulated him anyway.</li></ul></div>
+ <div class="pn"><h3>v5.9 — AMPÈRE: CURRENTS PUSH AND PULL</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Parallel currents attract; opposite currents repel. A coil acts like a bar magnet.</li>
+  <li><span class="tag new">NEW FEATURE</span>Magnets are tiny circulating currents, lined up. (Electrons inside atoms, it turns out.)</li>
+  <li><span class="tag new">NEW UNIT</span>Ampere: one coulomb per second.</li>
+  <li><span class="tag new">HARDWARE</span>The age's gadget shelf: motor, galvanometer, electromagnet, transformer, potentiometer. See the Archive.</li>
+  <li><span class="tag dep">KNOWN QUIRK</span>Wrote on a moving cab. Forgot dinner with an emperor.</li>
+  <li><span class="tag note">LEDGER</span>Avram 10. Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>COIL DRIVE Mk I: coil motors in the joints, electromagnet pads in the gloves. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>V.4: a bookbinder's apprentice who washed bottles and changed the world.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">COIL DRIVE Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Back to File V ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH5_K=3;window.CH5_CARD=["COIL DRIVE Mk I", "Coil Drive Mk I installed. Elbow and knee motors, gripper pads in the gloves. The arms move on their own.", "Keep the rotor turning at three tempos, the last in the dark, to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('coil')</script>
+<script src="../ch5lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH5.page()</script>
+</body>
+</html>

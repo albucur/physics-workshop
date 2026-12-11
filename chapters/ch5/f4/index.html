@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file V.4 — The Bookbinder</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch5.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File V</a>
+  <h1 class="hd"><small>HOLO-FILE V.4 · INDUCTION</small>The Bookbinder</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">No school, no money, no lab, and the most important discovery of the century</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Shake the Magnet</h2>
+  <p class="lead">Drag a magnet in and out of a coil to charge a battery. In-strokes push current one way, out-strokes the other: just shaking it does nothing useful. Hold FLIP with your other thumb on the out-strokes and every stroke counts. Fill the bar in 20 seconds. Then rewire Faraday&#x27;s eight coils for more.</p>
+  <div id="induct-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Two hands, opposite jobs, one rhythm: that's every drum roll. Left hand charges the out-stroke, right hand charges the in-stroke.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Plating Shop <span class="chip">CASE FILE</span></h2>
+  <div class="ftscen">*Scenario.** *The suit&#x27;s joints need a hard metal plating. The plating shop runs three baths in series from one current: silver, copper and aluminium salts. Its logbook says: a steady 1 A for 26.8 hours plates 108 g of silver, 31.7 g of copper and 9 g of aluminium. Two new baths arrive with unknown metals. Work out each metal&#x27;s charge per ion, then set the timer for a part.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · V.4 · The Bookbinder</h2>
+<div class="patch">
+ <div class="pn"><h3>v5.10 — FARADAY: ELECTROLYSIS</h3><ul>
+  <li><span class="tag note">LORE</span>Blacksmith's family. Errand boy at 13. Bookbinder's apprentice for 7 years; read the books he bound.</li>
+  <li><span class="tag new">NEW FEATURE</span>Coin battery (halfpennies, zinc, salty paper) splits a chemical. Electrolysis.</li>
+  <li><span class="tag new">NEW FEATURE</span>Law 1: material deposited ∝ total electricity. Law 2: each ion carries a fixed number of charges set by its chemistry. First hint of the electron.</li>
+  <li><span class="tag note">HIRING</span>Application: hand-bound lecture notes. Interview: wash bottles. Accepted. Tenure: 45 years.</li></ul></div>
+ <div class="pn"><h3>v5.11 — INDUCTION (1831)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A CHANGING current in one coil makes a current in another. Steady current: nothing.</li>
+  <li><span class="tag new">NEW FEATURE</span>A moving magnet makes current. In: one way. Out: the other. Still: nothing.</li>
+  <li><span class="tag note">NOTE</span>Joseph Henry in America had the same idea and waited too long to publish.</li></ul></div>
+ <div class="pn"><h3>v5.12 — LIGHT AND MAGNETISM (1845)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A magnetic field twists the polarisation of light in heavy glass. Light and magnetism are related.</li></ul></div>
+ <div class="pn"><h3>v5.13 — LINES OF FORCE (preview)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Faraday thinks in pictures: invisible lines between charges and magnets. The idea that matters most. Full patch in V.5.</li>
+  <li><span class="tag dep">KNOWN LIMITATION</span>Very little maths. Somebody else will have to write the equations.</li>
+  <li><span class="tag note">LEDGER</span>Avram 11 (a still magnet makes current). Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>REGEN CHARGER Mk I: magnets and coils in the knees and ankles. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>V.5: the lines become a wave, and the wave is light.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">REGEN CHARGER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f5/index.html" style="text-decoration:none">Next: V.5 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH5_K=4;window.CH5_CARD=["REGEN CHARGER Mk I", "Regen Charger Mk I installed. Every step pushes a magnet through a coil and tops up the cell. Not free; just smart.", "Fill the battery by hand in 20 seconds and rewire Faraday's coils to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('regen')</script>
+<script src="../ch5lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH5.page()</script>
+</body>
+</html>

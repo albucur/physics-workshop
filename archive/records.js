@@ -317,7 +317,138 @@ window.ARCHIVE_RECORDS={
    ['v','An explosion, or a plane or missile flying faster than sound, pushes faster than the molecules can pass it on. The air piles up in front of it in a thin, very high-pressure layer: a shock wave.'],
    ['a','That’s the sonic boom.'],
    ['v','From an explosion the shock spreads out and weakens. A supersonic plane drags a standing shock with it as long as it stays that fast. The suit doesn’t go supersonic. Yet.'],
-   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS, NOT IN THE BOOK.']]}]}
+   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS, NOT IN THE BOOK.']]}]},
+ cavendish:{type:'DELETED SCENE',title:'The man who weighed the Earth',sub:'Chapter V · the quietest genius in London',panels:[
+  {img:'../assets/art/ch5/a1.jpg',alt:'A huge quiet Georgian mansion room at night: a shy, plainly dressed older gentleman in an old-fashioned tricorn hat peers through a small telescope at a large wooden case holding two big lead balls and two small ones on a hanging rod',lines:[
+   ['n','DELETED SCENE. CLAPHAM, NEAR LONDON. LATE 1700s.'],
+   ['v','Henry Cavendish: son of a lord, very rich, and extremely shy. He barely spoke to anyone, had no interest in music or art, and spent his days running experiments in his own mansion. His outings: walks, and the occasional Royal Society dinner to hear what everyone else was up to.'],
+   ['v','He found the electric force law at the same time as Coulomb. He did chemistry as good as the best in France. And he published almost none of it.'],
+   ['a','So how do we know?'],
+   ['v','After he died, people found about twenty bundles of notes. They were published around a century later. Surprise: one of the greatest experimenters ever.']]},
+  {img:'../assets/art/ch5/a1.jpg',alt:'The same room; the small balls on the rod have swung slightly toward the big lead balls',lines:[
+   ['v','His most famous trick: Coulomb’s balance, used on gravity. Big lead balls pull very slightly on small ones hanging from a thin thread. Measure the tiny twist and you know how strong gravity is between ordinary objects.'],
+   ['a','And then?'],
+   ['v','Then you know how heavy the Earth must be to pull you down as hard as it does. He weighed the planet from his living room.'],
+   ['v','No unit is named after him. But the most famous physics lab in Cambridge is. You’ll see it again: Maxwell runs it in this chapter, and it keeps turning up. THE CAVENDISH CHAIN starts here.'],
+   ['n','FILED.']]}]},
+ backwards:{type:'OPEN CASE',title:'Why is current drawn backwards?',sub:'Chapter V · Franklin’s arrow vs the electron',panels:[
+  {img:'../assets/art/ch5/a4.jpg',alt:'A cyan hologram of a wire in the lab: a big bright arrow drawn along it from plus to minus, while tiny dots inside the wire drift the opposite way; Avram points from the arrow to the dots, outraged; Vera shrugs',lines:[
+   ['n','OPEN CASE. THE ARROW.'],
+   ['v','Franklin guessed one fluid, and called “too much” positive. Circuit arrows have pointed from plus to minus ever since.'],
+   ['v','In metal wires, the only things that actually move are electrons, and they carry the other kind of charge. So they drift from minus to plus. The arrow is backwards for wires.'],
+   ['a','So flip it!'],
+   ['v','Gamow’s jokes about why not: the people running particle accelerators would find their protons coming out of the wrong end of the machine, on paper. And in salty water both kinds of charge move, in opposite directions, so no choice is right for everyone.'],
+   ['v','Also, Du Fay’s two-fluid idea turned out closer to the truth: there really are positive and negative particles.'],
+   ['n','STATUS: WONTFIX. THE ARROW STAYS. KNOW WHICH WAY THE ELECTRONS GO.']]}]},
+ overreach:{type:'HOLO-RECORD',title:'A second theory too far',sub:'Chapter V · magnets and sparks try to run the planets',panels:[
+  {img:'../assets/art/ch5/p2.jpg',alt:'Gilbert with his lodestone sphere and compass',lines:[
+   ['n','HOLO-RECORD. THE OVERREACH FILE.'],
+   ['v','Overreach number one, Chapter I: Pythagoras finds that music runs on simple ratios, and decides the whole universe must be a lyre.'],
+   ['v','Number two: Gilbert discovers Earth is a magnet, and hopes magnetism moves the planets.'],
+   ['a','Number three?']]},
+  {img:'../assets/art/ch5/p3.jpg',alt:'Guericke with his wet string and feather',lines:[
+   ['v','Guericke tries electricity for the same job. Both lose to Newton’s gravity, which has nothing to do with either.'],
+   ['a','So the pattern is: find something cool, then try to make it explain everything.'],
+   ['v','It’s the most human mistake in science. It also sometimes works, which is the annoying part. Watch for number four.'],
+   ['n','FILED.']]}]},
+ stolen:{type:'RIVALRY FILE',title:'The stolen manuscript',sub:'Chapter V · Volta vs the editors',panels:[
+  {img:'../assets/art/ch5/p13.jpg',alt:'Volta beside his pile of copper and zinc discs, a letter and quill on his desk',lines:[
+   ['n','RIVALRY FILE. COMO TO LONDON, 1800.'],
+   ['v','Volta writes to the Royal Society: in our words, a stack of thirty, forty, sixty pairs of copper or silver on zinc or tin, with soaked cloth or cardboard between. It acts like a weak Leyden jar or an electric fish that never needs charging, and it shocks you whenever you touch it.'],
+   ['a','A perfect patch note.']]},
+  {img:'../assets/art/ch5/p14.jpg',alt:'Two London gentlemen hiding the letter and copying the drawing',lines:[
+   ['v','In 1800, London is where science gets announced. The two men handling the Society’s papers, Carlisle and Nicholson, shelve the letter, repeat the work, and publish first.'],
+   ['a','And they got away with it?'],
+   ['v','No. Volta’s results reached people through other routes, and the two were branded plagiarists. Gamow says they slipped into obscurity. Volta got the battery and a unit.'],
+   ['v','BONUS, NOT IN THE BOOK: in fairness, Carlisle and Nicholson did discover something real with their copy: the pile could split water into two gases. History remembers that too, just with an asterisk.'],
+   ['n','FILED. LESSON: PUBLISHING SOMEONE ELSE’S WORK IS STILL STEALING, EVEN IF YOU REDO IT.']]}]},
+ boredLecture:{type:'DELETED SCENE',title:'The lecture nobody cared about',sub:'Chapter V · Oersted’s audience and the sheepish editors',panels:[
+  {img:'../assets/art/ch5/p20.jpg',alt:'Oersted’s yawning class as the needle swings',lines:[
+   ['n','DELETED SCENE. COPENHAGEN, 1820.'],
+   ['v','The most important experiment of the decade happened live, in a lecture, in front of students. Gamow says they were unimpressed.'],
+   ['a','To be fair, it’s a needle moving a bit.'],
+   ['v','That’s the lesson. Big discoveries often look like a needle moving a bit.']]},
+  {img:'../assets/art/ch5/p22.jpg',alt:'The Paris editors looking embarrassed over the article',lines:[
+   ['v','Then the editors in Paris, whose policy was to distrust extraordinary claims, printed his report with a note admitting this one had convinced them.'],
+   ['a','Respect, honestly. They admitted it.'],
+   ['v','Agreed. Doubting is the job. Changing your mind when the evidence is good is the other half of the job.'],
+   ['n','FILED.']]}]},
+ absent1:{type:'HOLO-RECORD',title:'Absent-minded professor, vol. 1',sub:'Chapter V · Ampère, a cab and an emperor',panels:[
+  {img:'../assets/art/ch5/p24.jpg',alt:'Ampère chasing the cab he wrote equations on',lines:[
+   ['n','HOLO-RECORD. THE AMPÈRE FILES.'],
+   ['v','Exhibit one: the cab. You saw it. He chased a blackboard down a Paris street.']]},
+  {img:'../assets/art/ch5/a2.jpg',alt:'An 1800s palace dining hall: a long table set with silver and candles, guests in formal dress seated, and one conspicuously empty chair; a short man in a military coat at the head of the table glances at the empty seat with a wry look',lines:[
+   ['v','Exhibit two. Napoleon visits the Paris Academy. Ampère doesn’t recognise him. Napoleon jokes that he knows how to make Ampère come and say hello, and invites him to dinner at the palace.'],
+   ['a','And?'],
+   ['v','Next evening, Ampère’s chair at the emperor’s table is empty. He forgot.'],
+   ['a','He ghosted Napoleon.'],
+   ['v','The only person in Europe who managed it without an army.'],
+   ['n','FILED. VOLUME 2 TO FOLLOW, IF THE BOOK PROVIDES.']]}]},
+ gadgets:{type:'HOLO-RECORD',title:'The gadget shelf',sub:'Chapter V · five machines from one discovery',panels:[
+  {img:'../assets/art/ch5/a6.jpg',alt:'A lab shelf lit in cyan holds five old brass-and-copper devices: a motor with two wire loops, a coil with a tiny mirror on a thread, a horseshoe-shaped electromagnet, two coils on one iron core, and a coil with a sliding contact; Avram reads them like a menu; Vera dusts one with a cloth',lines:[
+   ['n','HOLO-RECORD. THE GADGET SHELF.'],
+   ['v','Electromotor: two wire loops, one fixed, one free. Opposite currents repel, the free one turns; flip the current every half-turn and it keeps going.'],
+   ['v','Galvanometer: current in a coil twists a tiny magnet on a thread. A small mirror on it bounces a light beam across a scale, so tiny currents become big movements.'],
+   ['v','Electromagnet: a coil around iron. Switch it on and it grabs. Switch it off and it lets go.'],
+   ['v','Transformer: changing current in a coil with few turns makes a much higher voltage in a coil with many turns on the same core.'],
+   ['v','Potentiometer: a sliding contact along a resistance wire, for picking any voltage you like.'],
+   ['a','Every one of these is in the suit.'],
+   ['v','That’s why it’s called the Coil Drive.']]}]},
+ diary:{type:'HOLO-RECORD',title:'Faraday’s Diary',sub:'Chapter V · forty-two years of lab notes',panels:[
+  {img:'../assets/art/ch5/p32.jpg',alt:'Faraday at the iron ring experiment',lines:[
+   ['n','HOLO-RECORD. THE DIARY.'],
+   ['v','Faraday kept a lab diary from 1820 to 1862, without a break. It was published in 1932: seven thick volumes, 3,236 pages, thousands of drawings.'],
+   ['a','That’s longer than every school notebook I’ve ever owned put together.'],
+   ['v','It’s how we know exactly what he did on August 29, 1831: an iron ring about six inches across, coils of wire on each half, a battery of ten plate pairs, a needle three feet away. Connect: the needle swings. Disconnect: it swings again.']]},
+  {img:'../assets/art/ch5/p29.jpg',alt:'Young Faraday with his coin battery in the attic',lines:[
+   ['v','The habits started early. His letter about the coin battery is the same voice as the Diary: what he did, what he saw, what surprised him.'],
+   ['a','So the secret is writing everything down.'],
+   ['v','The secret is doing an absurd number of experiments AND writing everything down. Gamow suggests that may be how he beat everyone to induction: sheer volume.'],
+   ['n','FILED. ALSO RECOMMENDED: A LAB NOTEBOOK. YOURS. TODAY.']]}]},
+ gravityCold:{type:'COLD CASE',title:'Gravity and electricity',sub:'Chapter V · Faraday’s last hunch · assigned: Einstein, due VI.5',panels:[
+  {img:'../assets/art/ch5/a3.jpg',alt:'An old Faraday with white hair, in 1849, drops a heavy metal weight down through a tall coil of wire on a stand, while watching a galvanometer needle that does not move; his expression is calm but disappointed',lines:[
+   ['n','COLD CASE. LONDON, 1849.'],
+   ['v','Electricity, magnetism and light turned out to be connected. Faraday thought gravity must be too. In his Diary he writes, in our words, that it surely must be possible to test.'],
+   ['v','He tries for months: dropping weights through coils, hunting for any current. Nothing.'],
+   ['a','So he gave up.'],
+   ['v','His closing note, roughly: the results are negative, but they don’t shake his strong feeling that a connection exists.'],
+   ['v','A century later, Einstein spent decades on the same dream, a single theory joining gravity and electromagnetism. He also died without finding it.'],
+   ['n','STATUS: COLD. ASSIGNED: EINSTEIN, CHAPTER VI. EXPECTED OUTCOME: STILL COLD.']]}]},
+ coinBattery:{type:'MYTH BUSTED',title:'The coin battery',sub:'Chapter V · “you need a real lab to do real science”',panels:[
+  {img:'../assets/art/ch5/p29.jpg',alt:'Young Faraday beaming at his coin battery',lines:[
+   ['n','MYTH BUSTED: “YOU NEED A REAL LAB TO DO REAL SCIENCE.”'],
+   ['v','Faraday’s first battery: seven halfpenny coins, seven discs of zinc, paper soaked in salt water. Pocket money.'],
+   ['v','It split a chemical in a glass. That’s electrolysis, which he later turned into two laws of nature.'],
+   ['a','So I could build one.'],
+   ['v','You already did, in V.2, with a duck watching. This record is a mention, not a recipe: real experiments with chemicals and electricity get an adult and the right safety gear.'],
+   ['n','MYTH: BUSTED. THE LAB IS THE PERSON, NOT THE ROOM.']]}]},
+ maxwellSchool:{type:'DELETED SCENE',title:'Maxwell’s schooldays',sub:'Chapter V · the geometry boy',panels:[
+  {img:'../assets/art/ch5/p38.jpg',alt:'Young Maxwell with his paper polyhedra and his pin-and-thread oval',lines:[
+   ['n','DELETED SCENE. EDINBURGH, 1840s.'],
+   ['v','Maxwell went to the Edinburgh Academy at ten, where most of the time went on Greek and Latin. He liked maths far more.'],
+   ['v','In a letter he listed his first achievement as making a tetrahedron, a dodecahedron and two more shapes he didn’t know the names of.'],
+   ['a','Relatable. I don’t know what they’re called either.'],
+   ['v','At fourteen: the school maths medal, for a way of drawing perfect ovals with pins and thread. A few years later, two papers to the Royal Society of Edinburgh, on rolling curves and on elastic solids, read out by someone else because a boy in a school jacket wasn’t allowed at the podium.'],
+   ['v','Then Cambridge at nineteen, a professor in Aberdeen at twenty-five, and in 1874 the first director of the Cavendish Laboratory.'],
+   ['n','FILED. THE CAVENDISH CHAIN: LINK 2.']]}]},
+ smasherTeaser:{type:'HOLO-RECORD',title:'The first atom smasher (teaser)',sub:'Chapter V · Leyden jars, grown up',panels:[
+  {img:'../assets/art/ch5/a5.jpg',alt:'A cyan hologram in the lab of a tall stack of capacitor plates beside a glass tube, a bright beam inside the tube striking a small target that splits into two glowing fragments; Avram leans in; Vera holds up a hand like a stop sign',lines:[
+   ['n','HOLO-RECORD. TEASER.'],
+   ['v','Leyden jars grew up into capacitors: metal plates separated by air, glass or mica. They’re in every circuit you own.'],
+   ['v','In Cambridge in the early 1930s, two physicists, Cockcroft and Walton, charge a bank of them to hundreds of thousands of volts and fire hydrogen nuclei down a glass tube. The fast particles split lithium atoms in two.'],
+   ['a','They split an atom with a giant Leyden jar.'],
+   ['v','Basically. The full story is in Chapter VIII. This is a trailer.'],
+   ['n','FILED. DATE AND VOLTAGE IN OUR NOTES (“1930, 1 MILLION VOLTS”) DISAGREE WITH THE USUAL RECORD (1932, ABOUT 700,000 VOLTS). CHECK BEFORE CHAPTER VIII. BONUS, NOT IN THE BOOK.']]}]},
+ units5:{type:'HOLO-RECORD',title:'Units confusion',sub:'Chapter V · esu, emu, and a factor of 3×10¹⁰',panels:[
+  {img:'../assets/art/ch5/p41.jpg',alt:'The hologram of two mismatched rulers whose ratio becomes a beam of light',lines:[
+   ['n','HOLO-RECORD. THE UNITS DESK, PART 2.'],
+   ['v','Electric unit, Coulomb style: a charge that pushes an equal one 1 cm away with 1 dyne. Call it the esu.'],
+   ['v','Magnetic style: define current by its magnetic push on a unit magnet pole 1 cm away. Charge flowing in that system is the emu.'],
+   ['a','And they’re not the same size.'],
+   ['v','Not even close. One emu is about 3×10¹⁰ esu. Like heat in calories versus ergs, with a conversion factor of about 4.2×10⁷. Physicists kept both and carried the factor around.'],
+   ['v','Maxwell mixed the two in his equations, and the factor came out as a speed: the speed of light. The most productive bookkeeping accident in physics.'],
+   ['a','And the mho is still ohm backwards.'],
+   ['v','Unfortunately.']]}]},
 };
 /* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
-window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6],thermoscope:[4,1],rumford:[4,2],bellJar:[4,3],duckSea:[4,3],robotDemon:[4,4],lootOdds:[4,4],shock:[4,4]};
+window.ARCHIVE_UNLOCK={diary:[5,4],gravityCold:[5,4],coinBattery:[5,4],maxwellSchool:[5,5],smasherTeaser:[5,5],units5:[5,5],dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6],thermoscope:[4,1],rumford:[4,2],bellJar:[4,3],duckSea:[4,3],robotDemon:[4,4],lootOdds:[4,4],shock:[4,4],cavendish:[5,1],backwards:[5,1],overreach:[5,1],stolen:[5,2],boredLecture:[5,3],absent1:[5,3],gadgets:[5,3]};
