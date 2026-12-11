@@ -1,5 +1,5 @@
 /* Offline cache: stale-while-revalidate for same-origin GETs. Bump CACHE when you change the precache list. */
-const CACHE='pw-v9';
+const CACHE='pw-v10';
 const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','assets/js/store.js','assets/js/icons.js',
  'archive/index.html','archive/record.html','archive/records.js','chapters/ch1/index.html','chapters/ch1/preview.html','chapters/ch1/preview.js',
  'chapters/ch1/f1/index.html','chapters/ch1/f1/f1.css','chapters/ch1/f1/story.js','chapters/ch1/f1/toy.js','chapters/ch1/f1/f1.js',
@@ -8,7 +8,9 @@ const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','as
  'chapters/ch1/f4/index.html','chapters/ch1/f4/f4.css','chapters/ch1/f4/story.js','chapters/ch1/f4/toys.js','chapters/ch1/f4/f4.js',
  ...Array.from({length:36},(_,i)=>'assets/art/ch1/p'+(i+1)+'.jpg'),
  ...Array.from({length:6},(_,i)=>'assets/art/ch1/a'+(i+1)+'.jpg'),
- 'assets/css/intro.css','assets/css/save.css','assets/js/intro.js','assets/js/save.js','assets/js/savepanel.js','assets/js/admin.js','assets/js/admin-console.js','assets/css/admin.css','admin/index.html','admin/admin.css',
+ 'assets/css/intro.css','assets/css/save.css','assets/js/intro.js','assets/js/save.js','assets/js/savepanel.js','source/index.html','assets/js/sourcecode.js','assets/js/sourcecode-data.js','assets/css/sourcecode.css','assets/vendor/katex/katex.min.js','assets/vendor/katex/katex.min.css',
+ ...['KaTeX_AMS-Regular.woff2', 'KaTeX_Caligraphic-Bold.woff2', 'KaTeX_Caligraphic-Regular.woff2', 'KaTeX_Fraktur-Bold.woff2', 'KaTeX_Fraktur-Regular.woff2', 'KaTeX_Main-Bold.woff2', 'KaTeX_Main-BoldItalic.woff2', 'KaTeX_Main-Italic.woff2', 'KaTeX_Main-Regular.woff2', 'KaTeX_Math-BoldItalic.woff2', 'KaTeX_Math-Italic.woff2', 'KaTeX_SansSerif-Bold.woff2', 'KaTeX_SansSerif-Italic.woff2', 'KaTeX_SansSerif-Regular.woff2', 'KaTeX_Script-Regular.woff2', 'KaTeX_Size1-Regular.woff2', 'KaTeX_Size2-Regular.woff2', 'KaTeX_Size3-Regular.woff2', 'KaTeX_Size4-Regular.woff2', 'KaTeX_Typewriter-Regular.woff2'].map(f=>'assets/vendor/katex/fonts/'+f),
+ 'assets/js/admin.js','assets/js/admin-console.js','assets/css/admin.css','admin/index.html','admin/admin.css',
  ...['lab','suit','galileo','newton','einstein'].map(n=>'assets/art/intro/'+n+'.jpg'),
  'chapters/ch2/index.html','chapters/ch2/ch2.css','chapters/ch2/ch2lib.js',
  ...[1,2,3,4].flatMap(k=>['index.html','story.js','toys.js','field.js'].map(f=>'chapters/ch2/f'+k+'/'+f)),

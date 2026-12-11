@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Source Code — Build the Suit</title>
+<link rel="stylesheet" href="../assets/css/shared.css">
+<link rel="stylesheet" href="../chapters/ch1/f1/f1.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/sourcecode.css">
+<style>h3.sec{margin:18px 0 8px;font:800 14px var(--head);letter-spacing:.2em;color:var(--amber)}</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="../index.html">◀ Workshop</a><h1 class="hd"><small>THE VAULT</small>Source Code</h1></div>
+ <div class="banner"><span class="chip">DECRYPTING</span><div><b style="font:800 11px var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> The laws the universe runs on. The suit only works because you keep decoding more of it. Finish a file and its laws decrypt here.</div></div>
+ <div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div>
+ <div class="sc-count" id="count"></div>
+ <div id="cards"></div>
+</div>
+<div id="sc-detail" role="dialog" aria-modal="true" aria-label="Law"><div class="pnl"><button class="btn x" type="button" id="sc-x" aria-label="Close">✕</button><div id="sc-body"></div></div></div>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/js/sourcecode-data.js"></script>
+<script src="../assets/js/sourcecode.js"></script>
+<script>
+(function(){
+ const X=PW_SCX, p=PW_STORE.get(), el=document.getElementById('cards'), fl=document.getElementById('filters');
+ let topic='All';
+ ['All'].concat(PW_SC_TOPICS).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.toUpperCase();b.dataset.t=t;b.setAttribute('aria-pressed',t===topic);
+  b.onclick=()=>{topic=t;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));render()};fl.appendChild(b)});
+ function render(){
+  el.innerHTML='';let last=0,grid=null,open=0;
+  const list=PW_SC.filter(c=>topic==='All'||c.topic===topic);
+  list.forEach((c,i)=>{
+   if(c.ch!==last){last=c.ch;const h=document.createElement('h3');h.className='sec';h.textContent='CHAPTER '+X.R8[c.ch];el.appendChild(h);grid=document.createElement('div');grid.className='sc-grid';el.appendChild(grid)}
+   const u=X.unlocked(c,p);if(u)open++;
+   const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked');d.dataset.id=c.id;
+   if(u){d.type='button';d.innerHTML='<span class="kind k-'+c.kind+'">'+X.KIND[c.kind]+'</span><span class="tp">'+c.topic.toUpperCase()+' · '+X.R8[c.ch]+'.'+c.sub+'</span><b>'+c.title+'</b><div class="ce"></div>';
+    const ce=d.querySelector('.ce');if(c.eq)X.tex(ce,c.eq,false);else ce.innerHTML='<i>'+X.prose(c.plain)+'</i>';d.onclick=()=>show(c)}
+   else d.innerHTML='<span class="kind">ENCRYPTED</span><div class="scr" aria-hidden="true">'+X.scramble(i*7919+13,22)+'</div><small>FINISH FILE '+X.R8[c.ch]+'.'+c.sub+' TO DECRYPT</small>';
+   grid.appendChild(d)});
+  const tot=list.length;document.getElementById('count').textContent=open+' of '+tot+' decrypted'+(topic==='All'?'':' in '+topic)+(window.PW_ADMIN?' · PROFESSOR MODE: all open':'');
+ }
+ const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
+ function show(c){X.detail(c,body);dlg.classList.add('on');history.replaceState(null,'','#'+c.id);dlg.querySelector('#sc-x').focus()}
+ function hide(){dlg.classList.remove('on');X.closeTool();history.replaceState(null,'',location.pathname)}
+ document.getElementById('sc-x').onclick=hide;dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('sc-tool'))X.closeTool();else hide()}});
+ render();
+ const h=location.hash.slice(1),c=PW_SC.find(x=>x.id===h);if(c&&X.unlocked(c,p))show(c);
+ window.PW_VAULT={render,show,hide};
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+})();
+</script>
+</body></html>

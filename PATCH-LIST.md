@@ -2,7 +2,7 @@
 
 Running list of known bugs, polish and content gaps. This file ships in every build. Read it back to the owner when he asks.
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
-Last updated: 2026-12-11 (build-ch3).
+Last updated: 2026-12-11 (build-source, v10).
 
 ## Open
 
@@ -21,8 +21,11 @@ Last updated: 2026-12-11 (build-ch3).
 | 11 | polish | Hub tiles: icons now dominate | Done in build-ch3; check on a real iPad in both orientations that the icons read well, especially the locked (dim) ones. |
 | 12 | polish | Pulley toy (I.2) rebuilt as three jobs | Done in build-ch3. Needs a playtest: is Job 3 (one coil, two ships, only 4 + 8 strands works) hard but fair? Pulley friction stays off (BONUS, NOT IN THE BOOK). |
 | 13 | polish | Chapter II Field Test scoring repeats `ft()` on every attempt | Harmless (best score kept), but the tab stars can appear after a 0-point try. |
+| 15 | polish | SOURCE CODE vault and MATH TOOL: check on a real iPad | Built in build-source (v10), tested headless only. Check: LAW DECRYPTED hologram after finishing a lesson, FILE IT animation, vault in both orientations, tapping symbols and the 44 px legend chips, the sine triangle drag with a finger, KaTeX fonts offline (Home Screen app). |
 
 ## Done
 - 2026-12-11 build-ch3: the I.2 pulley-ship toy now has a force limit, a rope coil, a locked rig and 3 escalating jobs with stars (owner: "far too trivial").
 - 2026-12-11 build-ch3: hub tiles, icon large and Roman numeral small (owner request).
 - 2026-12-11 build-admin: Professor Mode (admin): 3-second long-press on the hub's build label, SHA-256 password check, free navigation, write guard, read-only save-code viewer, Exit (owner request, t36u/t38u).
+- 2026-12-11 build-source: #14 admin password changed to the owner's standard one (hash regenerated from `PW_ADMIN_PASSWORD`; password never in files).
+- 2026-12-11 build-source: SOURCE CODE, the vault of 22 real physics laws for Chapters I and II: LAW DECRYPTED hologram, tap-a-symbol legend, KaTeX offline, MATH TOOL: sine (owner t41u/t42u/t43u).

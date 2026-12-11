@@ -1,31 +1,28 @@
-# CHANGES: build-admin (against main 8f33422 + STATUS.md)
+# CHANGES: build-source, v10 (against main 88cfd10, build v9)
 
 Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`).
-Spec: `content-scripts/ADMIN-MODE.md` (book-notes `docs/content-scripts/`).
+Script: `content-scripts/SOURCE-CODE.md` (book-notes `docs/content-scripts/`).
 
-## What's new: Professor Mode (admin)
-- **Entry:** a small dim build label sits at the bottom of the hub (`BUILD V9 · ADMIN`). A **3-second long-press** on it opens a password prompt. A short press does nothing. Wrong password: "Nope.", with a lockout that doubles (2, 4, 8 s, capped at 30 s). The password is checked as a **SHA-256 hash** (`crypto.subtle`) against a constant in `assets/js/admin.js`; the password itself is nowhere in the code.
-- **Session:** `sessionStorage` only (ends when the tab closes). A fixed top banner on every page: **PROFESSOR MODE**, `CONSOLE`, `WRITES: OFF/ON`, `EXIT`.
-- **Free navigation:** locked chapter tiles are tappable (dashed, tagged ADMIN; chapters III to VIII have no files yet, so they say "not built yet"); every Lab Archive record that has content opens, including sealed ones; the intro is skipped. Lessons and tabs were already open.
-- **No progress written:** while WRITES is OFF (default) the store's write functions are no-ops, so playing toys cannot change Avram's progress on the device. WRITES ON (with confirm) allows testing writes.
-- **Console (`admin/index.html`):**
-  - **Save-code viewer, read-only:** paste a PWS1 code; it is validated with the existing `PW_SAVE.decode` (format, CRC, version) and reported per lesson (done / not done, toy stars, Field Test stars, Expert mission), parts online, archive records unlocked, the saved timestamp (local and ISO UTC) and the Ledger if the code has one (today none does). It never touches `pw.v1`.
-  - **Extras, each behind a confirm:** LOAD THIS CODE INTO THIS DEVICE (backup first, UNDO), RESET THIS DEVICE (backup first, UNDO).
-  - **Jump list** to every built chapter, lesson and archive record.
-- **Honest note:** client-side protection is light. The site and hash are public. Use a long passphrase.
-- **sw.js** cache bumped to `pw-v9`; new files precached.
+## What's new
+- **SOURCE CODE**, the vault of laws the universe runs on (owner t41u/t42u). 22 cards for Chapters I and II: 16 laws, 4 propositions, 2 DEPRECATED (Aristotle). Data in `assets/js/sourcecode-data.js`.
+  - **LAW DECRYPTED** hologram on the lesson page the first time a lesson is completed (CSS hologram, scanlines; one dry Vera line; FILE IT flies the cards away; reduced-motion safe). No story, toy or Field Test content changed: it listens for the existing `pw-built` event.
+  - **Vault** at `source/index.html`, reached from a new SOURCE CODE bar under the Lab Archive bar on the hub (tile boxes unchanged). Grouped by chapter, topic chips (All, Sound, Forces, Fluids, Light, Motion, Orbits, Matter), counter, scrambled ENCRYPTED tiles for locked cards.
+  - **Card**: plain sentence, real typeset equation, tap-a-symbol legend (meaning + SI unit, highlights in the equation and on 44 px chips), worked example with the game's own numbers, who and when, limits / patched later, BONUS lines.
+  - **MATH TOOL: sine** (owner t43u): tap `sin` in an equation or its chip: right triangle with draggable angle handle (finger or slider), opposite and hypotenuse highlighted, `sin θ = opposite / hypotenuse` typeset, live value, one line of intuition. Reusable component (`PW_SCX.TOOLS`), cos and tan can be added.
+  - `eqFull` "full version" slot on every card (filled for string pitch, Snell's law, Kepler 3 with G and M, pendulum, parabola); no toggle shown yet; label in one constant `PW_SC_FULL_LABEL`.
+  - Unlock = existing progress (`ch[1].built` for I.1, otherwise `ch[N].subs[k]`). Professor Mode opens every card; the write guard still blocks writes (no hologram when nothing was written).
+- **KaTeX 0.16.47 vendored** (`assets/vendor/katex/`, MIT licence included; woff2 fonts only, CSS trimmed to them). Works fully offline.
+- **Patch #14:** admin password changed; hash in `assets/js/admin.js` regenerated from `PW_ADMIN_PASSWORD` (password itself never in files). Build label now `BUILD V10`.
+- **sw.js** cache bumped to `pw-v10`; vault, engine, KaTeX and its 20 fonts precached.
 
-## Changed files (17)
-- `index.html` (version label, admin-aware tiles, loads admin.js and admin.css)
-- `archive/index.html`, `archive/record.html` (admin bypasses the sealed rule)
-- `assets/js/intro.js` (skipped in admin mode)
-- `sw.js`
-- `chapters/ch1/index.html`, `chapters/ch1/preview.html`, `chapters/ch1/f1..f4/index.html`, `chapters/ch2/index.html`, `chapters/ch2/f1..f4/index.html` (one line each: load `admin.js` after `store.js`)
-- `CHANGES.md` (this file), `STATUS.md`, `PATCH-LIST.md`
+## Changed files (15)
+- `index.html` (SOURCE CODE bar), `sw.js`, `assets/js/admin.js` (hash, build label)
+- `chapters/ch1/f1..f4/index.html`, `chapters/ch2/f1..f4/index.html` (load KaTeX + SOURCE CODE scripts after admin.js)
+- `CHANGES.md` (this file), `PATCH-LIST.md`, `STATUS.md`
 
-## Added files (5)
-- `assets/js/admin.js`, `assets/js/admin-console.js`, `assets/css/admin.css`
-- `admin/index.html`, `admin/admin.css`
+## Added files
+- `source/index.html`, `assets/js/sourcecode.js`, `assets/js/sourcecode-data.js`, `assets/css/sourcecode.css`
+- `assets/vendor/katex/` (katex.min.js, katex.min.css, LICENSE.txt, 20 woff2 fonts)
 
 ## Removed files (0)
 - none
