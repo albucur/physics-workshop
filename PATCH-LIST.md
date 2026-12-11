@@ -2,7 +2,7 @@
 
 Running list of known bugs, polish and content gaps. This file ships in every build. Read it back to the owner when he asks.
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
-Last updated: 2026-12-11 (build-ch3d, v13).
+Last updated: 2026-12-11 (build-ch4a, v14).
 
 ## Open
 
@@ -24,7 +24,10 @@ Last updated: 2026-12-11 (build-ch3d, v13).
 | 17 | content | Intro needs more work | Owner, 2026-12-11. Details to come from the owner. (Already fixed in v11: it plays only on a fresh load or refresh.) |
 | 18 | polish | v11–v13 checks on a real iPad | Intro from the Home Screen icon (should play), and not when coming back to the hub · bigger fonts on the hub tiles and toy panels · the five lesson tabs in portrait · SOURCE CODE pop-ups scrolling with a finger, the page behind staying still · vault Back returning to the lesson tab. |
 | 15 | polish | SOURCE CODE vault and MATH TOOL: check on a real iPad | Built in build-source (v10), tested headless only. Check: LAW DECRYPTED hologram after finishing a lesson, FILE IT animation, vault in both orientations, tapping symbols and the 44 px legend chips, the sine triangle drag with a finger, KaTeX fonts offline (Home Screen app). |
-| 19 | content | III.6 Expert mission was designed by the bot | The script gives III.6 no Expert mission, so v13 adds **EXPERT · Mystery Lamp** (our design, BONUS): gap fixed at 0.50 mm, hidden 610 nm lamp; measure the band spacing, dial in the wavelength (±10 nm); ✦ solved, ✦✦ with ≤ 2 measures and ≤ 2 answers. Owner to confirm or replace. |
+| 19 | content | III.6 Expert mission was designed by the bot | The script gives III.6 no Expert mission, so v13 adds **EXPERT · Mystery Lamp** (shown as **OVERDRIVE · Mystery Lamp** since v14) (our design, BONUS): gap fixed at 0.50 mm, hidden 610 nm lamp; measure the band spacing, dial in the wavelength (±10 nm); ✦ solved, ✦✦ with ≤ 2 measures and ≤ 2 answers. Owner to confirm or replace. |
+| 20 | content | Chapter IV art: minor flaws kept | See `tools/sheets/ch4-ART-REVIEW.md`: p7 Avram missing · p29 hologram shows a hammer · p25 liner looks a bit like a famous early-1900s ship · p16/p26/p27 loose beats · p36 lights on · p42 no dark-line spectrum · a1 faint Vera smile · a2 water not risen. Re-roll in one pass later. |
+| 21 | polish | IV.3 Perpetual Loop uses tap-to-add, not drag-and-drop | Script asked for drag-and-drop parts; tap is more reliable on iPad. Upgrade if the owner wants drag. |
+| 22 | polish | Chapter IV checks on a real iPad (v14) | IV.1 line handles with a thumb (no page scroll), forecast boxes open the number keypad, IV.2 notebook scrolls, IV.3 sliders and the gauge needle. |
 
 ## Done
 - 2026-12-11 build-ch3d (v13): **#9 resolved: Chapter III complete.** III.5 "White Light, Hidden Palette" (Rebuild the Rainbow, Telescope Triage, candle record, 3 cards) and III.6 "Wave vs Bullet" (STRETCH finale: Two-Hole Screen with locked controls, EXPERT Mystery Lamp, Null the Glint, 2 records, 3 cards, CHAPTER III COMPLETE box).
@@ -43,3 +46,4 @@ Last updated: 2026-12-11 (build-ch3d, v13).
 - 2026-12-11 build-admin: Professor Mode (admin): 3-second long-press on the hub's build label, SHA-256 password check, free navigation, write guard, read-only save-code viewer, Exit (owner request, t36u/t38u).
 - 2026-12-11 build-source: #14 admin password changed to the owner's standard one (hash regenerated from `PW_ADMIN_PASSWORD`; password never in files).
 - 2026-12-11 build-source: SOURCE CODE, the vault of 22 real physics laws for Chapters I and II: LAW DECRYPTED hologram, tap-a-symbol legend, KaTeX offline, MATH TOOL: sine (owner t41u/t42u/t43u).
+- 2026-12-11 build-ch4a (v14): Chapter IV opens with IV.1–IV.3 (toys, Field Tests, 13 SOURCE CODE cards, 4 archive records); all 47 Chapter IV images; PW_EXPERT_LABEL constant set to OVERDRIVE (owner, 3:44 PM ET); joule-eq card equation shortened to fit (J/cal).

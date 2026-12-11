@@ -7,10 +7,11 @@
  const LC={1:4,2:4,3:6,4:5,5:5,6:5,7:7,8:7};
  const TITLES={1:['Strings & Atoms','The Old Rulebook & the Lever','Eureka! & the War Machines','Alexandria Mirror Lab'],
   2:['The Sky\u2019s Rulebook','Slow-Motion Gravity','Shots & Ships','The Star Messenger'],
-  3:['Three Laws and a Bad Roommate','The Apple Question','Gravity\u2019s Receipts','Pressure Points','White Light, Hidden Palette','Wave vs Bullet']};
- const BUILT={1:true,2:true,3:true};
+  3:['Three Laws and a Bad Roommate','The Apple Question','Gravity\u2019s Receipts','Pressure Points','White Light, Hidden Palette','Wave vs Bullet'],
+  4:['Hot or Not','The Cannon Borer','The Engine Law','Crowd Physics','Rainbow Fingerprints']};
+ const BUILT={1:true,2:true,3:true,4:true};
  /* lessons actually on the site (Chapter III is built one file at a time) */
- const ONSITE={1:4,2:4,3:6};
+ const ONSITE={1:4,2:4,3:6,4:3};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const st=n=>n?'\u2605'.repeat(n)+'\u2606'.repeat(Math.max(0,3-n)):'\u2013';
  let ROWS=null;
@@ -40,7 +41,7 @@
     h+='<tr><td>'+R8[n]+'.'+k+(TITLES[n]?' \u00b7 '+esc(TITLES[n][k-1]):'')+'</td><td class="'+(ok?'ok':'dim')+'">'+(ok?'done':'not done')+'</td><td>'+st(toy[k]|0)+'</td><td>'+st(ft[k]|0)+'</td><td>'+(ex[k]?'\u2713':'\u2013')+'</td></tr>'}
    const on=online(p,n);if(on)parts++;done+=dn;tot+=LC[n];
    out.push('<div class="chh"><span>CHAPTER '+R8[n]+(PW_CHAPTERS[n-1]?' \u00b7 '+esc(PW_CHAPTERS[n-1].part):'')+(BUILT[n]?'':' <span class="dim">(not built on the site yet)</span>')+'</span><span class="'+(on?'ok':'dim')+'">'+dn+'/'+LC[n]+(on?' \u00b7 ONLINE':'')+'</span></div>'+
-    '<table class="t"><tr><th>LESSON</th><th>STATUS</th><th>TOY</th><th>FIELD TEST</th><th>EXPERT</th></tr>'+h+'</table>');
+    '<table class="t"><tr><th>LESSON</th><th>STATUS</th><th>TOY</th><th>FIELD TEST</th><th>'+(window.PW_EXPERT_LABEL||'EXPERT')+'</th></tr>'+h+'</table>');
   }
   out.splice(1,0,'<div class="kv"><b>Lessons</b><span>'+done+' of '+tot+'</span><b>Parts online</b><span>'+parts+' of 8</span></div>');
   const unl=rs.filter(r=>r[4]&&(r[0]===1?online(p,1):!!(((p.ch||{})[r[0]]||{}).subs||{})[r[5]]));

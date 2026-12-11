@@ -1,4 +1,28 @@
-# CHANGES: build-ch3d, v13 (on top of build-ch3c v12)
+# CHANGES: build-ch4a, v14 (on top of build-ch3d v13)
+
+Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`; screenshots are in `shots-v14.tar.gz`). Includes everything in v13 (notes below).
+Cache `pw-v14`, build label `build v14`. Admin hash unchanged. **Chapter IV opens** with files IV.1–IV.3; IV.4 and IV.5 show IN THE NEXT BUILD.
+
+## What's new in v14
+- **Chapter IV "Heat as Energy" opens** (hub tile IV, zone `waist`; `REQ[4]=[1..5]`, so the chapter completes only after IV.4 and IV.5). Picker `chapters/ch4/index.html` with 5 cards, IV.4/IV.5 dashed "IN THE NEXT BUILD". Shared `ch4lib.js` / `ch4.css` (copies of the Chapter III pattern).
+- **Art:** all 47 Chapter IV images (Milestone 1) in `assets/art/ch4/`, review `tools/sheets/ch4-ART-REVIEW.md`. Two story alt texts adjusted to match the art (p7, p16).
+- **IV.1 "Hot or Not"** (story p1–p9, patches v4.0–v4.3, part THERMAL SENSORS Mk I).
+  - Toy **Find Absolute Zero** (`#zero-root`, hook `PW_ZERO`): noisy gauge, 3 readings per bulb, drag two handles to lay your own line (no auto-fit), LOCK within ±8 °C of −273; ghost best-fit line after a miss; Cold Mercury pour (50 ± 2 °C, mercury value BONUS DATA); Melt Plateau demo (tap on the flat part).
+  - Field Test **Coolant Swap** (`PW_FT41`): three stock-capped sliders (ice/water/oil), typed forecast (numeric keypad), 3 dunks per run; ice and steel values BONUS DATA.
+- **IV.2 "The Cannon Borer"** (story p10–p17, patches v4.4–v4.7, part ENERGY LEDGER Mk I).
+  - Toy **Paddle Wheel Rig** (`#joule-root`, `PW_JOULE`): 40-drop budget, friction 0–4 % per drop, thermometer noise 0.02 °F, notebook; dial the exchange rate (pass 734–811); Exactly Five one-shot run; Blunt vs Sharp borer race with a never-ending HEAT OUT counter (horse/bronze/calorie values BONUS DATA).
+  - Field Test **Brake Heat** (`PW_FT42`): forecast then choose the lightest safe water and oil reservoirs (first test drop is the answer).
+- **IV.3 "The Engine Law"** (story p18–p28, patches v4.8–v4.9, part COOLING LOOP Mk I).
+  - Toy **Engine Room** (`#engine-root`, `PW_ENGINE`): Hill House valve (20 % and 25 %), Exactly 100 engine with a red ceiling line the needle can never pass (toy engine = 70 % of ceiling, BONUS), Perpetual Loop (tap parts into a loop; three different loops must stall; sea-heat module = "no cold side").
+  - Field Test **Investor Pitch Audit** (`PW_FT43`): three pitches, probe tools reveal only the numbers you tap, slider answer, one retry each.
+- **SOURCE CODE:** 13 new cards (topic **Heat**): IV.1 Boyle, Charles/Gay-Lussac, kelvins, heat capacity, latent heat, DEPRECATED caloric; IV.2 heat is motion, the exchange rate, first law; IV.3 Carnot ceiling, second law, hill pump, DEPRECATED perpetual motion. Vera lines for 4.1–4.3. Vault total 56.
+- **Lab Archive:** 4 Chapter IV records (thermoscope, rumford, bellJar, duckSea); the old Rumford placeholder row is replaced.
+- **Professor Mode:** console knows Chapter IV titles; jump links for IV.1–IV.3.
+- **Expert missions renamed OVERDRIVE** (owner, 3:44 PM ET): `PW_EXPERT_LABEL='OVERDRIVE'` in `store.js`; every former "EXPERT" label in the UI (III.4/III.6 mission tabs, badges, readouts, RESET button, admin console column) reads it. Chapter IV has no stretch lessons, so no new OVERDRIVE missions.
+- Offline: `sw.js` precaches the Chapter IV picker, lib, three files and all 47 images.
+- Tests: `tools/test_v14.py` (v13 suite + Chapter IV), 3 sizes, shots in `tools/shots/v14`.
+
+# Earlier: build-ch3d, v13 (on top of build-ch3c v12)
 
 Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`; screenshots are in `shots-v13.tar.gz`). Includes everything in v12 (notes below).
 Cache `pw-v13`, build label `build v13`. Admin hash unchanged. **Chapter III is complete** (PATCH-LIST #9 resolved).

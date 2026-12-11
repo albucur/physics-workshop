@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>File IV — Heat as Energy</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="ch4.css">
+<style>
+ .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+ @media(max-width:560px){.subs{grid-template-columns:1fr}}
+ .sub{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink)}
+ .sub .art-placeholder{aspect-ratio:4/3}
+ .sub h3{margin:10px 4px 2px;font:800 1.125rem var(--head);letter-spacing:.08em;text-transform:uppercase}
+ .sub .who{color:var(--dim);font-size:0.75rem;margin:0 4px 6px}
+ .sub .q{margin:0 4px 6px;font-size:0.875rem;line-height:1.4;color:#d6f6ff}.sub .q b{font:800 0.6875rem var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:4px}
+ .sub .go{margin:auto 4px 4px;align-self:flex-start}
+ .sub.play{border-color:var(--cyan);box-shadow:0 0 22px rgba(59,227,255,.3)}
+ .sub.soon{opacity:.82;border-style:dashed}
+ .sub.done{border-color:var(--ok)}
+ .sub img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+ .sub .imgwrap{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
+  <h1 class="hd"><small>HOLO-FILE IV · HEAT AS ENERGY</small>Pick a file</h1></div>
+ <p class="lead">Chapter IV: heat stops being a mystery fluid and becomes motion, money and a law nobody can cheat. Two systems: <span class="chip">HEAT MANAGEMENT</span> <span class="chip">SPECTRAL SCANNER</span>. Five files, any order. Each one brings a part online: <b>IV.1</b> Thermal Sensors, <b>IV.2</b> Energy Ledger, <b>IV.3</b> Cooling Loop, <b>IV.4</b> Acoustic Sensors Mk II + Flow Governor, <b>IV.5</b> Spectral Scanner. Each file has an optional Field Test. Files IV.4 and IV.5 arrive in the next build.</p>
+ <div class="subs" id="subs"></div>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script>
+const SUBS=[
+ {n:1,t:'Hot or Not',who:'Galileo · Boyle · Black',q:'The suit just cooked itself and you didn\u2019t notice. Turns out nobody could measure \u201chot\u201d for about two thousand years.',href:'f1/index.html',img:'../../assets/art/ch4/p7.jpg',state:'play'},
+ {n:2,t:'The Cannon Borer',who:'Rumford · Mayer · Joule',q:'Heat isn\u2019t stuff. A war minister proved it by drilling a cannon until it nearly boiled, and a brewer\u2019s son put a price on it.',href:'f2/index.html',img:'../../assets/art/ch4/p11.jpg',state:'play'},
+ {n:3,t:'The Engine Law',who:'Carnot · Clausius · Kelvin',q:'Avram invents free energy. The universe files a complaint. Also: a glass duck that drinks all day and is technically an engine.',href:'f3/index.html',img:'../../assets/art/ch4/p24.jpg',state:'play'},
+ {n:4,t:'Crowd Physics',who:'Maxwell · Boltzmann · Brown · Einstein',q:'You can\u2019t track one molecule. You can predict all of them. Then you play Maxwell\u2019s demon, and lose, and find out why.',href:'f4/index.html',img:'../../assets/art/ch4/p32.jpg',state:'soon'},
+ {n:5,t:'Rainbow Fingerprints',who:'Wien · Bunsen · Kirchhoff · Fraunhofer',q:'Hot things glow, hotter things glow bluer, and a pinch of salt in a flame tells you what the Sun is made of.',href:'f5/index.html',img:'../../assets/art/ch4/p41.jpg',state:'soon'}];
+const c2=PW_STORE.chapter(4),subs=c2.subs||{},toy=c2.toy||{},ftb=c2.ft||{};
+const g=document.getElementById('subs');
+const doneOf=s=>!!subs[s.n];
+const st=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';
+SUBS.forEach(s=>{
+ const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(s.state==='play'&&doneOf(s)?' done':'');
+ a.innerHTML=(s.img?'<div class="imgwrap"><img src="'+s.img+'" alt=""></div>':'<div class="art-placeholder"></div>')+
+  '<h3>IV.'+s.n+' · '+s.t+(s.stretch?' <span class="chip stretch">STRETCH</span>':'')+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+'<div class="who">'+(toy[s.n]?'Toy '+st(toy[s.n]):'')+(ftb[s.n]?' · Field Test '+st(ftb[s.n]):'')+'</div>'+
+  '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'IN THE NEXT BUILD')+'</span>';
+ if(s.state==='soon')a.removeAttribute('href');
+ g.appendChild(a)});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
+</script>
+</body></html>

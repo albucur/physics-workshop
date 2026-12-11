@@ -1,3 +1,4 @@
+const XL=(window.PW_EXPERT_LABEL||'EXPERT');
 /* III.4 toy "Garage Jack" (STRETCH). W = 2000 × 9.81 = 19,620 N. Lever L ∈ {2,4,6,8}, piston ratio N ∈ {5,10,16,20,40}.
    Hand force F = W/(N·L) ≤ 300 N; rise per stroke 0.40/(N·L) m; 1 stroke per second, 30 s.
    M1 Lift It: 15 cm in 30 s (valid: N·L = 80). M2 New Order: 30 cm in 30 s is impossible; THIS CAN'T WORK → request 50–55 s (5,886 J / 120 J per stroke).
@@ -11,7 +12,7 @@
  const vsay=(box,t)=>{let v=box.querySelector('.vsay');if(!v){v=el('div',{class:'vsay'});box.appendChild(v)}v.innerHTML='<b>VERA</b>'+t};
  const target=()=>m.cur()===1?.30:.15;
  const rd=el('div',{class:'readout'});root.appendChild(rd);
- function readout(){const F=WGT/(st.N*st.L);rd.textContent=m.cur()<2?'LEVER ×'+st.L+' · PISTONS ×'+st.N+' · HAND FORCE '+Math.round(F)+' N / 300 · RISE '+(st.rise*100).toFixed(1)+' cm / '+Math.round(target()*100)+' · '+st.t+' s':'EXPERT · HOLD THE CARD · BONUS, NOT IN THE BOOK'}
+ function readout(){const F=WGT/(st.N*st.L);rd.textContent=m.cur()<2?'LEVER ×'+st.L+' · PISTONS ×'+st.N+' · HAND FORCE '+Math.round(F)+' N / 300 · RISE '+(st.rise*100).toFixed(1)+' cm / '+Math.round(target()*100)+' · '+st.t+' s':XL+' · HOLD THE CARD · BONUS, NOT IN THE BOOK'}
  function draw(ctx){ctx.clearRect(0,0,W,H);const F=WGT/(st.N*st.L),r=st.rise;
   ctx.fillStyle='#1a2540';ctx.fillRect(0,400,W,60);
   // big cylinder + wreck
@@ -49,7 +50,7 @@
  function check(){if(st.m1&&st.m2&&!wonOnce){wonOnce=true;const s=1+((st.m1tries||9)<=2?1:0)+(st.reqFirst===50?1:0);st.stars=s;win(s);
   const b=el('div',{class:'box'});b.innerHTML='<p class="ok"><b>HYDRAULIC BOOSTERS + WINGS Mk I ONLINE.</b> '+stars(s)+'</p>';vsay(b,'Pascal would approve. Bernoulli is still blowing on a card.');root.appendChild(b)}}
  function picker(body,label,vals,key,on){const r=el('div',{class:'row pick'});r.appendChild(el('span',{class:'small'},label));vals.forEach(v=>{const b=btn(r,'×'+v,st[key]===v?'on':'',()=>{st[key]=v;[...r.querySelectorAll('.btn')].forEach(x=>x.classList.toggle('on',x===b));on()});b.dataset.v=v});body.appendChild(r)}
- const m=missions(root,['LIFT IT','NEW ORDER','EXPERT · HOLD THE CARD'],(i,body)=>{st.rise=0;st.t=0;readout();
+ const m=missions(root,['LIFT IT','NEW ORDER',XL+' · HOLD THE CARD'],(i,body)=>{st.rise=0;st.t=0;readout();
   if(i<2){const [cv,ctx]=canvas(body,W,H);const red=()=>{readout();draw(ctx)};
    if(i===1)body.insertBefore(el('p',{class:'lead'},'The boss: \u201cMake it 30 cm, same 30 seconds.\u201d'),cv);
    picker(body,'Pump lever',LS,'L',()=>{choose();red()});picker(body,'Piston area ratio',NS,'N',()=>{choose();red()});
@@ -67,7 +68,7 @@
     btn(fr,'REQUEST','primary',()=>{const ok=request(ts.get());out.innerHTML=ok?'<span class="ok">Correct: 5,886 J of lifting, 120 J per stroke. 50 strokes. You didn\u2019t need a bigger jack. You needed more time.</span>':'<span class="bad">The boss checks the joules: that doesn\u2019t add up.</span>';if(ok)vsay(body,'You argued with your boss using physics and won. Rare.')});
     body.appendChild(form)}
    body.appendChild(out);red()}
-  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">EXPERT · OPTIONAL · BONUS, NOT IN THE BOOK</span> A disc hangs under a tube and sticks when the pressure drop times its face area beats its weight (toy model). Find the <b>gentlest</b> blow that holds each disc. 3 tries per disc.'));
+  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">'+XL+' · OPTIONAL · BONUS, NOT IN THE BOOK</span> A disc hangs under a tube and sticks when the pressure drop times its face area beats its weight (toy model). Find the <b>gentlest</b> blow that holds each disc. 3 tries per disc.'));
    const [cv,ctx]=canvas(body,W,300);let disc='A';const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});const sc=el('p',{class:'readout'});
    ['A','B','C'].forEach(d=>{const D=DISCS[d];const b=btn(r,'DISC '+d+' · '+Math.round(D.m*1000)+' g · '+D.a+' cm²',d===disc?'on':'',()=>{disc=d;[...r.querySelectorAll('.btn')].forEach(x=>x.classList.toggle('on',x===b));paint()});b.dataset.d=d});
    const r2=el('div',{class:'row'});body.appendChild(r2);let vs=null;vs=slider(r2,'Blow speed',0,25,.1,0,v=>v.toFixed(1)+' m/s · ΔP '+(.5*RHO*v*v).toFixed(0)+' Pa',()=>{if(vs)paint()});vs.input.style.minWidth='300px';
@@ -75,14 +76,14 @@
    function paint(){const D=DISCS[disc],c=st.card[disc];ctx.clearRect(0,0,W,300);ctx.fillStyle='#c0c6d0';ctx.fillRect(420,20,60,110);ctx.fillStyle='rgba(59,227,255,.4)';for(let i=0;i<Math.min(12,vs.get());i++)ctx.fillRect(430+(i*7)%40,30+i*8,3,10);
     const held=lastRes&&lastRes.holds,w=Math.sqrt(D.a)*28,y=held?134:220;ctx.fillStyle=c.ok?'#5dffb0':'#ffb84a';ctx.fillRect(450-w/2,y,w,10);
     ctx.fillStyle='#e5ecf6';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText('DISC '+disc+(c.ok?' ✓ HELD':' · tries '+c.tries+'/3'),450,270);
-    sc.textContent='EXPERT: '+(st.card.A.ok?'A ✓ ':'A · ')+(st.card.B.ok?'B ✓ ':'B · ')+(st.card.C.ok?'C ✓':'C ·')+'  '+'✦'.repeat(st.ex)}
+    sc.textContent=XL+': '+(st.card.A.ok?'A ✓ ':'A · ')+(st.card.B.ok?'B ✓ ':'B · ')+(st.card.C.ok?'C ✓':'C ·')+'  '+'✦'.repeat(st.ex)}
    btn(r2,'BLOW','primary',()=>{const res=card(disc,vs.get());lastRes=res;
     if(res.out)out.innerHTML='<span class="bad">No tries left on this disc.</span>';else if(res.tooHard)out.innerHTML='<span class="bad">Holds, but you\u2019re blowing harder than you need.</span> (try not counted)';
     else if(!res.holds)out.innerHTML='<span class="bad">It drops. Not enough suction.</span>';else out.innerHTML='<span class="ok">Held with ΔP '+res.dp.toFixed(0)+' Pa. Gentle enough.</span>';
     if(disc==='C'&&!res.holds&&!st.cSaid){st.cSaid=true;vsay(body,'Same weight, half the area. The card doesn\u2019t care about your lungs.')}
     if(st.ex===2&&!st.exSaid){st.exSaid=true;out.innerHTML+=' <span class="ok">Hold the Card done: faster air, lower pressure. Bernoulli, with a stopwatch.</span>'}
     paint()});
-   btn(r2,'RESET EXPERT','',()=>{['A','B','C'].forEach(d=>st.card[d]={ok:false,tries:0});lastRes=null;paint()});
+   btn(r2,'RESET '+XL,'',()=>{['A','B','C'].forEach(d=>st.card[d]={ok:false,tries:0});lastRes=null;paint()});
    body.appendChild(out);body.appendChild(sc);paint()}
   readout()});
  m.go(0);

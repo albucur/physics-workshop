@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file IV.1 — Hot or Not</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch4.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File IV</a>
+  <h1 class="hd"><small>HOLO-FILE IV.1 · TEMPERATURE</small>Hot or Not</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Your skin is a liar, and gas is the only honest thermometer</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Find Absolute Zero</h2>
+  <p class="lead">A sealed bulb of gas and a shaky pressure gauge. Three readings, that&#x27;s all the budget allows. Draw the line, follow it into the cold and find where pressure dies. Then: mix mercury and water and land on a target temperature.</p>
+  <div id="zero-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A drumhead tightens on a hot stage and goes flat in a cold hall. The air inside a sealed drum pushes harder when it&#x27;s warm. Same law, louder.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Coolant Swap <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">The suit&#x27;s left forearm panel just came off a thruster test at 300 °C. It&#x27;s 2 kg of steel. It has to be at 40 °C (±1.5°) before you can bolt it back on, and the hangar&#x27;s coolant shelf is limited: water at 20 °C (up to 1000 g), coolant oil at 20 °C (up to 1000 g), and crushed ice at 0 °C (up to 300 g). Everything goes into one sealed, pressurised tank (no boiling off).</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · IV.1 · Hot or Not</h2>
+<div class="patch">
+ <div class="pn"><h3>v4.0 — GALILEO: THERMOSCOPE (1592)</h3><ul>
+  <li><span class="tag note">LORE</span>Caveman finds fire. Partner invents cooking. Humanity's best update.</li>
+  <li><span class="tag fix">FIX</span>Skin can't measure temperature: dry ice and red-hot iron both report "burn". Nerves log damage, not degrees.</li>
+  <li><span class="tag new">NEW FEATURE</span>Flask of coloured water: shows warmer or colder. <b>No scale shipped.</b> Gamow: call it a thermoscope.</li>
+  <li><span class="tag new">NEW FEATURE</span>Upgrades: sealed alcohol tube (a Tuscan duke), then mercury with no air on top (an Italian academy). About half a century from idea to product.</li></ul></div>
+ <div class="pn"><h3>v4.1 — BOYLE: AIR IS A SPRING</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Fixed temperature: double the pressure, half the volume.</li></ul></div>
+ <div class="pn"><h3>v4.2 — CHARLES / GAY-LUSSAC: ABSOLUTE ZERO</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Fixed volume: pressure rises 1/273 per degree. Extend the line: zero pressure at about −273 °C.</li>
+  <li><span class="tag fix">FIX</span>Liquid thermometers disagree between the fixed points (water even shrinks as it warms from 0). Gases agree. Gas is now the standard.</li>
+  <li><span class="tag new">NEW UNIT</span>Kelvin = Celsius + 273. Zero means nothing left to remove.</li></ul></div>
+ <div class="pn"><h3>v4.3 — BLACK: HEAT IS A FLUID ("CALOR")</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Heat capacity: water holds far more heat than the same weight of mercury.</li>
+  <li><span class="tag new">NEW FEATURE</span>Latent heat: melting ice soaks up heat without warming.</li>
+  <li><span class="tag dep">KNOWN BUG</span>Heat is not actually a fluid. Patch in the next file.</li>
+  <li><span class="tag note">LEDGER</span>Avram 7 (my hand is a thermometer). Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>THERMAL SENSORS Mk I: gas-calibrated strips on the back pack and arms. Win the toy to bring them online.</li>
+  <li><span class="tag note">NEXT</span>IV.2: a soldier, a cannon and a horse prove heat is motion.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">THERMAL SENSORS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f2/index.html" style="text-decoration:none">Next: file IV.2 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH4_K=1;window.CH4_CARD=["THERMAL SENSORS Mk I", "Thermal Sensors Mk I installed. The armour reports its own temperature, from absolute zero up. Your hand is retired.", "Find absolute zero, land the mercury mix and watch ice eat heat to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('heat')</script>
+<script src="../ch4lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH4.page()</script>
+</body>
+</html>

@@ -240,7 +240,54 @@ window.ARCHIVE_RECORDS={
    ['a','He rejected a job over air quality.'],
    ['v','Then took a job in London anyway: the Royal Mint. Warden first, later Master. He got rich, was knighted in 1705 and collected honours.'],
    ['a','And physics?'],
-   ['v','Nothing big for his last twenty-five years or so. Too old, or out of ideas his era could reach? Biographers disagree. Gamow’s verdict: he did enough.']]}]}
+   ['v','Nothing big for his last twenty-five years or so. Too old, or out of ideas his era could reach? Biographers disagree. Gamow’s verdict: he did enough.']]}]},
+ thermoscope:{type:'HOLO-RECORD',title:'Thermoscope to thermometer',sub:'Chapter IV · fifty years from a flask to a product',panels:[
+  {img:'../assets/art/ch4/p4.jpg',alt:'Galileo with his upside-down flask in coloured water',lines:[
+   ['n','HOLO-RECORD. THE SLOW ROAD TO A NUMBER.'],
+   ['v','Galileo’s flask, 1592: air in the bulb, coloured water in the neck. It reacts to warmth but also to the weather, because the bowl is open to the air. No scale.'],
+   ['v','In 1631 a man named Rey flips it around so the liquid itself expands, not the air.'],
+   ['a','Version two: upside down. Classic.']]},
+  {img:'../assets/art/ch4/p5.jpg',alt:'The Tuscan duke watching a glassblower seal an alcohol thermometer',lines:[
+   ['v','1635: Duke Ferdinand of Tuscany seals alcohol in a tube so it can’t evaporate. Around 1640 an Italian academy uses mercury, with the air removed from the top. That’s basically the one in your medicine cabinet.'],
+   ['a','So Galileo didn’t really invent the thermometer.'],
+   ['v','He invented the question. Other people spent fifty years making the answer readable. Gamow says big inventions often take about that long.'],
+   ['n','FILED. SPELLING NOTE: OUR SOURCE NOTES SAY “RAY”; THE USUAL SPELLING IS REY. BONUS, NOT IN THE BOOK.']]}]},
+ rumford:{type:'RIVALRY FILE',title:'The count, the doctor and the brewer’s son',sub:'Chapter IV · Rumford’s wild life, and Mayer vs Joule',panels:[
+  {img:'../assets/art/ch4/p11.jpg',alt:'Rumford watching the cannon being bored at the Munich arsenal',lines:[
+   ['n','RIVALRY FILE. MUNICH, 1790s.'],
+   ['v','Benjamin Thompson grew up in Massachusetts, fought in the Revolutionary War while young, then crossed to England, where he was knighted. Bavaria hired him as minister of war, and he got the title Count Rumford for reorganising the army.'],
+   ['a','He switched teams like three times.'],
+   ['v','And somewhere in between, he took down a whole theory of heat with a cannon and a horse. Gamow likes how short his path was: he saw the hot barrel, ran two tests, and said it plainly: it’s motion.'],
+   ['v','He even tried to weigh heat and set an upper limit. We’re not printing his number; our check didn’t match the figure in our notes. FLAG.']]},
+  {img:'../assets/art/ch4/p13.jpg',alt:'Mayer at the paper mill with his thermometer in the pulp',lines:[
+   ['v','Round two: who found the exchange rate? Mayer, the German doctor, published a rough version first, from a horse stirring pulp. Joule, in England, measured it carefully over many runs.'],
+   ['a','So who wins?'],
+   ['v','Gamow gives Mayer the idea and Joule the precise number. Mayer simply ran out of time: his patients came first.'],
+   ['a','First to the idea, second to the leaderboard.'],
+   ['v','BONUS, NOT IN THE BOOK: Joule came from a brewing family, which is why the file title calls him the brewer’s son. Temperature control was the family business.']]}]},
+ bellJar:{type:'HOLO-RECORD',title:'Proof by impossible machine',sub:'Chapter IV · how the second law wins arguments, and why it rains',panels:[
+  {img:'../assets/art/ch4/a2.jpg',alt:'A 19th-century laboratory bench: a glass bell jar over a dish of water with a thin glass tube standing in it, the water risen inside the tube; a vacuum pump hose attached; tall rain clouds drawn faintly behind as if seen through the window',lines:[
+   ['n','HOLO-RECORD. THE SECOND LAW AS A LIE DETECTOR.'],
+   ['v','A dish of water under a glass jar with the air pumped out. A thin tube stands in it, and water climbs up the tube: its surface curves inward, like a shallow bowl.'],
+   ['v','Some water evaporates and fills the jar. The vapour is a bit thinner higher up, like the air on a mountain. So at the top of the tube there’s less vapour pressure than at the dish.'],
+   ['a','So what?'],
+   ['v','If the curved surface in the tube didn’t also have a lower vapour pressure, water would keep condensing in the tube and evaporating from the dish. A forever loop you could hang a tiny mill on. Second-kind perpetual motion.'],
+   ['a','And that’s forbidden, so…'],
+   ['v','So a curved-in surface must have lower vapour pressure, and a bulging one higher. The law proved a fact nobody had measured yet.']]},
+  {img:'../assets/art/ch4/a2.jpg',alt:'The same bell jar bench, with the rain clouds outside the window',lines:[
+   ['v','Now clouds. A cloud is a fog of tiny droplets, light enough to float. Tiny droplets bulge more, so they have higher vapour pressure than bigger ones.'],
+   ['a','So the small ones evaporate and the big ones grab the vapour.'],
+   ['v','Big ones grow, small ones vanish, and eventually the big ones are too heavy to float. Rain. Gamow’s line, roughly: thermodynamics explains why we need umbrellas.'],
+   ['n','FILED.']]}]},
+ duckSea:{type:'OPEN CASE',title:'The duck at the sea',sub:'Chapter IV · could a dunking bird pump water up a mountain?',panels:[
+  {img:'../assets/art/ch4/p24.jpg',alt:'The glass duck bobbing at its beaker while Vera watches it suspiciously',lines:[
+   ['n','OPEN CASE. GAMOW’S BACK-OF-ENVELOPE.'],
+   ['v','Gamow imagines gearing a dunking bird to a pump that lifts seawater up to its own glass. How high could it go?'],
+   ['v','Evaporating a gram of water takes a lot of heat. With the head about 3 degrees cooler than the body at room temperature, the engine ceiling is about 1 percent. One percent of that heat is enough to lift a gram roughly 2 kilometres.'],
+   ['a','So a duck could drink from the sea on a mountain.'],
+   ['v','In a crude estimate, yes. Gamow says himself it’s rough, and admits he couldn’t even get one to work on a muggy Washington summer day.'],
+   ['a','The duck has a weather setting.'],
+   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS, NOT IN THE BOOK: our version is a duck. His was a bird.']]}]}
 };
 /* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
-window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6]};
+window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6],thermoscope:[4,1],rumford:[4,2],bellJar:[4,3],duckSea:[4,3]};

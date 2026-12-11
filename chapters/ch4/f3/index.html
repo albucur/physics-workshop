@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file IV.3 — The Engine Law</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch4.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File IV</a>
+  <h1 class="hd"><small>HOLO-FILE IV.3 · THE SECOND LAW</small>The Engine Law</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">No engine is perfect, no machine runs forever, and the duck is not an exception</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Engine Room</h2>
+  <p class="lead">Three challenges with one law. Split a creek to get the most water up the hill. Pick hot and cold sides to deliver exact work with the least fuel. Then try to build a machine that runs forever. (It won&#x27;t. Try anyway.)</p>
+  <div id="engine-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Your arms are an engine too: most of the food energy you burn on a long set leaves as heat, not drumbeats. That&#x27;s why you sweat before you finish the song.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Investor Pitch Audit <span class="chip">AUDIT</span></h2>
+  <div class="ftscen">Three start-ups want to supply the suit&#x27;s power and they all promise the impossible-sounding thing. You&#x27;re the auditor. For each pitch, find the maximum efficiency the laws allow and set it on the slider. Then the deck gets stamped.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · IV.3 · The Engine Law</h2>
+<div class="patch">
+ <div class="pn"><h3>v4.8 — CARNOT: THE EFFICIENCY CAP (1820s)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A heat engine is a water wheel for heat: heat falls from hot to cold and drives it.</li>
+  <li><span class="tag new">NEW FEATURE</span>Ceiling: (T<sub>hot</sub> − T<sub>cold</sub>) ÷ T<sub>hot</sub>, in kelvins. Boiling water vs ice: about 26%.</li>
+  <li><span class="tag dep">KNOWN ISSUE</span>Carnot assumed all the heat arrives at the bottom. Wrong: some becomes work. Fixed by the first law (v4.7).</li></ul></div>
+ <div class="pn"><h3>v4.9 — CLAUSIUS / KELVIN: THE SECOND LAW</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Heat flows hot → cold by itself, never back. Motion → heat: 100%. Heat → motion: never 100%.</li>
+  <li><span class="tag new">NEW FEATURE</span>Entropy = heat ÷ absolute temperature. In an isolated system it never goes down.</li>
+  <li><span class="tag fix">FIX</span>Fridges don't break the law: the motor's work pays for pumping heat uphill.</li>
+  <li><span class="tag note">DEMO</span>Dunking duck: a real heat engine running on room heat and dry air. Stops in humid air. Not perpetual.</li>
+  <li><span class="tag dep">WONTFIX</span>Perpetual motion, first kind (energy from nothing) and second kind (running on the sea's heat). Both. Forever.</li>
+  <li><span class="tag note">LEDGER</span>Avram 8 (the self-powering motor). Vera 0. Also: the second law of Avram (his desk only gets messier).</li>
+  <li><span class="tag new">INSTALLED</span>COOLING LOOP Mk I: channels down the back and legs to fins at the calves. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>IV.4: you play the demon. You will lose.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">COOLING LOOP Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f4/index.html" style="text-decoration:none">Next: file IV.4 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH4_K=3;window.CH4_CARD=["COOLING LOOP Mk I", "Cooling Loop Mk I installed. Waste heat goes down the legs and out the fins. The law takes its cut; the loop makes sure it isn't you.", "Split the creek, beat 100 units of work with the least fuel and stall three perpetual loops to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('heat')</script>
+<script src="../ch4lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH4.page()</script>
+</body>
+</html>

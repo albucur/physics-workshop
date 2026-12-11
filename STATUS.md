@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 3:01 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 3:56 PM ET.
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -11,13 +11,13 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`6860a4b`** (**build v13** is live: Chapter III complete, III.5 and III.6, plus the same-page `#field` link fix). **v12** was live at `796c4f2` (site) / `fb0a737` (status tip, `backup/main-fb0a737`). **v11** was live at `924ae1f` (site) / `383701d` (status tip, `backup/main-383701d`).
+**https://albucur.github.io/physics-workshop/index.html**: **build-ch3d (v13)** is live (published 2026-12-11): `main` `6860a4b`, STATUS update `719cb1c`. **Chapter III is complete** (III.1–III.6, with Experts in III.4 and III.6) plus same-page `#field`/`#toy` links. Build archive: store `build-ch3d/site-final.tar.gz` (sha256 `ee10d9a7…31e2`); v12 `build-ch3c/site-final.tar.gz` (`f18f7843…b711`); v11 `build-ch3b/site-final.tar.gz` (`562661fe…2902e`). **Next: build-ch4a (v14)**, built locally, NOT pushed (store: `build-ch4a/site-final.tar.gz`; box `/workspace/build-ch4/site`): v13 + **Chapter IV opens** with IV.1 Hot or Not, IV.2 The Cannon Borer, IV.3 The Engine Law (toys, Field Tests, 13 SOURCE CODE cards, 4 archive records); IV.4 and IV.5 show IN THE NEXT BUILD. All 47 Chapter IV images are in. Expert missions now read **OVERDRIVE**. Tests (`tools/test_v14.py`, 1366×1024, 1024×768, 768×1024): **640 pass, 0 fail, 0 overflow, 0 JS errors**; 241 screenshots.
 
 | In the live site | GitHub |
 |---|---|
 | Chapter I (I.1–I.4), including the new pulley-ship toy in I.2 (3 escalating jobs) | `main` `chapters/ch1/` |
 | Chapter II (II.1–II.4), built in `7991869` | `main` `chapters/ch2/` |
-| Intro splash (plays every visit, Skip, sound on with mute) | `main` `assets/js/intro.js`, `assets/art/intro/` |
+| Intro splash (plays on a fresh load or refresh since v11, Skip, sound on with mute) | `main` `assets/js/intro.js`, `assets/art/intro/` |
 | Save / restore code (PWS1, carries a timestamp) | `main` `assets/js/save.js`, `savepanel.js`, `store.js` |
 | Hub tiles (big system icon, small Roman numeral) | `main` `index.html` |
 | Professor Mode (admin, build v9) | `main` `assets/js/admin.js`, `admin/` |
@@ -30,12 +30,51 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
-| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
-| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
-| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
-| `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
-| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
+| … | … | later backups, one per publish (listed in the repo's branch list) |
+| `backup/main-fb0a737` | `fb0a737` | latest backup: the site just before v13 went live |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
+
+## ★ OWNER: PLEASE TEST ON iPAD
+
+Nothing below has been tried on a real iPad yet; the bot tests headless only. Open the live site from the **Home Screen icon** unless a line says otherwise. Tick what works and tell me what doesn't (a screenshot helps).
+
+| # | Where to go | What to look for | Patch |
+|---|---|---|---|
+| 1 | Hub → SAVE / RESTORE | COPY SAVE CODE, paste it into Notes, then paste it back with RESTORE (ideally on a second device or in Safari vs the Home Screen app): progress comes back, the code's date shows; SHARE… opens the share sheet; any clipboard prompt is OK. | #7 |
+| 2 | First tap anywhere on the intro | Sound starts on the first tap; the mute button works and is remembered next time. | #7 |
+| 3 | Any toy with a slider or drag (I.2 pulley ship, II toys) | Dragging moves the control, **not** the page; the I.2 Job 3 feels hard but fair. | #7, #12 |
+| 4 | Close the app fully, then open it from the Home Screen icon | The intro plays (first frame is the title card). Then open a lesson and press **Back**: the intro must **not** replay. Pull to refresh: it plays again (by design). | #17, #18 |
+| 5 | Hub tiles, lesson text, toy panels | Fonts (+14% in v11) read comfortably at arm's length; nothing overlaps or is cut off. | #18 |
+| 6 | Any lesson → **SOURCE CODE** tab, then tap a card | The pop-up scrolls with one finger **only when it is too long**, the page behind stays still, and a **"more below"** hint shows when there is more; it disappears at the bottom. Vault → card → Back returns to the lesson tab. | #15, #18 |
+| 7 | Hub → SOURCE CODE vault | LAW DECRYPTED hologram after finishing a lesson; FILE IT animation; tap symbols and the small chips; on the slope/refraction card tap **sin** and drag the triangle handle with a finger; equations look right with Wi-Fi off. | #15 |
+| 8 | Turn the iPad to **portrait** in any lesson | All five lesson tabs fit and tap; nothing overlaps. | #18 |
+| 9 | III.4 Pressure Points → TOY, mission LIFT IT | **Hold-to-pump**: holding the pump button keeps pumping; letting go stops; no text selection or callout pops up. Also try the OVERDRIVE · HOLD THE CARD mission (check the label fits). | #18 |
+| 10 | III.5 → TOY | **Band taps**: each tap on the bands registers on the first try (no double-tap zoom, no page jump). | #18 |
+| 11 | III.6 → TOY | **Live band drag**: the interference bands move smoothly while you drag; the OVERDRIVE · MYSTERY LAMP mission is playable. | #18, #19 |
+| 12 | Hub → press and hold the small build label at the bottom for 3 s | **Admin long-press**: the password box opens; no text selection or iOS callout appears; your password works; Exit returns to normal. | admin |
+| 13 | Hub tiles, especially locked (dim) ones | Big icons read well in both orientations. | #11 |
+| 14 | Hub → tile **IV** → File IV | Five cards; IV.4 and IV.5 are dashed "IN THE NEXT BUILD". | v14 |
+| 15 | IV.1 Hot or Not → TOY, M1 | After 3 readings, drag the two **white handles** with a thumb: the line moves, the page does not scroll, the red "zero" marker follows. LOCK near −273 passes. | #22 |
+| 16 | IV.1 / IV.2 → FIELD TEST | The forecast boxes open the **number keypad**; sliders stay within the stock bars. | #22 |
+| 17 | IV.2 The Cannon Borer → TOY | DROP and WIND ×5 feel responsive; the notebook scrolls; the BORE race runs smoothly (about 20 s). | #22 |
+| 18 | IV.3 The Engine Law → TOY | Valve slider, hot-side and fuel sliders; the green needle never passes the red ceiling line; tap parts into a loop and SPIN UP. Is tap-to-add OK, or do you want drag-and-drop (#21)? | #21, #22 |
+
+## ★ OPEN QUESTIONS AND ITEMS FOR THE OWNER
+
+Short list of what I need from you now, each with my recommendation. The full numbered list (all chapters) is in section 5.
+
+1. **#19 Mystery Lamp (III.6 Expert, my design, the script had none): keep or replace?** → **Keep.** It reuses the III.6 toy, teaches a real skill (measure the band spacing, then work out the colour), is labelled BONUS, and costs nothing more. Replace only if you have a specific idea.
+2. ~~**Expert Mission name.**~~ **Decided (owner, 2026-12-11, 3:44 PM ET): OVERDRIVE.** `PW_EXPERT_LABEL='OVERDRIVE'` in `assets/js/store.js` (v14): the III.4 and III.6 missions now read “OVERDRIVE · HOLD THE CARD” / “OVERDRIVE · MYSTERY LAMP”, badges “OVERDRIVE · OPTIONAL · BONUS, NOT IN THE BOOK”; checked to fit at all three test sizes.
+3. **"FULL VERSION" label in SOURCE CODE** (`PW_SC_FULL_LABEL`, the hidden slot for the full form of a law). → Suggest **"DEEP CODE"** (alternatives: "UNLOCKED SOURCE", "ROOT ACCESS"). One-line change.
+4. **"Suit Boosters"** (optional section for lessons that turn out too hard; working name, not final). → Keep "Suit Boosters" unless you prefer "Hyper Features"; I'd avoid "Weapons".
+5. **Intro rework (#17).** You said it needs more work; I'm waiting for details. → Tell me what bothers you (length, music, text, the art, Skip); meanwhile I won't touch it.
+6. **#16 Chapter III art flaws** (eight minor ones, listed in section 6). → **Fix later**, in one reroll pass after Chapter IV, so image budget goes to new chapters first. Chapter IV flaws are logged in `tools/sheets/ch4-ART-REVIEW.md` the same way.
+7. **Plan questions still open (SUIT-PLAN 5.4):** "Repulsors" → **Coil Drive** and "Chest Reactor" → **Core** (P1, recommend yes); keep or fold the STRETCH lessons (P2, recommend keep, already building them); patch-note numbering "chapter = major version" (P3, yes); hub layout (P4, keep chapter slots with pips); Field Tests optional for completion but needed for 3 stars (P5, yes); Vera's smile scheme (P6, about one in three, always on chapter finales, one full smile at the very end); "THEN VS NOW" BONUS records (P8, yes, fact-checked); Chapter I Field Tests (P9, yes, with patch #10); Ledger and Avram effect from Chapter II on (P10, yes); one duck per chapter (P11, yes, IV.3's dunking duck is the highlight); one calm Hiroshima sentence in the Archive only (P12, yes).
+8. **Chapter IV script questions** (I'm building with these defaults unless you say otherwise): IV.4 installs two parts, Acoustic Sensors Mk II + Flow Governor (keep both); IV.4's "Tiny Demon" mission is meant to fail and then auto-completes (keep, that is the joke); Joule's toy uses pounds/feet/°F while the Field Test uses SI (keep, the Field Test shows the conversion); spectral lines and star chemistry are labelled BONUS (keep); Vera's "You're going to be shocked." / "No." pun (keep); Chapter IV hub zone `waist` or `back` (recommend `back`, where the new heat parts sit).
+9. **Admin password** (question 48): please confirm it works on the iPad (test 12 above).
+10. **Chapter IV hub zone (new in v14):** the tile opens now and lights the `waist` zone when complete, as scripted. → Recommend moving it to `back` (where the new heat parts sit), one-line change; say the word.
+11. **IV.3 Perpetual Loop controls (#21):** I used tap-to-add parts instead of drag-and-drop (more reliable on iPad). → Keep tap unless you prefer drag.
+12. **Chapter IV difficulty:** IV.1's line-drawing and IV.2's exchange-rate measurement are deliberately noisy (you must spread readings / take enough drops). → Keep; tune after your iPad test.
 
 ## 2. Built but not yet checked by the owner
 
@@ -58,7 +97,7 @@ Chapter scripts are on GitHub `book-notes` under `docs/content-scripts/` (commit
 | Chapter | Script | sha256 (store copy) | Images | Generation calls | Prompts extracted? |
 |---|---|---|---|---|---|
 | III Newton | `ch3-script.md` | `90e24fd2…03d683` | 51 (48 story + 3 archive) | 14 | **Yes**: `tools/prompts-ch3/` in build-ch3 (15 files: H0–H6, L1–L7, sheets.json); H0 Newton model sheet done (`tools/sheets/ch3-H0/`) |
-| IV Heat | `ch4-script.md` | `b6d58608…7e715c` | 47 (43 + 4) | 12 | No |
+| IV Heat | `ch4-script.md` | `b6d58608…7e715c` | 47 (43 + 4) | 12 (+5 single rerolls) | **All 47 images made; IV.1–IV.3 built in v14 (build-ch4a); IV.4–IV.5 next**: `tools/prompts-ch4/`, `tools/sheets/ch4-*`, `assets/art/ch4/`, review `tools/sheets/ch4-ART-REVIEW.md` |
 | V Electricity | `ch5-script.md` | `a6817913…e95c34` | 49 (43 + 6) | 14 | No |
 | VI Relativity | `ch6-script.md` | `c311449f…31fed08` | 49 (44 + 5) | 14 | No |
 | VII Quantum | `ch7-script.md` | `5816a7b3…9d7005` | 67 (60 + 7; includes Geo's 5 kayak panels) | 18 | No |
@@ -89,7 +128,7 @@ Admin mode is already built (section 2); it is not on this list.
 
 ## 4. Blocked
 
-- Nothing blocked. (The Chapter III art block is cleared: all 51 images were made in build-ch3b.)
+- Nothing blocked. (Chapter III art done in build-ch3b; Chapter IV art done in build-ch4 Milestone 1.)
 
 ## 5. Open questions for the owner
 
@@ -195,6 +234,8 @@ Mirrors `PATCH-LIST.md` (v13: store `build-ch3d/site-final.tar.gz` → `site/PAT
 - #12 Pulley toy (I.2): playtest Job 3 for hard-but-fair.
 - #13 Chapter II Field Test scoring repeats `ft()` on every attempt.
 - #15 SOURCE CODE vault and MATH TOOL: check on a real iPad (hologram, symbol taps, sine drag, offline fonts).
+- #21 IV.3 Perpetual Loop uses tap-to-add, not drag-and-drop.
+- #22 Chapter IV checks on a real iPad (line handles, number keypad, sliders).
 - #18 v11–v13 checks on a real iPad (also: hold-to-pump in III.4, band taps in III.5, live bands in III.6): intro from the Home Screen icon, bigger fonts, five tabs in portrait, pop-up scrolling, vault Back.
 
 **Content**
@@ -203,16 +244,17 @@ Mirrors `PATCH-LIST.md` (v13: store `build-ch3d/site-final.tar.gz` → `site/PAT
 - #6 INTRO-AND-SAVE.md example save codes are out of date (no timestamp).
 - #8 Avram's intro line was cut; slot a2 is free.
 - #19 III.6 Expert mission (Mystery Lamp) designed by the bot; the script has none. Owner to confirm or replace.
+- #20 Chapter IV art: minor flaws kept (see `tools/sheets/ch4-ART-REVIEW.md`).
 - #16 Chapter III art: minor flaws kept (p8, p40, p41, p32, p48, p5, p12, p13).
 - #17 Intro needs more work (owner, 2026-12-11); details to come from the owner.
 - #10 Chapter I Field Tests designed but not built.
 
-Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14 admin password changed (v10)**; SOURCE CODE vault (v10); **v11: fonts one size up (+14%), intro only on fresh load/refresh, SOURCE CODE tab on every lesson, SOURCE CODE pop-ups scroll only where needed, Chapter III art with Vera's full expression range.** Portrait kept (the five tabs fit at 768 px). **v12: III.2 The Apple Question, III.3 Gravity's Receipts, III.4 Pressure Points (STRETCH, with Expert); Ice Rink label overlap fixed. **v13: III.5 and III.6, Chapter III complete (#9 resolved); same-page #field links (hashchange).**
+Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14 admin password changed (v10)**; SOURCE CODE vault (v10); **v11: fonts one size up (+14%), intro only on fresh load/refresh, SOURCE CODE tab on every lesson, SOURCE CODE pop-ups scroll only where needed, Chapter III art with Vera's full expression range.** Portrait kept (the five tabs fit at 768 px). **v12: III.2 The Apple Question, III.3 Gravity's Receipts, III.4 Pressure Points (STRETCH, with Expert); Ice Rink label overlap fixed. **v13: III.5 and III.6, Chapter III complete (#9 resolved); same-page #field links (hashchange).** **v14: Chapter IV opens (IV.1–IV.3); PW_EXPERT_LABEL = OVERDRIVE; all Chapter IV art; 640/640 tests at 3 sizes.**
 
 ## 7. Rules in force
 
 - Paraphrase the book only; never paste book text.
-- No third-party brands or trademarks.
+- No third-party brands or trademarks: **a SOFT rule for this private version** (owner, 2026-12-11, 3:44 PM ET). A public release later would rename brands, Avram’s name, etc.
 - Plain chest on the suit: no badge, no circle.
 - Vera is dry and teen-appropriate, never romantic or sexualised.
 - Anything outside Gamow's book is marked "BONUS, NOT IN THE BOOK".

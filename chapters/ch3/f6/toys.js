@@ -1,3 +1,4 @@
+const XL=(window.PW_EXPERT_LABEL||'EXPERT');
 /* III.6 toy "Two-Hole Screen" (STRETCH). I(y) = cos²(π·d·y/(λ·L)); Δy = λL/d. Sensor at y = 3.00 mm is DARK if I ≤ 0.05; readable only if Δy ≥ 0.3 mm.
    Rounds: 1 colour locked (yellow), 2 distance locked (1.00 m), 3 gap locked (1.00 mm). Screen and graph live; sensor only on MEASURE.
    Stars: 1 + (each round within 2 measures) + (round 3 on the first measure). Win sets subs[6].
@@ -15,7 +16,7 @@
  const Iy=(y,d,L,lam)=>Math.pow(Math.cos(Math.PI*y/sp(d,L,lam)),2);
  const rd=el('div',{class:'readout'});root.appendChild(rd);
  function readout(){if(m.cur()<3){const s=sp(st.d,st.L,st.lambda);rd.textContent='ROUND '+(st.r+1)+' · LOCKED: '+LOCK[st.r].t+' 🔒 · BAND SPACING '+s.toFixed(2)+' mm · SENSOR '+(st.last==null?'–':Math.round(st.last*100)+'%')}
-  else rd.textContent='EXPERT · MYSTERY LAMP · GAP 0.50 mm · BONUS, NOT IN THE BOOK'}
+  else rd.textContent=XL+' · MYSTERY LAMP · GAP 0.50 mm · BONUS, NOT IN THE BOOK'}
  function screen(ctx,d,L,lam,hide){ctx.clearRect(0,0,W,H);const s=sp(d,L,lam),c=COL[lam]?COL[lam][1]:'#ff9f0a',rgb=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
   ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(60,240,22,0,7);ctx.fill();ctx.fillStyle=c;ctx.fillRect(100,210,14,60);
   ctx.fillStyle='#8b95a5';ctx.fillRect(170,120,10,240);ctx.fillStyle='#03060d';const gpx=Math.max(8,d*40);ctx.fillRect(170,240-gpx/2-3,10,6);ctx.fillRect(170,240+gpx/2-3,10,6);
@@ -42,7 +43,7 @@
  function check(){if(st.done.every(Boolean)&&!wonOnce){wonOnce=true;const f=st.first||[];const s=1+(f.every(x=>x<=2)?1:0)+(f[2]===1?1:0);st.stars=s;win(s);
   const b=el('div',{class:'box'});b.innerHTML='<p class="ok"><b>ANTI-GLARE COAT + POLARIZER Mk I ONLINE. Chapter III complete when every file is done.</b> '+stars(s)+'</p>';vsay(b,'Light cancelled light. Newton would have hated this. Rightly impressed, too.');root.appendChild(b)}}
  let ui=null;
- const m=missions(root,['ROUND 1','ROUND 2','ROUND 3','EXPERT · MYSTERY LAMP'],(i,body)=>{ui=null;
+ const m=missions(root,['ROUND 1','ROUND 2','ROUND 3',XL+' · MYSTERY LAMP'],(i,body)=>{ui=null;
   if(i<3){if(i>st.r&&!st.done[i-1]){body.appendChild(el('p',{class:'lead'},'Finish round '+(st.r+1)+' first.'));readout();return}
    st.r=i;Object.assign(st,{[LOCK[i].k]:LOCK[i].v});st.last=null;
    const [cv,ctx]=canvas(body,W,H);const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});
@@ -57,9 +58,9 @@
    if(i===2&&!st.said[2]){st.said[2]=true;vsay(body,'Gap locked. Colour is now a dial.')}
    ui=()=>{ds.set(st.d);Ls.set(st.L);[...cr.querySelectorAll('.btn')].forEach(x=>x.classList.toggle('on',x.textContent.endsWith(' '+st.lambda)));req()};
    body.appendChild(out);screen(ctx,st.d,st.L,st.lambda)}
-  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">EXPERT · OPTIONAL · BONUS, NOT IN THE BOOK</span> A lamp with no label. The gap is fixed at 0.50 mm. Move the screen, MEASURE the band spacing, then work out the colour\u2019s wavelength. Two measures and two answers for the full ring.'));
+  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">'+XL+' · OPTIONAL · BONUS, NOT IN THE BOOK</span> A lamp with no label. The gap is fixed at 0.50 mm. Move the screen, MEASURE the band spacing, then work out the colour\u2019s wavelength. Two measures and two answers for the full ring.'));
    const [cv,ctx]=canvas(body,W,H);const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});const sc=el('p',{class:'readout'});
-   const paint=()=>{screen(ctx,EXD,st.ex.L,MYST,true);sc.textContent='EXPERT: measures '+st.ex.meas+' · answers '+st.ex.ans+'  '+'✦'.repeat(st.exLevel)};
+   const paint=()=>{screen(ctx,EXD,st.ex.L,MYST,true);sc.textContent=XL+': measures '+st.ex.meas+' · answers '+st.ex.ans+'  '+'✦'.repeat(st.exLevel)};
    slider(r,'Distance',.5,3,.01,st.ex.L,v=>v.toFixed(2)+' m',v=>{st.ex.L=v;if(sc.isConnected)paint()});
    btn(r,'MEASURE','primary',()=>{const s=exMeasure();out.innerHTML='Band spacing <b>'+s.toFixed(2)+' mm</b> at '+st.ex.L.toFixed(2)+' m.';paint()});
    const r2=el('div',{class:'row'});body.appendChild(r2);const ws=slider(r2,'Wavelength',400,700,1,st.ex.lam,v=>v+' nm',v=>st.ex.lam=v);
