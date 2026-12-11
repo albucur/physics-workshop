@@ -11,9 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**: **build-ch4b (v15)** is live (published 2026-12-11): **`main` `7ef2f41`**, STATUS follow-up `5170412`, backup branch `backup/main-94e9667`. **Chapter IV is complete** (IV.1–IV.5, 23 SOURCE CODE cards for the chapter, 7 archive records, hub `back` zone). Build archive: store `build-ch4b/site-final.tar.gz` (sha256 `fd070a68…f45f2`); v14 `build-ch4a/site-final.tar.gz` (`26579cd1…b3f5`). **In progress: build-ch5 (Chapter V “The Age of Electricity”)**, box `/workspace/build-ch5/site`, NOT pushed, version still v15. Milestone 1 done (2026-12-11, ~5:00 PM ET): the **LITE / DEEP CODE switch** in SOURCE CODE, the **hub button swap** (SOURCE CODE now above LAB ARCHIVE), **math tools on every card** (sin, plus new cos, tan and an ln / e explainer), and **all 49 Chapter V images** (`assets/art/ch5/`, contact sheet `tools/sheets/ch5-contact.jpg`, review `tools/sheets/ch5-ART-REVIEW.md`). Milestone 2 done (2026-12-11, ~5:40 PM ET): **lessons V.1–V.3** (Sparks & Fluids, Frog Legs & the Pile, The Compass Twitch), 14 SOURCE CODE cards, 7 archive records; internal version bumped to **v16 (unpublished milestone)** (cache `pw-v16`, label `build v16`). Next: M3 (V.4–V.5). Owner rule (5:10 PM ET): milestones are saved as numbered versions, **not published**.
-
-**Live version: v15.** **v17 = Chapter V complete, pending publish** (store `build-ch5b/site-final.tar.gz`; cache `pw-v17`, label `build v17`): V.1–V.5, the chapter wrap (CHAPTER V COMPLETE box, hub right arm lights), 24 Chapter V SOURCE CODE cards, 13 archive records, and the new **VECTOR** math tool. Headless tests (2026-12-11, ~6:15 PM ET): `test_v17` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Saved milestone versions: v16 = Chapter V M2 (V.1–V.3), not live** (store `build-ch5a/site-v16.tar.gz`, GitHub branch `milestone/v16`).
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`13dd9ce`** (**build v17** is live: Chapter V complete, V.1–V.5, Regen Charger and Radio Link online, LITE/DEEP CODE switch, math and vector pop-ups). **v15** was live at `7ef2f41` (site) / `5170412` (status tip, `backup/main-5170412`). **v16** was an unpublished milestone, not a live publish: branch `milestone/v16` at `4147a42` (Chapter V M1+M2, V.1–V.3).
 
 | In the live site | GitHub |
 |---|---|
@@ -32,9 +30,15 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
-| … | … | later backups, one per publish (listed in the repo's branch list) |
-| `backup/main-fb0a737` | `fb0a737` | the site just before v13 went live |
-| `backup/main-719cb1c` | `719cb1c` | latest backup: the site just before v14 went live (v13 + STATUS) |
+| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
+| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
+| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
+| `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
+| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
+| `backup/main-719cb1c` | `719cb1c` | Chapter III complete (build v13), before Chapter IV |
+| `backup/main-94e9667` | `94e9667` | Chapter IV.1–IV.3 (build v14), before IV.4–IV.5 |
+| `backup/main-5170412` | `5170412` | Chapter IV complete (build v15), before Chapter V |
+| `milestone/v16` | `4147a42` | unpublished milestone: Chapter V M1+M2 (V.1–V.3), not a live publish |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## ★ OWNER: PLEASE TEST ON iPAD
