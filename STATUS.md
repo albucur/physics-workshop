@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 12:15 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 1:15 PM ET.
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -41,6 +41,7 @@ All of these are in the live site, tested only by the bot (headless and desktop)
 | Intro | Sound starts on the first tap anywhere; Skip works; mute toggle works and is remembered; plays every visit; the first frame shows the title card. |
 | Save and restore | COPY SAVE CODE, paste it on another browser, SHARE…; iPad Safari clipboard permission prompts; a code from an older build still loads; progress survives a reload. |
 | Pulley-ship jobs (I.2) | Is Job 3 (one coil, two ships, only 4 then 8 strands works) hard but fair? Strands lock once hauling starts; stars match the hauls used. |
+| **Professor Mode (admin)**, build-admin, not yet live | Built and tested headless only. On the hub, press and hold the small build label (bottom) for 3 seconds, enter the password; check on the real iPad that the long-press does not select text or show a callout. Then: banner and Exit; locked tiles tap; sealed archive records open; the CONSOLE save-code viewer decodes a code from the SAVE / RESTORE panel and shows what Avram has done; WRITES stays OFF unless you turn it on. Sources: box `/workspace/build-admin/site`, store `build-admin/`. |
 | Hub tiles | Icons read well in portrait and landscape, including the locked (dim) ones; tiles still tap easily. |
 
 ## 3. Prepared, not built
@@ -53,19 +54,32 @@ Chapter scripts are on GitHub `book-notes` under `docs/content-scripts/` (commit
 | IV Heat | `ch4-script.md` | `b6d58608…7e715c` | 47 (43 + 4) | 12 | No |
 | V Electricity | `ch5-script.md` | `a6817913…e95c34` | 49 (43 + 6) | 14 | No |
 | VI Relativity | `ch6-script.md` | `c311449f…31fed08` | 49 (44 + 5) | 14 | No |
-| VII Quantum | `ch7-script.md` | `92a1f44d…15b6` | 62 (55 + 7) | 17 | No |
-| VIII Nucleus + finale | `ch8-script.md` | `397bfe72…5aac81` | 59 (53 + 6) | 17 | No |
+| VII Quantum | `ch7-script.md` | `5816a7b3…9d7005` | 67 (60 + 7; includes Geo's 5 kayak panels) | 18 | No |
+| VIII Nucleus + finale | `ch8-script.md` | `5073705c…e37e89` | 59 (53 + 6) | 17 | No |
 
 Each chapter's full sha is in the store; the 12-character starts above are unique. Chapter III is blocked (section 4). Chapters IV–VIII wait for Chapter III and for prompt extraction.
 
 | Other prepared item | Where |
 |---|---|
-| Stretch lessons III.4, III.6, VI.4, VII.2, VII.7, VIII.3, VIII.4 (already inside the chapter scripts) and the audit | `book-notes` `docs/content-scripts/stretch/STRETCH-INDEX.md` @ `e782ee5` · store: `content-scripts/stretch/STRETCH-INDEX.md` (`c40e12bc…ac7549`) · box: `/workspace/content-scripts/stretch/` |
-| SUIT-PLAN.md (14 systems, 43 sub-lessons) | `book-notes` `docs/content-scripts/SUIT-PLAN.md` @ `e9b2d32` · store: `content-scripts/SUIT-PLAN.md` (`00605cac…ed53778`) |
+| Stretch lessons III.4, III.6, VI.4, VII.2, VII.7, VIII.3, VIII.4 (already inside the chapter scripts) and the audit | `book-notes` `docs/content-scripts/stretch/STRETCH-INDEX.md` @ `e782ee5` · store: `content-scripts/stretch/STRETCH-INDEX.md` (`d58b3aa9…f5a8`) · box: `/workspace/content-scripts/stretch/` |
+| SUIT-PLAN.md (14 systems, 43 sub-lessons) | `book-notes` `docs/content-scripts/SUIT-PLAN.md` @ `e9b2d32` · store: `content-scripts/SUIT-PLAN.md` (`b0d5f715…eff61e`) |
 | INTRO-AND-SAVE.md (intro and save design) | `book-notes` `docs/content-scripts/INTRO-AND-SAVE.md` @ `b306e80` · store: `content-scripts/INTRO-AND-SAVE.md` (`a8b2a782…a4cb7a`) |
+| **Geo bible, model-sheet prompt and kayak facts** | store: `content-scripts/GEO.md` (`5cc71f58…0058e1`) · box: `/workspace/content-scripts/GEO.md` |
+| **ADMIN-MODE.md** (build-ready spec; implemented) | store: `content-scripts/ADMIN-MODE.md` (`50a87859…04b5`) · box: `/workspace/content-scripts/ADMIN-MODE.md` |
 | Chapter II script (built) | `book-notes` `docs/content-scripts/ch2-script.md` @ `5ef48a2` · store: `content-scripts/ch2-script.md` (`470afbdf…58bb02`) |
 | Book notes, Chapters I–VIII (paraphrased) | `book-notes` `docs/source-notes/ch1…ch8-gamow-notes.md` · store: `book-notes/ch2…ch8-gamow-notes.md` (ch1 not in the store) · box: `/workspace/book-notes/` (ch2–ch8) and `/workspace/build-ch3/site/docs/source-notes/` (ch1) |
 | Teaser videos and assets | box only: `/workspace/teaser/` (latest cut `build-the-suit-teaser.mp4`, sha `a7fa0650…f483`; smaller `…-small.mp4` under 50 MB) |
+
+### To build (everything scripted, nothing built yet), in this order
+
+1. **Chapter III** (blocked, section 4: needs Update Bot's Computer so the image tool can read the refs).
+2. **Geo model sheet** (`tools/sheets/ch7-H0/geo-model.jpg`, prompt in `GEO.md`) and **regeneration of every Geo panel**: ch7 p17, p18, p33, p34, p47, p50 (6) and ch8 p10, p11, p13, p14, p24, p33, p34, p40, p52 (9), 15 existing prompts changed. **Chapters I and II contain no Geo panels, so no already-built chapter needs regenerating.**
+3. **Geo's kayak entrance** in VII.3: new panels k1 to k5 (5 images, sheet K1 + one slot in L10) and the archive record `kayak` (net +1 generation call for ch7, 18 in total).
+4. **The Geo glitch effect** in `story.js` (about 300 ms, reduced-motion safe) when chapters VII and VIII are built.
+5. **Chapters IV to VIII** (scripted; wait for Chapter III and prompt extraction).
+6. **Suit Boosters section**, only if a lesson proves too hard (question 43).
+
+Admin mode is already built (section 2); it is not on this list.
 
 ## 4. Blocked
 
@@ -114,7 +128,7 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 28. New `clock` hub icon? (ch6 Q6) → Yes.
 
 **Chapter VII**
-29. Gamow hologram cameo from Chapter VII on: default yes. OK? (ch7 Q1; P7) → Yes.
+29. ~~Gamow hologram cameo~~ → **Decided** (see Decided: Geo).
 30. Cut STRETCH VII.2 and VII.7? (ch7 Q2) → No; build both.
 31. "Avram effect" log separate from the Ledger? (ch7 Q3) → Keep separate.
 32. 15 archive records: keep all? (ch7 Q4) → Keep all.
@@ -125,13 +139,14 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 **Chapter VIII and finale**
 36. Vera's single full smile on p53, the last image: OK? (ch8 Q1) → Yes.
 37. Last line "NEXT: you." or "Suit complete."? (ch8 Q2) → "NEXT: you."
-38. Gamow in the finale? (ch8 Q3) → None; the last scene belongs to Avram and Vera.
+38. ~~Gamow in the finale?~~ → **Decided: yes, Geo appears in the finale.**
 39. Name Chien-Shiung Wu as BONUS? (ch8 Q4) → Yes, labelled.
 40. Final Ledger 15–2, Vera's second point last: OK? (ch8 Q5) → Keep.
 41. Cut STRETCH VIII.3 and VIII.4? (ch8 Q6) → No; build both.
 42. Separate finale screen? (ch8 Q7) → Yes.
 
 **Whole project**
+48. **Admin password.** The password you set (`PW_ADMIN_PASSWORD`) is used only to make a hash at build time; the password itself is never in a file or chat. Because the repo is public, the hash is public: a short or common password could be guessed offline. **Recommend a long passphrase (four or more random words).** To change it, set a new value and I rebuild the hash in one small patch. Please confirm the entry works on your iPad.
 43. Final name of the optional bonus section for lessons that prove too hard: "Suit Boosters", "Hyper Features" or "Weapons"? → **Recommend "Suit Boosters"**.
 44. A replacement for Avram's cut intro line ("So I just aim where it isn't yet")? Slot a2 is free. → Leave the slot empty unless a better line comes up.
 45. Plan questions not yet answered: patch-note numbering "chapter = major version" (P3); Field Tests optional for completion, needed for a 3-star badge (P5); modern "THEN VS NOW" BONUS records (P8); Chapter I Field Tests (P9); Ledger and Avram effect from Chapter II on (P10); one duck per chapter (P11); one calm Hiroshima sentence in the Archive (P12). → Recommend the plan's defaults: yes to each.
@@ -139,6 +154,10 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 47. INTRO-AND-SAVE save-location question (I5): not answered, so the default stands (see Decided).
 
 **Decided**
+- **Geo (owner, [pt37u]):** the Gamow hologram is named **Geo** on screen and in speaker labels (his real nickname among friends); the narrator and Archive still say "George Gamow" for the real person; Vera calls him "Professor" when dry. **He appears, including in the finale** (no switch-off or Vera fallback; the code flag stays as a dev toggle only).
+- **Geo's look:** a lanky, rumpled giant (about 1.9 m), untidy fair hair, crooked mischievous grin, a cartoonist's pen behind one ear; a hologram that glitches when he tells a joke; playful, not an academic in tweed.
+- **Geo's entrance is the kayak escape** (his "splash" intro): the 1932 Black Sea attempt, five panels at the start of VII.3, BONUS, NOT IN THE BOOK, plus an archive record `kayak`. Script: `GEO.md`; facts checked against his memoir.
+- **Admin mode ("Professor Mode")** approved and built (see sections 2 and 3).
 - Vera can smile.
 - Lessons are open-selection.
 - Toys get judged by playtesting.

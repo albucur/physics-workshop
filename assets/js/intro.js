@@ -8,7 +8,7 @@
  function setui(p){try{localStorage.setItem(UIK,JSON.stringify(Object.assign(ui(),p)))}catch(e){}}
  const ov=document.getElementById('intro');if(!ov)return;
  const q=new URLSearchParams(location.search).get('intro');
- if(q==='off'){ov.remove();return}
+ if(q==='off'||window.PW_ADMIN){ov.remove();return}
  const A='assets/art/intro/', AU='assets/audio/intro/';
  const SHOTS=[
   {t0:0,t1:9.4,img:A+'lab.jpg',title:true},

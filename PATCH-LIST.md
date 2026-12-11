@@ -25,3 +25,4 @@ Last updated: 2026-12-11 (build-ch3).
 ## Done
 - 2026-12-11 build-ch3: the I.2 pulley-ship toy now has a force limit, a rope coil, a locked rig and 3 escalating jobs with stars (owner: "far too trivial").
 - 2026-12-11 build-ch3: hub tiles, icon large and Roman numeral small (owner request).
+- 2026-12-11 build-admin: Professor Mode (admin): 3-second long-press on the hub's build label, SHA-256 password check, free navigation, write guard, read-only save-code viewer, Exit (owner request, t36u/t38u).

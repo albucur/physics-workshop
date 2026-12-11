@@ -1,5 +1,5 @@
 /* Offline cache: stale-while-revalidate for same-origin GETs. Bump CACHE when you change the precache list. */
-const CACHE='pw-v8';
+const CACHE='pw-v9';
 const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','assets/js/store.js','assets/js/icons.js',
  'archive/index.html','archive/record.html','archive/records.js','chapters/ch1/index.html','chapters/ch1/preview.html','chapters/ch1/preview.js',
  'chapters/ch1/f1/index.html','chapters/ch1/f1/f1.css','chapters/ch1/f1/story.js','chapters/ch1/f1/toy.js','chapters/ch1/f1/f1.js',
@@ -8,7 +8,7 @@ const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','as
  'chapters/ch1/f4/index.html','chapters/ch1/f4/f4.css','chapters/ch1/f4/story.js','chapters/ch1/f4/toys.js','chapters/ch1/f4/f4.js',
  ...Array.from({length:36},(_,i)=>'assets/art/ch1/p'+(i+1)+'.jpg'),
  ...Array.from({length:6},(_,i)=>'assets/art/ch1/a'+(i+1)+'.jpg'),
- 'assets/css/intro.css','assets/css/save.css','assets/js/intro.js','assets/js/save.js','assets/js/savepanel.js',
+ 'assets/css/intro.css','assets/css/save.css','assets/js/intro.js','assets/js/save.js','assets/js/savepanel.js','assets/js/admin.js','assets/js/admin-console.js','assets/css/admin.css','admin/index.html','admin/admin.css',
  ...['lab','suit','galileo','newton','einstein'].map(n=>'assets/art/intro/'+n+'.jpg'),
  'chapters/ch2/index.html','chapters/ch2/ch2.css','chapters/ch2/ch2lib.js',
  ...[1,2,3,4].flatMap(k=>['index.html','story.js','toys.js','field.js'].map(f=>'chapters/ch2/f'+k+'/'+f)),

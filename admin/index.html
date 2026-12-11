@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Professor Mode — Build the Suit</title>
+<link rel="stylesheet" href="../assets/css/shared.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="wrap" id="app">
+ <header class="ah"><h1 class="hd">PROFESSOR MODE · CONSOLE</h1><a class="btn" href="../index.html">‹ HUB</a></header>
+ <div id="denied" hidden><p>Professor Mode is off. Open the hub, long-press the small build label for three seconds, and enter the password.</p><a class="btn primary" href="../index.html">TO THE HUB</a></div>
+ <div id="main" hidden>
+  <section class="card"><h2>SAVE-CODE VIEWER <small>read-only</small></h2>
+   <p class="note">Paste a PWS1 save code. It is checked and read here only. This device&rsquo;s own progress is never touched.</p>
+   <textarea id="code" rows="4" placeholder="PWS1.…" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Paste a save code"></textarea>
+   <div class="row"><button class="btn primary" id="dec">DECODE</button><button class="btn" id="clr">CLEAR</button></div>
+   <div id="rep" aria-live="polite"></div>
+   <div id="ext" hidden><h3>On this device (asks first)</h3><div class="row"><button class="btn" id="load">LOAD THIS CODE INTO THIS DEVICE</button><button class="btn" id="undo" hidden>UNDO LOAD</button></div></div>
+  </section>
+  <section class="card"><h2>THIS DEVICE</h2><div id="dev"></div><div class="row"><button class="btn danger" id="reset">RESET THIS DEVICE</button><button class="btn" id="undo2" hidden>UNDO RESET</button></div></section>
+  <section class="card"><h2>JUMP ANYWHERE</h2><div id="jump"></div></section>
+ </div>
+</div>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/save.js"></script>
+<script src="../assets/js/admin-console.js"></script>
+</body>
+</html>

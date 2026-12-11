@@ -1,0 +1,19 @@
+/* Professor Mode: version label, banner, password prompt */
+#ver{display:block;text-align:center;margin:18px auto 10px;padding:12px 24px;width:max-content;font:700 11px var(--head,system-ui);letter-spacing:.16em;color:#4a5f8c;opacity:.7;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-transform:uppercase}
+html.pw-adm body{padding-top:38px}
+#pw-adm-bar{position:fixed;top:0;left:0;right:0;height:38px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:0 10px;background:#2a1a00;border-bottom:2px solid #ffb84a;color:#ffd58a;font:800 12px var(--head,system-ui);letter-spacing:.14em;box-sizing:border-box}
+#pw-adm-bar .t{color:#ffb84a}#pw-adm-bar .s{opacity:.75;font-weight:700;letter-spacing:.08em;text-transform:uppercase}#pw-adm-bar .sp{flex:1}
+#pw-adm-bar .bt{min-height:30px;padding:0 10px;display:inline-flex;align-items:center;border-radius:8px;border:1.5px solid #ffb84a;background:#3d2600;color:#ffe3b0;font:800 11px var(--head,system-ui);letter-spacing:.12em;text-decoration:none;cursor:pointer}
+#pw-adm-bar .bt.hot{background:#8a1c1c;border-color:#ff6b6b;color:#fff}
+.slot.adm{border-style:dashed}.slot.adm::after{content:'ADMIN';position:absolute;top:6px;right:8px;font:800 9px var(--head,system-ui);letter-spacing:.14em;color:#ffb84a}
+#pw-adm-dlg{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;background:rgba(2,6,15,.82);padding:16px}
+#pw-adm-dlg .box{width:min(380px,100%);background:linear-gradient(#0d1a38,#081227);border:2px solid #ffb84a;border-radius:16px;padding:18px;box-sizing:border-box}
+#pw-adm-dlg h2{margin:0 0 10px;font:800 16px var(--head,system-ui);letter-spacing:.2em;color:#ffb84a}
+#pw-adm-dlg input{width:100%;box-sizing:border-box;font:16px ui-monospace,Menlo,monospace;background:#030916;color:#dff;border:1.5px solid #2d4f96;border-radius:10px;padding:12px}
+#pw-adm-dlg .msg{min-height:20px;margin:8px 0;color:#ff8f8f;font:700 13px system-ui}
+#pw-adm-dlg .row{display:flex;gap:8px;justify-content:flex-end}
+#pw-adm-dlg .bt{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #3b5fa8;background:#12264f;color:#dff;font:800 12px var(--head,system-ui);letter-spacing:.1em}
+#pw-adm-dlg .bt.pri{background:#ffb84a;border-color:#ffb84a;color:#2a1a00}
+#pw-adm-dlg .shake{animation:pwshake .3s}
+@keyframes pwshake{20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){#pw-adm-dlg .shake{animation:none}}

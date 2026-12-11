@@ -23,6 +23,7 @@
  <div id="recs"></div>
 </div>
 <script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
 <script>
 /* Planned Lab Archive records (see docs/CHAPTER-PLANS.md). Record = [chapter, type, title, hook, id]; an id that exists in archive/records.js opens (chapter I: after all four files are done). */
 const R=[
@@ -51,7 +52,7 @@ const R=[
 const el=document.getElementById('recs');let last=0;
 const done1=PW_STORE.chapterDone(1);   // chapter I records open when all four files are done
 R.forEach(r=>{if(r[0]!==last){last=r[0];const h=document.createElement('h3');h.className='sec';h.textContent='CHAPTER '+['','I','II','III','IV','V','VI','VII','VIII'][r[0]];el.appendChild(h)}
- const live=!!r[4]&&(r[0]===1?done1:!!((PW_STORE.chapter(r[0]).subs||{})[r[5]]));
+ const live=!!r[4]&&(window.PW_ADMIN||(r[0]===1?done1:!!((PW_STORE.chapter(r[0]).subs||{})[r[5]])));
  const d=document.createElement(live?'a':'div');d.className='rec'+(live?' open':'');
  if(live){d.href='record.html?id='+r[4]}
  d.innerHTML='<span class="ty">'+r[1]+'</span><div><b>'+r[2]+'</b><small>'+(live?r[3]:(r[4]?(r[0]===1?'SEALED \u00B7 finish all four files of Chapter I to open this record.':'SEALED \u00B7 finish file '+['','I','II','III','IV','V','VI','VII','VIII'][r[0]]+'.'+r[5]+' to open this record.'):r[3]))+'</small></div>'+(live?'<span class="btn primary go" style="margin-left:auto">OPEN</span>':'');
