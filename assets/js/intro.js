@@ -1,14 +1,23 @@
-/* Hub intro: 40 s, 8 shots, skippable (INTRO-AND-SAVE.md 1.3). Owner decisions 2026-12-11: plays on EVERY visit,
+/* Hub intro: 40 s, 8 shots, skippable (INTRO-AND-SAVE.md 1.3). Owner decisions 2026-12-11: plays on a fresh load or a refresh only (owner fix, v11): NOT when you come back to the hub from inside the game,
    SKIP always visible, sound ON by default with a remembered mute (pw.ui.v1.muted); iPad blocks audio until a tap,
    so audio starts on the first tap. Avram's line "So I just aim where it isn't yet" is left out.
-   Test switches: ?intro=off skips it. */
+   Test switches: ?intro=off skips it, ?intro=on forces it. */
 (function(){
  const UIK='pw.ui.v1';
  function ui(){try{return JSON.parse(localStorage.getItem(UIK))||{}}catch(e){return {}}}
  function setui(p){try{localStorage.setItem(UIK,JSON.stringify(Object.assign(ui(),p)))}catch(e){}}
  const ov=document.getElementById('intro');if(!ov)return;
  const q=new URLSearchParams(location.search).get('intro');
- if(q==='off'||window.PW_ADMIN){ov.remove();return}
+ /* Play on a fresh load (typed URL, bookmark, home-screen icon, link from another site) or a reload.
+    Skip on in-game navigation (same-origin referrer, incl. the Back links) and on history back/forward. */
+ function shouldPlay(){
+  if(q==='on')return true;
+  let type='navigate';try{const e=performance.getEntriesByType('navigation')[0];if(e&&e.type)type=e.type}catch(x){}
+  if(type==='reload')return true;
+  if(type==='back_forward'||type==='prerender')return false;
+  let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}
+  return !same}
+ if(q==='off'||window.PW_ADMIN||!shouldPlay()){ov.remove();window.PW_INTRO_DONE='not-played';return}
  const A='assets/art/intro/', AU='assets/audio/intro/';
  const SHOTS=[
   {t0:0,t1:9.4,img:A+'lab.jpg',title:true},
@@ -88,6 +97,8 @@
  btnSkip.addEventListener('click',e=>{e.stopPropagation();finish('skip')});
  btnEnter.addEventListener('click',e=>{e.stopPropagation();finish('enter')});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')finish('skip')});
+ /* bfcache restore (Back into the hub while the intro was still on screen): no intro */
+ window.addEventListener('pageshow',e=>{if(e.persisted){done=true;if(music)music.pause();Object.values(clips).forEach(a=>a.pause());ov.remove();window.PW_INTRO_DONE='bfcache'}});
  window.PW_INTRO={finish,now:()=>now(),jump(t){start=performance.now()-t*1000}};
  requestAnimationFrame(tick);
 })();

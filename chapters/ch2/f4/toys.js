@@ -27,7 +27,7 @@
    order.forEach((vi,c)=>{const v=VEN[vi],k=(1+Math.cos(v.a*Math.PI/180))/2,r=Math.min(70,80*0.277/v.d);const cx=80+c*160,cy=90;
     ctx.fillStyle='#22304f';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.fillStyle='#fff3d0';ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,Math.PI/2);ctx.ellipse(cx,cy,Math.abs(2*k-1)*r,r,0,Math.PI/2,-Math.PI/2,k<0.5);ctx.fill();ctx.fillStyle='#9fb4dc';ctx.fillText('card '+'ABCD'[c],cx-18,170)});
    const POS=['between Earth and Sun (closest)','beside the Sun, near side','beside the Sun, far side','behind the Sun (farthest)'];
-   VEN.forEach((v,vi)=>{const r=el('div',{class:'row'});r.appendChild(el('span',null,POS[vi]+': '));const s=el('select',{style:'font-size:16px;padding:6px'});s.innerHTML='<option value="-1">pick a card</option>'+[0,1,2,3].map(c=>'<option value="'+c+'">card '+'ABCD'[c]+'</option>').join('');s.onchange=()=>match[vi]=+s.value;r.appendChild(s);body.appendChild(r)});
+   VEN.forEach((v,vi)=>{const r=el('div',{class:'row'});r.appendChild(el('span',null,POS[vi]+': '));const s=el('select',{style:'font-size:1rem;padding:6px'});s.innerHTML='<option value="-1">pick a card</option>'+[0,1,2,3].map(c=>'<option value="'+c+'">card '+'ABCD'[c]+'</option>').join('');s.onchange=()=>match[vi]=+s.value;r.appendChild(s);body.appendChild(r)});
    btn(body,'SETTLE IT','primary',()=>{const ok=checkVenus();out.innerHTML=ok?'<span class="ok">Settled: Venus goes round the Sun.</span>':'<span class="bad">Not yet.</span> Biggest = closest = thinnest.'})}
   body.appendChild(out)});
  function done(k){won[k]=1;m.mark(k);if(won.every(Boolean))win(tries<=3?3:tries<=6?2:1)}

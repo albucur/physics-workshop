@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 1:55 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 2:25 PM ET.
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`f67ba3c`** (build v10: SOURCE CODE vault for Chapters I–II).
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`88cfd10`** (build v9: Professor Mode). The next build, **build-source (v10)**, is built and waiting to publish (section 2). After it: **build-ch3b (v11)**, built locally, NOT pushed (store: `build-ch3b/site-final.tar.gz`): Chapter III.1 + all Chapter III art, fonts one size up, intro only on fresh load/refresh, SOURCE CODE tab on every lesson, scrolling SOURCE CODE pop-ups. It includes everything in v10.
 
 | In the live site | GitHub |
 |---|---|
@@ -30,8 +30,6 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
-| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
-| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## 2. Built but not yet checked by the owner
@@ -76,7 +74,7 @@ Each chapter's full sha is in the store; the 12-character starts above are uniqu
 
 ### To build (everything scripted, nothing built yet), in this order
 
-1. **Chapter III** (blocked, section 4: needs Update Bot's Computer so the image tool can read the refs).
+1. **Chapter III, files III.2 to III.6** (v11 shipped III.1 and all 51 Chapter III images; scripts and art are ready, so it's code only).
 2. **Geo model sheet** (`tools/sheets/ch7-H0/geo-model.jpg`, prompt in `GEO.md`) and **regeneration of every Geo panel**: ch7 p17, p18, p33, p34, p47, p50 (6) and ch8 p10, p11, p13, p14, p24, p33, p34, p40, p52 (9), 15 existing prompts changed. **Chapters I and II contain no Geo panels, so no already-built chapter needs regenerating.**
 3. **Geo's kayak entrance** in VII.3: new panels k1 to k5 (5 images, sheet K1 + one slot in L10) and the archive record `kayak` (net +1 generation call for ch7, 18 in total).
 4. **The Geo glitch effect** in `story.js` (about 300 ms, reduced-motion safe) when chapters VII and VIII are built.
@@ -87,7 +85,7 @@ Admin mode is already built (section 2); it is not on this list.
 
 ## 4. Blocked
 
-- **Chapter III art.** The image tool cannot read the reference files (the two Avram refs, style swatch, model sheets), so the lab art cannot be made under the two-Avram-refs rule. **Fix:** the owner runs **Update Bot's Computer** from his desktop or iPad, **not Reset**. Then retry the Chapter III art and build. Prompts and the Newton model sheet are ready. See PATCH-LIST #9.
+- Nothing blocked. (The Chapter III art block is cleared: all 51 images were made in build-ch3b.)
 
 ## 5. Open questions for the owner
 
@@ -180,7 +178,7 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 
 ## 6. Open patches
 
-Mirrors `PATCH-LIST.md` (`main` root @ `8f33422`; store: `build-ch3/PATCH-LIST.md`; box: `/workspace/build-ch3/site/PATCH-LIST.md`). Numbers are the patch-list numbers.
+Mirrors `PATCH-LIST.md` (v11: store `build-ch3b/site-final.tar.gz` → `site/PATCH-LIST.md`; box: `/workspace/build-ch3b/site/PATCH-LIST.md`). Numbers are the patch-list numbers.
 
 **Bug**
 - #3 II.1 toy stars count every attempt; count only committed checks.
@@ -193,16 +191,19 @@ Mirrors `PATCH-LIST.md` (`main` root @ `8f33422`; store: `build-ch3/PATCH-LIST.m
 - #12 Pulley toy (I.2): playtest Job 3 for hard-but-fair.
 - #13 Chapter II Field Test scoring repeats `ft()` on every attempt.
 - #15 SOURCE CODE vault and MATH TOOL: check on a real iPad (hologram, symbol taps, sine drag, offline fonts).
+- #18 v11 checks on a real iPad: intro from the Home Screen icon, bigger fonts, five tabs in portrait, pop-up scrolling, vault Back.
 
 **Content**
 - #2 Chapter II image imperfections (p9, p14, p17, p18, p27, p28).
 - #5 "Repulsors" wording still in old docs.
 - #6 INTRO-AND-SAVE.md example save codes are out of date (no timestamp).
 - #8 Avram's intro line was cut; slot a2 is free.
-- #9 Chapter III not built (blocked, section 4).
+- #9 Chapter III: files III.2 to III.6 not built yet (III.1 is in v11).
+- #16 Chapter III art: minor flaws kept (p8, p40, p41, p32, p48, p5, p12, p13).
+- #17 Intro needs more work (owner, 2026-12-11); details to come from the owner.
 - #10 Chapter I Field Tests designed but not built.
 
-Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14 admin password changed (v10)**; SOURCE CODE vault (v10).
+Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14 admin password changed (v10)**; SOURCE CODE vault (v10); **v11: fonts one size up (+14%), intro only on fresh load/refresh, SOURCE CODE tab on every lesson, SOURCE CODE pop-ups scroll only where needed, Chapter III art with Vera's full expression range.** Portrait kept (the five tabs fit at 768 px).
 
 ## 7. Rules in force
 

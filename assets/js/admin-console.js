@@ -6,8 +6,11 @@
  const real=PW_ADMIN_API.real;
  const LC={1:4,2:4,3:6,4:5,5:5,6:5,7:7,8:7};
  const TITLES={1:['Strings & Atoms','The Old Rulebook & the Lever','Eureka! & the War Machines','Alexandria Mirror Lab'],
-  2:['The Sky\u2019s Rulebook','Slow-Motion Gravity','Shots & Ships','The Star Messenger']};
- const BUILT={1:true,2:true};
+  2:['The Sky\u2019s Rulebook','Slow-Motion Gravity','Shots & Ships','The Star Messenger'],
+  3:['Three Laws and a Bad Roommate','The Apple Question','Gravity\u2019s Receipts','Pressure Points','White Light, Hidden Palette','Wave vs Bullet']};
+ const BUILT={1:true,2:true,3:true};
+ /* lessons actually on the site (Chapter III is built one file at a time) */
+ const ONSITE={1:4,2:4,3:1};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const st=n=>n?'\u2605'.repeat(n)+'\u2606'.repeat(Math.max(0,3-n)):'\u2013';
  let ROWS=null;
@@ -71,7 +74,7 @@
   for(let n=1;n<=8;n++){
    const c=PW_CHAPTERS[n-1];
    h+='<h3>CHAPTER '+R8[n]+(c?' \u00b7 '+esc(c.part):'')+'</h3><div class="jl">';
-   if(BUILT[n]){h+='<a href="../chapters/ch'+n+'/index.html">Chapter page</a>';for(let k=1;k<=LC[n];k++)h+='<a href="../chapters/ch'+n+'/f'+k+'/index.html">'+R8[n]+'.'+k+'</a>'}
+   if(BUILT[n]){h+='<a href="../chapters/ch'+n+'/index.html">Chapter page</a>';for(let k=1;k<=(ONSITE[n]||LC[n]);k++)h+='<a href="../chapters/ch'+n+'/f'+k+'/index.html">'+R8[n]+'.'+k+'</a>'}
    else h+='<span>not built yet</span>';
    h+='</div>';
   }

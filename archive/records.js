@@ -139,7 +139,28 @@ window.ARCHIVE_RECORDS={
    ['v','Yes. Months later.'],
    ['a','Was the letter wrong?'],
    ['v','No. It was early. That’s different.'],
-   ['n','FILED. NO JOKE ATTACHED.']]}]}
+   ['n','FILED. NO JOKE ATTACHED.']]}]},
+ newtonvs:{type:'RIVALRY FILE',title:'Newton vs everyone',sub:'Chapter III · the genius with a conflict-resolution problem',panels:[
+  {img:'../assets/art/ch3/a1.jpg',alt:'Three 17th-century scientists in a row, each frowning toward a fourth figure in shadow: a thin, sharp-featured Englishman, a German in a huge curly wig, and a Dutchman with a long wig holding a lens',lines:[
+   ['n','RIVALRY FILE. ENGLAND AND EUROPE, LATE 1600s.'],
+   ['v','Newton’s feuds, by opponent. Robert Hooke: elasticity, colours, and above all who first had the idea that gravity weakens with the square of distance. Gottfried Leibniz: who invented calculus. Christiaan Huygens: what light is.'],
+   ['a','He fought the whole leaderboard.'],
+   ['v','And the astronomer Flamsteed described him as ambitious, hungry for praise and suspicious, though good underneath. Gamow quotes him.'],
+   ['a','Was Newton right in the fights?'],
+   ['v','Mixed. Calculus: both men got there on their own. Light: we’ll see in file six. Newton isn’t a role model for group projects.']]},
+  {img:'../assets/art/ch3/p5.jpg',alt:'Newton lectures to an empty hall; the cat door and the kitten doors',lines:[
+   ['v','There’s another side. He sat on his discoveries for years: the mechanics came out when he was about forty-four, the optics book much later. Gamow says he waited partly to avoid Hooke.'],
+   ['a','He didn’t publish because he didn’t want comments.'],
+   ['v','Some of the greatest physics ever, delayed by someone afraid of the comment section.'],
+   ['n','FILED. LESSON: SHARE YOUR WORK. ALSO: FEED YOUR CAT.']]}]},
+ units:{type:'HOLO-RECORD',title:'The units desk',sub:'Chapter III · dyne, erg, joule, watt',panels:[
+  {img:'../assets/art/ch3/a2.jpg',alt:'Vera at a lab desk arranges glowing cyan blocks like a price list: a tiny feather-weight block, a stack of blocks, a lightning-shaped block; Avram holds a gram weight in his palm',lines:[
+   ['n','HOLO-RECORD. THE UNITS DESK.'],
+   ['v','Newton’s second law made force measurable. One dyne is the push that makes one gram speed up by one centimetre per second, every second. A newton is a hundred thousand dynes.'],
+   ['a','So a dyne is basically nothing.'],
+   ['v','A mosquito landing is about that. Work is force times distance, which you met with the lever: an erg is a dyne pushed one centimetre; a joule is ten million ergs. Power is work per second: one joule per second is a watt.'],
+   ['a','And horsepower?'],
+   ['v','A bit under 750 watts. The notes give a slightly odd number, so we won’t print it. BONUS footnote: the mosquito is our comparison, not Gamow’s.']]}]}
 };
 /* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
-window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3]};
+window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1]};

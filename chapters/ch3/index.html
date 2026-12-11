@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file III — Thrust &amp; Flight</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="ch3.css">
+<style>
+ .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+ @media(max-width:560px){.subs{grid-template-columns:1fr}}
+ .sub{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink)}
+ .sub .art-placeholder{aspect-ratio:4/3}
+ .sub h3{margin:10px 4px 2px;font:800 1.125rem var(--head);letter-spacing:.08em;text-transform:uppercase}
+ .sub .who{color:var(--dim);font-size:0.75rem;margin:0 4px 6px}
+ .sub .q{margin:0 4px 6px;font-size:0.875rem;line-height:1.4;color:#d6f6ff}.sub .q b{font:800 0.6875rem var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:4px}
+ .sub .go{margin:auto 4px 4px;align-self:flex-start}
+ .sub.play{border-color:var(--cyan);box-shadow:0 0 22px rgba(59,227,255,.3)}
+ .sub.soon{opacity:.82;border-style:dashed}
+ .sub.done{border-color:var(--ok)}
+ .sub img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+ .sub .imgwrap{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
+  <h1 class="hd"><small>HOLO-FILE III · THRUST &amp; FLIGHT</small>Pick a file</h1></div>
+ <p class="lead">Chapter III: Newton writes the rulebook, the Moon turns out to be falling, and light gets split, rebuilt and argued about. Six files, any order. Each one brings a part online: <b>III.1</b> Thrusters, <b>III.2</b> Orbital Guidance, <b>III.3</b> Gyro Stabilizer, <b>III.4</b> Boosters + Wings, <b>III.5</b> Prism Filters, <b>III.6</b> Anti-Glare Coat. Each file has an optional Field Test. III.4 and III.6 are STRETCH files.</p>
+ <div class="subs" id="subs"></div>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script>
+const SUBS=[
+ {n:1,t:'Three Laws and a Bad Roommate',who:'Newton',q:'The universe\u2019s rulebook, written during a lockdown by a man who cut a door for his cat. And then smaller doors for the kittens.',href:'f1/index.html',img:'../../assets/art/ch3/p1.jpg',state:'play'},
+ {n:2,t:'The Apple Question',who:'Newton · Halley',q:'An apple, the Moon, and a cannon on a very tall mountain.',href:'f2/index.html',img:'../../assets/art/ch3/p10.jpg',state:'soon'},
+ {n:3,t:'Gravity\u2019s Receipts',who:'Newton · Maupertuis',q:'Tides, a wobbling Earth and a pumpkin-shaped argument.',href:'f3/index.html',img:'../../assets/art/ch3/p18.jpg',state:'soon'},
+ {n:4,t:'Pressure Points',who:'Pascal · Torricelli · Bernoulli',q:'Squeeze a liquid and it pushes back everywhere at once.',href:'f4/index.html',img:'../../assets/art/ch3/p24.jpg',state:'soon',stretch:1},
+ {n:5,t:'White Light, Hidden Palette',who:'Newton',q:'White light is every colour at once. The prism only sorts them.',href:'f5/index.html',img:'../../assets/art/ch3/p31.jpg',state:'soon'},
+ {n:6,t:'Wave vs Bullet',who:'Huygens · Young',q:'Is light a wave or a stream of bullets? Two tiny holes decide.',href:'f6/index.html',img:'../../assets/art/ch3/p39.jpg',state:'soon',stretch:1}];
+const c2=PW_STORE.chapter(3),subs=c2.subs||{},toy=c2.toy||{},ftb=c2.ft||{};
+const g=document.getElementById('subs');
+const doneOf=s=>!!subs[s.n];
+const st=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';
+SUBS.forEach(s=>{
+ const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(s.state==='play'&&doneOf(s)?' done':'');
+ a.innerHTML=(s.img?'<div class="imgwrap"><img src="'+s.img+'" alt=""></div>':'<div class="art-placeholder"></div>')+
+  '<h3>III.'+s.n+' · '+s.t+(s.stretch?' <span class="chip stretch">STRETCH</span>':'')+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+'<div class="who">'+(toy[s.n]?'Toy '+st(toy[s.n]):'')+(ftb[s.n]?' · Field Test '+st(ftb[s.n]):'')+'</div>'+
+  '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'IN THE NEXT BUILD')+'</span>';
+ if(s.state==='soon')a.removeAttribute('href');
+ g.appendChild(a)});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
+</script>
+</body></html>

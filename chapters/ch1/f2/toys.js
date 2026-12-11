@@ -48,8 +48,8 @@ const $=id=>document.getElementById(id);
  let job=0, shipI=0, coilLeft=0, locked=false, tries=0, jobDone=[false,false,false], fail='';
  root.innerHTML=
  '<div class="tabs2" id="jobs"><button class="t2 on" data-j="0">JOB 1</button><button class="t2" data-j="1">JOB 2</button><button class="t2" data-j="2">JOB 3</button></div>'+
- '<div class="mission"><span class="mnum hd" id="pb-job"></span><span class="mtxt" id="pb-note" style="font-size:15px"></span></div>'+
- '<div class="ctrls" style="margin-bottom:8px"><span class="hd" style="color:var(--amber)">RIG</span><button class="btn" id="pb-minus" aria-label="Fewer strands">−</button><b id="pb-n" class="hd" style="font-size:22px;min-width:120px;text-align:center"></b><button class="btn" id="pb-plus" aria-label="More strands">+</button><span id="pb-lock" class="chip"></span></div>'+
+ '<div class="mission"><span class="mnum hd" id="pb-job"></span><span class="mtxt" id="pb-note" style="font-size:0.9375rem"></span></div>'+
+ '<div class="ctrls" style="margin-bottom:8px"><span class="hd" style="color:var(--amber)">RIG</span><button class="btn" id="pb-minus" aria-label="Fewer strands">−</button><b id="pb-n" class="hd" style="font-size:1.375rem;min-width:120px;text-align:center"></b><button class="btn" id="pb-plus" aria-label="More strands">+</button><span id="pb-lock" class="chip"></span></div>'+
  '<svg id="pb" viewBox="0 0 '+W+' '+H+'" style="touch-action:none;width:100%;display:block;border-radius:14px;border:2px solid #1d3463;user-select:none;-webkit-user-select:none"></svg>'+
  '<div class="read" id="pb-read"></div>'+
  '<div class="ctrls"><button class="btn" id="pb-reset">↺ Reset</button><span class="nudge"><button class="btn" id="pb-l" aria-label="Slack">◀</button><button class="btn" id="pb-r" aria-label="Pull">▶</button></span></div>'+

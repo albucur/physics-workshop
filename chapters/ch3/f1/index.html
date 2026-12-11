@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file III.1 — Three Laws and a Bad Roommate</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch3.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File III</a>
+  <h1 class="hd"><small>HOLO-FILE III.1 · MOTION</small>Three Laws and a Bad Roommate</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">A weird kid, a plague year, and three laws that run everything</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Ice Rink Recoil</h2>
+  <p class="lead">Two carts on ice, a spring between them. Release and they fly apart. You can&#x27;t see the forces, only the speeds. Three missions: weigh a mystery crate without a scale, launch a payload without crashing into the wall, then try to build a rocket for three target speeds.</p>
+  <div id="ice-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Hit a floor tom hard and the stick bounces back at you: the drum pushed back exactly as hard as you hit it. Law three is why rebounds feel free.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Float Off <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">Spacewalk gone wrong: your tether snapped. You&#x27;re drifting away from the station at 0.30 m/s, and the handhold is 6 m behind you. You have 90 seconds of air on this tank and three tools you could throw: wrench 2 kg, drill 5 kg, toolbox 10 kg. You weigh 80 kg with the suit. Grabbing the handhold above 0.6 m/s breaks your wrist guard.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · III.1 · Three Laws and a Bad Roommate</h2>
+<div class="patch">
+ <div class="pn"><h3>v3.0 — NEWTON: THE RULEBOOK (1642–1687)</h3><ul>
+  <li><span class="tag note">LORE</span>Born Christmas 1642 (old calendar), the year Galileo died. Weak, bookish, built toys. Beat a bully in a fight, then in class. Beat his mother's farm plan too.</li>
+  <li><span class="tag new">NEW FEATURE</span>Plague year at home (1665–66): calculus, colour, and the idea that gravity might reach the Moon. Kept quiet for years.</li>
+  <li><span class="tag new">NEW FEATURE</span>Law 1: things keep moving until something stops them. Law 2: more push, more speed-up; more mass, less. Law 3: every push gets an equal push back.</li>
+  <li><span class="tag new">NEW FEATURE</span>Units desk: force (dyne, newton), work and energy (erg, joule), power (watt). Details in the Archive.</li>
+  <li><span class="tag fix">FIX</span>Horse vs stone: the ground is the secret third player. On ice, the hooves slip.</li>
+  <li><span class="tag note">ROCKETS</span>Burnout speed depends on how much of the rocket is fuel. Escape speed needs an absurd fuel share.</li>
+  <li><span class="tag dep">KNOWN BUG</span>Personality: feuds with Hooke, Leibniz and Huygens. Forgets meals. Cat door, plus kitten doors.</li></ul></div>
+ <div class="pn"><h3>v3.1 — SUIT: THRUSTERS</h3><ul>
+  <li><span class="tag note">LEDGER</span>Avram 4 (the stone can't move). Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>THRUSTERS Mk I: back pack and heel jets. Win the toy to bring them online.</li>
+  <li><span class="tag note">NEXT</span>III.2: an apple, the Moon, and a cannon on a very tall mountain.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">THRUSTERS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f2/index.html" style="text-decoration:none">Next: file III.2 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH3_K=1;window.CH3_CARD=["THRUSTERS Mk I", "Thrusters Mk I installed. Throw gas backwards, go forwards. Ice is no longer a trap.", "Weigh the crate, launch the payload and meet the fuel trap to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('rocket')</script>
+<script src="../ch3lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH3.page()</script>
+</body>
+</html>

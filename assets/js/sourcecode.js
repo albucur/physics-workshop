@@ -68,6 +68,13 @@
  }
  function closeTool(){const o=document.getElementById('sc-tool');if(o)o.remove()}
 
+ /* ---------- scroll only where needed: toggle .more on the host when the scroller overflows (owner, v11) ---------- */
+ function fitHint(sc,host){if(!sc)return;
+  const upd=()=>{const over=sc.scrollHeight>sc.clientHeight+2;host.classList.toggle('scrolls',over);host.classList.toggle('more',over&&sc.scrollTop+sc.clientHeight<sc.scrollHeight-6)};
+  sc.addEventListener('scroll',upd,{passive:true});
+  if(window.ResizeObserver){const ro=new ResizeObserver(upd);ro.observe(sc);[...sc.children].forEach(ch=>ro.observe(ch))}
+  window.addEventListener('resize',upd);requestAnimationFrame(upd);setTimeout(upd,300);return upd}
+
  /* ---------- card detail with tap-a-symbol legend ---------- */
  function hi(root,key){
   root.querySelectorAll('.on-sym').forEach(e=>e.classList.remove('on-sym'));
@@ -79,21 +86,22 @@
  function detail(c,box){
   box._card=c;
   const bon=c.bonus?'<div class="bonus">BONUS, NOT IN THE BOOK: '+prose(c.bonus)+'</div>':'';
-  box.innerHTML='<div class="dh"><span class="kind k-'+c.kind+'">'+KIND[c.kind]+'</span><span class="tp">'+esc(c.topic)+' \u00b7 '+R8[c.ch]+'.'+c.sub+'</span></div>'+
-   '<h2>'+esc(c.title)+'</h2>'+(c.kind==='dep'?'<div class="stamp">DEPRECATED</div>':'')+
+  box.innerHTML='<div class="dtop"><div class="dh"><span class="kind k-'+c.kind+'">'+KIND[c.kind]+'</span><span class="tp">'+esc(c.topic)+' \u00b7 '+R8[c.ch]+'.'+c.sub+'</span></div>'+
+   '<h2>'+esc(c.title)+'</h2>'+(c.kind==='dep'?'<div class="stamp">DEPRECATED</div>':'')+'</div><div class="dbody">'+
    '<p class="plain">'+prose(c.plain)+'</p>'+
    (c.eq?'<div class="eq" role="group" aria-label="Equation, tap a symbol"></div>':'')+
    ((c.sym&&c.sym.length)||(c.tools&&c.tools.length)?'<div class="leg">'+(c.sym||[]).map(s=>'<button type="button" class="chip" data-k="'+esc(s[0])+'"></button>').join('')+
      (c.tools||[]).map(t=>'<button type="button" class="chip tool" data-tool="'+t+'">'+texHTML('\\'+t)+' <small>what is it?</small></button>').join('')+'</div><div class="symmsg">Tap a symbol to see what it means.</div>':'')+
    '<h3>WORKED EXAMPLE</h3><p>'+prose(c.ex)+'</p>'+
    '<h3>WHO &amp; WHEN</h3><p>'+prose(c.who)+' \u00b7 '+esc(c.when)+'</p>'+
-   '<h3>'+(c.kind==='dep'?'PATCHED BY':'LIMITS / PATCHED LATER')+'</h3><p>'+prose(c.limits)+'</p>'+bon;
+   '<h3>'+(c.kind==='dep'?'PATCHED BY':'LIMITS / PATCHED LATER')+'</h3><p>'+prose(c.limits)+'</p>'+bon+'</div><div class="morehint" aria-hidden="true">MORE BELOW ▾</div>';
   if(c.eq)tex(box.querySelector('.eq'),c.eq,true);
   box.querySelectorAll('.chip[data-k]').forEach(b=>{const s=c.sym.find(x=>x[0]===b.dataset.k);b.innerHTML=texHTML(s[1]);b.setAttribute('aria-label',s[2]);b.onclick=()=>hi(box,b.dataset.k)});
   box.querySelectorAll('.chip.tool').forEach(b=>b.onclick=()=>mathTool(b.dataset.tool));
   const eq=box.querySelector('.eq');
   if(eq)eq.addEventListener('click',e=>{const t=e.target.closest('.t-sin');if(t){mathTool('sin');return}
    const s=e.target.closest('[class*="s-"]');if(!s)return;const k=[...s.classList].find(x=>x.indexOf('s-')===0);if(k)hi(box,k.slice(2))});
+  fitHint(box.querySelector('.dbody'),box);
   return box;
  }
 
@@ -103,15 +111,18 @@
   const cards=PW_SC.filter(c=>c.ch===n&&c.sub===k);if(!cards.length)return;
   const o=document.createElement('div');o.id='sc-holo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Law decrypted');
   o.innerHTML='<div class="holo"><div class="scan"></div><div class="hd1">LAW DECRYPTED</div><div class="sub">'+cards.length+' new file'+(cards.length>1?'s':'')+' for SOURCE CODE</div>'+
-   '<div class="mini"></div><p class="vera"><b>VERA</b>'+esc((PW_SC_VERA||{})[n+'.'+k]||'Decrypted.')+'</p>'+
-   '<div class="row"><a class="btn" href="'+ROOT+'source/index.html">OPEN SOURCE CODE</a><button class="btn primary" type="button" id="sc-file">FILE IT</button></div></div>';
+   '<div class="hbody"><div class="mini"></div><p class="vera"><b>VERA</b>'+esc((PW_SC_VERA||{})[n+'.'+k]||'Decrypted.')+'</p></div><div class="morehint" aria-hidden="true">MORE BELOW ▾</div>'+
+   '<div class="row"><a class="btn" href="'+ROOT+'source/index.html?from=ch'+n+'/f'+k+'">OPEN SOURCE CODE</a><button class="btn primary" type="button" id="sc-file">FILE IT</button></div></div>';
   document.body.appendChild(o);
   const mini=o.querySelector('.mini');
   cards.forEach(c=>{const d=document.createElement('div');d.className='mc k-'+c.kind;d.innerHTML='<span class="kind k-'+c.kind+'">'+KIND[c.kind]+'</span><b>'+esc(c.title)+'</b><div class="me"></div>';
    if(c.eq)tex(d.querySelector('.me'),c.eq,false);else d.querySelector('.me').innerHTML='<i>'+prose(c.plain)+'</i>';mini.appendChild(d)});
+  fitHint(o.querySelector('.hbody'),o.querySelector('.holo'));
+  const lock=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
+  const unlock=()=>{document.documentElement.style.overflow=lock};
   o.querySelector('#sc-file').onclick=()=>{
    const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   if(rm){o.remove();return}
+   unlock();if(rm){o.remove();return}
    o.classList.add('fly');setTimeout(()=>o.remove(),750)};
  }
  function watch(){
@@ -125,6 +136,6 @@
  function css(){if(document.getElementById('sc-css'))return;
   [['sc-katex','assets/vendor/katex/katex.min.css'],['sc-css','assets/css/sourcecode.css']].forEach(([id,h])=>{const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=ROOT+h;document.head.appendChild(l)})}
  css();
- window.PW_SCX={tex,texHTML,prose,unlocked,lessonDone,detail,mathTool,closeTool,TOOLS,decrypted,scramble,KIND,R8,ROOT};
+ window.PW_SCX={fitHint,tex,texHTML,prose,unlocked,lessonDone,detail,mathTool,closeTool,TOOLS,decrypted,scramble,KIND,R8,ROOT};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();

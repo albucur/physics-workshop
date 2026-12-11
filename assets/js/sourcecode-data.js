@@ -12,7 +12,8 @@ window.PW_SC_VERA={
  '2.1':'Three laws. Kepler fought Mars for years to get the first one. You may feel smug for eight seconds.',
  '2.2':'Gravity, decrypted. Aristotle\u2019s version is now officially deprecated. Two thousand years of bugs, closed.',
  '2.3':'Two motions, one parabola. The ship never needed to know.',
- '2.4':'No formula this time. Just evidence. Sometimes that\u2019s the bigger file.'};
+ '2.4':'No formula this time. Just evidence. Sometimes that\u2019s the bigger file.',
+ '3.1':'Three laws, one ice rink. Everything you\u2019ll build from here runs on these. No pressure.'};
 window.PW_SC=[];
 /* ===== I.1 Strings & Atoms ===== */
 PW_SC.push(
@@ -220,4 +221,47 @@ PW_SC.push(
  who:'Galileo Galilei',when:'1610',
  limits:'This rules out Ptolemy\u2019s arrangement of Venus. It did not, on its own, rule out every Earth-centred system; Kepler\u2019s laws and Newton finish the job.',
  bonus:''}
+);
+/* ===== III.1 Three Laws and a Bad Roommate ===== */
+PW_SC.push(
+{id:'newton1',ch:3,sub:1,topic:'Motion',kind:'law',title:'Newton\u2019s first law (inertia)',
+ plain:'A thing at rest stays at rest, and a moving thing keeps moving in a straight line at the same speed, until a force changes that.',
+ eq:'\\S{F}{F}=0\\;\\Rightarrow\\;\\S{v}{v}=\\text{constant}',eqFull:null,
+ sym:[['F','F','total force on the object','newton (N)'],['v','v','velocity: speed and direction','metre per second (m/s)']],
+ ex:'On the lab ice there is nothing to push on, so Avram stays put. In space the ball in the hologram keeps gliding in a straight line forever.',
+ who:'Isaac Newton (built on Galileo)',when:'1687, the Principia',
+ limits:'True for an observer who is not speeding up or turning. Einstein later folds it into a bigger picture (Chapter VI).',
+ bonus:''},
+{id:'newton2',ch:3,sub:1,topic:'Motion',kind:'law',title:'Newton\u2019s second law',
+ plain:'Push harder and a thing speeds up faster; make it heavier and it speeds up slower. Force equals mass times acceleration.',
+ eq:'\\S{F}{F}=\\S{m}{m}\\,\\S{a}{a}',eqFull:null,
+ sym:[['F','F','total force','newton (N) = 100,000 dynes'],['m','m','mass','kilogram (kg)'],['a','a','acceleration: how fast the speed changes','metre per second per second (m/s\u00b2)']],
+ ex:'A 60 kg suit cart pushed with 30 N speeds up by $a = 30 / 60 = 0.5$ m/s every second. Double the mass and it gets half that.',
+ who:'Isaac Newton',when:'1687',
+ limits:'Holds while speeds are far below the speed of light. Near light speed, mass seems to grow and the law needs Einstein\u2019s fix.',
+ bonus:''},
+{id:'newton3',ch:3,sub:1,topic:'Forces',kind:'law',title:'Newton\u2019s third law',
+ plain:'Every push gets an equal push back in the opposite direction. The two forces act on different objects, which is why things can still move.',
+ eq:'\\S{FAB}{\\vec F_{A\\to B}}=-\\,\\S{FBA}{\\vec F_{B\\to A}}',eqFull:null,
+ sym:[['FAB','\\vec F_{A\\to B}','force that A puts on B','newton (N)'],['FBA','\\vec F_{B\\to A}','force that B puts back on A','newton (N)']],
+ ex:'Horse and stone: the rope pulls the horse back as hard as it pulls the stone forward. The horse moves because the ground pushes its hooves forward. On ice, nothing moves.',
+ who:'Isaac Newton',when:'1687',
+ limits:'Exact for contact forces. For forces across space (like magnetism) the full story needs fields, which carry momentum too (Chapter V).',
+ bonus:''},
+{id:'recoil',ch:3,sub:1,topic:'Motion',kind:'law',title:'Recoil: push apart, share the speed',
+ plain:'Two things that push apart from rest fly off with speeds in reverse proportion to their masses: the light one goes fast, the heavy one slow.',
+ eq:'\\S{mA}{m_A}\\,\\S{vA}{v_A}=\\S{mB}{m_B}\\,\\S{vB}{v_B}',eqFull:null,
+ sym:[['mA','m_A','mass of A','kilogram (kg)'],['vA','v_A','speed of A afterwards','m/s'],['mB','m_B','mass of B','kilogram (kg)'],['vB','v_B','speed of B afterwards','m/s']],
+ ex:'Ice Rink Recoil, mission 1: the 60 kg suit cart slides 0.52 m in a second, the crate 2.07 m. So $m_C = 60 \\times 0.52 / 2.07 \\approx 15$ kg. A scale made of a spring and a ruler.',
+ who:'Isaac Newton (third law); the word momentum came later',when:'1687',
+ limits:'Only when nothing outside pushes during the split (no friction, no wall). The rule is momentum conservation, one of the deepest laws in physics.',
+ bonus:''},
+{id:'rocket',ch:3,sub:1,topic:'Motion',kind:'law',title:'The rocket rule',
+ plain:'A rocket goes forward by throwing gas backward. Its final speed depends on how much of it was fuel, and the gain shrinks fast: each extra tonne of fuel also needs tank.',
+ eq:'\\S{v}{v}=\\S{u}{u}\\,\\S{ln}{\\ln}\\dfrac{\\S{M0}{M_0}}{\\S{M1}{M_1}}',eqFull:null,
+ sym:[['v','v','speed gained when the fuel is used up','km/s'],['u','u','speed of the exhaust gas','km/s'],['M0','M_0','mass at launch, full of fuel','tonne (t)'],['M1','M_1','mass when the fuel is gone','tonne (t)'],['ln','\\ln','natural logarithm: grows slower and slower','no unit']],
+ ex:'Fuel Share: payload 1 t, exhaust 2.5 km/s. 2.07 t of fuel gives 2.5 km/s; 17.7 t gives 5.0 km/s; 200 t gives only 5.88 km/s. With a tank of 10% of the fuel, one stage can never pass $2.5 \\ln 11 \\approx 6.0$ km/s.',
+ who:'Konstantin Tsiolkovsky',when:'1903',
+ limits:'One stage, no air, no gravity. Real rockets drop empty stages to beat the limit.',
+ bonus:'the rocket equation and its numbers. Gamow gives only the rule: escape speed needs a huge share of fuel.'}
 );

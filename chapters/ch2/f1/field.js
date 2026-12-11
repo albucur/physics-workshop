@@ -10,7 +10,7 @@
  const o1=el('div',{class:'out'});
  btn(r1,'COMMIT SCHEDULE','primary',()=>{const r=commit(T.get());o1.innerHTML=(r.pts?'<span class="ok">':'<span class="bad">')+'True period '+r.truth.toFixed(2)+' d. Your error '+r.err.toFixed(1)+'% → '+r.pts+' pt.</span>'});
  btn(r1,'NEW CONTRACT','',()=>{d=DS[Math.floor(Math.random()*3)];show();o1.innerHTML=''});
- b1.appendChild(o1);b1.appendChild(el('textarea',{placeholder:'Scratchpad (not checked)',rows:2,style:'width:100%;font-size:16px;background:#030916;color:#dff;border-radius:8px'}));
+ b1.appendChild(o1);b1.appendChild(el('textarea',{placeholder:'Scratchpad (not checked)',rows:2,style:'width:100%;font-size:1rem;background:#030916;color:#dff;border-radius:8px'}));
  function show(){document.getElementById('ft21d').textContent=d.toLocaleString('en-US')}show();
  function commit(t){const truth=2*Math.pow(d/150000,1.5),err=Math.abs(t-truth)/truth*100;const pts=err<=2?2:err<=5?1:0;p1=Math.max(p1,pts);done1=true;score();return {truth,err,pts}}
  const b2=el('div',{class:'box'});root.appendChild(b2);

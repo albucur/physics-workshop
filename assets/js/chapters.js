@@ -4,7 +4,7 @@
 window.PW_CHAPTERS=[
  {n:1,roman:'I',  part:'Sensor Suite',          people:'Pythagoras · Archimedes · Ptolemy', status:'open',  icon:'sound', zone:'head', subs:4},
  {n:2,roman:'II', part:'Targeting & Trajectory',people:'Kepler · Stevinus · Galileo',        status:'open',  icon:'target',zone:'armL', subs:4},
- {n:3,roman:'III',part:'Thrust & Flight',       people:'Newton · Pascal · Huygens · Young',  status:'locked',icon:'rocket',zone:'boots'},
+ {n:3,roman:'III',part:'Thrust & Flight',       people:'Newton · Pascal · Huygens · Young',  status:'open',  icon:'rocket',zone:'boots', subs:6},
  {n:4,roman:'IV', part:'Heat Management',       people:'Rumford · Joule · Carnot · Boltzmann',status:'locked',icon:'heat',  zone:'waist'},
  {n:5,roman:'V',  part:'Power & Coil Drive',    people:'Volta · Faraday · Maxwell',          status:'locked',icon:'coil',  zone:'armR'},
  {n:6,roman:'VI', part:'Clocks & Navigation',   people:'Michelson · Einstein',               status:'locked',icon:'clock', zone:'wrist'},

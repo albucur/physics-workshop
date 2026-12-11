@@ -7,6 +7,8 @@
   --head:"Avenir Next Condensed","Arial Narrow",ui-rounded,system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* Owner request 2026-12-11: all text one size up on iPad (+14%). Every font size is in rem, so this one line scales the whole site. */
+html{font-size:114%;-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);}
 body{min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
@@ -18,14 +20,14 @@ a{color:var(--cyan)}
 .btn.primary{background:linear-gradient(#27c7e6,#1789a8);border-color:#8cf0ff;color:#02212b}
 .btn.amber{background:linear-gradient(#ffc766,#d98a2b);border-color:#ffe0a6;color:#2b1700}
 .btn[disabled]{opacity:.4;pointer-events:none}
-.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:6px;font-family:var(--head)}
+.chip{display:inline-block;font-size:0.6875rem;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:6px;font-family:var(--head)}
 /* Placeholder for painted art (replace with <img> once style swatch approved) */
 .art-placeholder{position:relative;overflow:hidden;border-radius:12px;border:1.5px dashed #46608f;
   background:
    radial-gradient(120% 80% at 70% 15%,rgba(59,227,255,.18),transparent 60%),
    radial-gradient(90% 70% at 20% 90%,rgba(255,184,74,.14),transparent 60%),
    repeating-linear-gradient(135deg,#0d1a36 0 14px,#0a1530 14px 28px)}
-.art-placeholder::after{content:"ART PENDING";position:absolute;right:8px;bottom:6px;font:700 10px var(--head);
+.art-placeholder::after{content:"ART PENDING";position:absolute;right:8px;bottom:6px;font:700 0.625rem var(--head);
   letter-spacing:.2em;color:#6f88b8;opacity:.9}
 .art-placeholder img{width:100%;height:100%;object-fit:cover;display:block}
 .art-placeholder.has-img{border:none}.art-placeholder.has-img::after{display:none}
@@ -33,3 +35,9 @@ a{color:var(--cyan)}
   background:#16264d;border:1.5px solid var(--cyan2);padding:12px 18px;border-radius:12px;z-index:50;
   transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
+/* v11: lesson tabs must stay on one row with 5 tabs and the bigger fonts. Stars and the ✓ become a corner badge. */
+nav.tabs .tab{position:relative;white-space:nowrap;min-width:0}
+nav.tabs .tab .stars{position:absolute;top:3px;right:6px;margin:0;font-size:.55rem;letter-spacing:0;line-height:1}
+nav.tabs .tab.done::after{position:absolute;bottom:3px;right:6px;font-size:.7rem;line-height:1}
+@media (max-width:1100px){nav.tabs .tab{letter-spacing:.04em;padding-left:2px;padding-right:2px}}
+@media (max-width:820px){nav.tabs .tab{font-size:.75rem}}

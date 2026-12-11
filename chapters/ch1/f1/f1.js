@@ -34,6 +34,6 @@
   $('tab-toy').classList.toggle('done',on);
  }
  window.addEventListener('pw-built',refresh);refresh();
- const h=location.hash.slice(1);show(['story','toy','patch'].includes(h)?h:'story');
+ const h=location.hash.slice(1);show(['story','toy','patch','code'].includes(h)?h:'story');
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../../sw.js').catch(()=>{});
 })();

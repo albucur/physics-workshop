@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="../chapters/ch1/f1/f1.css">
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/css/sourcecode.css">
-<style>h3.sec{margin:18px 0 8px;font:800 14px var(--head);letter-spacing:.2em;color:var(--amber)}</style>
+<style>h3.sec{margin:18px 0 8px;font:800 0.875rem var(--head);letter-spacing:.2em;color:var(--amber)}</style>
 </head>
 <body>
 <div class="wrap">
- <div class="top"><a class="back" href="../index.html">◀ Workshop</a><h1 class="hd"><small>THE VAULT</small>Source Code</h1></div>
- <div class="banner"><span class="chip">DECRYPTING</span><div><b style="font:800 11px var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> The laws the universe runs on. The suit only works because you keep decoding more of it. Finish a file and its laws decrypt here.</div></div>
+ <div class="top"><a class="back" id="vault-back" href="../index.html">◀ Workshop</a><h1 class="hd"><small>THE VAULT</small>Source Code</h1></div>
+ <div class="banner"><span class="chip">DECRYPTING</span><div><b style="font:800 0.6875rem var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> The laws the universe runs on. The suit only works because you keep decoding more of it. Finish a file and its laws decrypt here.</div></div>
  <div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div>
  <div class="sc-count" id="count"></div>
  <div id="cards"></div>
@@ -28,6 +28,9 @@
 <script src="../assets/js/sourcecode.js"></script>
 <script>
 (function(){
+ /* ?from=chN/fK: Back returns to that lesson's SOURCE CODE tab (owner, v11); otherwise Back goes to the hub */
+ const fr=(new URLSearchParams(location.search).get('from')||'').match(/^ch(\d)\/f(\d)$/);
+ if(fr){const bk=document.getElementById('vault-back');bk.href='../chapters/ch'+fr[1]+'/f'+fr[2]+'/index.html#code';bk.textContent='◀ File '+['','I','II','III','IV','V','VI','VII','VIII'][+fr[1]]+'.'+fr[2]}
  const X=PW_SCX, p=PW_STORE.get(), el=document.getElementById('cards'), fl=document.getElementById('filters');
  let topic='All';
  ['All'].concat(PW_SC_TOPICS).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.toUpperCase();b.dataset.t=t;b.setAttribute('aria-pressed',t===topic);
@@ -46,8 +49,8 @@
   const tot=list.length;document.getElementById('count').textContent=open+' of '+tot+' decrypted'+(topic==='All'?'':' in '+topic)+(window.PW_ADMIN?' · PROFESSOR MODE: all open':'');
  }
  const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
- function show(c){X.detail(c,body);dlg.classList.add('on');history.replaceState(null,'','#'+c.id);dlg.querySelector('#sc-x').focus()}
- function hide(){dlg.classList.remove('on');X.closeTool();history.replaceState(null,'',location.pathname)}
+ function show(c){X.detail(c,body);dlg.classList.add('on');document.documentElement.classList.add('sc-lock');history.replaceState(null,'',location.search+'#'+c.id);dlg.querySelector('#sc-x').focus()}
+ function hide(){dlg.classList.remove('on');document.documentElement.classList.remove('sc-lock');X.closeTool();history.replaceState(null,'',location.pathname+location.search)}
  document.getElementById('sc-x').onclick=hide;dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('sc-tool'))X.closeTool();else hide()}});
  render();
