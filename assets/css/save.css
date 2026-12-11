@@ -1,0 +1,25 @@
+/* SUIT LOG save/restore panel (hub only) */
+.hbtns{display:flex;gap:2px;align-items:center}
+.hbtns button{background:none;color:#7f96c4;font:700 12px var(--head);letter-spacing:.1em;padding:12px 8px;min-height:44px}
+.hbtns .sep{color:#34466f}
+#suitlog{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(2,6,15,.78);padding:16px}
+#suitlog.on{display:flex}
+#suitlog .pnl{width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(#0d1a38,#081227);border:2px solid var(--cyan);border-radius:16px;padding:16px 18px;box-shadow:0 0 40px rgba(59,227,255,.25)}
+#suitlog h2{margin:0;font-size:20px;letter-spacing:.18em;color:var(--cyan)}
+#suitlog .st{font-size:13px;color:var(--dim);margin:4px 0 10px}
+#suitlog .tabs{display:flex;gap:8px;margin-bottom:10px}
+#suitlog .tabs button{flex:1;min-height:44px;border-radius:10px;background:#0a1430;border:1.5px solid #2d4f96;color:#9fb4dc;font:800 13px var(--head);letter-spacing:.14em}
+#suitlog .tabs button[aria-selected=true]{background:var(--cyan);color:#02212b;border-color:var(--cyan)}
+#suitlog .vera{border-left:3px solid var(--cyan);padding:6px 10px;margin:8px 0;color:#d8f6ff;font-size:15px;background:rgba(59,227,255,.07);border-radius:0 8px 8px 0}
+#suitlog .vera b{font:800 11px var(--head);letter-spacing:.14em;color:var(--cyan);margin-right:6px}
+#suitlog textarea{width:100%;box-sizing:border-box;min-height:96px;font:16px/1.35 ui-monospace,Menlo,monospace;background:#030916;color:#dff;border:1.5px solid #2d4f96;border-radius:10px;padding:10px;word-break:break-all;-webkit-user-select:text;user-select:text;resize:vertical}
+#suitlog .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#suitlog .row button{min-height:44px;padding:10px 14px;border-radius:10px;font:800 12px var(--head);letter-spacing:.1em;background:#12264f;color:#dff;border:1.5px solid #3b5fa8}
+#suitlog .row button.pri{background:var(--cyan);color:#02212b;border-color:var(--cyan)}
+#suitlog .row button.dng{background:none;color:#ff8f8f;border-color:#ff6b6b}
+#suitlog .row button.txt{background:none;border-color:transparent;color:#9fb4dc}
+#suitlog .card{border:1.5px solid var(--ok);border-radius:10px;padding:10px;margin:8px 0;font-size:14px}
+#suitlog .card.bad{border-color:#ff6b6b}
+#suitlog .msg{font-weight:700;margin:6px 0}
+#suitlog .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--dim)}
+#suitlog .foot button{background:none;color:var(--amber);font:800 12px var(--head);letter-spacing:.12em;min-height:44px;padding:8px}

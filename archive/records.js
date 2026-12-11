@@ -38,5 +38,108 @@ window.ARCHIVE_RECORDS={
    ['v','No one, for almost two thousand years. The case stays open. Gamow says it was Newton who finally explained it.'],
    ['a','There\u2019s an empty frame in the middle of the board.'],
    ['v','That\u2019s where the answer goes. Reserved for Chapter III.'],
-   ['n','CASE STATUS: OPEN. ASSIGNED TO: NEWTON. DUE: CHAPTER III.']]}]}
+   ['n','CASE STATUS: OPEN. ASSIGNED TO: NEWTON. DUE: CHAPTER III.']]}]},
+ /* ---- Chapter II records (ch2-script.md; paraphrased) */
+ dedication:{type:'DELETED SCENE',title:'The dedication letter',sub:'Chapter II · Kepler asks for money',panels:[
+  {img:'../assets/art/ch2/a1.jpg',alt:'Kepler at a desk writes a long, flowery letter with an elaborate quill; a pile of earlier drafts beside him',lines:[
+   ['n','DELETED SCENE. 1596. STYRIA.'],
+   ['v','Before the famous laws, Kepler published his first book and dedicated it to the nobles of Styria, the region that paid his salary. Gamow prints the dedication to show the style of the time.'],
+   ['a','How long is it?'],
+   ['v','Long. He reminds them he promised the work seven months ago, calls it the most precious and beautiful thing ever offered, compares nature to God’s temple, brings in Pythagoras, King David and Saint Paul, and then argues the sphere is not the most perfect shape.'],
+   ['a','That’s a sponsor pitch.'],
+   ['v','That’s exactly what it is.']]},
+  {img:'../assets/art/ch2/a2.jpg',alt:'Avram at the lab console reads his own over-the-top holographic sponsor pitch aloud with big gestures; Vera holds her tablet up like a judge’s scorecard',lines:[
+   ['a','Okay, my version. “Most noble and generous Lords of the Snack Budget: what I promised seven minutes ago, I now present to your gracious company.”'],
+   ['v','Keep going.'],
+   ['a','“Nothing greater, nothing more precious, nothing more beautiful has ever been offered than this suit, which also needs a new forearm.”'],
+   ['v','Funded. Barely. Kepler got paid too, by the way. Flattery was the grant system.'],
+   ['n','FILED: HOW SCIENCE GOT PAID IN 1596.']]}]},
+ disclaimer:{type:'HOLO-RECORD',title:'The disclaimer nobody asked for',sub:'Chapter II · the preface in Copernicus’s book',panels:[
+  {img:'../assets/art/ch2/a3.jpg',alt:'In a candlelit print shop, an editor slips an extra printed page into the front of a thick new book while the printer looks away',lines:[
+   ['n','HOLO-RECORD. NUREMBERG, 1543.'],
+   ['v','Copernicus’s big book came out with an unsigned preface. It told readers not to worry: the moving Earth was just a convenient assumption for calculating, not a claim about real nature.'],
+   ['a','Who wrote it?'],
+   ['v','Probably the editor, a man named Osiander. Gamow says “probably” and so do we. It made the book look harmless enough to survive.'],
+   ['a','So the most important patch in astronomy shipped with “this is fine, ignore it” on page one.'],
+   ['v','And it worked, for a while. Then Galileo read it and believed the actual book. File four.']]}]},
+ wisdom:{type:'HOLO-RECORD',title:'House of Wisdom',sub:'Chapter II · who kept the files',panels:[
+  {img:'../assets/art/ch2/a4.jpg',alt:'A brass astrolabe, a manuscript of algebra with numerals and diagrams, and a translated Greek scroll on a sunlit table in an arched library',lines:[
+   ['n','HOLO-RECORD. BAGHDAD, AROUND AD 800. CÓRDOBA, LATER.'],
+   ['v','Gamow credits the caliph from the Thousand and One Nights with starting a school in Baghdad. Scholars there translated the Greek works Europe had lost and kept working on them.'],
+   ['a','So the Greek save file survived because someone else backed it up.'],
+   ['v','Yes. And Arabic gave us algebra, the digits we count with, and words like alcohol, alkali, amalgam and almanac. Astronomy also drifted into astrology, and chemistry into alchemy.'],
+   ['a','Alchemy. Turning lead into gold.'],
+   ['v','Gamow’s joke: alchemy is the ancestor of turning one element into another, which physicists finally did for real. Chapter VIII.'],
+   ['n','NOTE: historians often credit the caliph’s son with building up the House of Wisdom. BONUS, NOT IN THE BOOK.']]}]},
+ angels:{type:'HOLO-RECORD',title:'How many angels on a needle?',sub:'Chapter II · the greatest hits of the long pause',panels:[
+  {img:'../assets/art/ch2/p2.jpg',alt:'A medieval monastery scriptorium at night: one monk copies a manuscript by candlelight',lines:[
+   ['n','HOLO-RECORD. EUROPE, THE LONG PAUSE.'],
+   ['v','Gamow sums up the era’s scholarly debates with two questions. How many angels can stand on the point of a needle? And can God make a stone so heavy that He can’t lift it?'],
+   ['a','Easy. Six angels, and that’s a trick question.'],
+   ['v','Both are trick questions. You can argue them forever and never need an experiment. That was the problem: arguing replaced measuring.'],
+   ['a','And nobody just… dropped a stone?'],
+   ['v','Not for centuries. Remember that line in file three, when they argue about a stone on a ship.']]}]},
+ pulse:{type:'HOLO-RECORD',title:'The pulse timer',sub:'Chapter II · a doctor’s pendulum',panels:[
+  {img:'../assets/art/ch2/p14.jpg',alt:'A Renaissance doctor holds a small pendulum beside a patient and counts the pulse at the wrist',lines:[
+   ['n','HOLO-RECORD. ITALY, LATE 1500s.'],
+   ['v','Gamow points out that the first everyday pendulum was medical. Doctors of the time carried a standard-length pendulum and compared it with a patient’s pulse.'],
+   ['a','So Galileo timed the lamp with his pulse, and then doctors timed pulses with his lamp.'],
+   ['v','Neat loop. Gamow calls it Galileo’s last contribution to medicine before he switched to maths and physics for good.'],
+   ['a','Best career change ever.'],
+   ['v','His father disagreed. Fathers usually do, at first.']]}]},
+ swing:{type:'COLD CASE',title:'The pendulum’s swing size',sub:'Galileo vs a question he couldn’t answer',panels:[
+  {img:'../assets/art/ch2/a5.jpg',alt:'A hologram pendulum shows a small swing and a large swing overlaid with identical timing marks; a case folder with a cyan seal hovers beside it',lines:[
+   ['n','COLD CASE. OPENED 1581. STATUS: PARTLY OPEN.'],
+   ['v','Two questions from the swinging lamp. Why does the timing not depend on the weight? And why does it not depend on how big the swing is?'],
+   ['a','And the answers are…'],
+   ['v','Not in this chapter. The swing-size one needs a kind of maths that doesn’t exist yet. The weight one is answered partly by Newton and fully by Einstein, much later.'],
+   ['a','And is it really exactly the same for a giant swing?'],
+   ['v','Our pulse timer says almost. Big swings run a tiny bit slow. That “almost” is the clue. ASSIGNED: Chapter III and Chapter VI.']]}]},
+ dialogue:{type:'RIVALRY FILE',title:'Simplicio vs Salviati',sub:'Chapter II · the most one-sided debate in print',panels:[
+  {img:'../assets/art/ch2/a6.jpg',alt:'Three Renaissance men debate in a Venetian palazzo: a sharp scholar with a raised finger, a relaxed nobleman listening, and a flustered man hugging an old book; a birdcage hangs by the window',lines:[
+   ['n','RIVALRY FILE. FLORENCE, 1632. THE DIALOGUE.'],
+   ['v','In the corner wearing the sharp collar: Salviati, Galileo’s voice. In the middle: Sagredo, the clever listener. Defending Aristotle: Simplicio.'],
+   ['a','Who wins?'],
+   ['v','Guess who wrote the book. Salviati argues that falling stones can’t prove the Earth stands still, because a stone falls the same on a moving ship. Aristotle had assumed the thing he wanted to prove.'],
+   ['a','Any good moves from Simplicio?'],
+   ['v','He gets the slant right: straight down seen from the ship, slanted seen from shore. Then there’s the bird argument.']]},
+  {img:'../assets/art/ch2/a6.jpg',alt:'The same palazzo scene, with the bird in the cage by the window',lines:[
+   ['v','Salviati’s bird point: a bird that isn’t flying just rides along with the Earth, like the stone. A living bird can add its own flight on top. Carried motion versus motion you make yourself.'],
+   ['a','So the Earth gives everything a free ride, and you add your own moves on top.'],
+   ['v','Yes. And Sagredo asks a good one: why doesn’t a spinning Earth fling everything off? The book leaves that for later scientists.'],
+   ['a','Galileo named the loser Simplicio and published it. That had to cause trouble.'],
+   ['v','It did. File four.']]}]},
+ legends:{type:'MYTH BUSTED',title:'Three Galileo legends',sub:'Chapter II · the tower, the lamp and the muttered line',panels:[
+  {img:'../assets/art/ch2/p17.jpg',alt:'The Leaning Tower of Pisa; two balls released together from the top',stamp:'LEGEND',lines:[
+   ['n','MYTH 1 OF 3: THE LEANING TOWER.'],
+   ['v','The story: Galileo drops a wooden ball and an iron ball off the tower in front of students, and they land together.'],
+   ['v','Verdict: historians say it probably never happened. Gamow agrees. The physics is right. The show probably wasn’t real.'],
+   ['a','So the most famous experiment ever is fan fiction.'],
+   ['v','Fan fiction with the correct answer.']]},
+  {img:'../assets/art/ch2/p13.jpg',alt:'Young Galileo in Pisa Cathedral watching a swinging lamp, fingers on his pulse',stamp:'UNSURE',lines:[
+   ['n','MYTH 2 OF 3: THE CATHEDRAL LAMP.'],
+   ['v','The story: at seventeen, bored in church, he times a swinging lamp with his pulse.'],
+   ['v','Verdict: unsure. Gamow suspects the real version was less dramatic, dropping things from his roof or swinging stones in his backyard. The finding itself is real.'],
+   ['a','Same result, worse lighting.']]},
+  {img:'../assets/art/ch2/a7.jpg',alt:'In the lab Avram brings a big holographic rubber stamp down onto a floating card; two stamped cards already float beside it; Vera watches with her tablet',stamp:'LEGEND',lines:[
+   ['n','MYTH 3 OF 3: “AND YET IT MOVES.”'],
+   ['v','The story: after the trial, getting up off his knees, he mutters “and yet it moves”.'],
+   ['v','Verdict: Gamow says it didn’t happen. He mentions that the story got mixed up with a silly anecdote about a dog wagging its tail and a bit of comic verse. We don’t have the details, so we won’t invent them.'],
+   ['a','I wanted that one to be true.'],
+   ['v','Me too. But the Earth moves whether he said it or not. That’s the better ending.']]}]},
+ letter:{type:'DELETED SCENE',title:'The letter on Scripture and Nature',sub:'Chapter II · January 1633, months before the trial',panels:[
+  {img:'../assets/art/ch2/a8.jpg',alt:'An old grey-bearded Galileo writes a letter by candlelight at night, a telescope by the shuttered window',lines:[
+   ['n','DELETED SCENE. JANUARY 1633. A LETTER TO A FRIEND.'],
+   ['v','Months before the trial, Galileo wrote to his friend Diodati. Gamow prints it in full. Here’s the argument, in our words.'],
+   ['v','He asks: does God speak only through Scripture, or also through Nature? Nature doesn’t change and doesn’t bend to fit anyone’s reading. So if careful observation shows the Earth moves, that observation is also God’s work.'],
+   ['a','So he wasn’t against religion. He was saying science and faith read two different books.'],
+   ['v','Close. He also pointed out that nobody reads every line of Scripture literally anyway, so why insist on it for astronomy?']]},
+  {img:'../assets/art/ch2/a9.jpg',alt:'Avram and Vera sit side by side in the dim lab reading a glowing holographic letter; neither speaks',lines:[
+   ['a','He wrote this, and then they put him on trial anyway.'],
+   ['v','Yes. Months later.'],
+   ['a','Was the letter wrong?'],
+   ['v','No. It was early. That’s different.'],
+   ['n','FILED. NO JOKE ATTACHED.']]}]}
 };
+/* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
+window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3]};

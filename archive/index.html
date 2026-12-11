@@ -28,9 +28,15 @@
 const R=[
  [1,'COLD CASE','The 26,000-year wobble','Hipparchus finds the slow sky. Nobody can explain it. Filed for Newton.','wobble'],
  [1,'DELETED SCENE','The last teacher of Alexandria','Hypatia, and the night the lamps went out. The close of Chapter I.','hypatia'],
- [2,'RIVALRY FILE','Galileo vs the Inquisition','The trial, the recantation, the legend of the muttered line.'],
- [2,'HOLO-RECORD','Tycho\u2019s island and the new star of 1572','The best naked-eye data ever collected.'],
- [2,'DELETED SCENE','Roger Bacon and da Vinci','Two early tinkerers in the long pause.'],
+ [2,'DELETED SCENE','The dedication letter','Kepler’s 1596 sponsor pitch, and Avram’s.','dedication',1],
+ [2,'HOLO-RECORD','The disclaimer nobody asked for','The preface that called Copernicus “just maths”.','disclaimer',1],
+ [2,'HOLO-RECORD','House of Wisdom','Who kept the Greek files alive, and the words they left us.','wisdom',1],
+ [2,'HOLO-RECORD','How many angels on a needle?','The long pause, in two questions.','angels',1],
+ [2,'HOLO-RECORD','The pulse timer','Galileo’s last gift to medicine.','pulse',2],
+ [2,'COLD CASE','The pendulum’s swing size','Why doesn’t the swing size matter? (Almost.) Filed for Newton and Einstein.','swing',2],
+ [2,'MYTH BUSTED','Three Galileo legends','The tower, the lamp, the muttered line. Stamped.','legends',4],
+ [2,'DELETED SCENE','The letter on Scripture and Nature','January 1633. Why studying nature can’t be wrong.','letter',4],
+ [2,'RIVALRY FILE','Simplicio vs Salviati','The Dialogue: three speakers, one roast, a bird argument.','dialogue',3],
  [3,'RIVALRY FILE','Newton vs Hooke','Who really had the inverse-square idea?'],
  [3,'RIVALRY FILE','Newton vs Leibniz','The calculus fight.'],
  [3,'RIVALRY FILE','Wave vs particle: Huygens vs Newton','A light debate that comes back in the 20th century.'],
@@ -45,10 +51,10 @@ const R=[
 const el=document.getElementById('recs');let last=0;
 const done1=PW_STORE.chapterDone(1);   // chapter I records open when all four files are done
 R.forEach(r=>{if(r[0]!==last){last=r[0];const h=document.createElement('h3');h.className='sec';h.textContent='CHAPTER '+['','I','II','III','IV','V','VI','VII','VIII'][r[0]];el.appendChild(h)}
- const live=!!r[4]&&r[0]===1&&done1;
+ const live=!!r[4]&&(r[0]===1?done1:!!((PW_STORE.chapter(r[0]).subs||{})[r[5]]));
  const d=document.createElement(live?'a':'div');d.className='rec'+(live?' open':'');
  if(live){d.href='record.html?id='+r[4]}
- d.innerHTML='<span class="ty">'+r[1]+'</span><div><b>'+r[2]+'</b><small>'+(live?r[3]:(r[4]&&r[0]===1?'SEALED \u00B7 finish all four files of Chapter I to open this record.':r[3]))+'</small></div>'+(live?'<span class="btn primary go" style="margin-left:auto">OPEN</span>':'');
+ d.innerHTML='<span class="ty">'+r[1]+'</span><div><b>'+r[2]+'</b><small>'+(live?r[3]:(r[4]?(r[0]===1?'SEALED \u00B7 finish all four files of Chapter I to open this record.':'SEALED \u00B7 finish file '+['','I','II','III','IV','V','VI','VII','VIII'][r[0]]+'.'+r[5]+' to open this record.'):r[3]))+'</small></div>'+(live?'<span class="btn primary go" style="margin-left:auto">OPEN</span>':'');
  el.appendChild(d)});
 </script>
 </body></html>

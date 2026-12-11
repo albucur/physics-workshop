@@ -8,6 +8,8 @@
 <link rel="icon" href="data:,">
 <title>The Workshop — Build the Suit</title>
 <link rel="stylesheet" href="assets/css/shared.css">
+<link rel="stylesheet" href="assets/css/intro.css">
+<link rel="stylesheet" href="assets/css/save.css">
 <style>
  body{background:
    radial-gradient(70% 45% at 50% -5%,rgba(255,184,74,.28),transparent 65%),
@@ -79,7 +81,7 @@
    <h1 class="hd">The <em>Workshop</em></h1>
    <div class="sub">Eight systems. Eight giants of physics. Build the suit from the ground up.</div>
   </div>
-  <button class="reset" id="reset" title="Reset progress">reset</button>
+  <div class="hbtns"><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
  </header>
 
  <section class="wall" aria-label="Blueprint wall">
@@ -91,8 +93,8 @@
    <rect class="base" x="38" y="46" width="44" height="64" rx="10"/>
    <rect class="base" x="42" y="110" width="14" height="60" rx="4"/><rect class="base" x="64" y="110" width="14" height="60" rx="4"/>
    <circle class="z" data-z="head" cx="60" cy="24" r="16"/>
-   <rect class="z" data-z="spine" x="53" y="41" width="14" height="9" rx="2"/>
-   <circle class="z" data-z="chest" cx="60" cy="70" r="11"/>
+   <path class="z" data-z="helmet" d="M44 22a16 16 0 0 1 32 0v4H44z"/>
+   <rect class="z" data-z="spine" x="56" y="46" width="8" height="58" rx="3"/>
    <rect class="z" data-z="waist" x="42" y="92" width="36" height="14" rx="4"/>
    <rect class="z" data-z="armL" x="12" y="50" width="20" height="36" rx="8"/>
    <rect class="z" data-z="wrist" x="12" y="90" width="20" height="14" rx="4"/>
@@ -108,10 +110,40 @@
  <a class="arch" href="archive/index.html"><span class="hd">LAB ARCHIVE</span> · rivalry files, deleted scenes, holo-records <b>›</b></a>
  <div class="how">Tap a glowing blueprint to open its holo-file. Finish the toy to bring that part online.</div>
 </div>
+<div id="intro" role="dialog" aria-label="Intro">
+ <div class="bg" style="background-image:url(assets/art/intro/lab.jpg)"></div>
+ <div class="stage"><img class="shot on" src="assets/art/intro/lab.jpg" alt="The holo-lab at night, the unfinished suit on its stand"></div>
+ <div class="title"><h1>BUILD THE SUIT</h1><p>A physics workshop in eight chapters</p></div>
+ <div class="tag"></div><div class="pills"></div>
+ <div class="caps"><button class="ib" id="ienter">ENTER THE WORKSHOP</button></div>
+ <button class="ib" id="isound" aria-pressed="true">♪ SOUND ON</button>
+ <button class="ib" id="iskip">SKIP ›</button>
+</div>
+<div id="suitlog" aria-hidden="true">
+ <div class="pnl" role="dialog" aria-modal="true" aria-labelledby="sl-h" tabindex="-1">
+  <h2 class="hd" id="sl-h">SUIT LOG</h2>
+  <div class="st" id="sl-st"></div>
+  <div class="tabs" role="tablist"><button role="tab" id="sl-tsave" aria-selected="true">SAVE</button><button role="tab" id="sl-trest" aria-selected="false">RESTORE</button></div>
+  <div id="sl-save">
+   <div class="vera" id="sl-sv"><b>VERA</b><span>This is your suit's memory, written down. Copy it somewhere safe, like a note to yourself. I won't judge the spelling.</span></div>
+   <textarea id="sl-code" readonly rows="4" aria-label="Your save code"></textarea>
+   <div class="row"><button class="pri" id="sl-copy">COPY SAVE CODE</button><button id="sl-select">SELECT CODE</button><button id="sl-share" hidden>SHARE…</button></div>
+  </div>
+  <div id="sl-rest" hidden>
+   <div class="vera" id="sl-rv"><b>VERA</b><span>Paste a save code below. Spaces and line breaks are fine. Messages loves adding those.</span></div>
+   <textarea id="sl-in" rows="4" placeholder="PWS1.…" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Paste a save code"></textarea>
+   <div class="row"><button id="sl-paste">PASTE FROM CLIPBOARD</button><button class="pri" id="sl-check">CHECK CODE</button></div>
+   <div id="sl-out"></div>
+  </div>
+  <div class="foot"><span>Moving to the Home Screen app? Bring your save code.</span><span><button id="sl-replay">REPLAY INTRO</button><button id="sl-close">CLOSE</button></span></div>
+ </div>
+</div>
 <div class="toast" id="toast"></div>
 <script src="assets/js/chapters.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/icons.js"></script>
+<script src="assets/js/save.js"></script>
+<script src="assets/js/savepanel.js"></script>
 <script>
 (function(){
  const CH=PW_CHAPTERS, grid=document.getElementById('grid');
@@ -140,10 +172,11 @@
   document.getElementById('ptxt').textContent=un+' of 8 blueprints unlocked · '+bt+' of 8 parts online';
  }
  document.getElementById('reset').onclick=()=>{if(confirm('Reset all progress?')){PW_STORE.reset();render()}};
- render();
+ window.PW_RENDER=render;render();
  window.addEventListener('pageshow',render);
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
+<script src="assets/js/intro.js"></script>
 </body>
 </html>

@@ -5,10 +5,11 @@ window.PW_ICONS={
  target:'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M24 3v10M24 35v10M3 24h10M35 24h10"/>',
  rocket:'<path d="M24 3c8 8 8 22 5 31H19c-3-9-3-23 5-31z"/><circle cx="24" cy="17" r="3.5"/><path d="M20 38l4 8 4-8M19 28l-7 8M29 28l7 8"/>',
  heat:'<path d="M20 6h8v22a9 9 0 1 1-8 0z"/><path d="M24 14v20" stroke-width="3"/><circle cx="24" cy="36" r="4" fill="currentColor"/>',
- repulsor:'<circle cx="24" cy="24" r="5" fill="currentColor"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="20" stroke-dasharray="4 4"/>',
  clock:'<circle cx="24" cy="24" r="19"/><path d="M24 11v14l9 6"/><path d="M24 5v3M24 40v3M5 24h3M40 24h3"/>',
  chip:'<rect x="12" y="12" width="24" height="24" rx="3"/><rect x="18" y="18" width="12" height="12" fill="currentColor"/><path d="M18 5v7M24 5v7M30 5v7M18 36v7M24 36v7M30 36v7M5 18h7M5 24h7M5 30h7M36 18h7M36 24h7M36 30h7"/>',
  atom:'<circle cx="24" cy="24" r="3.5" fill="currentColor"/><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/>',
+ coil:'<path d="M6 24h6"/><path d="M12 24c0-8 6-8 6 0s6 8 6 0 6-8 6 0 6 8 6 0"/><path d="M36 24h6"/><circle cx="6" cy="24" r="2" fill="currentColor"/><circle cx="42" cy="24" r="2" fill="currentColor"/>',
+ core:'<rect x="19" y="4" width="10" height="40" rx="5"/><path d="M24 10v28" stroke-width="3"/><path d="M14 14h5M14 24h5M14 34h5M29 14h5M29 24h5M29 34h5"/>',
  lock:'<rect x="10" y="20" width="28" height="22" rx="4" fill="currentColor"/><path d="M16 20v-6a8 8 0 0 1 16 0v6"/>'
 };
 window.PW_ICON=function(name,cls){return '<svg class="ic '+(cls||'')+'" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PW_ICONS[name]+'</svg>'};

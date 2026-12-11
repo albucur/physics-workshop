@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file II.4 — The Star Messenger</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch2.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File II</a>
+  <h1 class="hd"><small>HOLO-FILE II.4 · TELESCOPE</small>The Star Messenger</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">A new star, a tube with two lenses, and a price</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Night Shift at the Eyepiece</h2>
+  <p class="lead">You get Galileo's view: Jupiter and some dots in a line. You have 20 nights and the budget to observe 8 of them, and some will be cloudy. Work out how many moons there are and which dot is which. Then settle Venus.</p>
+  <div id="toy-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Four moons with four different periods are four drummers playing 2, 4, 7 and 17 beats to the bar. Line them up once and you'll wait a long time for it to happen again. Polyrhythm, but in orbit.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Night Watch <span class="chip">FORECAST + DEBUG</span></h2>
+  <div class="ftscen">Your survey probe at a far planet logged two moons twice a night for six nights: 12 readings each. The base needs a radio relay window: both moons on the east side, each past half of its widest swing. When is the next window after night 6? One reading in the log is a glitch.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · II.4 · The Star Messenger</h2>
+<div class="patch">
+ <div class="pn"><h3>v2.7 — THE SKY CHANGES (1604)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A new star appears. Galileo shows it's a real star, far away, and that it fades.</li>
+  <li><span class="tag dep">DEPRECATED</span>"The heavens never change." Removed. Several powerful users are very upset.</li></ul></div>
+ <div class="pn"><h3>v2.8 — TELESCOPE FIRMWARE (1609–1610)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Built from a rumour and the theory of lenses: one bulging lens, one hollow lens, one tube.</li>
+  <li><span class="tag new">NEW FEATURE</span>Moon: rough, with mountains and valleys. Planets: little discs. Stars: many more of them. Milky Way: a crowd of stars.</li>
+  <li><span class="tag new">NEW FEATURE</span>Jupiter has moons (January 7, 1610: three little dots in a line that move each night).</li>
+  <li><span class="tag fix">CONFIRMED</span>Venus and Mercury show phases like the Moon, so they go around the Sun. Copernicus mode verified by observation.</li></ul></div>
+ <div class="pn"><h3>v2.9 — HOTFIX: SERVER SEIZED (1633)</h3><ul>
+  <li><span class="tag dep">OUTAGE</span>June 22, 1633: Galileo, 69, is made to reject the moving Earth before the Inquisition, and is confined to his villa near Florence.</li>
+  <li><span class="tag note">LEGEND</span>"And yet it moves": he probably never said it. It still does.</li>
+  <li><span class="tag dep">END OF LIFE</span>Galileo dies January 8, 1642, blind.</li>
+  <li><span class="tag note">LEDGER</span>Chapter II final: Avram 3, Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>Suit: STAR SCOPE Mk I on the left wrist. Win the toy to bring it online.</li>
+  <li><span class="tag note">CHAPTER II</span>When all four files are done: TARGETING &amp; TRAJECTORY ONLINE.</li>
+  <li><span class="tag note">NEXT</span>Chapter III: the same year Galileo dies, Newton is born. The WHY patch.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">STAR SCOPE Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="chapter-done" id="chapter-done" hidden><b class="hd">CHAPTER II COMPLETE ✓</b><span>All four files are done. The suit can track orbits, time a fall, aim a throw and see moons. Next: Chapter III, Newton. That needs the next part of the book.</span></div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Next: file II menu ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH2_K=4;window.CH2_CARD=["STAR SCOPE Mk I", "Star Scope Mk I installed. The suit can see moons, mountains and phases. Copernicus would like a word.", "Track Jupiter's moons and settle the Venus test to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('target')</script>
+<script src="../ch2lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH2.page()</script>
+</body>
+</html>
