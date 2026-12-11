@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 2:47 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 3:01 PM ET.
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`796c4f2`** (build v12: Chapter III.2–III.4, Ice Rink label fix).
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`6860a4b`** (**build v13** is live: Chapter III complete, III.5 and III.6, plus the same-page `#field` link fix). **v12** was live at `796c4f2` (site) / `fb0a737` (status tip, `backup/main-fb0a737`). **v11** was live at `924ae1f` (site) / `383701d` (status tip, `backup/main-383701d`).
 
 | In the live site | GitHub |
 |---|---|
@@ -34,6 +34,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 | `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
 | `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
 | `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
+| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## 2. Built but not yet checked by the owner
@@ -78,11 +79,10 @@ Each chapter's full sha is in the store; the 12-character starts above are uniqu
 
 ### To build (everything scripted, nothing built yet), in this order
 
-1. **Chapter III, files III.5 and III.6** (v11 shipped III.1 and all 51 Chapter III images, v12 adds III.2, III.3 and III.4; scripts and art are ready, so it's code only).
-2. **Geo model sheet** (`tools/sheets/ch7-H0/geo-model.jpg`, prompt in `GEO.md`) and **regeneration of every Geo panel**: ch7 p17, p18, p33, p34, p47, p50 (6) and ch8 p10, p11, p13, p14, p24, p33, p34, p40, p52 (9), 15 existing prompts changed. **Chapters I and II contain no Geo panels, so no already-built chapter needs regenerating.**
-3. **Geo's kayak entrance** in VII.3: new panels k1 to k5 (5 images, sheet K1 + one slot in L10) and the archive record `kayak` (net +1 generation call for ch7, 18 in total).
-4. **The Geo glitch effect** in `story.js` (about 300 ms, reduced-motion safe) when chapters VII and VIII are built.
-5. **Chapters IV to VIII** (scripted; wait for Chapter III and prompt extraction).
+1. **Geo model sheet** (`tools/sheets/ch7-H0/geo-model.jpg`, prompt in `GEO.md`) and **regeneration of every Geo panel**: ch7 p17, p18, p33, p34, p47, p50 (6) and ch8 p10, p11, p13, p14, p24, p33, p34, p40, p52 (9), 15 existing prompts changed. **Chapters I and II contain no Geo panels, so no already-built chapter needs regenerating.**
+2. **Geo's kayak entrance** in VII.3: new panels k1 to k5 (5 images, sheet K1 + one slot in L10) and the archive record `kayak` (net +1 generation call for ch7, 18 in total).
+3. **The Geo glitch effect** in `story.js` (about 300 ms, reduced-motion safe) when chapters VII and VIII are built.
+4. **Chapters IV to VIII** (scripted; Chapter III is now built, so next is prompt extraction).
 6. **Suit Boosters section**, only if a lesson proves too hard (question 43).
 
 Admin mode is already built (section 2); it is not on this list.
@@ -182,7 +182,7 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 
 ## 6. Open patches
 
-Mirrors `PATCH-LIST.md` (v12: store `build-ch3c/site-final.tar.gz` → `site/PATCH-LIST.md`; box: `/workspace/build-ch3b/site/PATCH-LIST.md`). Numbers are the patch-list numbers.
+Mirrors `PATCH-LIST.md` (v13: store `build-ch3d/site-final.tar.gz` → `site/PATCH-LIST.md`; box: `/workspace/build-ch3b/site/PATCH-LIST.md`). Numbers are the patch-list numbers.
 
 **Bug**
 - #3 II.1 toy stars count every attempt; count only committed checks.
@@ -195,19 +195,19 @@ Mirrors `PATCH-LIST.md` (v12: store `build-ch3c/site-final.tar.gz` → `site/PAT
 - #12 Pulley toy (I.2): playtest Job 3 for hard-but-fair.
 - #13 Chapter II Field Test scoring repeats `ft()` on every attempt.
 - #15 SOURCE CODE vault and MATH TOOL: check on a real iPad (hologram, symbol taps, sine drag, offline fonts).
-- #18 v11/v12 checks on a real iPad: intro from the Home Screen icon, bigger fonts, five tabs in portrait, pop-up scrolling, vault Back.
+- #18 v11–v13 checks on a real iPad (also: hold-to-pump in III.4, band taps in III.5, live bands in III.6): intro from the Home Screen icon, bigger fonts, five tabs in portrait, pop-up scrolling, vault Back.
 
 **Content**
 - #2 Chapter II image imperfections (p9, p14, p17, p18, p27, p28).
 - #5 "Repulsors" wording still in old docs.
 - #6 INTRO-AND-SAVE.md example save codes are out of date (no timestamp).
 - #8 Avram's intro line was cut; slot a2 is free.
-- #9 Chapter III: files III.5 and III.6 not built yet: III.5 and III.6 remain (III.1 in v11, III.2–III.4 in v12).
+- #19 III.6 Expert mission (Mystery Lamp) designed by the bot; the script has none. Owner to confirm or replace.
 - #16 Chapter III art: minor flaws kept (p8, p40, p41, p32, p48, p5, p12, p13).
 - #17 Intro needs more work (owner, 2026-12-11); details to come from the owner.
 - #10 Chapter I Field Tests designed but not built.
 
-Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14 admin password changed (v10)**; SOURCE CODE vault (v10); **v11: fonts one size up (+14%), intro only on fresh load/refresh, SOURCE CODE tab on every lesson, SOURCE CODE pop-ups scroll only where needed, Chapter III art with Vera's full expression range.** Portrait kept (the five tabs fit at 768 px). **v12: III.2 The Apple Question, III.3 Gravity's Receipts, III.4 Pressure Points (STRETCH, with Expert); Ice Rink label overlap fixed.**
+Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14 admin password changed (v10)**; SOURCE CODE vault (v10); **v11: fonts one size up (+14%), intro only on fresh load/refresh, SOURCE CODE tab on every lesson, SOURCE CODE pop-ups scroll only where needed, Chapter III art with Vera's full expression range.** Portrait kept (the five tabs fit at 768 px). **v12: III.2 The Apple Question, III.3 Gravity's Receipts, III.4 Pressure Points (STRETCH, with Expert); Ice Rink label overlap fixed. **v13: III.5 and III.6, Chapter III complete (#9 resolved); same-page #field links (hashchange).**
 
 ## 7. Rules in force
 
