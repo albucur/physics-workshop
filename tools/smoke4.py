@@ -8,7 +8,7 @@ try:
   pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
   for k in K:
    pg.goto(f'http://localhost:{PORT}/chapters/ch4/f{k}/index.html#toy');pg.wait_for_timeout(600)
-   print(k,pg.evaluate(open(f'tools/smoke4-{k}.js').read()))
+   print(k,pg.evaluate(open(f'tools/smoke4-{k}.js').read()));print('idle',pg.evaluate(open('/tmp/t44.js').read())) if k=='4' else None
    pg.screenshot(path=f'/tmp/smoke4-{k}.png')
   print('ERRS',errs)
 finally: srv.terminate()

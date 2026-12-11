@@ -11,7 +11,7 @@
   4:['Hot or Not','The Cannon Borer','The Engine Law','Crowd Physics','Rainbow Fingerprints']};
  const BUILT={1:true,2:true,3:true,4:true};
  /* lessons actually on the site (Chapter III is built one file at a time) */
- const ONSITE={1:4,2:4,3:6,4:3};
+ const ONSITE={1:4,2:4,3:6,4:5};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const st=n=>n?'\u2605'.repeat(n)+'\u2606'.repeat(Math.max(0,3-n)):'\u2013';
  let ROWS=null;

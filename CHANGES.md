@@ -1,4 +1,26 @@
-# CHANGES: build-ch4a, v14 (on top of build-ch3d v13)
+# CHANGES: build-ch4b, v15 (on top of build-ch4a v14, live at main 54ecd09)
+
+Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`; screenshots are in `shots-v15.tar.gz`). Includes everything in v14 (notes below).
+Cache `pw-v15`, build label `build v15`. Admin hash unchanged. **Chapter IV is complete** (IV.1–IV.5): HEAT MANAGEMENT + SPECTRAL SCANNER ONLINE.
+
+## What's new in v15
+- **Hub zone moved to `back`** (owner decision on question 10): Chapter IV now lights a new `back` zone on the hub suit (two back-pack panels either side of the torso) instead of `waist`.
+- **IV.4 "Crowd Physics"** (story p27–p35, patches v4.10–v4.13, part ACOUSTIC SENSORS Mk II + FLOW GOVERNOR).
+  - Toy **Shutter Duty** (`#demon-root`, hook `PW_DEMON`): live 2D gas (60 molecules, Maxwell speeds, red/blue by speed, motion trails), press-and-hold door (no iOS callout, `touch-action:none`), wall leaks the gap back (20 s), 2 newcomers per second.
+    M1 Demon: gap ≥ 40 % within 60 s (Vera tip after two misses). M2 Tiny Demon: 0–250 ms door lag, 20 % colour flicker, random door jiggles; gap ≥ 15 %, auto-completes after 2 failed runs with the explanation card. M3 Smell Clock: 1 m and 30 m dials (hours or days, ±10 %) plus the ear recalibration (303 K → 349 m/s; 331 m/s at 273 K is BONUS DATA). Sim pauses when the tab is hidden or you leave the mission.
+  - Field Test **Corridor Sniffer** (`PW_FT44`): distance slider, typed forecast in hours, DEPLOY with fast-forward; 120 cm in the 8 h shift, heavy gas 85 cm.
+- **IV.5 "Rainbow Fingerprints"** (story p36–p43, patches v4.14–v4.16, part SPECTRAL SCANNER Mk I, CHAPTER FINALE; Vera's only smile is p43).
+  - Toy **Spectrum Doctor** (`#spec-root`, `PW_SPEC`): Four Flames (tap library cards to overlay their lines; green = match, red dashed = no match; 2 checks per flame; flame C is a sodium + potassium mix; flame D is lithium, which is NOT in the library: tag NOT IN LIBRARY to unlock a lithium card); Read the Glow (fit a model curve to noisy data, ±50 K steppers; 3000/5000/7500 K); How Much Brighter (16×, then 5.06×; linear guesses get Vera's fourth-power line).
+  - Field Test **Alien Star Survey** (`PW_FT45`): three dark-line star spectra (SIMULATED STARS); set temperatures, tag two gases each, dock; only star C gives ≥ 10× power.
+  - **Chapter IV wrap:** `#chapter-done` box on IV.5 "CHAPTER IV COMPLETE ✓ · HEAT MANAGEMENT + SPECTRAL SCANNER ONLINE" with a "◀ Back to the suit" button; shown only when all five files are done.
+- **SOURCE CODE:** 10 new cards (66 in total): IV.4 heat is molecules moving, equal energy at one temperature, random walk, entropy is probability, DEPRECATED Maxwell's demon, sound speed ∝ √T; IV.5 Wien, Stefan T⁴, line fingerprints, absorption lines. Vera lines for 4.4 and 4.5.
+- **Lab Archive:** 3 more records (robotDemon, lootOdds, shock): all 7 Chapter IV records are in; the old "Maxwell's sorting demon" placeholder row is gone.
+- **Picker:** IV.4 and IV.5 are playable (no more IN THE NEXT BUILD). Professor Mode jump links IV.1–IV.5.
+- Story alt texts adjusted to match the art (p27, p29, p31, p36, p42; see ART-REVIEW).
+- Offline: `sw.js` precaches f1–f5.
+- Tests: `tools/test_v15.py` (v14 suite + IV.4, IV.5, wrap, hub zone, archive), 3 sizes, shots in `tools/shots/v15`.
+
+# Earlier: build-ch4a, v14 (on top of build-ch3d v13)
 
 Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`; screenshots are in `shots-v14.tar.gz`). Includes everything in v13 (notes below).
 Cache `pw-v14`, build label `build v14`. Admin hash unchanged. **Chapter IV opens** with files IV.1–IV.3; IV.4 and IV.5 show IN THE NEXT BUILD.

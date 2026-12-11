@@ -287,7 +287,37 @@ window.ARCHIVE_RECORDS={
    ['a','So a duck could drink from the sea on a mountain.'],
    ['v','In a crude estimate, yes. Gamow says himself it’s rough, and admits he couldn’t even get one to work on a muggy Washington summer day.'],
    ['a','The duck has a weather setting.'],
-   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS, NOT IN THE BOOK: our version is a duck. His was a bird.']]}]}
+   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS, NOT IN THE BOOK: our version is a duck. His was a bird.']]}]},
+ robotDemon:{type:'HOLO-RECORD',title:'Why can’t a robot demon work?',sub:'Chapter IV · Maxwell’s demon, and why we are so big',panels:[
+  {img:'../assets/art/ch4/p32.jpg',alt:'Maxwell sketching the imp at its sliding door',lines:[
+   ['n','HOLO-RECORD. THE DEMON PROBLEM.'],
+   ['v','Maxwell’s demon is a thought experiment: a doorkeeper sorting fast molecules from slow ones. If it worked, heat would flow uphill for free.'],
+   ['a','So build a robot one. Small. Fast.'],
+   ['v','Schrödinger once asked why atoms are so small. Gamow flips it: why are we so big? Because anything with a brain and muscles needs a huge number of atoms. You can’t build a cathedral from a handful of stones.']]},
+  {img:'../assets/art/ch4/a1.jpg',alt:'A cyan hologram of a small car in the lab whose parts keep swapping places: the wheels turning into a steering wheel, the radiator sliding into the fuel tank’s spot; Avram laughs; Vera watches the car flatly',lines:[
+   ['v','A demon built from a few atoms would be shaken by the same molecules it’s trying to sort. Gamow’s picture: a car where the wheels randomly become the steering wheel and the radiator swaps places with the fuel tank.'],
+   ['a','That car would crash every second.'],
+   ['v','And the demon would make mistakes every second. Too few atoms, too much jitter. You felt it in the toy.'],
+   ['v','BONUS, NOT IN THE BOOK: later physicists added another bill. Even a perfect demon has to remember and then forget what it saw, and forgetting costs energy. The second law still wins.'],
+   ['n','FILED.']]}]},
+ lootOdds:{type:'HOLO-RECORD',title:'Loot-drop odds',sub:'Chapter IV · why entropy uses a logarithm',panels:[
+  {img:'../assets/art/ch4/a3.jpg',alt:'A cyan hologram loot table hovers in the lab: three glowing item slots, each with its own drop chance shown as a fraction-like bar; Avram, excited, taps the rarest slot; Vera stands back holding a tablet',lines:[
+   ['n','HOLO-RECORD. THE LOOT TABLE.'],
+   ['v','Gamow uses a dating example from the 1950s. We’re re-skinning it as loot. Say an item has a one-in-four chance of being epic, one-in-three of having the right element, one-in-fifty of the perfect stat roll.'],
+   ['a','All three at once?'],
+   ['v','Multiply: four times three times fifty. One in six hundred.'],
+   ['a','That’s why god rolls are so rare.'],
+   ['v','Now Boltzmann’s point. Join two systems and their probabilities multiply, but their entropies add. The only maths that turns multiplying into adding is the logarithm. So entropy is a constant times the log of probability.'],
+   ['a','So entropy is like the number of zeros in the drop rate.'],
+   ['v','That’s… actually a decent way to put it. Don’t let it go to your head.']]}]},
+ shock:{type:'HOLO-RECORD',title:'Shock waves',sub:'Chapter IV · when the push outruns the crowd',panels:[
+  {img:'../assets/art/ch4/a4.jpg',alt:'A cyan hologram in two halves: on the left a tuning fork sending gentle, evenly spaced ripples through dots of air; on the right a pointed dart-shaped projectile with air dots piled up in a sharp cone in front of it',lines:[
+   ['n','HOLO-RECORD. SHOCK WAVES.'],
+   ['v','A tuning fork pushes air slower than the molecules move, so they pass the push along neatly: sound.'],
+   ['v','An explosion, or a plane or missile flying faster than sound, pushes faster than the molecules can pass it on. The air piles up in front of it in a thin, very high-pressure layer: a shock wave.'],
+   ['a','That’s the sonic boom.'],
+   ['v','From an explosion the shock spreads out and weakens. A supersonic plane drags a standing shock with it as long as it stays that fast. The suit doesn’t go supersonic. Yet.'],
+   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS, NOT IN THE BOOK.']]}]}
 };
 /* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
-window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6],thermoscope:[4,1],rumford:[4,2],bellJar:[4,3],duckSea:[4,3]};
+window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6],thermoscope:[4,1],rumford:[4,2],bellJar:[4,3],duckSea:[4,3],robotDemon:[4,4],lootOdds:[4,4],shock:[4,4]};

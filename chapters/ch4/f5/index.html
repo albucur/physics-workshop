@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file IV.5 — Rainbow Fingerprints</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch4.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File IV</a>
+  <h1 class="hd"><small>HOLO-FILE IV.5 · LIGHT FROM HEAT</small>Rainbow Fingerprints</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Every element signs its name in light</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Spectrum Doctor</h2>
+  <p class="lead">Four mystery flames and a partial fingerprint library. Identify what&#x27;s burning, including the one that&#x27;s a mix and the one that isn&#x27;t in the book. Then read hot bodies by their glow: set the temperature from the peak colour, and predict how much brighter one is than another.</p>
+  <div id="spec-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A cymbal is a lot of tones at once, like a hot solid; a tuned tom is one clean note, like a gas atom. Sound engineers read a mix on a spectrum display the same way the scanner reads a star.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Alien Star Survey <span class="chip">CASE FILE</span></h2>
+  <div class="ftscen">Deep-space shakedown flight. Three stars ahead, all at a distance where they look the same size. The suit&#x27;s solar panels need at least ten times the power they&#x27;d get from the reference star (a 4000 K star at that size). Read each star&#x27;s spectrum: its temperature and two gases in its outer layer. Then pick where to recharge.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · IV.5 · Rainbow Fingerprints</h2>
+<div class="patch">
+ <div class="pn"><h3>v4.14 — WIEN / STEFAN / BOLTZMANN: HOT THINGS GLOW</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Glow ladder: stove ~600–700 °C dull red, filament >2,000° yellowish, arc 3,000–4,000°, Sun ~6,000°.</li>
+  <li><span class="tag new">NEW FEATURE</span>Wien: peak wavelength ∝ 1/T. Hotter = bluer.</li>
+  <li><span class="tag new">NEW FEATURE</span>Stefan (Boltzmann derived it): total light ∝ T⁴. 6,000 K shines 81× a same-size 2,000 K body.</li></ul></div>
+ <div class="pn"><h3>v4.15 — BUNSEN / KIRCHHOFF: LINE FINGERPRINTS (1850s)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Hot gas: sharp lines, one pattern per element. Sodium yellow, potassium red. Hot solid: every colour (the orchestra in a sack).</li>
+  <li><span class="tag new">NEW FEATURE</span>Resonance: atoms absorb exactly the colours they emit. Dark lines where bright ones would be.</li></ul></div>
+ <div class="pn"><h3>v4.16 — FRAUNHOFER: THE SUN'S INGREDIENTS (early 1800s)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Many fine dark lines in sunlight = gases in the Sun's thin outer layer. Chemistry at a distance.</li>
+  <li><span class="tag note">DATA</span>Line wavelengths in the toy are standard reference values: BONUS, NOT IN THE BOOK.</li>
+  <li><span class="tag note">LEDGER</span>Avram 9. Vera 0. Vera smiled (logged).</li>
+  <li><span class="tag new">INSTALLED</span>SPECTRAL SCANNER Mk I: slim strip across the visor. Win the toy to bring it online.</li>
+  <li><span class="tag new">ONLINE</span><b>HEAT MANAGEMENT + SPECTRAL SCANNER. CHAPTER IV COMPLETE.</b></li>
+  <li><span class="tag note">NEXT</span>Chapter V: electricity. Frogs, kites and a man who made a motor from a magnet.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">SPECTRAL SCANNER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="chapter-done" id="chapter-done" hidden><b class="hd">CHAPTER IV COMPLETE ✓</b><span>HEAT MANAGEMENT + SPECTRAL SCANNER ONLINE. The suit reads its own temperature, pays its energy bills and reads the light of stars. Next: Chapter V, electricity (needs the next part of the book).</span><a class="btn primary" href="../../../index.html" style="text-decoration:none">◀ Back to the suit</a></div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Next: file IV menu ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH4_K=5;window.CH4_CARD=["SPECTRAL SCANNER Mk I", "Spectral Scanner Mk I installed. Temperature and composition of anything that glows, from across the lab or across the galaxy.", "Fingerprint four flames, read three glows and price the fourth power to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('wave')</script>
+<script src="../ch4lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH4.page()</script>
+</body>
+</html>

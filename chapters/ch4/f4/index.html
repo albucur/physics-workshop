@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file IV.4 — Crowd Physics</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch4.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File IV</a>
+  <h1 class="hd"><small>HOLO-FILE IV.4 · MOLECULES</small>Crowd Physics</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Twenty billion billion tiny idiots, and how to predict them anyway</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Shutter Duty</h2>
+  <p class="lead">Two chambers of gas, one door, and you&#x27;re the demon. Let fast molecules through to the right, keep slow ones on the left, and make a temperature gap with your bare finger. Then try it as a demon made of a few atoms. Then predict how long a smell takes to cross the room on its own.</p>
+  <div id="demon-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> In a cold room your kit sounds the same pitch but the echo comes back a little later: sound is slower in cold air. Sound engineers on outdoor stages adjust their delays when the evening cools.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Corridor Sniffer <span class="chip">FORECAST</span></h2>
+  <div class="ftscen">A pipe in the sealed suit-test corridor has a slow leak. The ventilation is off for the test, so the gas only spreads by random walk. Your sniffer drone has to sit as far from the leak as possible (the gas may be nasty), but it must get its first whiff within one 8-hour shift. Molecule step length: 0.00001 cm. Molecule speed: 50,000 cm/s.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · IV.4 · Crowd Physics</h2>
+<div class="patch">
+ <div class="pn"><h3>v4.10 — BOLTZMANN / MAXWELL / GIBBS: STATISTICS (late 1800s)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Don't track molecules. Average them, like an insurer. Works better on molecules (~20 billion billion per cm³) than on people.</li>
+  <li><span class="tag fix">FIX</span>Pressure = molecules hitting walls. Temperature = their average motion energy.</li>
+  <li><span class="tag new">NEW FEATURE</span>Same temperature, same average energy: oxygen (16× heavier) moves 4× slower than hydrogen.</li>
+  <li><span class="tag new">NEW FEATURE</span>Random walk: a molecule bumps every ~0.00001 cm. Distance grows with √steps. 10 m of still air ≈ 20 days.</li></ul></div>
+ <div class="pn"><h3>v4.11 — BOLTZMANN: ENTROPY IS PROBABILITY</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Mixed beads don't un-mix. Systems slide to the more probable state. Entropy ∝ log(probability).</li></ul></div>
+ <div class="pn"><h3>v4.12 — MAXWELL'S DEMON</h3><ul>
+  <li><span class="tag dep">WONTFIX</span>A door-keeper sorting fast from slow would break the second law. Built from a few atoms, it's too jittery; anything with a brain and muscles needs a crowd of atoms.</li></ul></div>
+ <div class="pn"><h3>v4.13 — BROWN / EINSTEIN / PERRIN: THE JIGGLE</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Pollen particles in water dance, kicked by molecules. Einstein's maths (1905), Perrin's measurements: molecules are real.</li>
+  <li><span class="tag fix">FIX</span>Sound speed ∝ √(absolute temperature), not density. Acoustic sensors recalibrated.</li>
+  <li><span class="tag note">LORE</span>Push air faster than its molecules can pass it on, and it piles up: shock waves. Details in the Archive.</li>
+  <li><span class="tag note">LEDGER</span>Avram 9 (heavier = hotter). Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>ACOUSTIC SENSORS Mk II + FLOW GOVERNOR. Win the toy to bring them online.</li>
+  <li><span class="tag note">NEXT</span>IV.5: hot things glow, and every element signs its name in light.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">ACOUSTIC SENSORS Mk II + FLOW GOVERNOR · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f5/index.html" style="text-decoration:none">Next: file IV.5 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH4_K=4;window.CH4_CARD=["ACOUSTIC SENSORS Mk II + FLOW GOVERNOR", "Acoustic Sensors Mk II and Flow Governor installed. The ears correct for hot and cold air; the governor keeps the cooling loop from fighting the thrusters.", "Play the demon twice and time the smell to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('heat')</script>
+<script src="../ch4lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH4.page()</script>
+</body>
+</html>
