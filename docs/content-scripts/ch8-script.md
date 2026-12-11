@@ -276,7 +276,7 @@ Part card: `TUNNEL GATE` · online `Tunnel Gate installed on the spine. CORE 2/7
 ---
 ## VIII.3 "The Ghost Particle" (f3) · STRETCH · CORE · Part: GHOST DETECTOR · patches v8.6 to v8.9
 Header small line: `HOLO-FILE VIII.3 · NEUTRON AND NEUTRINO · STRETCH`. Story `<h2>`: **Energy goes missing**. Picker hook: *A physicist in a prison camp teaches a captured officer nuclear physics. After the war, the two of them find that beta decay seems to destroy energy. Pauli's fix: a ghost particle nobody would catch for a quarter of a century.*
-Sources: notes "The Neutron", "Beta Decay and Neutrinos" (Chadwick and Ellis, the calorimeter, Pauli, Fermi's joke and title anecdote, Reines and Cowan). Smile: no (tell: she reads the prison-camp story without commentary, then adds one dry line). Ledger unchanged (15/1).
+Sources: notes "The Neutron", "Beta Decay and Neutrinos" (Chadwick and Ellis, the calorimeter, Pauli, Fermi's joke and title anecdote, Reines and Cowan). **Stretch audit v2 (2026-12-11):** complete (nine panels, three records, toy, FT, notes, prompts). Fixed: **M2 asked the player to pick "destroyed" or "invisible carrier" (multiple choice)**, now a numeric ledger; M1 was pure subtraction, so an optional **Expert M4 "Close the Triangle"** (momentum vectors) is added; FT stars made independent. Smile: no (tell: she reads the prison-camp story without commentary, then adds one dry line). Ledger unchanged (15/1).
 
 ### VIII.3 STORY (`chapters/ch8/f3/story.js`)
 ```js
@@ -331,14 +331,21 @@ Image prompts (sheets L5, H2):
 Toy `<h2>`: **Toy: Missing Energy**. Lead: *Every beta decay releases the same total energy, but the electron takes a different share each time. Find what the invisible partner took, measure the heat like Ellis, then catch a neutrino by its two-flash signature.*
 **Physics.** Decay energy Q fixed (toy: 1.00 MeV). Electron energy Eₑ varies (seeded, spectrum shaped like the real one, average **0.33 Q**). Neutrino takes `Q − Eₑ`. Calorimeter heat = average Eₑ per decay (neutrinos escape).
 - **M1 "What the Ghost Took".** Five decays shown with Eₑ (0.12, 0.40, 0.75, 0.28, 0.95): enter each neutrino share (0.88, 0.60, 0.25, 0.72, 0.05). Pass all ±0.01.
-- **M2 "Ellis's Heat".** 10¹⁰ decays heat the lead; predict the energy deposited if energy were NOT carried off (10¹⁰ MeV) vs the measured (3.3×10⁹ MeV). Pick which model the measurement supports: "energy destroyed" or "invisible carrier". Pass: the carrier, AND the missing share typed (**0.67**, ±0.02).
+- **M2 "Ellis's Heat".** 10¹⁰ decays heat the lead; predict the energy deposited if energy were NOT carried off (10¹⁰ MeV) vs the measured (3.3×10⁹ MeV). The player fills a two-box ledger for the energy that never reached the lead: `carried off by something unseen` and `destroyed`, in MeV per decay (average electron 0.33, so **0.67 missing**). Pass: the missing share is **0.67 (±0.02)** and the whole of it sits in the first box, with 0.00 in the second (the toy shows a red `ENERGY DOES NOT BALANCE` bar until the two boxes add to what is missing, so the model is chosen by the numbers, not a button).
 - **M3 "Two Flashes".** A tank logs 40 flashes over a minute (toy). Mark pairs where a second flash follows within 10 µs. Pass with the **3 real pairs** found and no false pair.
+- **M4 EXPERT "Close the Triangle" (optional; BONUS, NOT IN THE BOOK; toy units).** A nucleus at rest decays. The cloud-chamber board shows two visible tracks as momentum arrows. The player sets a third arrow (direction dial and magnitude slider) so the three sum to zero; a `CLOSED` light shows when the sum is under 0.05.
+  | Event | Electron | Nucleus | Missing arrow |
+  |---|---|---|---|
+  | 1 | 3.0 at 0° | 2.0 at 90° | **3.61 at 213.7°** |
+  | 2 | 2.0 at 0° | 2.0 at 180° | **0** (already closed: the trap) |
+  | 3 | 1.5 at 30° | 3.0 at 150° | **2.60 at 300°** |
+  Pass: direction ±8°, magnitude ±0.2; in event 2 the magnitude must be zero. Expert stars (`ch[8].ex[3]`): ✦ events 1 and 3; ✦✦ all three. Vera: "Close the triangle. If it's already closed, leave it alone." Win line `Pauli's missing piece found by arithmetic, not faith.` Store: optional `ch[8].ex[3]=true` (never gates `subs`, `chapterDone` or archive unlocks).
 **Win** (sets `subs[3]`): M1–M3. Stars: 1 + (M1 no errors) + (M3 first try).
 **On-screen text.** `Q = 1.00 MeV · ELECTRON {e} · GHOST {q−e}`. M2 pass `Two-thirds of the energy left the building. Unseen, not destroyed.`. M3 pass `Three neutrinos caught out of trillions passing.` Win `GHOST DETECTOR ONLINE. CORE 3/7.`
 **Vera lines.** M2 picks "destroyed": "Bohr considered that. Pauli refused. Try being Pauli." · M3 false pair: "Too slow. A real pair is fast." · Win: "Conservation survived. It usually does. Bet on it."
 **Difficulty.** Easier: the neutrino bar is drawn for you in M1. Harder: M3 has background pairs to subtract.
 **SVG.** A bar split into an electron part (cyan) and a ghost part (dashed outline); a calorimeter block with a thermometer; a flash timeline strip.
-**Hook.** `window.PW_GHOST={mission:()=>m, share(i,x)->{pass}, model(name), missing(f)->{pass}, pair(i,j)->{pass}}`.
+**Hook.** `window.PW_GHOST={mission:()=>m, share(i,x)->{pass}, ledger(carried,destroyed)->{pass}, missing(f)->{pass}, pair(i,j)->{pass}, vector(event,deg,mag)->{closed}}`.
 **Drummer's tie-in.** *A ghost note: the beat you feel in the groove even though nobody played it loud. Pauli heard the missing beat.*
 
 ### VIII.3 FIELD TEST: "Detector Design" (BUDGET BUILD) · optional
@@ -347,7 +354,7 @@ Toy `<h2>`: **Toy: Missing Energy**. Lead: *Every beta decay releases the same t
 **Physics (toy).** Signal/hour = 0.5 × tank tonnes × coverage(0.3–0.9). Noise pairs/hour = 4 × tank tonnes ÷ depth factor (1 surface, 4 at 10 m, 10 at 20 m). Costs: tonne 8, coverage 0.3 free, coverage +0.1 costs 6, depth 10 m costs 10, 20 m costs 25. Clean = signal ≥ 3/h and noise ≤ signal. Budget **120 units**.
 **Checked solution (toy numbers):** the cheapest clean build is **7 t, coverage 0.9, depth 20 m = 56 + 36 + 25 = 117 units** (signal 3.15/h, noise 2.8/h). Alternatives exist; any clean build within 120 passes.
 **Inputs.** Tank tonnes slider (1–12), coverage stepper, depth picker (surface, 10 m, 20 m), `RUN 1 HOUR`.
-**Stars.** ★ signal ≥ 3/h · ★ noise ≤ signal · ★ within budget.
+**Stars.** ★ a clean build (signal ≥ 3/h and noise ≤ signal) · ★ clean within 5 runs · ★ clean AND within budget. (Checked: depth 20 m is forced, because noise ≤ signal needs coverage ≥ 0.8 there and no other depth can; the only clean builds inside 120 are 7 t at 0.9 coverage = 117 and 8 t at 0.8 = 119.)
 **Text.** `Signal {s}/h · noise {b}/h · cost {c}/120. {verdict}`. Final `Detector running. The ghosts get counted.`
 **Vera.** Start: "Big, deep, well-watched. Pick two, pay for the third." · Noise > signal: "You built a cosmic-ray detector. Go deeper." · 3 stars: "Reines and Cowan took years. You took a minute. Don't tell them."
 
@@ -409,6 +416,7 @@ Image prompts: **a2** (historical, H2): wooden internment hut at night, lampligh
 ## VIII.4 "Smashing It on Purpose" (f4) · STRETCH · CORE · Part: PARTICLE GUN · patches v8.10 to v8.12
 Header small line: `HOLO-FILE VIII.4 · ARTIFICIAL TRANSMUTATION AND ACCELERATORS · STRETCH`. Story `<h2>`: **The alchemists' dream, by machine**. Picker hook: *Rutherford turns nitrogen into oxygen with nature's bullets. A young visitor tells him a million volts would do the rest. Two of his students build the first atom smasher, and an American curls the beam into a spiral.*
 Sources: notes "Artificial Transmutation", "Atom Smashers" (Rutherford 1919, Blackett 1925, Gamow's Cambridge calculation, Cockcroft and Walton, Van de Graaff, Lawrence). Smile: no (tell: she logs the Avram Effect entry without looking up, the way she logged the first two). **Avram Effect log: 3 (p27).** Gamow cameo: p24–p25. **Payoff: Chapter V `smasherTeaser`.**
+**Stretch audit v2 (2026-12-11):** complete (seven panels, Gamow cameo, toy, FT, notes, record, prompts); cyclotron numbers re-checked (15.2 MHz, 7.6 MHz, 0.32 m = 4.9 MeV, 50 laps). Fixed: the **Field Test reason chips were multiple choice**, now numeric estimates; M1 and M2 were simple dial-matching, so an optional **Expert M4 "Mystery Beam"** (identify a particle from its beat and its kick) is added. **Image-sheet fix:** section 7 listed 5 panels on L6; a 2x2 sheet holds 4, so p29 moved to L7 (17 calls unchanged).
 
 ### VIII.4 STORY (`chapters/ch8/f4/story.js`)
 ```js
@@ -468,20 +476,27 @@ Toy `<h2>`: **Toy: Cyclotron Rhythm**. Lead: *Flip the voltage across the gap at
 - **M1 "Proton Beat".** B = 1.00 T. Tune the oscillator dial to 15.2 MHz (±0.2). Off-beat: the spiral stalls and drifts (visible).
 - **M2 "Alpha Beat".** Swap to an alpha (2× charge, ~4× mass): **7.6 MHz** (±0.15). Avram's hint line: "Double charge, four times mass. Half the beat."
 - **M3 "Size It".** Protons, 1 T, need 5.0 MeV for lithium with margin: choose the dee radius (**0.32 m**, ±0.01) and the number of laps at 50 kV per gap crossing (100 keV per lap → **50 laps**).
+- **M4 EXPERT "Mystery Beam" (optional; BONUS, NOT IN THE BOOK).** B = 1.00 T, 50 kV per gap crossing. An unknown beam is loaded. The player tunes the beat until it stops stalling, reads the kick per crossing from the energy meter, then types the particle's **charge q** (in proton charges) and **mass m** (in proton masses, whole numbers) using `f = 15.2 MHz × q/m` and `kick = q × 50 keV`.
+  | Beam | Tuned beat | Kick per crossing | Answer |
+  |---|---|---|---|
+  | 1 | 7.6 MHz | 50 keV | **q 1, m 2** (a heavy hydrogen nucleus; the same beat as an alpha, but half the kick) |
+  | 2 | 5.07 MHz | 50 keV | **q 1, m 3** |
+  | 3 | 10.13 MHz | 100 keV | **q 2, m 3** (a light helium) |
+  Pass: q and m right (beat ±0.1 MHz). Beam 1 is the trap: alpha and heavy hydrogen share a beat, and only the kick tells the charge apart. Expert stars (`ch[8].ex[4]`): ✦ two beams; ✦✦ all three. Vera: "Same beat, different kick. The kick tells you the charge." Win line `Three unknowns named by a rhythm and a kick.` Store: optional `ch[8].ex[4]=true` (never gates `subs`, `chapterDone` or archive unlocks).
 **Win** (sets `subs[4]`): M1–M3. Stars: 1 + (M1 and M2 tuned without stalls) + (M3 both values first try).
 **On-screen text.** `B {B} T · BEAT {f} MHz · LAP {n} · ENERGY {E} MeV`. M1 pass `In step. Every lap the same time, bigger every lap.`. M2 pass `Alphas: half the beat.`. M3 pass `0.32 m, 50 laps, 5 MeV. Lithium doesn't stand a chance.`. Win `PARTICLE GUN ONLINE. CORE 4/7.`
 **Vera lines.** Stalled: "You're pushing when it's coming towards you. Listen to the beat." · Win: "A drummer built an accelerator. Rutherford would've asked how many volts. Tell him a million is enough."
 **Difficulty.** Easier: a metronome click marks the true beat. Harder: at high energy (BONUS: relativity) the lap slows slightly; the beat must drift down a little near the edge.
 **SVG.** Two D shapes from above, a spiralling dot, a gap flash on each kick, the beat dial, and a tempo strip that turns green when in step.
-**Hook.** `window.PW_CYCLO={mission:()=>m, beat(MHz), particle('p'|'alpha'), radius(m), laps(n), energy:()=>MeV}`.
+**Hook.** `window.PW_CYCLO={mission:()=>m, beat(MHz), particle('p'|'alpha'), radius(m), laps(n), energy:()=>MeV, kick:()=>keV, identify(q,m)->{pass}}`.
 **Drummer's tie-in.** *This IS a drum part: hit the gap on the beat and the groove builds. Rush or drag and it falls apart.*
 
 ### VIII.4 FIELD TEST: "Target Practice" (CASE FILE) · optional
 **Scenario.** *Three jobs arrive at the accelerator: split lithium, change nitrogen into oxygen, and make an element unstable with the least energy spent. For each, choose the bullet (proton, alpha, neutron) and the minimum energy, and justify with the wall each bullet faces.*
 **One level up.** The toy delivers an energy. The case file asks which particle and why, from the barrier idea in VIII.2 and the neutron's neutrality in VIII.3.
 **Physics (toy walls in MeV, BONUS rounded).** Wall ∝ target charge × bullet charge. Lithium (Z 3): proton wall ~1 (tunnelling lets ~0.3 work; toy threshold 0.3); alpha wall ~2. Nitrogen (Z 7): alpha wall ~4, the reaction also costs ~1.2 → toy threshold 5 for an alpha (Rutherford's 7.7 MeV alphas worked). Any target: neutron wall 0 → a slow neutron is cheapest.
-**Inputs.** Per job: bullet picker, energy stepper, a one-tap reason chip ("smaller charge", "no charge", "needs a helium in", "energy cost of the reaction").
-**Stars.** ★ lithium: proton at ≥ 0.3 MeV · ★ nitrogen: alpha at ≥ 5 MeV with the reaction-cost chip · ★ cheapest: slow neutron with the "no charge" chip.
+**Inputs (v2, no multiple choice).** Per job: bullet picker, energy stepper, and a number instead of a label: **barrier estimate** in MeV (±0.5 of the toy wall: lithium with a proton about 1, lithium with an alpha about 2, nitrogen with an alpha about 4, any neutron 0), and for the nitrogen job also **reaction cost** in MeV (about 1.2, ±0.5). The reason is the number the player can defend.
+**Stars.** ★ lithium: proton at ≥ 0.3 MeV with a barrier estimate in range · ★ nitrogen: alpha at ≥ 5 MeV with barrier and reaction-cost estimates in range · ★ cheapest: slow neutron with barrier 0.
 **Text.** `Job {j}: {bullet} at {E} MeV. {verdict}`. Final `Three jobs, three bullets. Fermi's favourite is next.`
 **Vera.** Start: "Charge makes walls. Pick a small one, or none." · Proton for nitrogen → oxygen: "That makes something else. You need to add a helium." · 3 stars: "Neutrons. Remember you picked them. So did Fermi."
 
@@ -518,7 +533,7 @@ Part card: `PARTICLE GUN` · online `Particle Gun installed on the spine. CORE 4
 `R` row: `[8,'DELETED SCENE','Rutherford and the Admiralty','The man who opened the nucleus.','admiralty',4],` (**the one calm Hiroshima sentence in the whole game; teen-safety per plan section 5**).
 
 ### VIII.4 BUILD PROMPT
-1. `chapters/ch8/f4/` (title `Holo-file VIII.4 — Smashing It on Purpose`, STRETCH chip): `f4.js` (`CH8_F4_STORY`, `subs[4]`), `toys.js` (`PW_CYCLO`), `field.js` (`PW_FT84={job(j),bullet(b),energy(E),reason(chip),file()->{ok},stars:()=>s}`). Cameo switch as VIII.2.
+1. `chapters/ch8/f4/` (title `Holo-file VIII.4 — Smashing It on Purpose`, STRETCH chip): `f4.js` (`CH8_F4_STORY`, `subs[4]`), `toys.js` (`PW_CYCLO`), `field.js` (`PW_FT84={job(j),bullet(b),energy(E),barrier(MeV),cost(MeV),file()->{ok},stars:()=>s}`). Cameo switch as VIII.2.
 2. Art `p23..p29` (archive reuses `p24`).
 3. Store: `sub(8,4)`, `best(8,'toy',4,s)`, `best(8,'ft',4,s)`. STRETCH cut: picker hides f4, `admiralty` moves to `subs[5]`, Avram Effect entry 3 moves to VIII.6 p40 (alt line in section 8).
 4. iPad test: spiral animation smooth; beat dial fine-step (0.05 MHz) with tap +/−; optional metronome audio only after a tap (Safari autoplay rule); reload; offline.
@@ -1023,8 +1038,8 @@ Image prompts: **a5** (historical, H5): Cambridge observatory study 1931; Arthur
 | L3 | lab | p9, p10, p11, p12 | same + `ch7-H0` Gamow model |
 | L4 | lab | p13, p14, p15 | same + `ch7-H0` Gamow model |
 | L5 | lab | p16, p18, p21, p22 | lab refs |
-| L6 | lab | p23, p26, p27, p28, p29 | lab refs |
-| L7 | lab | p31, p35, p37 | lab refs |
+| L6 | lab | p23, p26, p27, p28 | lab refs |
+| L7 | lab | p29, p31, p35, p37 | lab refs |
 | L8 | lab | p38, p39, p41 | lab refs |
 | L9 | lab | p42, p43, p44, a4 | lab refs |
 | L10 | lab | p45, p47, p48, p49 | lab refs |

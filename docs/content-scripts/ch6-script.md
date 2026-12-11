@@ -495,6 +495,7 @@ Image prompts: **a2** (lab, sheet L9): cyan hologram of two airliners passing at
 ## VI.4 "The World of Four Dimensions" (f4) · STRETCH · Part: SPACETIME MAP · patches v6.10 to v6.11
 Header small line: `HOLO-FILE VI.4 · STRETCH · FOUR-DIMENSIONAL WORLD`. Story `<h2>`: **Every event needs four numbers**. Picker hook: *Meet me on the fifteenth floor at eight. That's four numbers, and the fourth one isn't like the others. A lunch on Mercury and a party on Pluto: which happened first? Depends who you ask.*
 Sources: notes "The Four-Dimensional World". Smile: no. Ledger: no change.
+**Stretch audit v2 (2026-12-11):** story, toy, notes and prompts were complete; three gaps fixed in place: (1) **M3 was a single button press** and is now a six-pair "Flip Hunt" (sweep, find the flip speed, spot the pairs that never flip); (2) the **Field Test used a 3-way SEND / TOO LATE / ALREADY DONE toggle, which is multiple choice**: it now asks for two clock times per card and the stamp is derived; (3) **no Archive record**: added `sizeOfNow` (reuses `p34`, zero new images).
 
 ### VI.4 STORY (`chapters/ch6/f4/story.js`)
 ```js
@@ -548,13 +549,22 @@ Toy `<h2>`: **Toy: Cone Dispatcher**. Lead: *Events dot a spacetime map (time up
 **Physics.** Units: hours and light-hours (c = 1). Pair (Δt, Δx): **timelike/lightlike** if |Δt| ≥ |Δx| (order fixed), **spacelike** if |Δt| < |Δx| (order frame-dependent). Moving observer: `Δt' = γ(Δt − βΔx)`. Lunch on Mercury → party on Pluto: Δt = 3.0 h, Δx = 5.33 light-h (Gamow's ~5 h 20 min) → spacelike; order flips for **β > 3/5.33 = 0.563**.
 - **M1 "Sort the Map".** 8 events; drag each into FUTURE / PAST / ELSEWHERE. Pass on 8/8.
 - **M2 "Flip the Party".** Slide observer speed until the Pluto party comes first. Pass at Δt' < 0 (β ≥ 0.57); type the flip speed (±0.02 → 0.56).
-- **M3 "Try to Flip the Signal".** A radio message sent from Mercury and received on Pluto (Δt = 5.5 h, Δx = 5.33). Slide all the way to 0.99c: the order never flips. Pass by pressing `IT NEVER FLIPS` after reaching β ≥ 0.95.
-**Win** (sets `subs[4]`): M1–M3. Stars: 1 + (M1 with ≤ 1 wrong drop) + (M2 flip speed typed right first time).
-**On-screen text.** Readout `OBSERVER {b}c · LUNCH→PARTY {dt} h · {status}` with `lunch first` / `same moment` / `party first`. M3 `Signal sent → received: {dt} h. Still positive.`. Win `SPACETIME MAP ONLINE. Cause always comes before effect. Everything else is negotiable.`
-**Vera lines.** M1 wrong drop into FUTURE: "Further than light could get by then. Elsewhere." · M3 at 0.99c: "Causes stay first. The universe is strict about that one." · Win: "You can now argue about 'when' with physics on your side."
+- **M3 "Flip Hunt".** Six event pairs (Δt, Δx in hours and light-hours), each shown on the map. For each pair the player drags the observer-speed slider (0 to 0.99c) and must do one of two things: set the speed where the order reverses and type it (±0.02), or press `IT NEVER FLIPS` after sweeping to at least 0.95c. Pressing `IT NEVER FLIPS` on a pair that does flip is wrong. Flip speed is `Δt/Δx`.
+  | Pair | Δt | Δx | Relation | Answer |
+  |---|---|---|---|---|
+  | A | 2 | 9 | elsewhere | flips at **0.22c** |
+  | B | 4 | 5 | elsewhere | flips at **0.80c** |
+  | C | 5 | 4 | inside the cone | never flips |
+  | D | 3 | 3 | on the cone (a light signal) | never flips (`Δt' = γ·3(1−β)` stays positive) |
+  | E | 5.5 | 5.33 | the Mercury to Pluto radio message | never flips |
+  | F | 7 | 8 | elsewhere, barely | flips at **0.875c** (slider needs 0.88 or more) |
+  Pass at 5 of 6; D and E are the traps (a ray of light is the one thing everyone agrees on).
+**Win** (sets `subs[4]`): M1–M3. Stars: 1 + (M1 with ≤ 1 wrong drop) + (M2 flip speed typed right first time and M3 6/6).
+**On-screen text.** Readout `OBSERVER {b}c · LUNCH→PARTY {dt} h · {status}` with `lunch first` / `same moment` / `party first`. M3 `Pair {j}: Δt {dt} h, Δx {dx} light-h. {flips at {b}c / never flips}.` and for the radio pair `Signal sent → received: {dt} h. Still positive.`. Win `SPACETIME MAP ONLINE. Cause always comes before effect. Everything else is negotiable.`
+**Vera lines.** M1 wrong drop into FUTURE: "Further than light could get by then. Elsewhere." · M3 at 0.99c on pair D or E: "Causes stay first. The universe is strict about that one." · pair A flips early: "Far apart and close in time. That's where order gets negotiable." · Win: "You can now argue about 'when' with physics on your side."
 **Difficulty.** Easier: 6 events, cone shaded. Harder: 10 events, cone hidden until checked.
 **SVG (900x420).** Spacetime diagram: axes, 45° cone lines from HERE-NOW, events as dots; when the observer slider moves, the grid tilts (Minkowski axes) and dots relabel their times. Right: a strip with Mercury and Pluto and a crawling light-pulse.
-**Hook.** `window.PW_CONE={mission:()=>m, drop(id,'future'|'past'|'elsewhere'), speed(b), flip(x)->{pass}, neverFlips()}`.
+**Hook.** `window.PW_CONE={mission:()=>m, drop(id,'future'|'past'|'elsewhere'), speed(b), flip(x)->{pass}, pair(j), neverFlips()->{pass}}`.
 **Drummer's tie-in.** *Two bands playing in two cities at "the same time": fans in each city hear their band first. But a drummer can't react to a beat that hasn't reached him yet.*
 
 ### VI.4 FIELD TEST: "Mission Control Calendar" (TRIAGE) · optional
@@ -569,10 +579,10 @@ Toy `<h2>`: **Toy: Cone Dispatcher**. Lead: *Events dot a spacetime map (time up
 | D | Saturn probe photo at 11:30 | ALREADY DONE | 12:50 |
 | E | Pluto flyby at 15:00 | TOO LATE (3 h < 5.3 h) | 20:18 |
 | F | Mars sample seal at 11:55 | ALREADY DONE | 12:07.5 |
-**Inputs.** Six request cards; per card a 3-way toggle and a "first news" time picker (hour:minute, seconds for C); `FILE CALENDAR`.
-**Stars.** ★ all six calls right · ★ ≥ 4 "first news" times within 1 min (C within 1 s) · ★ all six within that.
+**Inputs (v2, no multiple choice).** Six request cards; per card two clock dials (hour:minute, seconds for C): **LATEST SEND TIME** (event time minus the delay) and **FIRST NEWS TIME** (event time plus the delay); `FILE CALENDAR`. The toy stamps each card itself, derived from the player's own dial and `now = 12:00:00`: event already past → ALREADY DONE; latest send at or after now → SEND; otherwise TOO LATE. A wrong dial gives a wrong stamp, which is the feedback. Latest send times: A 12:07:30, B 11:47:00, C 12:00:03.7, D 10:10:00, E 09:42:00, F 11:42:30.
+**Stars.** ★ all six stamps right · ★ ≥ 4 "first news" times within 1 min (C within 1 s) · ★ all six within that and all six latest-send times within 1 min (C within 1 s).
 **Text.** `Request {k}: {call}. First news {t}. {verdict}`. Final `Calendar filed. You can only change what's in your future cone.`
-**Vera.** Start: "Distance in light-minutes is a deadline, not a distance." · B marked SEND: "It needs 43 minutes. You have 30. The orbiter does what it was told yesterday." · 3 stars: "Mission control would hire you. They'd still make you wait for the news."
+**Vera.** Start: "Distance in light-minutes is a deadline, not a distance." · B stamped SEND: "It needs 43 minutes. You have 30. The orbiter does what it was told yesterday." · 3 stars: "Mission control would hire you. They'd still make you wait for the news."
 
 ### VI.4 PATCH NOTES
 ```html
@@ -591,10 +601,23 @@ Toy `<h2>`: **Toy: Cone Dispatcher**. Lead: *Events dot a spacetime map (time up
 ```
 Part card: `SPACETIME MAP` · online `Spacetime Map installed. Your light cone, on the visor.` · offline `Sort the map, flip the party and fail to flip a signal to bring this part online.`
 
-### VI.4 LAB ARCHIVE: none new (chapter has enough records; the plan lists none for VI.4). If STRETCH is cut, nothing to move.
+### VI.4 LAB ARCHIVE record (unlock `subs[4]`; if STRETCH is cut, drop it with the file)
+New in the stretch audit; reuses `p34` so no new image. Uses the light-delay figures from the Field Test (Moon 1.3 s, Mars 12.5 min, Jupiter 43 min, Saturn 80 min, Pluto 5.3 h are modern round values, BONUS, NOT IN THE BOOK; Gamow's Mercury to Pluto figure is about 5 h 20 min).
+```js
+ sizeOfNow:{type:'HOLO-RECORD',title:'The size of "now"',sub:'Chapter VI · how far away is this moment?',panels:[
+  {img:'../assets/art/ch6/p34.jpg',alt:'The visor cone over the solar-system star map, each planet labelled only by a glowing delay bar',lines:[
+   ['n','HOLO-RECORD. ONE SENTENCE, SIX DISTANCES.'],
+   ['v','Your "now" has a size. For the Moon it’s about a second. For Mars, about twelve minutes. For Pluto, more than five hours.'],
+   ['a','So when I look at Pluto, I’m looking at this afternoon’s news from this morning.'],
+   ['v','And anything on Pluto that happens in the next five hours is, for you, in the elsewhere. You can’t tell it anything and it can’t tell you.'],
+   ['a','So mission control isn’t late. It’s just in a very large "now".'],
+   ['v','Yes. Plan with delays, not with distances.'],
+   ['n','FILED.']]}]},
+```
+`R`: `[6,'HOLO-RECORD','The size of "now"','Why a distance in light-minutes is a deadline.','sizeOfNow',4],`
 
 ### VI.4 BUILD PROMPT
-1. `chapters/ch6/f4/`: `index.html` (title `Holo-file VI.4 — The World of Four Dimensions`, STRETCH chip), `f4.css`, `f4.js` (`CH6_F4_STORY`, `subs[4]`), `story.js`, `toys.js` (hook `PW_CONE`), `field.js` (hook `PW_FT64={call(k,'send'|'late'|'done'),news(k,'HH:MM[:SS]'),file()->{right,timesOk},stars:()=>s}`).
+1. `chapters/ch6/f4/`: `index.html` (title `Holo-file VI.4 — The World of Four Dimensions`, STRETCH chip), `f4.css`, `f4.js` (`CH6_F4_STORY`, `subs[4]`), `story.js`, `toys.js` (hook `PW_CONE`), `field.js` (hook `PW_FT64={latest(k,'HH:MM[:SS]'),news(k,'HH:MM[:SS]'),stamp(k)->'send'|'late'|'done',file()->{right,timesOk},stars:()=>s}`).
 2. Art `p29..p34`.
 3. Store: `sub(6,4)`, `best(6,'toy',4,s)`, `best(6,'ft',4,s)`.
 4. iPad test: drag-and-drop with touch (pointer events, 44 px targets); grid tilt animates smoothly at 60 fps; time pickers use native inputs; stars; reload; offline.
@@ -799,7 +822,7 @@ const SUBS=[
 ```
    (The VI.1 hook on its card is the f1 picker hook from the VI.1 header; keep them identical.)
 4. **Hub**: wrist zone lights when Chapter VI completes; the segment bar counts it.
-5. **Archive**: add **11 records** to `records.js` (`fiske, timeCo, cabinClosed, rodMyth, letter1939, radPressure, fizeauMystery, mercuryClosed, blackboard, closedUniverse, gravityCold6`) and the 11 `R` rows given per file. Add a `REOPENED IN VI.5 ›` link on Chapter V's `gravityCold` pointing to `gravityCold6`, and a `CLOSED IN VI.5 ›` link on Chapter III's `mercury`. New record type `OPEN CASE` (chip style in `archive.css`; fallback in Q4). Key renamed from `letter` to `letter1939` because Chapter II already has a `letter` key.
+5. **Archive**: add **12 records** (11 below plus `sizeOfNow` from VI.4) to `records.js` (`fiske, timeCo, cabinClosed, rodMyth, letter1939, radPressure, fizeauMystery, mercuryClosed, blackboard, closedUniverse, gravityCold6`) and the 12 `R` rows given per file. Add a `REOPENED IN VI.5 ›` link on Chapter V's `gravityCold` pointing to `gravityCold6`, and a `CLOSED IN VI.5 ›` link on Chapter III's `mercury`. New record type `OPEN CASE` (chip style in `archive.css`; fallback in Q4). Key renamed from `letter` to `letter1939` because Chapter II already has a `letter` key.
 6. **`sw.js`**: add `chapters/ch6/index.html`, 30 file assets (5 × index.html, fN.css, fN.js, story.js, toys.js, field.js), `assets/art/ch6/p1..p44.jpg`, `a1..a5.jpg`; bump `CACHE`.
 7. **Headless tests**: hooks `PW_RIVER, PW_TRAIN, PW_ADDER, PW_CONE, PW_GEO, PW_FT61..65`. Asserts: `chapterDone(6)` after all five; `PW_RIVER` at v=3 gives 62.5 s / 50 s; `PW_TRAIN` at β=0.6 reports 250 ns ±1; `PW_ADDER` after 6 stages reports < 1 (0.9995); `PW_CONE` at β=0.99 keeps the signal pair positive; FT65 site B accepts R 900–1,100 km.
 8. **Save string**: round-trip test with `ch["6"]`.

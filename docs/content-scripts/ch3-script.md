@@ -496,6 +496,7 @@ The Chapter I record `wobble` (built) gets a CASE CLOSED follow-up. Do NOT edit 
 ## III.4 "Pressure Points" (f4) · **STRETCH** · Part: HYDRAULIC BOOSTERS + WINGS Mk I · patches v3.5 to v3.7
 Header `HOLO-FILE III.4 · FLUIDS` + amber `STRETCH` chip. Story `<h2>`: **How deep, how high, and why wings work**. Picker hook: *A dart that stops when it's pushed aside its own weight, a jack that lifts a car with one hand, and a breath that sticks a card to a tube.*
 Sources: notes "Penetration of projectiles" (Fig. III-6), "Fluid statics and dynamics" (Pascal, Bernoulli, Figs. III-7, III-8). Smile: no. If STRETCH files are cut, this file's Archive record (`armour`) unlocks with III.3 instead.
+**Stretch audit v2 (2026-12-11):** complete (story, toy, FT, notes, record, prompts, hook all present; jack, dart and depth numbers re-checked). Added optional **Expert M3 "Hold the Card"** so the Bernoulli half of the lesson has a calculation, not just an unscored demo.
 
 ### III.4 STORY (`chapters/ch3/f4/story.js`)
 ```js
@@ -561,11 +562,19 @@ Toy `<h2>`: **Toy: Garage Jack**. Lead: *A 2-tonne wreck has to come up 15 cm in
 - **M1 "Lift It".** Choose L and N (two tap-selectors), then `PUMP` (hold to pump: the toy pumps one stroke per second, with the hand force gauge). Fail states: `TOO HEAVY` (F > 300: the hand can't push the handle down) or `TIME'S UP` at 30 s with the rise shown. Tries: 4 for the star.
 - **M2 "New Order".** The boss: "Make it 30 cm, same 30 seconds." The player may try any combination (all fail: needs `N·L ≤ 40` and `≥ 65.4`). A `THIS CAN'T WORK` button opens a form: "What do you need?" with a time slider 30–120 s. Pass if the requested time is 50–55 s (work needed `19,620 × 0.30 = 5,886 J`; at 120 J per stroke that's 49.05 strokes → 50 s). Pressing `THIS CAN'T WORK` before trying at least two combinations shows Vera's line and doesn't count.
 - **Side demo "Blow Card" (unscored).** Blow-strength slider; the disc's gap closes; a pressure readout in the gap drops as the airflow speeds up (`p_gap = p0 − ½ρv²`, ρ = 1.2 kg/m³).
+- **M3 EXPERT "Hold the Card" (optional; BONUS, NOT IN THE BOOK; toy model).** The blow-card demo becomes a puzzle. A disc hangs under a tube and sticks when the pressure drop times its face area beats its weight: `½ρv² × A ≥ m·g` (toy: the drop acts over the whole face; the real trick is messier). The player sets the blow speed (slider 0–25 m/s, readout `ΔP` in Pa) and must find the **gentlest** blow that holds, with 3 tries per disc, no formula shown.
+  | Disc | Mass | Face area | Needs ΔP | Needs speed | Pass window |
+  |---|---|---|---|---|---|
+  | A | 10 g | 20 cm² | 49 Pa | **9.0 m/s** | 9.0–10.0 |
+  | B | 20 g | 20 cm² | 98 Pa | **12.8 m/s** | 12.8–13.8 |
+  | C | 20 g | 10 cm² | 196 Pa | **18.1 m/s** | 18.1–19.1 |
+  Disc C is the trap: half the area needs double the pressure drop, so about 1.4 times the speed. Below the window the disc falls (`It drops. Not enough suction.`); above it, `Holds, but you're blowing harder than you need.` and the try does not count.
+  **Expert stars (ring on the card, `ch[3].ex[4]`):** ✦ A and B; ✦✦ all three. Vera: "Same weight, half the area. The card doesn't care about your lungs." Win line `Hold the Card done: faster air, lower pressure. Bernoulli, with a stopwatch.` Store: optional `ch[3].ex[4]=true` (never gates `subs`, `chapterDone` or archive unlocks).
 **Win** (sets `subs[4]`) = M1 + M2. Stars: 1 + (M1 in ≤ 2 tries) + (M2 first request exact: 50 s).
 **Text.** Readout `LEVER ×{L} · PISTONS ×{N} · HAND FORCE {F} N / 300 · RISE {r} cm / {target}`. M1 pass `Up 15 cm in {t} s. Small force, lots of strokes: work in = work out.` · too heavy `Your arm can't push {F} N. More leverage.` · time's up `Only {r} cm. Each stroke moves it too little. Less leverage.` · M2 every fail `No combination does it. Count the joules.` · M2 pass `Correct: 5,886 J of lifting, 120 J per stroke. 50 strokes. You didn't need a bigger jack. You needed more time.` · Win `HYDRAULIC BOOSTERS + WINGS Mk I ONLINE.`
 **Vera.** Early "can't work": "Try at least two jacks first. Then complain with evidence." · M2 pass: "You argued with your boss using physics and won. Rare." · Win: "Pascal would approve. Bernoulli is still blowing on a card."
 **SVG (900x460).** Side section: hand lever (pivot visible), small cylinder, oil pipe, big cylinder under the wreck; force gauge needle; rise ruler with a 15/30 cm mark; timer ring. The fluid fills blue, the piston areas drawn to scale (circle sizes at the side).
-**Hook.** `window.PW_JACK={choose(L,N), pump()->{ok,reason,rise,t}, request(seconds)->bool}`.
+**Hook.** `window.PW_JACK={choose(L,N), pump()->{ok,reason,rise,t}, request(seconds)->bool, card(disc,v)->{holds,dp,tooHard}}`.
 **Drummer's tie-in.** *A bass-drum pedal with a long beater trades force for speed; a short beater the other way. Same deal as the jack: you can't get more work out than your foot puts in.*
 
 ### III.4 FIELD TEST: "Dive Dart" (BUDGET BUILD) · optional
@@ -757,6 +766,7 @@ Part card: `PRISM FILTERS Mk I` · online `Prism Filters Mk I installed. The vis
 ## III.6 "Wave vs Bullet" (f6) · **STRETCH** · Part: ANTI-GLARE COAT + POLARIZER Mk I · patches v3.10 to v3.14 · CHAPTER FINALE
 Header `HOLO-FILE III.6 · WAVES` + `STRETCH` chip. Story `<h2>`: **Rings, ripples, two tiny holes and a crystal that sees double**. Picker hook: *Is light a stream of tiny bullets or a wave? Newton bet bullets. A doctor with two pinholes called the bet a century later.*
 Sources: notes on Newton's rings (Fig. III-13), the wave explanation (III-14), Huygens (III-15, III-16), Young (III-17), the Iceland crystal (III-18), "Newton's eclipse". **Vera smile: YES (p48, chapter finale).**
+**Stretch audit v2 (2026-12-11):** complete and challenging (three rounds with a locked control each, coupled knobs, readability rule). **Bug fixed in the Field Test numbers:** the blue-glint table at 1,450 nm said 76% (true value 26%), and Part C's accepted range 1,145–1,175 nm let blue reach 15% at the low end. Corrected below (verified numerically).
 
 ### III.6 STORY (`chapters/ch3/f6/story.js`)
 ```js
@@ -850,8 +860,8 @@ Checks: 3 per round for the star; unlimited to pass. The screen and an intensity
 **One level up.** The toy placed a dark band on a screen. Here the same cancellation happens inside a gap you design, and two colours fight over one setting.
 **Model.** Reflected glint for colour λ at gap t: `G = sin²(2π·t/λ)` (dark when the gap is a whole number of half-wavelengths, as in the book's ring explanation).
 - Part A: yellow (580 nm) glint ≤ 5%: t = 290, 580, 870, 1160, 1450 nm (±15 nm).
-- Part B: at the player's Part A gap, predict the blue (470 nm) glint on a 0–100% dial BEFORE testing. Truth (from the formula at their gap): at 290 nm 45%; at 580 nm 99%; at 870 nm 64%; at 1,160 nm 4%; at 1,450 nm 76%. Pass within ±15 points.
-- Part C: one gap where yellow AND blue are both ≤ 10%: around **1,160 nm** (yellow 0%, blue 4%); accept 1,145–1,175.
+- Part B: at the player's Part A gap, predict the blue (470 nm) glint on a 0–100% dial BEFORE testing. Truth (from the formula at their gap): at 290 nm 45%; at 580 nm 99%; at 870 nm 65%; at 1,160 nm 4%; at 1,450 nm 26%. Pass within ±15 points.
+- Part C: one gap where yellow AND blue are both ≤ 10%: around **1,160 nm** (yellow 0%, blue 4%). Accept any gap of 100 nm or more where both glints are ≤ 10%: **1,151–1,189 nm** (best: about 1,165–1,175, both under 3%) or **1,421–1,434 nm** (a gap near 0 nm trivially passes and is excluded).
 **Stars.** One per part. Save `best(3,'ft',6,s)`.
 **Text.** `Yellow glint {g}% · Blue glint {b}%.` + `Yellow dead.` / `You predicted {p}%, blue shows {b}%.` / `Both dead at {t} nm. Two wavelengths, one gap.`
 **Vera.** Part B: "Blue waves are shorter. Same gap, different count of half-waves." · 3 stars: "That's how anti-glare coatings work in real life. BONUS: real coatings use thin solid films, not air."

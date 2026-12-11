@@ -165,6 +165,7 @@ Image prompt **a1** (historical, sheet H5): dim Victorian parlour; Sir William C
 ## VII.2 "Rays That Shouldn't Exist" (f2) · STRETCH · Part: X-RAY IMAGER Mk I · patches v7.3 to v7.6
 Header small line: `HOLO-FILE VII.2 · STRETCH · X-RAYS AND ISOTOPES`. Story `<h2>`: **Through black paper, and through you**. Picker hook: *A screen glows across a dark room though the tube is wrapped in black paper. Twelve years later a crystal turns into a ruler for the invisible, and chlorine turns out to be two things pretending to be one.*
 Sources: notes "Mysterious X-rays", "Isotopes". Smile: no. Ledger unchanged.
+**Stretch audit v2 (2026-12-11):** complete; Bragg angles and chlorine averages re-checked. Fixed: the **Field Test used a verdict toggle and an odd-one pick (multiple choice)**; now numeric (see FT). Added optional **Expert M4 "Unknown Crystal"** (hidden spacing, the toy's harder mode becomes a mission).
 
 ### VII.2 STORY (`chapters/ch7/f2/story.js`)
 ```js
@@ -222,12 +223,13 @@ Toy `<h2>`: **Toy: Crystal Shot**. Lead: *An X-ray beam, a crystal on a turntabl
 - **M1 "Three Bright Angles".** Beam 1, 6 shots, find all three within ±1° (a hit marks the peak).
 - **M2 "Shorter Waves".** Beam 2: predict the first bright angle (type it; ±1°) before shooting; then find all three with 6 shots.
 - **M3 "Read the Screen".** A parabola screen shows two elements: count the isotopes of each (chlorine 2, cadmium 8) and drag mass tags 35 and 37 onto chlorine's two curves (heavier = less bent).
+- **M4 EXPERT "Unknown Crystal" (optional; BONUS, NOT IN THE BOOK).** Beam 1 (λ = 0.154 nm), spacing hidden. Two crystals, 5 shots each: find the first bright angle (±0.5°), type the spacing `d = λ/(2 sinθ)` (±5%), then **predict** the second bright angle (±1°) before shooting. Crystal X: d = **0.314 nm**, bright at **14.2°, 29.4°, 47.4°**. Crystal Y: d = **0.352 nm**, bright at **12.6°, 25.9°, 41.0°**. The path dial still shows wavelengths of extra path, so a careful player can read d instead of sweeping. Expert stars (`ch[7].ex[2]`): ✦ both spacings; ✦✦ both second-angle predictions right first time. Vera: "Read the dial. Whole numbers are bright. Then do the sum." Win line `Two crystals measured with light. Shorter rulers need shorter waves.` Store: optional `ch[7].ex[2]=true` (never gates `subs`, `chapterDone` or archive unlocks).
 **Win** (sets `subs[2]`): M1–M3. Stars: 1 + (M1 in ≤ 4 shots) + (M2 prediction right first time).
 **On-screen text.** Readout `ANGLE {a}° · BRIGHTNESS {b} · EXTRA PATH {p} waves`. Hit `Bright: the layers agree ({n} waves extra).`. Miss `Dim: {p} waves. Halfway between agreements.`. M3 pass `Chlorine: two weights, one element. Cadmium: eight.`. Win `X-RAY IMAGER Mk I ONLINE. A crystal is a ruler; the X-rays are what it measures.`
 **Vera lines.** Shot 3 with no hit: "Read the dial. Whole numbers are bright." · M2 predicts a bigger angle: "Shorter waves need less extra path. Smaller angle." · Win: "Six shots. Laue had to wait twelve years for his first."
 **Difficulty.** Easier: 8 shots, ±1.5°. Harder: 5 shots, ±0.5°, crystal spacing hidden (find d from the angles; type it ±5%).
 **SVG (900x420).** Top-down: X-ray tube at left, crystal on a turntable (angle arc), detector arm at 2θ, a brightness meter and the path dial; M3 swaps to a screen with parabolas (heavier isotopes bend less).
-**Hook.** `window.PW_CRYSTAL={mission:()=>m, shoot(deg)->{bright,path}, predict(deg)->{pass}, isotopes(el,n), tag(curve,mass)}`.
+**Hook.** `window.PW_CRYSTAL={mission:()=>m, shoot(deg)->{bright,path}, predict(deg)->{pass}, isotopes(el,n), tag(curve,mass), spacing(crystal,nm)->{pass}}`.
 **Drummer's tie-in.** *Two drummers a little out of step sound mushy; shift one by exactly one beat and they lock together again. Bright angles are where the layers lock.*
 
 ### VII.2 FIELD TEST: "Customs Lab" (AUDIT) · optional
@@ -240,8 +242,8 @@ Toy `<h2>`: **Toy: Crystal Shot**. Lead: *An X-ray beam, a crystal on a turntabl
 | Next level S1 | 75.8 / 24.2 | 35.45 | natural | — |
 | Next level S2 | 75.7 / 24.3 | 35.46 | natural (within error) | — |
 | Next level S3 | 58.5 / 41.5 | **35.80** | ODD ONE | **≈ 23%** |
-**Inputs.** Average (2 decimals), verdict toggle, x (%) slider; then the three-sample odd-one pick plus its x.
-**Stars.** ★ shipment average ±0.02 and verdict right · ★ x within ±3 points · ★ odd sample found and its x within ±3.
+**Inputs (v2, no multiple choice).** For the shipment and each of the three samples the player types the average (2 decimals) and sets an x (%) contamination slider (0–40%). The toy stamps each sample itself: average within 0.03 of 35.45 → NATURAL, otherwise DOCTORED. The odd one is whichever sample the player's own numbers stamp DOCTORED; a wrong average gives a wrong stamp.
+**Stars.** ★ shipment average ±0.02 and stamped DOCTORED · ★ shipment x within ±3 points · ★ all three samples averaged ±0.02 and the odd one's x within ±3.
 **Text.** `Average {m}. Natural 35.45. {verdict}`. Final `Audit filed: averages hide mixtures, and mixtures hide in averages.`
 **Vera.** Start: "Weighted average. The bars are the weights." · x way off: "Natural chlorine already has 24% heavy. Only the extra counts." · 3 stars: "Prout would have liked you. Everyone ignored him for a century."
 
@@ -280,7 +282,7 @@ Part card: `X-RAY IMAGER Mk I` · online `X-ray Imager Mk I installed. Visor ove
 (BONUS items in this record: "worked alone for weeks", "first Nobel in Physics", "never patented", "within months". If the owner prefers only book material, cut the first sentence of line 2 and the BONUS line.)
 
 ### VII.2 BUILD PROMPT
-1. `chapters/ch7/f2/`: `index.html` (title `Holo-file VII.2 — Rays That Shouldn't Exist`, STRETCH chip), `f2.css`, `f2.js` (`CH7_F2_STORY`, `subs[2]`), `story.js`, `toys.js` (hook `PW_CRYSTAL`), `field.js` (hook `PW_FT72={average(m),verdict(v),added(x),odd(k,x),file()->{right},stars:()=>s}`).
+1. `chapters/ch7/f2/`: `index.html` (title `Holo-file VII.2 — Rays That Shouldn't Exist`, STRETCH chip), `f2.css`, `f2.js` (`CH7_F2_STORY`, `subs[2]`), `story.js`, `toys.js` (hook `PW_CRYSTAL`), `field.js` (hook `PW_FT72={average(k,m),added(k,x),stamp(k)->'natural'|'doctored',file()->{right},stars:()=>s}` (k = 0 shipment, 1–3 samples)).
 2. Art `p9..p15` (archive reuses `p10`).
 3. Store: `sub(7,2)`, `best(7,'toy',2,s)`, `best(7,'ft',2,s)`.
 4. iPad test: turntable drag with a fine ring and ± steppers (0.1°); shot count can't be double-spent by fast taps; M3 tags drag with touch; stars; reload; offline.
@@ -857,6 +859,7 @@ Image prompt **a5** (historical, sheet H6, Einstein model ref `tools/sheets/ch6-
 ## VII.7 "Holes in Nothing" (f7) · STRETCH · FINALE · Part: TRACK CAMERA Mk I · patches v7.18 to v7.20
 Header small line: `HOLO-FILE VII.7 · STRETCH · ANTIMATTER`. Story `<h2>`: **The bubble in the sea**. Picker hook: *A silent engineer writes the electron's equation and finds particles that move toward you when you push them. His fix: empty space is a full ocean, and a bubble in it is a new particle. Then someone photographs one.*
 Sources: notes "Holes in Nothing", "Antimatter", "Quantum Statistics" (Archive only). **Smile: YES, a half-smile (p55; 7 in 32).** Ledger unchanged (ends Avram 14, Vera 1). Avram Effect log → 2 (p55). **The duck appears here (p52).** Gamow cameo (p50). `#chapter-done` on this page.
+**Stretch audit v2 (2026-12-11):** complete (nine panels, three missions with a timer, FT, notes, four records). Fixed: the **Field Test "goes to" three-way choice was multiple choice**; replaced by a three-box numeric energy ledger.
 
 ### VII.7 STORY (`chapters/ch7/f7/story.js`)
 ```js
@@ -933,8 +936,8 @@ Toy `<h2>`: **Toy: Track Reader**. Lead: *Ten cloud-chamber photographs, three m
 **Scenario.** *The lab wants to make electron-positron pairs from light. Pick a gamma source that can actually do it, and say where the leftover energy goes. Then the reverse: power a 10-watt lamp for one minute with annihilations. How many pairs?*
 **One level up.** The story said "enough energy". Here the player computes the threshold, rejects a source that can't reach it, accounts for every MeV, and runs E = mc² backwards to a count.
 **Physics.** Electron rest energy 0.511 MeV → pair threshold **1.022 MeV** (needs a nucleus nearby to balance momentum; noted, not computed). Sources (BONUS, NOT IN THE BOOK): A 0.662 MeV (**can't**), B 1.33 MeV (**yes, extra 0.31 MeV**, shared as the pair's motion), C 2.61 MeV (**yes, extra 1.59 MeV**). Lamp: 10 W × 60 s = 600 J; one annihilation = 1.022 MeV = 1.64×10⁻¹³ J → **≈ 3.7×10¹⁵ pairs**.
-**Inputs.** Source picker with `TEST`, an extra-energy box (MeV), a "goes to" choice (`the pair's motion` / `lost` / `a third particle`), then pairs (mantissa + exponent).
-**Stars.** ★ a valid source and the right reason A fails · ★ extra energy ±0.02 MeV and "the pair's motion" · ★ pair count within 10%.
+**Inputs (v2, no multiple choice).** Source picker with `TEST`; then an **energy ledger of three numeric boxes**: `rest-mass cost` (MeV), `motion of the pair` (MeV) and `unaccounted` (MeV). A gauge reads `source − (rest + motion + unaccounted)` and shows BALANCED only when it is zero. Correct: rest **1.022**, motion = source − 1.022 (B 0.31, C 1.59), unaccounted **0.00**. Source A can never balance (the gauge shows −0.36 MeV: the player reads that deficit and rejects it). Then pairs (mantissa + exponent).
+**Stars.** ★ a valid source and A rejected after reading its deficit · ★ ledger balanced with motion ±0.02 MeV and unaccounted 0.00 · ★ pair count within 10%.
 **Text.** `Source {k}: {e} MeV. {verdict}` / `Lamp: {n} pairs per minute.`. Final `Budget balanced: mass to light, light to mass, nothing lost.`
 **Vera.** Start: "Two electrons' worth of energy, minimum. Not one." · Source A: "Two-thirds of what you need. Light doesn't do instalments." · 3 stars: "Every MeV accounted for. The auditors in VI.3 would approve."
 
@@ -1001,7 +1004,7 @@ Part card: `TRACK CAMERA Mk I` · online `Track Camera Mk I installed. IMAGING S
 Image prompts: **a6** (historical, sheet H6): a comfortable 1930s Göttingen sitting room; Paul Dirac very still on a sofa watching a smiling professor's wife knitting with two long needles; a side table with a sheet of paper covered in loose scribbles (no legible text or digits). **a7** (lab, sheet L10): large cyan hologram of the Andromeda galaxy turning above the table, half normal cyan, half faint mirrored violet; Avram and Vera either side looking up; a dim glow where the halves meet.
 
 ### VII.7 BUILD PROMPT
-1. `chapters/ch7/f7/`: `index.html` (title `Holo-file VII.7 — Holes in Nothing`, STRETCH chip, `#chapter-done`), `f7.css`, `f7.js` (`CH7_F7_STORY`, `subs[7]`; on chapter complete show `IMAGING SUITE + QUANTUM CHIPS ONLINE` and the hub link), `story.js`, `toys.js` (hook `PW_TRACK`), `field.js` (hook `PW_FT77={source(k)->{ok},extra(MeV),goesTo(x),pairs(n),file()->{right},stars:()=>s}`).
+1. `chapters/ch7/f7/`: `index.html` (title `Holo-file VII.7 — Holes in Nothing`, STRETCH chip, `#chapter-done`), `f7.css`, `f7.js` (`CH7_F7_STORY`, `subs[7]`; on chapter complete show `IMAGING SUITE + QUANTUM CHIPS ONLINE` and the hub link), `story.js`, `toys.js` (hook `PW_TRACK`), `field.js` (hook `PW_FT77={source(k)->{ok,deficit},rest(MeV),motion(MeV),unaccounted(MeV),pairs(n),file()->{right},stars:()=>s}`).
 2. Art `p49..p55`, archive `a6`, `a7` (+ reuse `p39`, `p51`, `p52`).
 3. Store: `sub(7,7)`, `best(7,'toy',7,s)`, `best(7,'ft',7,s)`.
 4. iPad test: the 3:00 timer uses `performance.now()` and pauses on `visibilitychange`; track tap bands don't overlap ambiguously (nearest-track wins); `#chapter-done` only when REQ[7] is met; stars; reload; offline.
