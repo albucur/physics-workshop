@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 1:15 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 1:55 PM ET.
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`8f33422`** ("Harder pulley-ship toy, bigger hub icons, patch list", 11:17 AM ET).
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`f67ba3c`** (build v10: SOURCE CODE vault for Chapters I–II).
 
 | In the live site | GitHub |
 |---|---|
@@ -20,6 +20,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 | Intro splash (plays every visit, Skip, sound on with mute) | `main` `assets/js/intro.js`, `assets/art/intro/` |
 | Save / restore code (PWS1, carries a timestamp) | `main` `assets/js/save.js`, `savepanel.js`, `store.js` |
 | Hub tiles (big system icon, small Roman numeral) | `main` `index.html` |
+| Professor Mode (admin, build v9) | `main` `assets/js/admin.js`, `admin/` |
 | PATCH-LIST.md (13 open items, 2 done) | `main` `PATCH-LIST.md` · store: `build-ch3/PATCH-LIST.md` · box: `/workspace/build-ch3/site/PATCH-LIST.md` |
 | Build archive of the live build | store: `build-ch3/site-final.tar.gz` (sha256 `a21251ad…5aac81`) · box: `/workspace/build-ch3/` |
 
@@ -29,6 +30,8 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
+| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
+| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## 2. Built but not yet checked by the owner
@@ -41,7 +44,8 @@ All of these are in the live site, tested only by the bot (headless and desktop)
 | Intro | Sound starts on the first tap anywhere; Skip works; mute toggle works and is remembered; plays every visit; the first frame shows the title card. |
 | Save and restore | COPY SAVE CODE, paste it on another browser, SHARE…; iPad Safari clipboard permission prompts; a code from an older build still loads; progress survives a reload. |
 | Pulley-ship jobs (I.2) | Is Job 3 (one coil, two ships, only 4 then 8 strands works) hard but fair? Strands lock once hauling starts; stars match the hauls used. |
-| **Professor Mode (admin)**, build-admin, not yet live | Built and tested headless only. On the hub, press and hold the small build label (bottom) for 3 seconds, enter the password; check on the real iPad that the long-press does not select text or show a callout. Then: banner and Exit; locked tiles tap; sealed archive records open; the CONSOLE save-code viewer decodes a code from the SAVE / RESTORE panel and shows what Avram has done; WRITES stays OFF unless you turn it on. Sources: box `/workspace/build-admin/site`, store `build-admin/`. |
+| **Professor Mode (admin)**, live in v9; password changed in v10 (patch #14) | Built and tested headless only. On the hub, press and hold the small build label (bottom) for 3 seconds, enter the password; check on the real iPad that the long-press does not select text or show a callout. Then: banner and Exit; locked tiles tap; sealed archive records open; the CONSOLE save-code viewer decodes a code from the SAVE / RESTORE panel and shows what Avram has done; WRITES stays OFF unless you turn it on. Sources: box `/workspace/build-admin/site`, store `build-admin/`. |
+| **SOURCE CODE vault (build-source, v10), not yet live** | Finish a lesson you haven't done: the LAW DECRYPTED hologram shows its laws with one Vera line, FILE IT flies them away. Hub: SOURCE CODE (under Lab Archive): 22 cards for Chapters I and II, locked ones ENCRYPTED; topic chips; tap a card, tap a symbol (or its chip) to see its meaning and unit; on the slope and refraction cards tap **sin** for the MATH TOOL triangle (drag the white handle). Works offline. Script: `content-scripts/SOURCE-CODE.md`. |
 | Hub tiles | Icons read well in portrait and landscape, including the locked (dim) ones; tiles still tap easily. |
 
 ## 3. Prepared, not built
@@ -158,6 +162,7 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 - **Geo's look:** a lanky, rumpled giant (about 1.9 m), untidy fair hair, crooked mischievous grin, a cartoonist's pen behind one ear; a hologram that glitches when he tells a joke; playful, not an academic in tweed.
 - **Geo's entrance is the kayak escape** (his "splash" intro): the 1932 Black Sea attempt, five panels at the start of VII.3, BONUS, NOT IN THE BOOK, plus an archive record `kayak`. Script: `GEO.md`; facts checked against his memoir.
 - **Admin mode ("Professor Mode")** approved and built (see sections 2 and 3).
+- **SOURCE CODE** (owner [t42u]): a vault of the real laws, one card per law, unlocked by finishing lessons; wrong old laws kept as DEPRECATED cards; equations typeset for real; a hidden "full version" slot for later (label to be renamed). **sin gets its own MATH TOOL pop-up** (owner t43u).
 - Vera can smile.
 - Lessons are open-selection.
 - Toys get judged by playtesting.
@@ -187,6 +192,7 @@ Mirrors `PATCH-LIST.md` (`main` root @ `8f33422`; store: `build-ch3/PATCH-LIST.m
 - #11 Hub tiles: check the big icons on a real iPad, especially locked ones.
 - #12 Pulley toy (I.2): playtest Job 3 for hard-but-fair.
 - #13 Chapter II Field Test scoring repeats `ft()` on every attempt.
+- #15 SOURCE CODE vault and MATH TOOL: check on a real iPad (hologram, symbol taps, sine drag, offline fonts).
 
 **Content**
 - #2 Chapter II image imperfections (p9, p14, p17, p18, p27, p28).
@@ -196,7 +202,7 @@ Mirrors `PATCH-LIST.md` (`main` root @ `8f33422`; store: `build-ch3/PATCH-LIST.m
 - #9 Chapter III not built (blocked, section 4).
 - #10 Chapter I Field Tests designed but not built.
 
-Done: pulley-ship toy rebuilt; hub tiles with large icons.
+Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14 admin password changed (v10)**; SOURCE CODE vault (v10).
 
 ## 7. Rules in force
 
