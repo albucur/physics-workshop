@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`88cfd10`** (build v9: Professor Mode). The next build, **build-source (v10)**, is built and waiting to publish (section 2). After it: **build-ch3b (v11)**, built locally, NOT pushed (store: `build-ch3b/site-final.tar.gz`): Chapter III.1 + all Chapter III art, fonts one size up, intro only on fresh load/refresh, SOURCE CODE tab on every lesson, scrolling SOURCE CODE pop-ups. It includes everything in v10.
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`924ae1f`** (build v11: Chapter III.1, SOURCE CODE lesson tab, bigger fonts, intro on a fresh load only, scrolling cards).
 
 | In the live site | GitHub |
 |---|---|
@@ -30,6 +30,9 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
+| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
+| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
+| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## 2. Built but not yet checked by the owner
