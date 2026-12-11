@@ -38,8 +38,10 @@
      linear-gradient(90deg,rgba(59,227,255,.08) 1px,transparent 1px) 0 0/16px 16px,
      linear-gradient(160deg,#14306a,#0d2150);
    border:2px solid #2d4f96;box-shadow:0 6px 18px rgba(0,0,0,.5)}
- .slot .rn{font:800 28px var(--head);letter-spacing:.1em;opacity:.9}
- .slot .ic{width:36%;max-width:70px}
+ /* tiles: the system icon is the dominant element; the Roman numeral is a small corner tag (owner request 2026-12-11) */
+ .slot .rn{position:absolute;top:8px;left:10px;font:800 13px var(--head);letter-spacing:.12em;opacity:.85;padding:2px 7px;border-radius:6px;background:rgba(2,10,30,.55);border:1px solid currentColor}
+ .slot .ic{width:64%;max-width:150px;margin-top:14px;flex:1 1 auto;min-height:0}
+ .slot .icw{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
  @media(min-aspect-ratio:1/1) and (min-width:700px){.slot{aspect-ratio:1/1}}
  .slot .nm{font:800 14px/1.15 var(--head);letter-spacing:.1em;text-transform:uppercase}
  .slot .pp{font-size:11px;color:#9fb4dc;margin-top:3px;line-height:1.25}
@@ -159,7 +161,7 @@
    d.className='slot '+(built?'open built':open?'open':'locked');
    d.setAttribute('role','button');d.tabIndex=0;
    d.innerHTML=(open?'':'<span class="lk">'+PW_ICON('lock')+'</span>')+
-     '<div class="rn hd">'+c.roman+'</div>'+PW_ICON(c.icon)+
+     '<div class="rn hd" aria-label="Chapter '+c.roman+'">'+c.roman+'</div><div class="icw">'+PW_ICON(c.icon)+'</div>'+
      '<div><div class="nm">'+c.part+'</div><div class="pp">'+c.people+'</div>'+
      (open?'<span class="go">'+(built?'ONLINE ✓':'OPEN FILE')+'</span>':'')+'</div>';
    const go=()=>{ if(open) location.href='chapters/ch'+c.n+'/index.html'; else toast('Locked — '+c.part+' isn\u2019t built yet. Finish earlier files first.') };

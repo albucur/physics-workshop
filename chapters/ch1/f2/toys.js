@@ -31,14 +31,25 @@ const $=id=>document.getElementById(id);
    A rope from the ship's bow ring runs to a MOVING block, then n strands run horizontally between the moving block and a FIXED block
    bolted to the pier post. The hauling end goes up over a big top wheel and down to the orange handle.
    Mechanical advantage n (1, 2 or 6 strands): you pull with 1/n of the force, but the rope you pull is n times the distance the ship moves.
-   Work = force x distance is the same for every rig. Ship bow x = 310 + pull/n. */
+   Work = force x distance is the same for every rig. Ship bow x = 310 + pull/n.
+   2026-12 FIX (owner: "far too trivial"; SUIT-PLAN change 12): three escalating jobs with a hand-force limit and a short rope coil.
+   The rig (1-8 strands) is LOCKED once you start hauling. Needed pull = drag / n must be <= the man's limit; rope used = n x distance
+   must fit the coil. Only one or two strand counts pass, and Job 3 shares one coil between two ships (only 4 + 8 works).
+   Stars from total attempts. Ideal pulleys, no friction (friction would be BONUS, NOT IN THE BOOK: off). */
 (function(){
  const root=$('pulley-root'); if(!root)return;
  const NS='http://www.w3.org/2000/svg', W=900, H=430;
  const POST=800, FBX=700, TWX=734, WY=64, AY=252, BOW0=310, SHIP_DIST=210, SEA=440, HY=300, SC=1.2, L=240;
  let n=2, pull=0, dragging=false, sy=0, sp=0, won=false;
+ const JOBS=[
+  {name:'JOB 1 · THE SLIPWAY',F:400,coil:80,ships:[{D:1200,d:20}],note:'A loaded ship needs <b>1,200</b> of pull to slide. Your seated man can pull <b>400</b> at most. It must slide <b>20 m</b> to float. The pier has an <b>80 m</b> coil of hauling rope.'},
+  {name:'JOB 2 · HEAVY CARGO',F:500,coil:90,ships:[{D:2700,d:15}],note:'Full cargo: <b>2,700</b> of drag. Man\u2019s limit <b>500</b>. Distance to the water <b>15 m</b>. Coil <b>90 m</b>.'},
+  {name:'JOB 3 · ONE COIL, TWO SHIPS',F:400,coil:115,ships:[{D:1600,d:12},{D:3000,d:8}],note:'Two ships, one <b>115 m</b> coil for both (rope you pull is gone). Ship A: drag <b>1,600</b>, <b>12 m</b>. Ship B: drag <b>3,000</b>, <b>8 m</b>. Man\u2019s limit <b>400</b>. Re-rig between ships.'}];
+ let job=0, shipI=0, coilLeft=0, locked=false, tries=0, jobDone=[false,false,false], fail='';
  root.innerHTML=
- '<div class="tabs2" id="rigs"><button class="t2" data-n="1">1 WHEEL · REDIRECTS</button><button class="t2 on" data-n="2">2 WHEELS · ½ FORCE</button><button class="t2" data-n="6">6 WHEELS · ⅙ FORCE</button></div>'+
+ '<div class="tabs2" id="jobs"><button class="t2 on" data-j="0">JOB 1</button><button class="t2" data-j="1">JOB 2</button><button class="t2" data-j="2">JOB 3</button></div>'+
+ '<div class="mission"><span class="mnum hd" id="pb-job"></span><span class="mtxt" id="pb-note" style="font-size:15px"></span></div>'+
+ '<div class="ctrls" style="margin-bottom:8px"><span class="hd" style="color:var(--amber)">RIG</span><button class="btn" id="pb-minus" aria-label="Fewer strands">−</button><b id="pb-n" class="hd" style="font-size:22px;min-width:120px;text-align:center"></b><button class="btn" id="pb-plus" aria-label="More strands">+</button><span id="pb-lock" class="chip"></span></div>'+
  '<svg id="pb" viewBox="0 0 '+W+' '+H+'" style="touch-action:none;width:100%;display:block;border-radius:14px;border:2px solid #1d3463;user-select:none;-webkit-user-select:none"></svg>'+
  '<div class="read" id="pb-read"></div>'+
  '<div class="ctrls"><button class="btn" id="pb-reset">↺ Reset</button><span class="nudge"><button class="btn" id="pb-l" aria-label="Slack">◀</button><button class="btn" id="pb-r" aria-label="Pull">▶</button></span></div>'+
@@ -77,6 +88,8 @@ const $=id=>document.getElementById(id);
   for(let k=m-1;k>=1;k--)el('circle',{cx:cx+k*7,cy:cy-k*7,r:34,fill:'#2a1b0a',stroke:'#b08a45','stroke-width':4},p);
   wheel(p,cx,cy,34,rot);
  }
+ function job_(){return JOBS[job]} function ship_(){return job_().ships[shipI]}
+ function pxPerM(){return SHIP_DIST/ship_().d}
  function shipBow(){return BOW0+pull/n}
  function draw(){
   const bow=shipBow(), spin=pull*1.8;
@@ -121,27 +134,42 @@ const $=id=>document.getElementById(id);
   el('rect',{x:TWX+34-34,y:hyy,width:68,height:44,rx:13,fill:'#ffb84a',stroke:'#fff3d6','stroke-width':5},Hh);
   el('path',{d:'M'+(TWX+34-16)+' '+(hyy+16)+'H'+(TWX+34+16)+' M'+(TWX+34-16)+' '+(hyy+28)+'H'+(TWX+34+16),stroke:'#7a4300','stroke-width':5,'stroke-linecap':'round'},Hh);
   el('path',{d:'M'+(TWX+34)+' '+(hyy+58)+' l-14 -10 h28z',fill:'#ffb84a'},Hh);   // pull-down arrow hint
-  // ---- readout
-  const done=pull/n>=SHIP_DIST-0.5;
-  rd.innerHTML='<div><b>1/'+n+'</b><small>your pull vs. the ship\u2019s drag</small></div>'+
-   '<div><b>'+Math.round(pull)+'</b><small>rope you pulled</small></div>'+
-   '<div><b>'+Math.round(pull/n)+'</b><small>ship moved = rope ÷ '+n+'</small></div>'+
-   '<div class="nm '+(done?'hit':'')+'"><b>'+(done?'LAUNCHED ✓':n+' WHEEL'+(n>1?'S':''))+'</b><small>'+(done?'the ship is in the water':'pull the handle down')+'</small></div>';
-  if(done&&!won){won=true;
-   PW_STORE.set(1,{subs:Object.assign({},PW_STORE.chapter(1).subs||{},{2:true})});
+  // ---- readout (force and rope gauges; rope in metres = pull px / pxPerM)
+ const J=job_(),S0=ship_(),need=S0.D/n,ropeM=pull/pxPerM(),left=coilLeft-ropeM,shipM=ropeM/n;
+ const done=pull/n>=SHIP_DIST-0.5;
+ rd.innerHTML='<div class="'+(need>J.F?'':'nm hit')+'"><b>'+Math.round(need)+' / '+J.F+'</b><small>pull needed / man\u2019s limit</small></div>'+
+  '<div><b>'+left.toFixed(1)+' m</b><small>rope left on the coil</small></div>'+
+  '<div><b>'+shipM.toFixed(1)+' / '+S0.d+' m</b><small>ship moved (rope ÷ '+n+')</small></div>'+
+  '<div class="nm '+(done?'hit':'')+'"><b>'+(done?'AFLOAT ✓':(J.ships.length>1?'SHIP '+'AB'[shipI]:'HAUL'))+'</b><small>attempts: '+tries+'</small></div>';
+ if(done&&!won){won=true;coilLeft=left;locked=false;
+  if(shipI<J.ships.length-1){shipI++;won=false;pull=0;msg('<span class="ok">Ship A afloat.</span> '+coilLeft.toFixed(0)+' m of rope left for Ship B. Re-rig, then haul.');setTimeout(draw,0);rig();return}
+  jobDone[job]=true;document.querySelectorAll('#jobs .t2')[job].classList.add('done');
+  if(jobDone.every(Boolean)){const st=tries<=4?3:tries<=6?2:1;   // perfect run = 4 hauls (job 3 has two ships)
+   PW_STORE.set(1,{subs:Object.assign({},PW_STORE.chapter(1).subs||{},{2:true})});PW_STORE.best(1,'toy',2,st);
    window.dispatchEvent(new CustomEvent('pw-built'));
-   msg('<span class="ok">SHIP LAUNCHED ✓</span> You pulled with <b>1/'+n+'</b> of the force, but had to pull <b>'+n+'×</b> as much rope ('+Math.round(pull)+'). Work = force × distance is the same for every rig. Archimedes did it seated.');}
- }
- const setPull=v=>{pull=Math.max(0,Math.min(n*SHIP_DIST,v));draw()};
- document.querySelectorAll('#rigs .t2').forEach(b=>b.onclick=()=>{n=+b.dataset.n;won=false;document.querySelectorAll('#rigs .t2').forEach(x=>x.classList.toggle('on',x===b));setPull(0);
-  msg(n===1?'One fixed wheel only <b>changes the direction</b> of your pull: same force, same rope.':'<b>'+n+' rope strands</b> hold the ship: your pull is <b>1/'+n+'</b> of the force, but you need <b>'+n+'×</b> the rope. Drag the orange handle down.');});
+   msg('<span class="ok">ALL THREE JOBS DONE ✓ '+'★'.repeat(st)+'☆'.repeat(3-st)+'</span> Fewer strands: more force, less rope. More strands: less force, more rope. Work = force × distance never changes. Archimedes did it seated.');}
+  else msg('<span class="ok">AFLOAT ✓</span> '+n+' strands: pull '+Math.round(need)+' (limit '+J.F+'), rope '+(n*S0.d)+' m. Next job ▶');}
+}
+function rig(){$('pb-n').textContent=n+' STRAND'+(n>1?'S':'');$('pb-lock').textContent=locked?'LOCKED':'tap − / +';$('pb-minus').disabled=$('pb-plus').disabled=locked}
+function startJob(j){job=j;shipI=0;coilLeft=JOBS[j].coil;locked=false;won=false;pull=0;
+ document.querySelectorAll('#jobs .t2').forEach((x,i)=>x.classList.toggle('on',i===j));$('pb-job').textContent=JOBS[j].name;$('pb-note').innerHTML=JOBS[j].note;rig();draw();
+ msg('Plan first. Pick a rig with − / +, then <b>drag the orange handle down</b>. Once you pull, the rig is locked.')}
+function failRun(t){dragging=false;locked=false;msg('<span class="bad">'+t+'</span> Reset and re-plan.');rig()}
+ const setPull=v=>{if(won&&v>pull)return;
+  if(v>pull&&!locked){if(v>0){locked=true;tries++;rig()}}
+  if(v>pull&&ship_().D/n>job_().F){pull=0;draw();failRun('Too heavy: '+Math.round(ship_().D/n)+' of pull needed, the man can manage '+job_().F+'. The rope won\u2019t budge.');return}
+  const maxPx=coilLeft*pxPerM();
+  if(v>=maxPx&&maxPx<n*SHIP_DIST){pull=maxPx;draw();failRun('OUT OF ROPE. The ship stopped '+((n*SHIP_DIST-maxPx)/n/pxPerM()).toFixed(1)+' m short of the water.');pull=0;coilLeft=job_().coil;shipI=0;setTimeout(draw,700);return}
+  pull=Math.max(0,Math.min(n*SHIP_DIST,v));draw()};
+ document.querySelectorAll('#jobs .t2').forEach(b=>b.onclick=()=>startJob(+b.dataset.j));
+ $('pb-minus').onclick=()=>{if(!locked&&n>1){n--;pull=0;rig();draw()}};$('pb-plus').onclick=()=>{if(!locked&&n<8){n++;pull=0;rig();draw()}};
  const py=e=>{const b=svg.getBoundingClientRect();return (e.clientY-b.top)/b.height*H};
  svg.addEventListener('pointerdown',e=>{dragging=true;sy=py(e);sp=pull;svg.setPointerCapture(e.pointerId);e.preventDefault()});
  svg.addEventListener('pointermove',e=>{if(dragging)setPull(sp+(py(e)-sy)*(n*SHIP_DIST)/200)});
  svg.addEventListener('pointerup',()=>dragging=false);svg.addEventListener('pointercancel',()=>dragging=false);
- $('pb-reset').onclick=()=>{won=false;setPull(0)};
+ $('pb-reset').onclick=()=>startJob(job);
  $('pb-r').onclick=()=>setPull(pull+n*25);$('pb-l').onclick=()=>setPull(pull-n*25);
- msg('Pick a rig, then <b>drag the orange handle down</b>. Watch how far the ship moves compared with the rope.');
- setPull(0);
- window.PW_PULLEY={setN:v=>{n=v;won=false;setPull(0)},setPull:setPull,get pull(){return pull},get n(){return n}};
+ startJob(0);
+ window.PW_PULLEY={job:startJob,setN:v=>{if(!locked){n=v;pull=0;rig();draw()}},setPull:setPull,haul(){setPull(n*SHIP_DIST)},get pull(){return pull},get n(){return n},tries:()=>tries,jobs:()=>jobDone.slice(),
+  valid(j){const J=JOBS[j];return [1,2,3,4,5,6,7,8].filter(k=>J.ships.length===1&&J.ships[0].D/k<=J.F&&k*J.ships[0].d<=J.coil)}};
 })();
