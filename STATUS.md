@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**: **build-ch3b (v11)** is live (published 2026-12-11; previous version kept as a backup branch; record the commit here). **build-ch3c (v12)** (store: `build-ch3c/site-final.tar.gz`, sha256 `f18f7843…b711`: Chapter III.2–III.4 + Ice Rink label fix) was handed off for publishing on 2026-12-11. Next: **build-ch3d (v13)**, built locally, NOT pushed (store: `build-ch3d/site-final.tar.gz`): v12 + Chapter III.5 and III.6, so **Chapter III is complete**, plus same-page `#field`/`#toy` links.
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`6860a4b`** (**build v13** is live: Chapter III complete, III.5 and III.6, plus the same-page `#field` link fix). **v12** was live at `796c4f2` (site) / `fb0a737` (status tip, `backup/main-fb0a737`). **v11** was live at `924ae1f` (site) / `383701d` (status tip, `backup/main-383701d`).
 
 | In the live site | GitHub |
 |---|---|
@@ -30,6 +30,11 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
+| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
+| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
+| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
+| `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
+| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## 2. Built but not yet checked by the owner
