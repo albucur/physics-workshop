@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**: **build-ch3d (v13)** is live (published 2026-12-11): `main` `6860a4b`, STATUS update `719cb1c`. **Chapter III is complete** (III.1–III.6, with Experts in III.4 and III.6) plus same-page `#field`/`#toy` links. Build archive: store `build-ch3d/site-final.tar.gz` (sha256 `ee10d9a7…31e2`); v12 `build-ch3c/site-final.tar.gz` (`f18f7843…b711`); v11 `build-ch3b/site-final.tar.gz` (`562661fe…2902e`). **Next: build-ch4a (v14)**, built locally, NOT pushed (store: `build-ch4a/site-final.tar.gz`; box `/workspace/build-ch4/site`): v13 + **Chapter IV opens** with IV.1 Hot or Not, IV.2 The Cannon Borer, IV.3 The Engine Law (toys, Field Tests, 13 SOURCE CODE cards, 4 archive records); IV.4 and IV.5 show IN THE NEXT BUILD. All 47 Chapter IV images are in. Expert missions now read **OVERDRIVE**. Tests (`tools/test_v14.py`, 1366×1024, 1024×768, 768×1024): **640 pass, 0 fail, 0 overflow, 0 JS errors**; 241 screenshots.
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`54ecd09`** (**build v14** is live: Chapter IV.1–IV.3, OVERDRIVE missions). **v13** was live at `6860a4b` (site) / `719cb1c` (status tip, `backup/main-719cb1c`). **Chapter III is complete** (III.1–III.6). Chapter IV is open for IV.1 Hot or Not, IV.2 The Cannon Borer, and IV.3 The Engine Law; IV.4 and IV.5 still show IN THE NEXT BUILD.
 
 | In the live site | GitHub |
 |---|---|
@@ -30,8 +30,12 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
-| … | … | later backups, one per publish (listed in the repo's branch list) |
-| `backup/main-fb0a737` | `fb0a737` | latest backup: the site just before v13 went live |
+| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
+| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
+| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
+| `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
+| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
+| `backup/main-719cb1c` | `719cb1c` | Chapter III complete (build v13), before Chapter IV |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## ★ OWNER: PLEASE TEST ON iPAD
