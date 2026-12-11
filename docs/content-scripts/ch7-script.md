@@ -875,7 +875,7 @@ window.CH7_F7_STORY=[
   ['a','Savage.'],
   ['v','Accurate. There’s a difference.']]},
  {img:'../../../assets/art/ch7/p51.jpg',alt:'A comic cyan hologram: Avram pushes a small glowing ball labelled only by a donkey-ear shape away from him, and it rolls toward him instead; nearby a normal glowing ball flees from a donkey-eared ball that chases it in an endless loop; Avram looks betrayed',lines:[
-  ['v','Dirac’s 1930 equation for the electron, with relativity built in, works beautifully. With one catch: it also allows electrons with negative energy, and negative mass.'],
+  ['v','Dirac’s equation for the electron, with relativity built in, works beautifully. With one catch: it also allows electrons with negative energy, and negative mass.'],
   ['v','Gamow calls them donkey electrons. Push one and it moves toward you. Put one next to a normal electron: the normal one runs, the donkey chases, forever.'],
   ['a','That’s the worst particle I’ve ever met.'],
   ['v','Worse: a normal electron could drop into those states, giving off light forever. Every atom would fall apart.']]},
@@ -1079,7 +1079,7 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
   - **Pair threshold** 1.022 MeV; lamp 600 J ÷ 1.64×10⁻¹³ J = 3.7×10¹⁵ ✓.
 - **History flags (printed as the book has them, or softened):**
   - **Anderson's positron: "1931" in the notes; the discovery is usually dated 1932** (published 1932–33). The story gives no year ("early 1930s" in the prompt); the plan's flag stands.
-  - **Dirac's equation: the notes say 1930; it was published in 1928.** p51 keeps the book's "1930" for now; see Q5 (recommendation: drop the year).
+  - **Dirac's equation: the notes say 1930; it was published in 1928.** **Resolved (owner, 2026-12-11): the year is dropped; p51 says "Dirac's equation for the electron".**
   - **Balmer:** the notes call him a German schoolteacher; he was Swiss (Basel). The story says Swiss.
   - **Heisenberg "24"**: his matrix paper was 1925 (aged 23–24). Story says "about 24".
   - **Compton's arrest**: second-hand; stamped UNSURE.
@@ -1100,7 +1100,7 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
 2. VII.2 and VII.7 are STRETCH. Build both (default)? If VII.7 is cut, the finale, the half-smile and the hand-off move to VII.6 (section 0).
 3. The "Avram effect" log: keep it as a separate gag from the Ledger (default), or fold it into the Ledger?
 4. 15 Archive records is the biggest chapter so far. Keep all (default), or drop `poemBohr` and `matrixAB` (13)?
-5. **Dirac's date:** p51 says "Dirac's 1930 equation" as the notes have it; the real date is 1928. Remove the year (my recommendation), or keep the book's?
+5. ~~Dirac's date~~ **Resolved:** the year is dropped from p51 (owner's decision).
 6. The Compton record is filed as FIELD NOTE FROM GAMOW per the plan's list, though Gamow wasn't there (Vera tells it, stamped UNSURE). Keep the type (default) or file it as HOLO-RECORD?
 7. Hub icon/zone: new `atom` icon and `helmet` zone (default)?
 
