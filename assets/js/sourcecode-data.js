@@ -13,7 +13,10 @@ window.PW_SC_VERA={
  '2.2':'Gravity, decrypted. Aristotle\u2019s version is now officially deprecated. Two thousand years of bugs, closed.',
  '2.3':'Two motions, one parabola. The ship never needed to know.',
  '2.4':'No formula this time. Just evidence. Sometimes that\u2019s the bigger file.',
- '3.1':'Three laws, one ice rink. Everything you\u2019ll build from here runs on these. No pressure.'};
+ '3.1':'Three laws, one ice rink. Everything you\u2019ll build from here runs on these. No pressure.',
+ '3.4':'Push on a liquid and it pushes back everywhere. Blow on a card and it sticks. Fluids are weird; the maths is not.',
+ '3.3':'Tides, a squashed planet and a 1,800-year-old case. Gravity pays all its bills.',
+ '3.2':'One rule for apples, moons and cannonballs. Newton would like you to know he thought of it first.'};
 window.PW_SC=[];
 /* ===== I.1 Strings & Atoms ===== */
 PW_SC.push(
@@ -265,3 +268,93 @@ PW_SC.push(
  limits:'One stage, no air, no gravity. Real rockets drop empty stages to beat the limit.',
  bonus:'the rocket equation and its numbers. Gamow gives only the rule: escape speed needs a huge share of fuel.'}
 );
+/* ===== III.2 The Apple Question ===== */
+PW_SC.push(
+{id:'gravity',ch:3,sub:2,topic:'Gravity',kind:'law',title:'Universal gravitation',
+ plain:'Every mass pulls every other mass. The pull grows with both masses and weakens with the square of the distance between them.',
+ eq:'\\S{F}{F}=\\S{G}{G}\\,\\dfrac{\\S{m1}{m_1}\\,\\S{m2}{m_2}}{\\S{r}{r}^2}',eqFull:null,
+ sym:[['F','F','pull between the two masses','newton (N)'],['G','G','gravity constant, 6.67\u00d710\u207b\u00b9\u00b9','N\u00b7m\u00b2/kg\u00b2'],['m1','m_1','first mass','kilogram (kg)'],['m2','m_2','second mass','kilogram (kg)'],['r','r','distance between their centres','metre (m)']],
+ ex:'Ghost Mass: probe 1 at 1,000 km feels 2.0 mm/s\u00b2; probe 2, twice as far, feels a quarter of that, 0.50 mm/s\u00b2.',
+ who:'Isaac Newton',when:'1687, the Principia',
+ limits:'Superb for planets and moons. Very strong gravity or very precise orbits (Mercury) need Einstein\u2019s general relativity (Chapter VI).',
+ bonus:'the value of G. Gamow gives the rule, not the number; G was first measured by Cavendish in 1798.'},
+{id:'moontest',ch:3,sub:2,topic:'Gravity',kind:'law',title:'The Moon test: inverse square',
+ plain:'The Moon is about 60 times farther from Earth\u2019s centre than we are, and it is pulled about 3,600 times more weakly: 60 \u00d7 60. Gravity fades with the square of the distance.',
+ eq:'\\dfrac{\\S{a1}{a_{\\text{ground}}}}{\\S{a2}{a_{\\text{Moon}}}}=\\left(\\dfrac{\\S{r2}{r_{\\text{Moon}}}}{\\S{r1}{R_{\\text{Earth}}}}\\right)^{2}',eqFull:null,
+ sym:[['a1','a_{\\text{ground}}','pull at the ground, 981 cm/s\u00b2','cm/s\u00b2'],['a2','a_{\\text{Moon}}','pull on the Moon, about 0.27 cm/s\u00b2','cm/s\u00b2'],['r2','r_{\\text{Moon}}','distance to the Moon','km'],['r1','R_{\\text{Earth}}','radius of the Earth','km']],
+ ex:'$981 / 0.27 \\approx 3{,}600$ and $60^2 = 3{,}600$. Same pull, just farther away.',
+ who:'Isaac Newton',when:'1666 (worked out), 1687 (published)',
+ limits:'Treats Earth as if all its mass sat at its centre, which Newton later proved is exact for a sphere.',
+ bonus:''},
+{id:'orbitv',ch:3,sub:2,topic:'Gravity',kind:'law',title:'Newton\u2019s mountain: circular orbit speed',
+ plain:'Fire sideways fast enough and the ground curves away exactly as fast as the shot falls. It never lands: that\u2019s an orbit.',
+ eq:'\\S{v}{v}=\\sqrt{\\dfrac{\\S{GM}{GM}}{\\S{r}{r}}}',eqFull:null,
+ sym:[['v','v','sideways speed for a circle','km/s'],['GM','GM','gravity constant times Earth\u2019s mass, 398,600','km\u00b3/s\u00b2'],['r','r','distance from Earth\u2019s centre','km']],
+ ex:'From a 300 km peak, $r = 6{,}671$ km: $v = \\sqrt{398{,}600/6{,}671} \\approx 7.73$ km/s. Mission 1 passes at about 7.65 to 7.80.',
+ who:'Isaac Newton (the cannon drawing)',when:'1687',
+ limits:'No air. Real satellites fly above most of the air for exactly this reason.',
+ bonus:'the formula and the 7.73 km/s figure. Gamow describes the cannon in words.'},
+{id:'escape',ch:3,sub:2,topic:'Gravity',kind:'law',title:'Escape speed',
+ plain:'Go fast enough and gravity can slow you but never turn you round. You leave for good.',
+ eq:'\\S{ve}{v_{\\text{esc}}}=\\sqrt{\\dfrac{2\\,\\S{GM}{GM}}{\\S{r}{r}}}=\\sqrt{2}\\,\\S{v}{v_{\\text{circle}}}',eqFull:null,
+ sym:[['ve','v_{\\text{esc}}','speed to leave forever','km/s'],['GM','GM','gravity constant times Earth\u2019s mass','km\u00b3/s\u00b2'],['r','r','distance from Earth\u2019s centre','km'],['v','v_{\\text{circle}}','circular orbit speed at the same height','km/s']],
+ ex:'From the mountain: $\\sqrt{2} \\times 7.73 \\approx 10.93$ km/s. Fire at 11 and the shot is gone.',
+ who:'follows from Newton\u2019s law',when:'18th century',
+ limits:'Ignores air and the pull of the Sun and Moon.',
+ bonus:'escape speed is not in this chapter of the book.'}
+);
+/* ===== III.3 Gravity's Receipts ===== */
+PW_SC.push(
+{id:'tides',ch:3,sub:3,topic:'Gravity',kind:'law',title:'Tides: spring and neap',
+ plain:'The Moon pulls the near side of the ocean more than the Earth, and the Earth more than the far side, so the water stretches into two bulges. The Sun does the same, about half as strongly. Lined up: big spring tides. At right angles: small neap tides.',
+ eq:'\\S{h}{h}=\\S{hm}{h_{\\text{Moon}}}\\pm\\S{hsun}{h_{\\text{Sun}}}',eqFull:null,
+ sym:[['h','h','tide size: + at full or new moon (spring), \u2212 at half moon (neap)','m'],['hm','h_{\\text{Moon}}','the Moon\u2019s share of the tide','m'],['hsun','h_{\\text{Sun}}','the Sun\u2019s share, about 0.46 of the Moon\u2019s','m']],
+ ex:'Harbour Master: on day 8 (full moon) the water reaches 1.46 m; on day 1 (half moon) it never passes 1.30, so the ship can\u2019t sail.',
+ who:'Isaac Newton',when:'1687',
+ limits:'Real tides also depend on coastlines and the shape of the sea floor, which can make them much bigger or smaller.',
+ bonus:'the 0.46 Sun-to-Moon ratio and the toy\u2019s tide model.'},
+{id:'shape',ch:3,sub:3,topic:'Gravity',kind:'law',title:'A spinning Earth is squashed',
+ plain:'A spinning ball of rock and water bulges at its middle and flattens at the poles. So a degree of latitude near the pole is a little longer than one near the equator.',
+ eq:'\\S{Re}{R_{\\text{equator}}}>\\S{Rp}{R_{\\text{pole}}}',eqFull:null,
+ sym:[['Re','R_{\\text{equator}}','radius at the equator, about 6,378 km','km'],['Rp','R_{\\text{pole}}','radius at the poles, about 6,357 km','km']],
+ ex:'Lapland, 1730s: Maupertuis measured a degree near the Arctic Circle and found it longer than one in France. Squashed, as Newton said. Not pumpkin-shaped either way.',
+ who:'Isaac Newton (prediction), Maupertuis (measurement)',when:'1687 / 1737',
+ limits:'The real shape is lumpier still; satellites map it as the geoid.',
+ bonus:'the two radius figures.'},
+{id:'precession',ch:3,sub:3,topic:'Gravity',kind:'law',title:'The 26,000-year wobble (precession)',
+ plain:'Pull sideways on a spinning top and it doesn\u2019t fall over; its axis circles slowly instead. The Sun and Moon pull on Earth\u2019s bulge, so Earth\u2019s axis circles once in about 26,000 years. The faster the spin, the slower the wobble.',
+ eq:'\\S{Om}{\\Omega}\\propto\\dfrac{\\S{tau}{\\tau}}{\\S{L}{L}}',eqFull:null,
+ sym:[['Om','\\Omega','how fast the axis circles','laps per year'],['tau','\\tau','the twisting pull on the bulge','N\u00b7m'],['L','L','how much spin the Earth has','kg\u00b7m\u00b2/s']],
+ ex:'Top and Planet: double the spin and the wobble halves. The Earth spins once a day and wobbles once in 26,000 years. Case filed in Chapter I.4, closed here.',
+ who:'Hipparchus (saw it), Isaac Newton (explained it)',when:'about 130 BC / 1687',
+ limits:'The real wobble has smaller nods on top (nutation).',
+ bonus:'the formula. Gamow explains it with the top, in words.'}
+);
+/* ===== III.4 Pressure Points (STRETCH) ===== */
+PW_SC.push(
+{id:'pascal',ch:3,sub:4,topic:'Fluids',kind:'law',title:'Pascal\u2019s law: the hydraulic jack',
+ plain:'Squeeze a trapped liquid and the extra pressure spreads equally everywhere. A small force on a small piston becomes a big force on a big piston, but the big one moves only a little: work in = work out.',
+ eq:'\\dfrac{\\S{F1}{F_1}}{\\S{A1}{A_1}}=\\dfrac{\\S{F2}{F_2}}{\\S{A2}{A_2}}',eqFull:null,
+ sym:[['F1','F_1','push on the small piston','newton (N)'],['A1','A_1','area of the small piston','m\u00b2'],['F2','F_2','force from the big piston','newton (N)'],['A2','A_2','area of the big piston','m\u00b2']],
+ ex:'Garage Jack: pistons \u00d710 and lever \u00d78 turn 245 N of hand push into 19,620 N under the wreck. 30 strokes of 40 cm lift it just 15 cm.',
+ who:'Blaise Pascal',when:'1650s',
+ limits:'Ignores friction and the weight of the liquid itself; real jacks lose a little to both.',
+ bonus:''},
+{id:'penetration',ch:3,sub:4,topic:'Fluids',kind:'law',title:'Newton\u2019s penetration rule',
+ plain:'A fast projectile stops when it has pushed aside its own weight of the material it hits. So depth depends on its length and density, not on its speed.',
+ eq:'\\S{d}{d}\\approx\\S{L}{L}\\,\\dfrac{\\S{rp}{\\rho_{\\text{rod}}}}{\\S{rm}{\\rho_{\\text{medium}}}}',eqFull:null,
+ sym:[['d','d','how deep it goes','m'],['L','L','length of the projectile','m'],['rp','\\rho_{\\text{rod}}','density of the projectile','g/cm\u00b3'],['rm','\\rho_{\\text{medium}}','density of what it goes into','g/cm\u00b3']],
+ ex:'Dive Dart: a 0.5 m lead rod (11.3) stops at 5.65 m in fresh water, but 5.49 m in sea water (1.03).',
+ who:'Isaac Newton',when:'1687',
+ limits:'Only for fast impacts. Slow objects stop sooner.',
+ bonus:'the densities.'},
+{id:'bernoulli',ch:3,sub:4,topic:'Fluids',kind:'law',title:'Bernoulli: fast air, low pressure',
+ plain:'Where a fluid flows faster, its pressure is lower. That\u2019s why a blown card sticks to a tube and, together with how a wing turns the air, part of why wings lift.',
+ eq:'\\S{p}{p}+\\tfrac12\\,\\S{rho}{\\rho}\\,\\S{v}{v}^2=\\text{constant}',eqFull:null,
+ sym:[['p','p','pressure','pascal (Pa)'],['rho','\\rho','density of the fluid (air 1.2)','kg/m\u00b3'],['v','v','flow speed','m/s']],
+ ex:'Hold the Card: air at 9 m/s in the gap drops the pressure by about 49 Pa, enough to hold a 10 g disc of 20 cm\u00b2.',
+ who:'Daniel Bernoulli',when:'1738',
+ limits:'Along one streamline, for a smooth flow with no friction. Wing lift needs the whole flow picture, not just this rule.',
+ bonus:'the formula and the card numbers (toy model).'}
+);
+

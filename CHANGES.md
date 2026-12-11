@@ -1,4 +1,35 @@
-# CHANGES: build-ch3b, v11 (on top of build-source v10)
+# CHANGES: build-ch3c, v12 (on top of build-ch3b v11)
+
+Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`). Includes everything in v11 (v11 notes kept below).
+Script: `content-scripts/ch3-script.md`. Cache `pw-v12`, build label `build v12`. Admin hash unchanged.
+
+## What's new in v12
+- **III.2 "The Apple Question"** (8-panel story p10–p17, patch notes v3.2–v3.3, part card ORBITAL GUIDANCE Mk I).
+  - Toy **Newton's Mountain** (`#mount-root`, hook `PW_MOUNT`): velocity-Verlet orbit (dt 10 s, fixed steps), drawn in ≤ 6 s with SKIP; speed slider 0–11 km/s with ◀ ▶. M1 Skim the Peaks (e ≤ 0.02), M2 Ellipse on Order (apogee 13,000 ± 300 km), 8 launches shared + RELOAD (star lost), crash/escape/ellipse texts and Vera lines as scripted. M3 Paper Planet: drag the ghost round the outer ring (or the angle slider) + mass slider, live drift line (throttled to animation frames), pass at RMS ≤ 12%, POINT TELESCOPE reveals Neptune. Stars as scripted.
+  - Field Test **Ghost Mass** (numeric; hook `PW_FT32`): tap probe arrows to extend them, drag the marker to the crossing, log-scale mass dial, probe-3 prediction; G marked BONUS DATA. 3 stars as scripted.
+  - Lab Archive: The apple (MYTH BUSTED), Paper Planet, Mercury's orbit (COLD CASE, a3).
+  - SOURCE CODE: universal gravitation (G value BONUS), the Moon test, circular orbit speed (BONUS formula), escape speed (BONUS).
+- **III.3 "Gravity's Receipts"** (8-panel story p18–p25 with the green CASE CLOSED stamp, patch notes v3.4, part card GYRO STABILIZER Mk I).
+  - Toy **Harbour Master** (`#tide-root`, hook `PW_TIDE`): toy tide model labelled BONUS; day picker with Moon phases, day-1 gauge strip, 10-minute time dial, harbour section + tide curve with pilot slots and the 1.30 m line. M1 SAIL (fee day per fail; scrape / pilot texts), M2 Best Margin (≥ 1.42 m), M3 30-day calendar (next neap 15.3, next spring 22.4, ±1 day). Sandbox (drag the Moon: bulges add or fight), side game Top and Planet (tilt, spin, EARTH MODE, ONE LAP = 26,000 YEARS), duck easter egg when the water is high. Stars as scripted.
+  - Field Test **Tide Forensics** (hook `PW_FT33`): 30 tappable bars (30 px each at full size), SPRING/NEAP/FLAG AS STORM modes, forecast dial 30–40. 3 stars as scripted.
+  - Lab Archive: CASE CLOSED: the 26,000-year wobble, The Lapland expedition. The Chapter I wobble card shows a green `CLOSED IN III.3 ›` link once III.3 is done (its text is untouched).
+  - SOURCE CODE: tides (spring/neap), a spinning Earth is squashed, precession.
+- **III.4 "Pressure Points" (STRETCH)** (story p26–p32, STRETCH chip in header and picker, patch notes v3.5–v3.7, part card HYDRAULIC BOOSTERS + WINGS Mk I).
+  - Toy **Garage Jack** (`#jack-root`, hook `PW_JACK`): lever and piston tap-selectors, HOLD TO PUMP (one stroke a second while held, pauses on release; iOS callout/selection off), force gauge, rise ruler, timer ring. M1 Lift It (TOO HEAVY / TIME'S UP), M2 New Order (THIS CAN'T WORK form after two tries, pass 50–55 s). Side demo Blow Card (unscored).
+  - **EXPERT M3 Hold the Card** (optional, BONUS, toy model): discs A/B/C, gentlest holding blow, 3 tries per disc, too-hard tries not counted; ✦ A+B, ✦✦ all three, saved as `ch[3].ex[4]` and shown as a ring on the toy tab. Never gates `subs`, `chapterDone` or archive unlocks.
+  - Field Test **Dive Dart** (hook `PW_FT34`): 9 rod tiles (mass shown, depth hidden), 3 rounds incl. sea water, a star per round on the first shot; densities marked BONUS DATA.
+  - Lab Archive: The armour lab. SOURCE CODE: Pascal's law, Newton's penetration rule (densities BONUS), Bernoulli (formula BONUS).
+- **Ice Rink label overlap fixed** (III.1): "SUIT 60 kg" and "CRATE ? kg" now sit above the carts, offset apart, so they no longer run into each other or the spring.
+- Picker: III.2, III.3 and III.4 playable; III.5 and III.6 still IN THE NEXT BUILD. Professor Mode console links III.1–III.4. Offline cache includes f2–f4.
+- `gen3.py`: header regex accepts both script header styles.
+
+## Files (v12)
+New: `chapters/ch3/f2/*`, `chapters/ch3/f3/*`, `chapters/ch3/f4/*`, `tools/test_v12.py`. Changed: `chapters/ch3/{index.html,ch3.css,ch3lib.js (expert ring),f1/toys.js}`, `assets/js/{sourcecode-data.js,admin.js,admin-console.js}`, `archive/{index.html,records.js}`, `sw.js`, `PATCH-LIST.md`, `STATUS.md`, `CHANGES.md`.
+Deviations from the script: canvas instead of SVG for both toys and Field Tests (as III.1); orbit animation capped at 6 s instead of 60x speed / 30 s, with SKIP; the Ghost Mass and Tide Forensics forecast use dials beside the canvas; Tide Forensics bars are 30 px on a 900-wide canvas (scaled on smaller screens).
+
+---
+
+## v11 notes (build-ch3b) (on top of build-source v10)
 
 Built locally, NOT pushed. Replace the repo tree with `site-final.tar.gz` (top folder `site/`). Includes everything in v10.
 Script: `content-scripts/ch3-script.md` (sha 90e24fd2…). Cache `pw-v11`, build label `build v11`. Admin hash unchanged.

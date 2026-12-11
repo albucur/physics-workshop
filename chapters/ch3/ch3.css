@@ -95,3 +95,14 @@ canvas.cv{width:100%;display:block;border-radius:14px;background:radial-gradient
 .vsay{margin:8px 0;padding:8px 12px;border-left:3px solid var(--cyan);background:rgba(59,227,255,.08);border-radius:8px;font-size:0.95rem}
 .vsay b{font:800 0.6875rem var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:6px}
 .readout{font:800 0.8125rem var(--head);letter-spacing:.12em;color:var(--amber);margin:6px 0}
+/* III.3 Harbour Master */
+.daypick{gap:6px;flex-wrap:wrap}.daypick .btn.day{min-width:3.1rem;padding:.35rem .4rem;display:flex;flex-direction:column;align-items:center;line-height:1.1}.daypick .btn.day .ph{font-size:1.1rem}.daypick .btn.day.on{border-color:var(--cyan,#3be3ff);box-shadow:0 0 10px rgba(59,227,255,.5)}
+.gauge{display:flex;align-items:flex-end;gap:3px;flex-wrap:wrap;margin:8px 0;font-size:.8rem;color:#9fb4dc}.gauge>b{margin-right:8px;align-self:center}.gauge span{display:inline-block;width:12px;background:#3be3ff;border-radius:2px 2px 0 0}.gauge small{flex-basis:100%}
+.cal30{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:8px 0}.cal30 .cd{min-height:2.9rem;border-radius:8px;border:1px solid #2a3b5c;background:#0d1730;color:#e5ecf6;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal30 .cd.ref{outline:2px dashed #ffd24a}.cal30 .cd.neap{background:#7a4b10;border-color:#ffb84a}.cal30 .cd.spring{background:#0f5a3c;border-color:#5dffb0}
+.btn.on{border-color:var(--cyan,#3be3ff);box-shadow:0 0 10px rgba(59,227,255,.45)}
+/* III.4 Garage Jack / Dive Dart */
+.row.pick{gap:6px;align-items:center}.row.pick .small{min-width:9rem}
+.btn.pump{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.tile{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;border:1.5px solid #2a3b5c;background:#0d1730;color:#e5ecf6;text-align:left}.tile span{color:#9fb4dc;font-size:.85rem}.tile.on{border-color:#3be3ff;box-shadow:0 0 10px rgba(59,227,255,.45)}
+.exring{color:#c89bff;margin-left:4px}

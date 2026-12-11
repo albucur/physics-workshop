@@ -1,5 +1,5 @@
 /* Offline cache: stale-while-revalidate for same-origin GETs. Bump CACHE when you change the precache list. */
-const CACHE='pw-v11';
+const CACHE='pw-v12';
 const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','assets/js/store.js','assets/js/icons.js',
  'archive/index.html','archive/record.html','archive/records.js','chapters/ch1/index.html','chapters/ch1/preview.html','chapters/ch1/preview.js',
  'chapters/ch1/f1/index.html','chapters/ch1/f1/f1.css','chapters/ch1/f1/story.js','chapters/ch1/f1/toy.js','chapters/ch1/f1/f1.js',
@@ -17,7 +17,7 @@ const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','as
  ...Array.from({length:37},(_,i)=>'assets/art/ch2/p'+(i+1)+'.jpg'),
  ...Array.from({length:9},(_,i)=>'assets/art/ch2/a'+(i+1)+'.jpg'),
  'chapters/ch3/index.html','chapters/ch3/ch3.css','chapters/ch3/ch3lib.js','assets/js/sctab.js',
- ...[1].flatMap(k=>['index.html','story.js','toys.js','field.js'].map(f=>'chapters/ch3/f'+k+'/'+f)),
+ ...[1,2,3,4].flatMap(k=>['index.html','story.js','toys.js','field.js'].map(f=>'chapters/ch3/f'+k+'/'+f)),
  ...Array.from({length:48},(_,i)=>'assets/art/ch3/p'+(i+1)+'.jpg'),
  ...Array.from({length:3},(_,i)=>'assets/art/ch3/a'+(i+1)+'.jpg')];
 /* Intro audio is not precached and not intercepted: iPad Safari needs real range (206) responses for media. */

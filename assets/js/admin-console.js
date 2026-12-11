@@ -10,7 +10,7 @@
   3:['Three Laws and a Bad Roommate','The Apple Question','Gravity\u2019s Receipts','Pressure Points','White Light, Hidden Palette','Wave vs Bullet']};
  const BUILT={1:true,2:true,3:true};
  /* lessons actually on the site (Chapter III is built one file at a time) */
- const ONSITE={1:4,2:4,3:1};
+ const ONSITE={1:4,2:4,3:4};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const st=n=>n?'\u2605'.repeat(n)+'\u2606'.repeat(Math.max(0,3-n)):'\u2013';
  let ROWS=null;

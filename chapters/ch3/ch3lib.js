@@ -27,7 +27,7 @@ window.CH3=(function(){
   function refresh(){const c=PW_STORE.chapter(3),on=!!(c.subs||{})[k];
    $('part-card').classList.toggle('online',on);$('part-state').textContent=on?'ONLINE':'OFFLINE';$('part-msg').textContent=on?window.CH3_CARD[1]:window.CH3_CARD[2];
    $('tab-toy').classList.toggle('done',on);
-   const ts=(c.toy||{})[k]||0,fs=(c.ft||{})[k]||0;$('toy-stars').textContent=ts?stars(ts):'';$('ft-stars').textContent=fs?stars(fs):'';
+   const ts=(c.toy||{})[k]||0,fs=(c.ft||{})[k]||0;$('toy-stars').textContent=(ts?stars(ts):'')+(((c.ex||{})[k])?' '+'✦'.repeat((c.ex||{})[k]):'');$('ft-stars').textContent=fs?stars(fs):'';
    const cd=$('chapter-done');if(cd)cd.hidden=!PW_STORE.chapterDone(3)}
   window.addEventListener('pw-built',refresh);window.addEventListener('pw-ft',refresh);refresh();
   const h=location.hash.slice(1);show(['story','toy','field','patch','code'].includes(h)?h:'story');

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file III.3 — Gravity&#x27;s Receipts</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch3.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File III</a>
+  <h1 class="hd"><small>HOLO-FILE III.3 · TIDES &amp; WOBBLE</small>Gravity&#x27;s Receipts</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Case closed: the 26,000-year wobble</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Harbour Master</h2>
+  <p class="lead">A cargo ship is stuck inside the harbour. It needs deep water to cross the shallow mouth, and the pilot boat only works in three time slots a day. You get one day of tide-gauge readings and a Moon calendar. Pick the day and the minute. Every wrong try costs a day of harbour fees.</p>
+  <div id="tide-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Two drummers, one playing a beat every 12 hours, one every 12 h 25 min. Sometimes they hit together (huge), sometimes they&#x27;re opposite (weak). That drift is spring and neap tides, and it&#x27;s also what you hear when two drums are slightly out of tune: a slow wah-wah.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Tide Forensics <span class="chip">CASE FILE + DEBUG</span></h2>
+  <div class="ftscen">A harbour office lost its calendar. All you have is a month of daily high-water readings from the gauge, one number per day, no dates, no Moon phases. The new harbour master wants to know when the next really high tide is. One reading was taken during a storm.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · III.3 · Gravity's Receipts</h2>
+<div class="patch">
+ <div class="pn"><h3>v3.4 — NEWTON: THE RECEIPTS</h3><ul>
+  <li><span class="tag fix">CASE CLOSED</span>The 26,000-year wobble (filed Chapter I.4, Hipparchus). The Sun pulls on the Earth's bulging middle; a spinning, tilted Earth answers like a top: its axis circles slowly.</li>
+  <li><span class="tag fix">FIX</span>Earth's shape: squashed, not pumpkin-shaped. The Lapland expedition (Maupertuis, wolves included) confirms Newton.</li>
+  <li><span class="tag new">NEW FEATURE</span>Tides: the Moon (helped by the Sun) stretches the oceans into two bulges. Lined up: spring tides. At right angles: neap tides.</li>
+  <li><span class="tag note">BONUS CORRECTION</span>The book links the tide rhythm to the Earth's spin; the full cycle is a bit under 25 hours because the Moon moves too. BONUS, NOT IN THE BOOK.</li>
+  <li><span class="tag note">LEDGER</span>Avram 5 (pumpkin Earth). Vera 0. Vera also stamped a case "firmly". Not logged.</li>
+  <li><span class="tag new">INSTALLED</span>GYRO STABILIZER Mk I in the back pack. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>III.4 (STRETCH): how deep things go, a garage jack and why wings lift.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">GYRO STABILIZER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f4/index.html" style="text-decoration:none">Next: file III.4 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH3_K=3;window.CH3_CARD=["GYRO STABILIZER Mk I", "Gyro Stabilizer Mk I installed. Push the suit and it doesn't tip. It just turns, like a planet.", "Get the ship out, find the best margin and call the next tides to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('atom')</script>
+<script src="../ch3lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH3.page()</script>
+</body>
+</html>

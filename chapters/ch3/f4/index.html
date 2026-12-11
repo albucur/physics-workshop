@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file III.4 — Pressure Points</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch3.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File III</a>
+  <h1 class="hd"><small>HOLO-FILE III.4 · FLUIDS <span class="chip stretch">STRETCH</span></small>Pressure Points</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">How deep, how high, and why wings work</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Garage Jack</h2>
+  <p class="lead">A 2-tonne wreck has to come up 15 cm in 30 seconds so the tow arm fits under it. You pump by hand: max 300 N of push, 40 cm of hand travel, one stroke a second. Choose the pump lever and the piston sizes. Then the boss changes the order.</p>
+  <div id="jack-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A bass-drum pedal with a long beater trades force for speed; a short beater the other way. Same deal as the jack: you can&#x27;t get more work out than your foot puts in.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Dive Dart <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">Rescue divers need a marker dart that sticks at a set depth in the soft silt of a flooded tunnel. Fired fast enough, it stops when it has pushed aside its own weight of water. You have rods of aluminium, steel and lead, each 0.2, 0.3 or 0.5 m long, all 1 cm thick.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · III.4 · Pressure Points <span class="chip warn">STRETCH</span></h2>
+<div class="patch">
+ <div class="pn"><h3>v3.5 — NEWTON: HOW DEEP</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A fast object stops when it has pushed aside its own weight of the stuff it's moving through. Depth ≈ its length × (its density ÷ the medium's density), whatever the speed.</li>
+  <li><span class="tag note">LORE</span>Iron through air: thousands of lengths. A five-foot naval shell: about ten miles. Divers use long metal arrows. The army asked; the Principia had already answered.</li></ul></div>
+ <div class="pn"><h3>v3.6 — PASCAL: PRESSURE EVERYWHERE</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Push on a trapped liquid and the pressure spreads equally everywhere. Small piston, big piston, big force.</li>
+  <li><span class="tag fix">CALLBACK</span>Work in = work out. The lever from Chapter I, now in oil.</li></ul></div>
+ <div class="pn"><h3>v3.7 — BERNOULLI: FAST FLOW, LOW PRESSURE</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Where flow speeds up, pressure drops. Blow on a card and it sticks. Wings: lift shipped (the full lift story has more parts).</li>
+  <li><span class="tag note">LEDGER</span>Avram 5. Vera 0. (He was wrong about speed and depth, but it was a question, not a claim. Vera allowed it.)</li>
+  <li><span class="tag new">INSTALLED</span>HYDRAULIC BOOSTERS + WINGS Mk I. Win the toy to bring them online.</li>
+  <li><span class="tag note">NEXT</span>III.5: a prism, a rainbow and a telescope with no lens.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">HYDRAULIC BOOSTERS + WINGS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f5/index.html" style="text-decoration:none">Next: file III.5 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH3_K=4;window.CH3_CARD=["HYDRAULIC BOOSTERS + WINGS Mk I", "Boosters and wings installed. The suit lifts a car (slowly) and glides (briefly).", "Lift the wreck and beat the impossible order to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('rocket')</script>
+<script src="../ch3lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH3.page()</script>
+</body>
+</html>

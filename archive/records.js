@@ -160,7 +160,63 @@ window.ARCHIVE_RECORDS={
    ['a','So a dyne is basically nothing.'],
    ['v','A mosquito landing is about that. Work is force times distance, which you met with the lever: an erg is a dyne pushed one centimetre; a joule is ten million ergs. Power is work per second: one joule per second is a watt.'],
    ['a','And horsepower?'],
-   ['v','A bit under 750 watts. The notes give a slightly odd number, so we won’t print it. BONUS footnote: the mosquito is our comparison, not Gamow’s.']]}]}
+   ['v','A bit under 750 watts. The notes give a slightly odd number, so we won’t print it. BONUS footnote: the mosquito is our comparison, not Gamow’s.']]}]},
+ apple:{type:'MYTH BUSTED',title:'The apple',sub:'Chapter III · fruit, a neighbour and the Moon',panels:[
+  {img:'../assets/art/ch3/p11.jpg',alt:'Newton under an apple tree with a chatty neighbour at the fence',stamp:'UNSURE',lines:[
+   ['n','MYTH BUSTED. WOOLSTHORPE, 1666.'],
+   ['v','The story: an apple falls, Newton has the idea of gravity. Gamow tells it with a comic poem he translated from Russian, about a neighbour who drops by while Newton is working, chats about blossoms and fruit, and finally asks the price of apples by the load.'],
+   ['a','Verdict?'],
+   ['v','Unsure. He may have seen an apple fall; nothing says it hit him. And the apple isn’t the point: the Moon is. The apple was just the first data point.'],
+   ['a','So the neighbour interrupted the most important thought in history to talk about fruit prices.'],
+   ['v','Allegedly. Newton showed him out. For once, I side with Newton.']]}]},
+ paperplanet:{type:'HOLO-RECORD',title:'Paper Planet',sub:'Chapter III · two pencils, one planet',panels:[
+  {img:'../assets/art/ch3/p15.jpg',alt:'Le Verrier in Paris and Adams in Cambridge at their desks',lines:[
+   ['n','HOLO-RECORD. 1846.'],
+   ['v','Uranus was running ahead of its timetable, then behind. Two mathematicians who didn’t know about each other’s work used Newton’s law to work backwards: what unseen planet, where, would cause exactly that drift?'],
+   ['a','And they both got the same spot?'],
+   ['v','Close enough that a telescope pointed there found it: Neptune. Gamow calls it a triumph of celestial mechanics.'],
+   ['a','Physics as a detective story.'],
+   ['v','Physics IS a detective story. Some cases just take longer. See: Mercury.']]}]},
+ mercury:{type:'COLD CASE',title:'Mercury’s orbit',sub:'Opened Chapter III · assigned Chapter VI',panels:[
+  {img:'../assets/art/ch3/a3.jpg',alt:'A cold-case board in the lab: a hologram of Mercury’s orbit as a loop that slowly turns, petal-like, around the Sun; one red string leads to an empty frame; Avram studies it',lines:[
+   ['n','COLD CASE. OPENED: CHAPTER III. STATUS: OPEN.'],
+   ['v','Neptune was found because an orbit didn’t match the maths. Mercury’s orbit doesn’t match either: the whole ellipse slowly turns a bit more than Newton’s law and the other planets can explain.'],
+   ['a','Another hidden planet?'],
+   ['v','People looked. Nothing. The answer is not a planet. It’s gravity itself, done more precisely.'],
+   ['a','So Newton is… wrong?'],
+   ['v','Newton is almost perfectly right. That “almost” is Chapter VI. ASSIGNED: Einstein. NOTE: we tie these two cases together; the book tells them in separate chapters.']]}]},
+ wobbleclosed:{type:'COLD CASE',title:'CASE CLOSED: the 26,000-year wobble',sub:'Opened Chapter I.4 · closed Chapter III.3',panels:[
+  {img:'../assets/art/ch1/a6.jpg',alt:'The cold-case board from Chapter I: star charts and a spinning top around an empty glowing frame',lines:[
+   ['n','COLD CASE. OPENED: ABOUT 130 BC. CLOSED: 1680s.'],
+   ['v','The file so far. Hipparchus compared his star positions with older ones and saw the whole sky had slid. Slowly: one full lap in about 26,000 years. Nobody could say why.'],
+   ['a','And the frame in the middle was empty.'],
+   ['v','Waiting for a suspect.']]},
+  {img:'../assets/art/ch3/p19.jpg',alt:'Hologram of a leaning spinning top and the tilted Earth, both axes tracing slow circles',lines:[
+   ['v','The suspect: gravity. The Earth spins and bulges at its middle. The Sun tugs on the bulge. A spinning thing that gets tugged sideways doesn’t fall over; its axis circles. Newton showed the numbers fit.'],
+   ['a','And the bulge was proved by guys fighting wolves in Lapland.'],
+   ['v','Measuring, mostly. The wolves were a side quest.']]},
+  {img:'../assets/art/ch3/p24.jpg',alt:'Vera brings the holographic stamp down hard on the case folder',stamp:'CASE CLOSED',lines:[
+   ['n','CASE CLOSED. TIME OPEN: ABOUT 1,800 YEARS.'],
+   ['a','Longest case in the archive.'],
+   ['v','So far. There’s a Mercury file with Einstein’s name on it.'],
+   ['a','You’re going to stamp that one hard too.'],
+   ['v','I’ll stamp it appropriately.']]}]},
+ lapland:{type:'HOLO-RECORD',title:'The Lapland expedition',sub:'Chapter III · a long trip to measure a curve',panels:[
+  {img:'../assets/art/ch3/p20.jpg',alt:'French explorers survey on a snowy ridge in Lapland; wolves watch from the trees',lines:[
+   ['n','HOLO-RECORD. LAPLAND, 1730s.'],
+   ['v','How do you measure the shape of a planet? Measure how long one degree of the curve is near the pole, and compare with one degree further south. If the Earth is squashed, the northern degree is longer.'],
+   ['a','So they walked a degree.'],
+   ['v','They surveyed it, in snow, with wolves. Maupertuis came back with a squashed Earth.'],
+   ['a','And the famous joke?'],
+   ['v','A famous writer said he’d travelled to dreary places to prove what Newton found sitting at home. Gamow prints it in French. Paraphrase: you could have just believed him.']]}]},
+ armour:{type:'HOLO-RECORD',title:'The armour lab',sub:'Chapter III · why speed stops mattering',panels:[
+  {img:'../assets/art/ch3/p27.jpg',alt:'A warship fires; a long glowing trail shows a shell’s path far across the sea',lines:[
+   ['n','HOLO-RECORD. NEWTON’S PENETRATION RULE.'],
+   ['v','Gamow tells a story: the army noticed that bombs dropped from very different heights dug into the ground to about the same depth, and wondered why.'],
+   ['a','Because once it’s fast, it stops when it has shoved aside its own weight of dirt.'],
+   ['v','Exactly. More speed just means it gets to that depth faster. Newton had worked it out more than two centuries earlier.'],
+   ['a','So the answer was in a library the whole time.'],
+   ['v','Most answers are. NOTE: the rule is for fast objects; slow ones stop sooner. The notes also have a water example with a small bullet whose number looks garbled, so we left it out.']]}]}
 };
 /* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
-window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1]};
+window.ARCHIVE_UNLOCK={dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4]};
