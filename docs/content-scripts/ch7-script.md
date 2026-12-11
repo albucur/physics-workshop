@@ -12,7 +12,7 @@ Written 2026-12-11. No images were made, the app was not touched, nothing was pu
 | STRETCH | VII.2 and VII.7 written in full and built by default. If cut: `REQ[7]=[1,3,4,5,6]`; their Archive records unlock with the next/previous CORE file (VII.2 → `subs[3]`, VII.7 → `subs[6]`); VII.6 takes the finale (part card wrap line `IMAGING SUITE + QUANTUM CHIPS ONLINE`, the half-smile moves to p48, hand-off line moves to VII.6). | |
 | Patch numbering | v7.0 to v7.20 | as SUIT-PLAN |
 | Field Test | optional stars 0–3 | |
-| **Gamow cameo** (plan item 8, owner's answer pending) | **Plan default used: YES.** Gamow appears as a **hologram storyteller** (never a photo) for his firsthand scenes only: the Crocodile tea party (VII.3), Bohr's Westerns (VII.5), Solvay 1930 (VII.6), Dirac's remarks (VII.7). Story speaker code `g` (new; styled like `n` with a sepia-cyan name tag `GAMOW (HOLO)`). **One-switch fallback:** `window.PW_GAMOW_CAMEO=false` makes `story.js` render every `g` line as a `v` line prefixed "Gamow tells it like this: " and swaps those panels' art for the `-nog` variant (Vera at the console, no Gamow). Images for the `-nog` variants are listed in section 7 as **not made unless the owner says no**. Vera approves of him: funny, and honest about where he's guessing. | Q1 |
+| **Geo (the Gamow hologram)** | **DECIDED (owner, 2026-12-11): he appears, in every firsthand scene and in the finale.** On screen and in speaker labels he is **Geo** (George Gamow’s real nickname among friends); the narrator and the Archive still say “George Gamow” for the real person, and Vera calls him “Professor” when she is being dry. Look: a lanky, rumpled giant (about 1.9 m), untidy fair hair, a crooked mischievous grin, a cartoonist’s pen behind one ear; a translucent cyan-sepia hologram whose projection **glitches when he tells a joke**; playful, not an academic in tweed. **First appearance: VII.3, opening with the kayak-escape entrance (panels k1–k5, BONUS, NOT IN THE BOOK; see `stretch`-style section below and `GEO.md`).** Firsthand scenes: the Crocodile tea party (VII.3), Bohr’s Westerns (VII.5), Solvay 1930 (VII.6), Dirac’s remarks (VII.7). Story speaker code `g` (name tag `GEO (HOLO)`, sepia-cyan). **No fallback is built or promised.** `window.PW_GAMOW_CAMEO` stays in `story.js` only as a developer toggle (default `true`). Model sheet: `tools/sheets/ch7-H0/geo-model.jpg` (prompt in `GEO.md`). | closed |
 | Vera's smile | **1 of 7 files: VII.7 (finale, p55), a half-smile.** Running total: II.4, III.2, III.6, IV.5, V.5, VI.5, VII.7 = **7 smiles in 32 files** (about one in five). Her single **full** smile stays reserved for the last panel of Chapter VIII. Elsewhere, tells only (eyebrow, looks away, pushes the tablet over). | |
 | Vera's arc (SUIT-PLAN, VII) | Sceptic of quantum weirdness; the uncertainty gag (VII.6: she steps out, Avram writes her position after the door shuts). **"The Avram effect"** (equipment breaks near him, after the Pauli effect): she names it in VII.5 and starts a joke log. Bohr's slowness lets her be kind to Avram's (VII.5). | |
 | The Ledger | Enters at **Avram 13, Vera 1**. Avram +1 in VII.6 ("I'll just use gentle light AND sharp light": 14). Ends at **Avram 14, Vera 1**. The **Avram Effect log** is separate (fiction gag, not Ledger): opens at 1 in VII.5, 2 in VII.7. | |
@@ -26,11 +26,11 @@ Written 2026-12-11. No images were made, the app was not touched, nothing was pu
 chapters/ch7/index.html                 picker (7 cards, STRETCH chips on 2 and 7, two system badges)
 chapters/ch7/f1..f7/ index.html fN.css fN.js story.js toys.js field.js
 assets/art/ch7/p1..p55.jpg  a1..a7.jpg  576 px crops
-tools/sheets/ch7-H0 (Gamow model sheet, reference only), ch7-L1..L10, ch7-H1..H6      tools/PROMPTS_CH7.md = section 7
+tools/sheets/ch7-H0 (Geo model sheet, reference only), ch7-L1..L10, ch7-H1..H6      tools/PROMPTS_CH7.md = section 7
 ```
 ### 0.2 Storage: `ch["7"].subs["1".."7"]`, `ch["7"].toy[k]`, `ch["7"].ft[k]` (0–3, Math.max). `store.js` `REQ` gets `7:[1,2,3,4,5,6,7]` (STRETCH cut: `7:[1,3,4,5,6]`).
 ### 0.3 Page shell: as Chapter VI (STRETCH chips on f2, f7; `#chapter-done` on f7, or f6 if VII.7 is cut). Story renderer gains speaker `g` (see Gamow cameo).
-### 0.4 Art rules: as Chapter VI. Lab sheets pass both canonical Avram images + swatch + Vera sheet + Avram lab sheet, **plus `tools/sheets/ch7-H0/gamow-model.jpg` on any lab sheet with the Gamow hologram** (L3, L6, L8, L9). Historical sheets pass `docs/style/ref-hist-pythagoras.jpg` (+ the Gamow model for H3, which shows young Gamow with Bohr; + `tools/sheets/ch6-H0/einstein-model.jpg` for H6, panel a5). The Gamow hologram is always translucent cyan-sepia, clearly a projection, standing beside the hologram table. No text in images, no legible equations or numbers. Suit parts: Beam Sensor in the right gauntlet, X-ray Imager in the visor, Scatter Radar on the left shoulder, Photocell Skin as panels on the forearms and shoulders, Level-Logic Chip and Probability Engine in the back pack, Track Camera on the side of the helmet; never the chest (plain red and silver).
+### 0.4 Art rules: as Chapter VI. Lab sheets pass both canonical Avram images + swatch + Vera sheet + Avram lab sheet, **plus `tools/sheets/ch7-H0/geo-model.jpg` on any lab sheet with the Geo hologram** (L3, L6, L8, L9). Historical sheets pass `docs/style/ref-hist-pythagoras.jpg` (+ the Geo model for H3, which shows young Gamow with Bohr; + `tools/sheets/ch6-H0/einstein-model.jpg` for H6, panel a5). The Geo hologram is always translucent cyan-sepia, clearly a projection, standing beside the hologram table. No text in images, no legible equations or numbers. Suit parts: Beam Sensor in the right gauntlet, X-ray Imager in the visor, Scatter Radar on the left shoulder, Photocell Skin as panels on the forearms and shoulders, Level-Logic Chip and Probability Engine in the back pack, Track Camera on the side of the helmet; never the chest (plain red and silver).
 
 ---
 ## VII.1 "The Particle in the Tube" (f1) · CORE · Part: BEAM SENSOR Mk I · patches v7.0 to v7.2
@@ -290,21 +290,57 @@ Part card: `X-RAY IMAGER Mk I` · online `X-ray Imager Mk I installed. Visor ove
 ---
 ## VII.3 "Shooting Gallery" (f3) · CORE · Part: SCATTER RADAR Mk I · patches v7.7
 Header small line: `HOLO-FILE VII.3 · THE NUCLEUS`. Story `<h2>`: **Most went through. A few came back.**. Picker hook: *A farm boy from New Zealand with a voice like thunder fires tiny bullets at gold foil and counts flashes in the dark. A few bounce straight back, and the watermelon atom dies. Plus: the author himself, a borrowed motorcycle, and a very loud lord.*
-Sources: notes "Rutherford's Atomic Model". Smile: no (tell: no eyebrows when she says the "took them seriously" line: she means it). Ledger unchanged. **Gamow cameo debut (p17, p18).**
+Sources: notes "Rutherford's Atomic Model". Smile: no (tell: no eyebrows when she says the "took them seriously" line: she means it). Ledger unchanged. **Geo’s debut: the kayak entrance k1–k5 (BONUS, NOT IN THE BOOK), then p17, p18.**
 
 ### VII.3 STORY (`chapters/ch7/f3/story.js`)
 ```js
-/* Holo-file VII.3 "Shooting Gallery": STORY. Facts: ch7 notes, Rutherford biography, the Crocodile, Gamow's tea-party story (his verse summarised, not quoted), alpha scattering, Geiger and Marsden, Fowler, the nuclear atom. Speaker g = Gamow hologram (see section 0). Art: assets/art/ch7/p16..p23.jpg */
+/* Holo-file VII.3 "Shooting Gallery": STORY. Facts: ch7 notes, Rutherford biography, the Crocodile, Gamow's tea-party story (his verse summarised, not quoted), alpha scattering, Geiger and Marsden, Fowler, the nuclear atom. Speaker g = Geo hologram (see section 0). Art: assets/art/ch7/p16..p23.jpg and k1..k5.jpg (Geo’s entrance, BONUS, NOT IN THE BOOK). */
 window.CH7_F3_STORY=[
  {img:'../../../assets/art/ch7/p16.jpg',alt:'Manchester around 1909: Ernest Rutherford, a big broad-shouldered man in his late thirties with a thick moustache and a booming laugh, stands in a laboratory full of brass apparatus and glass, gesturing at a small lead box; young assistants look on',lines:[
   ['n','MANCHESTER. ERNEST RUTHERFORD.'],
   ['v','Born 1871 near Nelson, New Zealand. At 24, to Cambridge under Thomson. Then Montreal, where he started on radioactivity. Then Manchester. In 1919 he got Thomson’s job at the Cavendish.'],
   ['a','So he replaced his own teacher.'],
   ['v','And then knocked down his teacher’s atom. Politely. With bullets.']]},
- {img:'../../../assets/art/ch7/p17.jpg',alt:'The hangar: beside the hologram table a translucent cyan-sepia hologram of George Gamow, a tall, broad man with glasses and a friendly grin, gestures toward a floating hologram of a large carved crocodile on a brick wall; Avram stares at the hologram man; Vera leans on the console, interested',lines:[
+ /* ===== GEO'S ENTRANCE: THE KAYAK (BONUS, NOT IN THE BOOK). Facts: Gamow's own memoir and biographies (summer 1932, from near Alupka in Crimea toward Turkey, collapsible kayak, his wife Rho, the storm on the second day, blown back to a tiny beach, hospital for a couple of days, Solvay 1933). Checked against the memoir text; brandy and other grown-up details omitted. Anything uncertain is left vague. ===== */
+ {img:'../../../assets/art/ch7/k1.jpg',alt:'The hangar: a translucent cyan-sepia hologram flickers in beside the hologram table, a very tall, lanky, rumpled man with untidy fair hair, a crooked mischievous grin and a cartoonist’s pen behind one ear, holding a folding paddle with holographic water dripping off his sleeves; Avram points at him, startled; Vera at the console raises one eyebrow',lines:[
+  ['n','BONUS, NOT IN THE BOOK. HOLO-PLAYBACK: INCOMING.'],
+  ['a','Who’s THAT? And why is he wet?'],
+  ['g','Geo. Everyone called me Geo. George Gamow, the author, here to tell you the parts I saw with my own eyes. First, my best entrance. The time I tried to leave a country in a folding boat.'],
+  ['v','Professor. It’s a lab, not a talk show.'],
+  ['g','Summer, 1932. The Soviet Union. I wanted out. The Soviet Union did not have a door marked EXIT.']]},
+ {img:'../../../assets/art/ch7/k2.jpg',alt:'A cyan hologram replay above the table: a small collapsible kayak with two paddlers on a calm blue sea at dawn, a rocky coast behind them with one tiny white observatory dome on a hill; the tall rumpled hologram points at it; Avram leans in with arms folded; Vera looks unimpressed',lines:[
+  ['g','The plan: one collapsible kayak, my wife Rho, and the Black Sea. Start at the Crimean coast, go straight south, hit Turkey. About a hundred and seventy miles, by my own measuring. On a map. With a finger.'],
+  ['a','With a FINGER.'],
+  ['g','We told everyone we were visiting an observatory down the coast. When nobody could see us, we turned south. We paddled in half-hour shifts, one resting while the other worked. Two people paddling at once is not twice as fast. I checked.'],
+  ['v','You faked a field trip to defect.'],
+  ['g','Backup plan: a motorcycle licence from Denmark. I was going to say I was Danish.'],
+  ['a','Did it work?'],
+  ['g','I never got to find out.']]},
+ {img:'../../../assets/art/ch7/k3.jpg',alt:'A cyan hologram replay of a calm night sea under a full moon: a school of porpoises swims around the little kayak, a basket of strawberries between the paddlers, both of whom have fallen asleep leaning back; Avram laughs silently; Vera pinches the bridge of her nose',lines:[
+  ['g','The first day was perfect. Smooth as a mirror. A school of porpoises swam alongside, probably decided we were a strange new kind of porpoise.'],
+  ['g','Night came. Full moon. We ate our strawberries. Then we both fell asleep, in a boat, in the middle of the Black Sea.'],
+  ['a','Who was steering?'],
+  ['g','The Black Sea.'],
+  ['v','Of course you did.']]},
+ {img:'../../../assets/art/ch7/k4.jpg',alt:'A cyan hologram replay of a rough sea: foam streams off the crests, the kayak tilts up a steep wave, the tall paddler digs in hard while the smaller figure crouches low; a glowing wind-arrow pushes the boat backwards; the hologram man mimes being pushed back, his grin turned to a comic grimace; Avram winces',lines:[
+  ['n','BONUS, NOT IN THE BOOK. LESS THAN 36 HOURS OUT: THE WEATHER TURNED.'],
+  ['g','By the second day the wind blew foam off the tops of the waves. Rho could no longer hold the paddle, so it was all me.'],
+  ['g','The wind pressed so hard on my chest that the boat started moving backwards.'],
+  ['a','Backwards. In a boat.'],
+  ['v','The sea voted no.']]},
+ {img:'../../../assets/art/ch7/k5.jpg',alt:'A cyan hologram replay of a tiny sandy beach at sunrise: the folded kayak pulled up on the sand, two exhausted figures lying beside it, three local fishermen in simple work clothes staring in bewilderment beside nets hung on poles in the shallows; the tall hologram man shrugs with a huge mischievous grin; Avram applauds slowly; Vera is deadpan',lines:[
+  ['g','The wind dropped in the night and we crawled onto a tiny beach at dawn. Fishermen found us. We told them the night breeze had blown us off course. Then a couple of days in a hospital.'],
+  ['g','Then I returned the boat to the sports club with a report: excellent under open-sea conditions, except in a rough sea.'],
+  ['v','Science. The universal alibi.'],
+  ['a','Was that true?'],
+  ['g','The sea WAS rough. I stand by the data.'],
+  ['g','A year and a few more failed schemes later, an invitation to a physics conference in Brussels got us out for real.'],
+  ['a','So physics got you out of a country.'],
+  ['g','Physics gets you out of most things. Now. Rutherford. A man louder than the sea.'],
+  ['v','Professor. Rutherford. Now.']]},
+ {img:'../../../assets/art/ch7/p17.jpg',alt:'The hangar: beside the hologram table a translucent cyan-sepia hologram of Geo (George Gamow), a very tall, lanky, rumpled giant with untidy fair hair, a crooked mischievous grin and a cartoonist’s pen behind one ear, gestures toward a floating hologram of a large carved crocodile on a brick wall; Avram stares at the hologram man; Vera leans on the console, interested',lines:[
   ['n','FIELD NOTE FROM GAMOW. HOLO-PLAYBACK.'],
-  ['a','Who’s THAT?'],
-  ['v','The author. From here on, when he was actually there, he tells it himself. I like him: he’s funny, and he tells you when he’s guessing.'],
+  ['v','From here on, when he was actually there, he tells it himself. He’s funny, and he tells you when he’s guessing. That’s why he stays.'],
   ['g','Rutherford’s nickname was the Crocodile. A young Russian, Kapitza, gave it to him. In Russia a crocodile means power, not being eaten. Nobody said it to his face, but he knew, and he was proud.'],
   ['g','When a new building went up for Kapitza’s big magnets, a large crocodile appeared carved on its wall. Unofficially.']]},
  {img:'../../../assets/art/ch7/p18.jpg',alt:'A Cambridge street around 1930: a lanky young man with glasses runs after a motorcycle that has stalled at an angle in the road, stopping a horse-drawn cart and a bicycle; the rider, a gentle-faced man in a suit, looks surprised; on the pavement a big moustached lord in a tweed suit shouts with both arms raised',lines:[
@@ -343,8 +379,13 @@ window.CH7_F3_STORY=[
 ```
 Image prompts (sheets L3, L4, H2, H3; section 7):
 - **p16** (historical): Manchester c. 1909; Ernest Rutherford, big, broad-shouldered, late thirties, thick moustache, booming laugh, in a lab of brass apparatus and glass, gesturing at a small lead box; young assistants.
-- **p17** (lab, Gamow model ref): hangar; beside the hologram table a translucent cyan-sepia hologram of George Gamow (tall, broad, glasses, friendly grin) gesturing at a floating hologram of a large carved crocodile on a brick wall; Avram staring at him; Vera leaning on the console, interested.
-- **p18** (historical, Gamow model ref, young Gamow ~26): Cambridge street c. 1930; a lanky young man with glasses running after a stalled motorcycle angled in the road, a cart and a bicycle stopped; the rider, a gentle-faced man in a suit (Niels Bohr), surprised; on the pavement a big moustached lord in tweed (Rutherford) shouting, arms raised. Comic, nobody hurt.
+- **k1** (lab, Geo model ref; BONUS, NOT IN THE BOOK): hangar; beside the hologram table a translucent cyan-sepia hologram of Geo (George Gamow) (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, cyan-sepia with faint glitch lines), flickering in as if just arrived, holding a collapsible paddle, tiny holographic water dripping from his sleeves; Avram pointing, startled; Vera at the console, one eyebrow raised.
+- **k2** (lab, Geo model ref): a cyan hologram replay above the table: a small collapsible kayak with two paddlers on a calm blue sea at dawn, a rocky coast behind with one tiny white observatory dome on a hill; Geo hologram beside it pointing; Avram leaning in, arms folded; Vera unimpressed. No flags, no text.
+- **k3** (lab, Geo model ref): cyan hologram replay of a calm night sea under a full moon, a school of porpoises around the little kayak, a basket of strawberries between two paddlers who have both fallen asleep leaning back; Avram laughing silently; Vera pinching the bridge of her nose.
+- **k4** (lab, Geo model ref): cyan hologram replay of a rough sea, foam streaming off wave crests, the kayak tilting up a steep wave, the tall paddler digging in while the smaller figure crouches low; a glowing wind-arrow pushing the boat backwards; Geo hologram miming being pushed back, grin turned comic-grim; Avram wincing.
+- **k5** (lab, Geo model ref): cyan hologram replay of a tiny sandy beach at sunrise: the folded kayak pulled up on the sand, two exhausted figures lying beside it, three local fishermen in simple work clothes (no uniforms) staring in bewilderment beside nets hung on poles in the shallows; Geo hologram shrugging with a huge mischievous grin; Avram applauding slowly; Vera deadpan.
+- **p17** (lab, Geo model ref): hangar; beside the hologram table a translucent cyan-sepia hologram of Geo (George Gamow) (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, cyan-sepia with faint glitch lines) gesturing at a floating hologram of a large carved crocodile on a brick wall; Avram staring at him; Vera leaning on the console, interested.
+- **p18** (historical, Geo model ref, young Geo (Gamow) ~26): Cambridge street c. 1930; a lanky young man with untidy fair hair and a cartoonist’s pen behind one ear running after a stalled motorcycle angled in the road, a cart and a bicycle stopped; the rider, a gentle-faced man in a suit (Niels Bohr), surprised; on the pavement a big moustached lord in tweed (Rutherford) shouting, arms raised. Comic, nobody hurt.
 - **p19** (lab): cyan hologram of a lead box with a tiny glowing source firing bright dots at a thin shimmering gold foil inside a ring-shaped screen; Avram crouching to look along the beam.
 - **p20** (historical): pitch-dark lab; young Hans Geiger and Ernest Marsden hunched at a microscope aimed at a tiny screen, one peering, one writing tallies by a shaded lamp; faint green pinpricks.
 - **p21** (lab): cyan hologram replay: most dots straight through the foil, a few veering, one bouncing almost straight back; Vera very still watching that dot (no eyebrows raised); Avram mouth open.
@@ -385,7 +426,7 @@ Toy `<h2>`: **Toy: Gold Foil Gallery**. Lead: *Somewhere in the fog is a nucleus
   <li><span class="tag dep">DEPRECATED</span>Thomson's watermelon atom. (Bug from v7.2: closed.)</li>
   <li><span class="tag new">NEW FEATURE</span>Electron count = nucleus charge = the element's place in Mendeleev's table.</li>
   <li><span class="tag dep">KNOWN ISSUE</span>A circling electron should radiate and spiral in. Patch: Bohr, VII.5.</li>
-  <li><span class="tag note">CAMEO</span>The author, George Gamow, joins as a hologram for his firsthand stories.</li>
+  <li><span class="tag note">CAMEO</span>The author, George Gamow (Geo to his friends), joins as a hologram for his firsthand stories. His entrance: a folding boat, a sea and no weather report (BONUS, NOT IN THE BOOK).</li>
   <li><span class="tag new">INSTALLED</span>SCATTER RADAR Mk I: shoulder probe radar. Win the toy to bring it online.</li>
   <li><span class="tag note">NEXT</span>VII.4: why a furnace doesn't fry you with X-rays.</li></ul></div>
 </div>
@@ -396,7 +437,7 @@ Part card: `SCATTER RADAR Mk I` · online `Scatter Radar Mk I installed. Fires p
 ### VII.3 LAB ARCHIVE records (unlock `subs[3]`)
 ```js
  crocodile:{type:'FIELD NOTE FROM GAMOW',title:'The Crocodile',sub:'Chapter VII · told by the author',panels:[
-  {img:'../assets/art/ch7/p17.jpg',alt:'The Gamow hologram beside the crocodile carving hologram',lines:[
+  {img:'../assets/art/ch7/p17.jpg',alt:'The Geo hologram beside the crocodile carving hologram',lines:[
    ['n','FIELD NOTE FROM GAMOW.'],
    ['g','The name came from Kapitza. Russians think of the crocodile as a symbol of power. Rutherford knew, and liked it, though nobody ever used it to his face.'],
    ['g','The carving on the new wall was not on any official plan.'],
@@ -416,11 +457,28 @@ Part card: `SCATTER RADAR Mk I` · online `Scatter Radar Mk I installed. Fires p
    ['n','FILED.']]}]},
 ```
 `R` rows: `[7,'FIELD NOTE FROM GAMOW','The Crocodile','Rutherford’s nickname, a carving and a motorcycle.','crocodile',3],` `[7,'HOLO-RECORD','Counting flashes in the dark','By eye, through a microscope.','countingFlashes',3],`
-(The `FIELD NOTE FROM GAMOW` type is new; plan section 3 proposes it. Chip style: sepia-cyan. If the cameo is declined, records keep the type and render `g` lines as Vera retelling.)
+ BONUS record, NOT IN THE BOOK (key `kayak`; grep-checked: no collision in Chapters I–VII):
+```js
+ kayak:{type:'HOLO-RECORD',title:'Geo’s escape attempt',sub:'Chapter VII · BONUS, NOT IN THE BOOK · the Black Sea, 1932',panels:[
+  {img:'../assets/art/ch7/k4.jpg',alt:'The kayak tilting up a steep wave in the storm',lines:[
+   ['n','HOLO-RECORD. BONUS, NOT IN THE BOOK. SOURCES: GAMOW’S OWN MEMOIR AND BIOGRAPHIES.'],
+   ['v','Summer 1932. Gamow and his wife, Lyubov Vokhmintseva (“Rho”, also a physicist), tried to paddle a collapsible kayak from Crimea toward Turkey, on the far side of the Black Sea. About a hundred and seventy miles by his own estimate.'],
+   ['v','They carried no forecast. Weather forecasts were not for sharing, and asking could draw attention. On the second day the weather turned hostile and they were blown back to a small beach.'],
+   ['a','What did they eat?'],
+   ['v','Strawberries, at least. He mentions them himself.']]},
+  {img:'../assets/art/ch7/k5.jpg',alt:'The tiny beach, the fishermen and the folded kayak',lines:[
+   ['v','After a couple of days in hospital he returned the boat with a report: excellent under open-sea conditions, except in a rough sea. A year later he and Rho got out for good, travelling to a physics conference in Brussels.'],
+   ['a','So the escape that worked was the boring one.'],
+   ['v','Paperwork usually wins. Some details, such as exactly how many miles they covered, are his own estimates, so we keep them loose.'],
+   ['n','FILED. LEGEND STAMP: CONFIRMED (TOLD BY THE AUTHOR).']]}]},
+```
+`R` row: `[7,'HOLO-RECORD','Geo’s escape attempt','A folding boat, a sea and no weather report. BONUS.','kayak',3],`
+
+(The `FIELD NOTE FROM GAMOW` type is new; plan section 3 proposes it. Chip style: sepia-cyan. Chip text for `g` lines in records is `GEO (HOLO)`.)
 
 ### VII.3 BUILD PROMPT
 1. `chapters/ch7/f3/`: `index.html` (title `Holo-file VII.3 — Shooting Gallery`), `f3.css`, `f3.js` (`CH7_F3_STORY`, `subs[3]`), `story.js`, `toys.js` (hook `PW_FOIL`), `field.js` (hook `PW_FT73={module(k),side(s),fire(h)->{theta,back},file(type,r)->{right},stars:()=>s}`).
-2. Art `p16..p23` (archive reuses `p17`, `p18`, `p20`).
+2. Art `p16..p23` and `k1..k5` (Geo’s entrance; archive reuses `p17`, `p18`, `p20`, `k4`, `k5`).
 3. Store: `sub(7,3)`, `best(7,'toy',3,s)`, `best(7,'ft',3,s)`.
 4. iPad test: launcher rail drag + separate FIRE button (no accidental fire on drag end); flash dots ≥ 8 px; random rounds seeded and replayable for tests (`PW_FOIL.seed(n)`); speaker `g` styling and the `PW_GAMOW_CAMEO=false` fallback both render; stars; reload; offline.
 
@@ -563,14 +621,14 @@ Sources: notes "Bohr's Atom" (incl. firsthand stories), "Bohr's atomic model and
 
 ### VII.5 STORY (`chapters/ch7/f5/story.js`)
 ```js
-/* Holo-file VII.5 "Bohr's Atom and the Shell Game": STORY. Facts: ch7 notes, Bohr 1911-1913, Gamow's firsthand Copenhagen stories (film titles never named), Rydberg-Ritz, Balmer, Pauli effect, exclusion principle, shells and valence (paraphrased; Fock's poem summarised in the Archive only). Speaker g = Gamow hologram. Art: assets/art/ch7/p32..p40.jpg */
+/* Holo-file VII.5 "Bohr's Atom and the Shell Game": STORY. Facts: ch7 notes, Bohr 1911-1913, Gamow's firsthand Copenhagen stories (film titles never named), Rydberg-Ritz, Balmer, Pauli effect, exclusion principle, shells and valence (paraphrased; Fock's poem summarised in the Archive only). Speaker g = Geo hologram. Art: assets/art/ch7/p32..p40.jpg */
 window.CH7_F5_STORY=[
  {img:'../../../assets/art/ch7/p32.jpg',alt:'Manchester, 1911: a young Niels Bohr, about 25, tall, with a long gentle face and heavy brows, shakes hands with a delighted Ernest Rutherford in the laboratory corridor; other researchers pass with apparatus',lines:[
   ['n','MANCHESTER, 1911. A YOUNG DANE ARRIVES.'],
   ['v','Niels Bohr, 25, from Copenhagen, joins Rutherford’s lab. Rutherford later said Bohr was the most intelligent fellow he’d ever met. They became friends for life.'],
   ['a','High praise from the Crocodile.'],
   ['v','Rutherford had a nucleus with a bug in it. Bohr was the patch.']]},
- {img:'../../../assets/art/ch7/p33.jpg',alt:'The hangar: the translucent cyan-sepia Gamow hologram stands by the hologram table, which projects a small dusty frontier-town street where two cowboy figures face off at noon; Avram watches the cowboys, Vera watches Gamow',lines:[
+ {img:'../../../assets/art/ch7/p33.jpg',alt:'The hangar: the translucent cyan-sepia Geo hologram stands by the hologram table, which projects a small dusty frontier-town street where two cowboy figures face off at noon; Avram watches the cowboys, Vera watches Gamow',lines:[
   ['n','FIELD NOTE FROM GAMOW. COPENHAGEN, LATE 1920s.'],
   ['g','I was one of the “Bohr boys” at his institute. In the evenings, physics or ping-pong. When Bohr got tired, he wanted the cinema, and only cowboy films.'],
   ['g','He lost the plot constantly and asked who was whose brother-in-law, out loud. But he had a theory: the villain always draws first, yet the hero wins. Why? The villain must decide; the hero only reacts, and reacting is faster.'],
@@ -619,8 +677,8 @@ window.CH7_F5_STORY=[
 ```
 Image prompts (sheets L6, L7, H3; section 7):
 - **p32** (historical): Manchester 1911; young Niels Bohr, ~25, tall, long gentle face, heavy brows, shaking hands with a delighted Rutherford in a lab corridor; researchers passing with apparatus.
-- **p33** (lab, Gamow model ref): hangar; translucent cyan-sepia Gamow hologram by the hologram table projecting a small dusty frontier-town street with two cowboy figures facing off at noon; Avram watching the cowboys; Vera watching Gamow.
-- **p34** (historical, Gamow model ref, young Gamow ~25): an institute library c. 1930; a beaming middle-aged Niels Bohr and lanky young Gamow with glasses pointing toy cap pistols at each other between bookshelves, laughing; young physicists crouching behind a table in mock alarm. Clearly toys.
+- **p33** (lab, Geo model ref): hangar; translucent cyan-sepia Geo hologram by the hologram table projecting a small dusty frontier-town street with two cowboy figures facing off at noon; Avram watching the cowboys; Vera watching Geo.
+- **p34** (historical, Geo model ref, young Gamow ~25): an institute library c. 1930; a beaming middle-aged Niels Bohr and lanky young Geo (Gamow) with a cartoonist’s pen behind his ear pointing toy cap pistols at each other between bookshelves, laughing; young physicists crouching behind a table in mock alarm. Clearly toys.
 - **p35** (lab): cyan hologram: left, an electron spiralling into a nucleus with escaping light and a tiny clock; right, a glowing staircase of circular orbits with an electron on the bottom step; Vera tapping the staircase.
 - **p36** (lab): cyan hologram of three levels with one long and two short downward arrows each emitting a coloured packet; four glowing hydrogen lines (one red, one blue, two violet); Avram adding the two short arrows with his fingers.
 - **p37** (historical): Copenhagen c. 1930; Wolfgang Pauli, round-faced, heavy-set, jovial, thick dark hair, walking past a bench where glassware has cracked and a gauge needle spins; a startled experimenter holding his head. Comic.
@@ -674,7 +732,7 @@ Part card: `LEVEL-LOGIC CHIP Mk I` · online `Level-Logic Chip Mk I installed. S
 ### VII.5 LAB ARCHIVE records (unlock `subs[5]`)
 ```js
  bohrWesterns:{type:'FIELD NOTE FROM GAMOW',title:'Bohr’s Westerns',sub:'Chapter VII · told by the author',panels:[
-  {img:'../assets/art/ch7/p33.jpg',alt:'The Gamow hologram with the hologram cowboy showdown',lines:[
+  {img:'../assets/art/ch7/p33.jpg',alt:'The Geo hologram with the hologram cowboy showdown',lines:[
    ['n','FIELD NOTE FROM GAMOW. COPENHAGEN.'],
    ['g','Bohr liked only cowboy films, and could never follow who was related to whom. He would ask, loudly. The rest of us suffered.'],
    ['g','His theory of the gunfight: the one who decides is slower than the one who reacts. So the villain draws first and still loses.']]},
@@ -724,7 +782,7 @@ Sources: notes "The Waves of Matter", "Uncertainty Relations" (incl. Solvay 1930
 
 ### VII.6 STORY (`chapters/ch7/f6/story.js`)
 ```js
-/* Holo-file VII.6 "Waves, Odds and the Ghost Orbit": STORY. Facts: ch7 notes, de Broglie 1924, Davisson-Germer and G. P. Thomson 1927, Schroedinger and Heisenberg 1926, the Heisenberg microscope, the wave function, Solvay 1930 (firsthand; paraphrased). Speaker g = Gamow hologram. Art: assets/art/ch7/p41..p48.jpg */
+/* Holo-file VII.6 "Waves, Odds and the Ghost Orbit": STORY. Facts: ch7 notes, de Broglie 1924, Davisson-Germer and G. P. Thomson 1927, Schroedinger and Heisenberg 1926, the Heisenberg microscope, the wave function, Solvay 1930 (firsthand; paraphrased). Speaker g = Geo hologram. Art: assets/art/ch7/p41..p48.jpg */
 window.CH7_F6_STORY=[
  {img:'../../../assets/art/ch7/p41.jpg',alt:'Paris, 1924: Prince Louis de Broglie, 32, slim, elegant, with a long thoughtful face and neatly combed dark hair, stands in a wood-panelled library holding a thesis manuscript; old history books on medieval France line the shelves behind him',lines:[
   ['n','PARIS, 1924. A PRINCE WITH A THESIS.'],
@@ -759,7 +817,7 @@ window.CH7_F6_STORY=[
   ['n','(THE DOOR CLOSES.)'],
   ['a','Position: the door. Speed: … she’s gone.'],
   ['n','UNCERTAINTY: DEMONSTRATED. VERA: UNAVAILABLE FOR COMMENT.']]},
- {img:'../../../assets/art/ch7/p47.jpg',alt:'The hangar: the translucent cyan-sepia Gamow hologram beside the hologram table, which projects a box hanging from a spring scale with a pointer against a vertical ruler, a small clock on the side and a shutter; two tiny hologram figures stand on either side, one with wild hair, one tall and gentle; Vera, back, pushes her tablet across to Avram',lines:[
+ {img:'../../../assets/art/ch7/p47.jpg',alt:'The hangar: the translucent cyan-sepia Geo hologram beside the hologram table, which projects a box hanging from a spring scale with a pointer against a vertical ruler, a small clock on the side and a shutter; two tiny hologram figures stand on either side, one with wild hair, one tall and gentle; Vera, back, pushes her tablet across to Avram',lines:[
   ['n','FIELD NOTE FROM GAMOW. BRUSSELS, 1930.'],
   ['g','The sixth Solvay Congress. Einstein proposed a box full of light, with a clock that opens a shutter at an exact moment. Weigh the box before and after: you know the energy that left, through his own E equals m c squared, and the exact time. Both sharp.'],
   ['g','Bohr did not sleep that night. In the morning he answered with Einstein’s own relativity: weighing the box moves it up and down in gravity, and a clock moved in gravity changes its rate. The blur comes back, exactly the size Heisenberg said.'],
@@ -779,7 +837,7 @@ Image prompts (sheets L7, L8, H4; section 7):
 - **p44** (historical): split portrait c. 1926; left, Erwin Schrödinger, round glasses, swept-back hair, writing in a notebook at a mountain chalet window; right, very young Werner Heisenberg, fair-haired, boyish, filling a large grid of numbers like a crossword (no legible digits).
 - **p45** (lab): cyan hologram ideal microscope on a single electron: long red wave → big blurry smudge; short violet wave → sharp electron knocked flying; Avram holding one hand up for each, confident.
 - **p46** (lab): the hangar door just sliding shut, a blur of Vera's jacket vanishing; Avram at his bench writing on a notepad, too late; a fading cyan arrow above the door.
-- **p47** (lab, Gamow model ref): translucent Gamow hologram beside the table projecting a box hanging from a spring scale with a pointer against a vertical ruler, a small clock and a shutter; two tiny hologram figures either side (one wild-haired, one tall and gentle); Vera pushing her tablet across to Avram.
+- **p47** (lab, Geo model ref): translucent Geo hologram beside the table projecting a box hanging from a spring scale with a pointer against a vertical ruler, a small clock and a shutter; two tiny hologram figures either side (one wild-haired, one tall and gentle); Vera pushing her tablet across to Avram.
 - **p48** (lab): the suit's back pack beside the level chip, a second small silver module glowing with a soft cloudy cyan pattern; above it a fuzzy band hologram instead of a thin orbit line; Avram looking at the fuzz; Vera back, leaning in the doorway.
 
 ### VII.6 TOY: "Heisenberg Microscope" (`toys.js`, root `#micro-root`)
@@ -834,7 +892,7 @@ Part card: `PROBABILITY ENGINE Mk I` · online `Probability Engine Mk I installe
    ['v','Bohr: to weigh the box it must move in gravity. A clock moved in gravity runs at a changed rate, Einstein’s own result. Exactly enough blur returns.'],
    ['a','Bohr wins.'],
    ['v','On points. Einstein agreed there was no contradiction and kept hoping for a deeper, sharper theory for the rest of his life.']]},
-  {img:'../assets/art/ch7/p47.jpg',alt:'The Gamow hologram with the box-on-a-spring hologram',lines:[
+  {img:'../assets/art/ch7/p47.jpg',alt:'The Geo hologram with the box-on-a-spring hologram',lines:[
    ['g','I later built Bohr’s imaginary apparatus in wood and metal, for lectures. It is much more convincing when you can touch it.'],
    ['n','FILED. RESULT: BOHR 1, EINSTEIN 0. APPEAL: PENDING (INDEFINITELY).']]}]},
  matrixAB:{type:'HOLO-RECORD',title:'Matrix mechanics: AB is not BA',sub:'Chapter VII · order matters',panels:[
@@ -863,7 +921,7 @@ Sources: notes "Holes in Nothing", "Antimatter", "Quantum Statistics" (Archive o
 
 ### VII.7 STORY (`chapters/ch7/f7/story.js`)
 ```js
-/* Holo-file VII.7 "Holes in Nothing" (STRETCH, finale): STORY. Facts: ch7 notes, Dirac's biography and remarks (firsthand), the relativistic electron equation, donkey electrons, the negative-energy sea, positrons (Anderson), pair creation and annihilation, antiprotons 1955, antineutrons 1956, the antimatter-galaxy question (paraphrased). Speaker g = Gamow hologram. Art: assets/art/ch7/p49..p55.jpg */
+/* Holo-file VII.7 "Holes in Nothing" (STRETCH, finale): STORY. Facts: ch7 notes, Dirac's biography and remarks (firsthand), the relativistic electron equation, donkey electrons, the negative-energy sea, positrons (Anderson), pair creation and annihilation, antiprotons 1955, antineutrons 1956, the antimatter-galaxy question (paraphrased). Speaker g = Geo hologram. Art: assets/art/ch7/p49..p55.jpg */
 window.CH7_F7_STORY=[
  {img:'../../../assets/art/ch7/p49.jpg',alt:'Cambridge around 1930: Paul Dirac, a thin, quiet young man with dark hair, in a plain dark suit, stands alone at a blackboard covered in neat symbols, chalk in hand, looking at it without expression; a tidy, almost empty room',lines:[
   ['n','CAMBRIDGE. PAUL DIRAC.'],
@@ -871,7 +929,7 @@ window.CH7_F7_STORY=[
   ['v','He preferred working alone, said little, and when he did speak it was usually exact and short.'],
   ['a','So, like you.'],
   ['v','I say more than he did.']]},
- {img:'../../../assets/art/ch7/p50.jpg',alt:'The hangar: the translucent cyan-sepia Gamow hologram, laughing, beside a small hologram of a lecture hall where a thin speaker stands silent at a blackboard while a man in the audience holds up a hand; Avram grins; Vera has one eyebrow raised in approval',lines:[
+ {img:'../../../assets/art/ch7/p50.jpg',alt:'The hangar: the translucent cyan-sepia Geo hologram, laughing, beside a small hologram of a lecture hall where a thin speaker stands silent at a blackboard while a man in the audience holds up a hand; Avram grins; Vera has one eyebrow raised in approval',lines:[
   ['n','FIELD NOTE FROM GAMOW.'],
   ['g','At a conference, a colleague’s long calculation ended with a minus sign. Dirac said the manuscript had a plus. Copying mistake, said the speaker. Dirac: then an odd number of mistakes. One, three, five…'],
   ['g','At a lecture, a professor said: I don’t understand how you derived that formula. Dirac said: that is a statement, not a question. Next question, please.'],
@@ -910,7 +968,7 @@ window.CH7_F7_STORY=[
 ```
 Image prompts (sheets L9, L10, H5; section 7):
 - **p49** (historical): Cambridge c. 1930; Paul Dirac, thin, quiet, dark hair, plain dark suit, alone at a blackboard of neat symbols (no legible text), chalk in hand, expressionless; a tidy, almost empty room.
-- **p50** (lab, Gamow model ref): translucent Gamow hologram, laughing, beside a small hologram lecture hall: a thin speaker silent at a blackboard, an audience member with his hand up; Avram grinning; Vera one eyebrow raised in approval.
+- **p50** (lab, Geo model ref): translucent Geo hologram, laughing, beside a small hologram lecture hall: a thin speaker silent at a blackboard, an audience member with his hand up; Avram grinning; Vera one eyebrow raised in approval.
 - **p51** (lab, comic): cyan hologram: Avram pushing a small glowing ball with donkey-ear shapes away and it rolls toward him; nearby a normal ball fleeing a donkey-eared ball chasing it in a loop; Avram looking betrayed.
 - **p52** (lab, THE DUCK): cyan hologram of a deep calm ocean on the table, packed with faint glowing particles, a single silvery bubble rising; on the surface exactly one small yellow rubber duck peering down; a little cartoon deep-sea fish looking up; Vera pointing at the bubble, Avram at the duck.
 - **p53** (historical): Pasadena early 1930s; Carl Anderson, young, slicked hair, beside a cloud chamber inside a large electromagnet, holding a glass plate to the light with thin tracks curling left and right.
@@ -1031,9 +1089,9 @@ const SUBS=[
  {n:7,t:'Holes in Nothing',who:'Dirac · Anderson',q:'Particles that move toward you when you push them, an ocean in empty space, and a bubble that turns out to be real.',href:'f7/index.html',img:'../../assets/art/ch7/p52.jpg',state:'play',stretch:true}];
 ```
 4. **Hub**: the helmet zone lights when Chapter VII completes; two system names appear; the segment bar counts it.
-5. **Archive**: add **15 records** to `records.js` (`crookesGhosts, firstXray, crocodile, countingFlashes, comptonBombs, bohrWesterns, crossword, pauliEffect, poemBohr, solvay1930, matrixAB, diracBits, donkey, andromeda, quantumStats`) and the 15 `R` rows given per file. New record type `FIELD NOTE FROM GAMOW` (sepia-cyan chip); `OPEN CASE` already added in Chapter VI. Archive panels support speaker `g`. Leave Chapter VI's records untouched; add a `SEE ALSO: CHAPTER VI ›` link on `solvay1930` only. **Key check:** none of the 15 keys exists in Chapters I–VI (grep-checked).
-6. **`story.js` (shared)**: speaker `g` (name tag `GAMOW (HOLO)`, sepia-cyan) and `window.PW_GAMOW_CAMEO` (default `true`; `false` → render as Vera retelling, swap to `-nog` art if present, else keep art).
-7. **`sw.js`**: add `chapters/ch7/index.html`, 42 file assets (7 × index.html, fN.css, fN.js, story.js, toys.js, field.js), `assets/art/ch7/p1..p55.jpg`, `a1..a7.jpg`; bump `CACHE`.
+5. **Archive**: add **16 records** to `records.js` (`crookesGhosts, firstXray, crocodile, kayak, countingFlashes, comptonBombs, bohrWesterns, crossword, pauliEffect, poemBohr, solvay1930, matrixAB, diracBits, donkey, andromeda, quantumStats`) and the 16 `R` rows given per file. New record type `FIELD NOTE FROM GAMOW` (sepia-cyan chip); `OPEN CASE` already added in Chapter VI. Archive panels support speaker `g`. Leave Chapter VI's records untouched; add a `SEE ALSO: CHAPTER VI ›` link on `solvay1930` only. **Key check:** none of the 16 keys exists in Chapters I–VI (grep-checked).
+6. **`story.js` (shared)**: speaker `g` (name tag `GEO (HOLO)`, sepia-cyan; the entrance panels k1–k5 use it too) and `window.PW_GAMOW_CAMEO` (default `true`; developer toggle only, no fallback art is made or promised). Glitch effect: when a `g` line is shown, play a 300 ms CSS jitter on the hologram name tag (a `prefers-reduced-motion` guard turns it off).
+7. **`sw.js`**: add `chapters/ch7/index.html`, 42 file assets (7 × index.html, fN.css, fN.js, story.js, toys.js, field.js), `assets/art/ch7/p1..p55.jpg`, `k1..k5.jpg`, `a1..a7.jpg`; bump `CACHE`.
 8. **Headless tests**: hooks `PW_BEAM, PW_CRYSTAL, PW_FOIL, PW_GATE, PW_STAIRS, PW_MICRO, PW_TRACK, PW_FT71..77`. Asserts: `chapterDone(7)` after all seven; `PW_BEAM` at 182 V gives y = 1.00 ± 0.02 cm and at 0.91 mT likewise; `PW_GATE` red at 100% → I = 0; `PW_STAIRS.fire(12.09)` absorbed, `fire(5)` passed; `PW_MICRO` product within 1% of 7.3e-4 at any λ; `PW_FOIL.seed(1)` reproducible; `PW_GAMOW_CAMEO=false` renders no `g` tags.
 9. **Save string**: round-trip test with `ch["7"]`.
 10. **Commits**: one per file plus one for the shell (incl. `story.js` speaker `g`); push after each file's iPad test.
@@ -1044,31 +1102,32 @@ T1 hub tile open (atom icon) → File VII with 7 cards, STRETCH chips on 2 and 7
 ---
 ## 7. IMAGE SHEETS (exact prompts; copy to `tools/PROMPTS_CH7.md` when used)
 
-**Counts: 62 shipped images (55 story panels p1–p55 + 7 archive panels a1–a7), 17 generation calls (10 lab sheets + 6 historical sheets + H0, a Gamow model sheet used only as a reference). Lab 38 images (37 story + a7) on 40 slots; historical 24 (18 story + a1–a6) on 24 slots. Story images reused in the Archive: p10, p17, p18, p20, p29, p32, p33, p34, p39, p44, p47, p51, p52 (13). Spare slots: L10-q3, L10-q4 (not shipped). `-nog` cameo variants (p17, p33, p47, p50 without Gamow) are NOT counted and NOT made unless the owner declines the cameo (then +1 lab sheet: 18 calls, still 62 shipped).**
+**Counts (Geo pass): 67 shipped images (55 story panels p1–p55 + 5 entrance panels k1–k5 + 7 archive panels a1–a7), 18 generation calls (11 lab sheets + 6 historical sheets + H0, a Geo model sheet used only as a reference). New: lab sheet K1 (k1–k4) and k5 in L10’s spare slot. Lab 43 images on 44 slots; historical 24 (18 story + a1–a6) on 24 slots. Story images reused in the Archive: p10, p17, p18, p20, p29, p32, p33, p34, p39, p44, p47, p51, p52, k4, k5 (15). Spare slots: L10-q4 (not shipped). No `-nog` variants are made or planned (Geo is not optional).**
 
-**LAB HEADER** and **HISTORICAL HEADER**: exactly as Chapter II section 7, with the historical setting sentence "set in 1880–1935 England, Germany, France, Denmark, Belgium, the United States and southern Mexico", and the character sentence "GAMOW always matches the Gamow model reference at the stated age; EINSTEIN (a5) matches the Einstein model reference." Lab references: `refs/avram-arena-drums.png`, `refs/avram-bunk-stretch.png`, `docs/style/holo-lab-swatch-v2-approved.jpg`, `docs/style/characters/vera-model-sheet.jpg`, `docs/style/characters/avram-lab-model-sheet.jpg` (+ `tools/sheets/ch7-H0/gamow-model.jpg` for L3, L6, L8, L9). Historical references: `docs/style/ref-hist-pythagoras.jpg` (+ the Gamow model for H3; + `tools/sheets/ch6-H0/einstein-model.jpg` for H6). Never pass the Avram references to an H sheet. The suit's chest stays plain in every lab prompt.
+**LAB HEADER** and **HISTORICAL HEADER**: exactly as Chapter II section 7, with the historical setting sentence "set in 1880–1935 England, Germany, France, Denmark, Belgium, the United States and southern Mexico", and the character sentence "GEO (George Gamow) always matches the Geo model reference at the stated age; EINSTEIN (a5) matches the Einstein model reference." Lab references: `refs/avram-arena-drums.png`, `refs/avram-bunk-stretch.png`, `docs/style/holo-lab-swatch-v2-approved.jpg`, `docs/style/characters/vera-model-sheet.jpg`, `docs/style/characters/avram-lab-model-sheet.jpg` (+ `tools/sheets/ch7-H0/geo-model.jpg` for K1, L3, L6, L8, L9, L10). Historical references: `docs/style/ref-hist-pythagoras.jpg` (+ the Geo model for H3; + `tools/sheets/ch6-H0/einstein-model.jpg` for H6). Never pass the Avram references to an H sheet. The suit's chest stays plain in every lab prompt.
 
 | Sheet | Panel one (upper left) | Panel two (upper right) | Panel three (lower left) | Panel four (lower right) |
 |---|---|---|---|---|
-| **H0** (reference only) | George Gamow at about 25: very tall, lanky, fair hair, round glasses, open friendly face, plain 1920s jacket, neutral background | Gamow at about 30: tall, fair hair, glasses, tweed jacket, grinning | Gamow at about 55 (the author): tall, broad, thinning fair hair, glasses, relaxed suit, warm humorous expression | the same 55-year-old Gamow rendered as a translucent cyan-sepia hologram, full figure, gesturing as if telling a story |
+| **H0** (reference only; **Geo model sheet**, full prompt in `GEO.md`) | Geo at about 25: very tall, lanky, untidy fair hair, crooked mischievous grin, pen behind one ear, rumpled 1920s jacket, plain background | Geo at about 30: same look, loosened tie, a sketchbook under one arm | Geo at about 55 (the author): tall, broad, thinning fair hair, wry grin, pen behind ear, relaxed rumpled suit | the same 55-year-old Geo as a translucent cyan-sepia hologram, full figure, gesturing as if telling a joke, faint glitch lines at the edges |
 | **L1** | p1 | p2 | p3 | p5 |
 | **L2** | p7 | p8 | p11 | p13 |
 | **H1** | p4 | p6 | p9 | p10 (gentle, not creepy) |
-| **L3** | p14 | p15 | p17 (Gamow hologram) | p19 |
+| **K1** (new, Geo’s entrance) | k1 (Geo hologram) | k2 | k3 | k4 |
+| **L3** | p14 | p15 | p17 (Geo hologram) | p19 |
 | **H2** | p12 | p16 | p20 | p26 |
 | **L4** | p21 (Vera: no eyebrows raised, serious) | p22 | p23 | p24 |
 | **H3** | p18 (young Gamow; comic, nobody hurt) | p32 | p34 (young Gamow; obviously toy pistols) | p37 (comic) |
 | **L5** | p25 (comic, nobody hurt) | p27 | p28 | p30 |
 | **H4** | p29 | p41 | p43 | p44 (split portrait) |
-| **L6** | p31 | p33 (Gamow hologram) | p35 | p36 |
+| **L6** | p31 | p33 (Geo hologram) | p35 | p36 |
 | **L7** | p38 (comic puff, nobody hurt, nothing on fire) | p39 | p40 | p42 |
-| **L8** | p45 | p46 | p47 (Gamow hologram) | p48 |
+| **L8** | p45 | p46 | p47 (Geo hologram) | p48 |
 | **H5** | p49 | p53 | a1 (no ghosts shown) | a2 (no weapons drawn) |
-| **L9** | p50 (Gamow hologram) | p51 | p52 (exactly one small yellow rubber duck) | p54 |
+| **L9** | p50 (Geo hologram) | p51 | p52 (exactly one small yellow rubber duck) | p54 |
 | **H6** | a3 | a4 (comic, no injuries) | a5 (Einstein model ~51) | a6 |
-| **L10** | p55 (Vera's rare half-smile) | a7 | spare | spare |
+| **L10** | p55 (Vera's rare half-smile) | a7 | k5 (Geo hologram) | spare |
 
-Each named panel uses that panel's per-panel prompt from its file section verbatim after "panel one (upper left):" etc. Every other Vera panel adds "Vera: neutral or dry expression, no smile". Gamow hologram: "translucent cyan-sepia projection, clearly not a real person in the room". Holograms and plates: no legible text, digits or equations. Teen-safety as noted in the table. Crops: `python3 tools/crop_sheet.py tools/sheets/ch7-L1/sheet.jpg assets/art/ch7 p1 p2 p3 p5 --w 576`, and so on in table order. **Likeness check:** H0 is generic-by-description; compare against a public-domain photo of Gamow before use (no photo is passed as a reference).
+Each named panel uses that panel's per-panel prompt from its file section verbatim after "panel one (upper left):" etc. Every other Vera panel adds "Vera: neutral or dry expression, no smile". Geo hologram: "translucent cyan-sepia projection, clearly not a real person in the room, faint glitch lines at the edges, very tall and lanky, crooked mischievous grin, cartoonist’s pen behind one ear". Holograms and plates: no legible text, digits or equations. Teen-safety as noted in the table. Crops: `python3 tools/crop_sheet.py tools/sheets/ch7-L1/sheet.jpg assets/art/ch7 p1 p2 p3 p5 --w 576`, and so on in table order. **Likeness check:** H0 is now a deliberately stylised, playful take (not a portrait); compare height, build and fair hair against a public-domain photo of Gamow before use, but do not copy the academic look (no photo is passed as a reference).
 
 ---
 ## 8. FLAGS, BONUS ITEMS AND CONTINUITY CHECKS
@@ -1096,10 +1155,10 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
 - **Refrain:** "The first prototype only exploded a little." once (p38), with the book's single shown explosion (a comic puff).
 - **Duck:** once, p52 (on the Dirac sea). The `donkey` record reuses p52 and jokes that the duck isn't in the book.
 - **Vera's smile budget:** II.4, III.2, III.6, IV.5, V.5, VI.5, VII.7 (half-smile) → **7 smiles in 32 files** (about one in five). Her single full smile is still unused, reserved for the last panel of Chapter VIII. Tells used elsewhere: tablet pushed over (p7, p47), looks away (VII.4), no eyebrows (p21), two eyebrows (p38), one eyebrow (p1, p50).
-- **Gamow cameo:** plan default (yes, hologram) used; one switch turns it off (section 0).
+- **Geo:** decided (owner, 2026-12-11): appears from VII.3 on and in the finale; entrance scene k1–k5 is BONUS, NOT IN THE BOOK (facts: summer 1932, Crimea toward Turkey, collapsible kayak, wife Rho, about 36 hours, storm, turned back, later conference exit; sources listed in `GEO.md`).
 
 ## 9. OPEN QUESTIONS (defaults used)
-1. **Gamow cameo** (plan Q7, still awaiting your answer): hologram storyteller in 4 story panels and 5 field notes (default: yes). If no: set `PW_GAMOW_CAMEO=false` and make the 4 `-nog` images (+1 sheet).
+1. ~~Gamow cameo~~ **Resolved (owner, 2026-12-11):** yes, as Geo, including the finale; entrance is the kayak escape.
 2. VII.2 and VII.7 are STRETCH. Build both (default)? If VII.7 is cut, the finale, the half-smile and the hand-off move to VII.6 (section 0).
 3. The "Avram effect" log: keep it as a separate gag from the Ledger (default), or fold it into the Ledger?
 4. 15 Archive records is the biggest chapter so far. Keep all (default), or drop `poemBohr` and `matrixAB` (13)?

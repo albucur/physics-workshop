@@ -46,7 +46,7 @@ Rutherford, Cockcroft and Walton, the cyclotron. Toy Cyclotron Rhythm: tune the 
 - Generation calls are unchanged. Of the sheets holding stretch panels, **8 are stretch-only** (ch3 H4, H6; ch6 L6; ch7 L9, L10; ch8 L5, H2, L6) and would be skipped if STRETCH were cut. The rest are shared with CORE panels.
 
 ## Continuity checks
-- Gamow hologram (`g`) stays out of III.4, III.6, VI.4, VII.2 and VIII.3, per each chapter's cameo plan. It appears in VII.7 and VIII.4.
+- Geo (the Gamow hologram, speaker `g`) stays out of III.4, III.6, VI.4, VII.2 and VIII.3, because those lessons have no firsthand Gamow scene. He appears in VII.7 and VIII.4 (and from VII.3, with the kayak entrance, plus the finale). Not optional (owner, 2026-12-11).
 - Ledger, Vera's smile count and the cold cases are untouched.
 - Material outside Gamow's book is marked "BONUS, NOT IN THE BOOK" in every Expert mission and in the new archive record's figures.
 

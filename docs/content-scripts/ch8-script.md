@@ -11,7 +11,7 @@ Written 2026-12-11. No images were made, the app was not touched, nothing was pu
 | System | 14 **Core**, mounted on the **spine/back plate** (a vertical cyan core column), never the chest. VIII.1 Radiation Counter, VIII.2 Tunnel Gate, VIII.3 Ghost Detector (STRETCH), VIII.4 Particle Gun (STRETCH), VIII.5 Rod Controller, VIII.6 Star Core, VIII.7 Full-Suit Diagnostics (FINAL UNLOCK) | hub: one chapter slot, 7 pips; `zone:'spine'` |
 | STRETCH | VIII.3 and VIII.4 written in full and built by default. If cut: `REQ[8]=[1,2,5,6,7]`; their Archive records unlock with `subs[2]` (VIII.3) and `subs[5]` (VIII.4); the Avram Effect log entry 3 moves from VIII.4 to VIII.6 (p40); the `smasherTeaser` payoff becomes one patch line in v8.13. | |
 | Patch numbering | v8.0 to v8.25, plus the final build line `v9.0 — SUIT COMPLETE` | |
-| Gamow cameo | Same switch as Chapter VII (`PW_GAMOW_CAMEO`, speaker `g`). Firsthand scenes only: tunnelling (VIII.2), Cambridge 1928–29 (VIII.4), Washington 1939 (VIII.5), the proton-trap title (VIII.6). | |
+| Geo (Gamow hologram) | **Decided (owner, 2026-12-11): he appears, including the finale.** Speaker `g`, name tag `GEO (HOLO)`; look and rules as Chapter VII section 0 (first appearance and the kayak entrance are in VII.3). `PW_GAMOW_CAMEO` stays only as a developer toggle. Firsthand scenes: tunnelling (VIII.2), Cambridge 1928–29 (VIII.4), Washington 1939 (VIII.5), the proton-trap title (VIII.6), and a **short finale cameo in p52** (new, below). | closed |
 | **Vera's smile** | **Exactly one: the single FULL smile of the whole book, on the last panel (p53).** VIII.1–VIII.6 and the rest of VIII.7: tells only. Her "last big laugh" at the 137 prank (plan) is **heard, not seen**: a laugh from behind her tablet, face hidden (`prank137` record). Running total: **8 smiles in 39 files** (7 earlier smiles, the last a half-smile, + 1 full). | |
 | Vera's arc (plan, VIII) | The serious voice: Becquerel's drawer, Curie's notebooks, the Washington blackboard, the half-life of things. Fewer jokes, better ones. **Avram's last "I get it" moment: he explains the mirror test to her (VIII.7, p49).** **She says "I don't know" for the first time (137, p50).** | |
 | **The Ledger** | Enters at **Avram 14, Vera 1**. Avram +1 in VIII.2 (tries to walk through the hangar wall "statistically": 15). **Vera +1 in VIII.7** (bets the mirror world must be an exact copy; Avram's cobalt explanation proves her wrong: 2). **Final Ledger scene (p52): AVRAM 15, VERA 2.** She closes the tablet. | |
@@ -31,7 +31,7 @@ tools/sheets/ch8-L1..L12, ch8-H1..H5      (no new model sheet: Gamow uses ch7-H0
 ```
 ### 0.2 Storage: `ch["8"].subs["1".."7"]`, `ch["8"].toy[k]`, `ch["8"].ft[k]` (0–3, Math.max). `store.js` `REQ` gets `8:[1,2,3,4,5,6,7]` (STRETCH cut: `8:[1,2,5,6,7]`). New flag `game.complete=true` when chapters I–VIII are all done.
 ### 0.3 Page shell: as Chapter VII (STRETCH chips on f3, f4; `#chapter-done` on f7, which links to `chapters/finale/`).
-### 0.4 Art rules: as Chapter VII. Lab sheets pass both canonical Avram images + swatch + Vera sheet + Avram lab sheet (+ `tools/sheets/ch7-H0/gamow-model.jpg` on any lab sheet with the Gamow hologram). Historical sheets pass `docs/style/ref-hist-pythagoras.jpg` (+ the Gamow model where young Gamow appears). **The Core is a vertical cyan column along the suit's spine/back plate; the chest stays plain red and silver in every prompt, including the final panel.** Nothing graphic about bombs: no mushroom clouds, no ruins, no injured people. Curie: respectful, no sickness shown.
+### 0.4 Art rules: as Chapter VII. Lab sheets pass both canonical Avram images + swatch + Vera sheet + Avram lab sheet (+ `tools/sheets/ch7-H0/geo-model.jpg` on any lab sheet with the Geo hologram). Historical sheets pass `docs/style/ref-hist-pythagoras.jpg` (+ the Geo model where young Gamow appears). **The Core is a vertical cyan column along the suit's spine/back plate; the chest stays plain red and silver in every prompt, including the final panel.** Nothing graphic about bombs: no mushroom clouds, no ruins, no injured people. Curie: respectful, no sickness shown.
 
 ---
 ## VIII.1 "Rays From Nowhere" (f1) · CORE · Part: RADIATION COUNTER Mk I · patches v8.0 to v8.3
@@ -178,18 +178,18 @@ Sources: notes "Alpha decay / quantum tunnelling" (Gamow's own account; Gurney a
 
 ### VIII.2 STORY (`chapters/ch8/f2/story.js`)
 ```js
-/* Holo-file VIII.2 "Through the Wall": STORY. Facts: ch8 notes, alpha decay, Gamow 1928 (Gurney and Condon independently), barrier vs alpha energy, the 10^-38 odds (paraphrased). Speaker g = Gamow hologram (cameo switch). Art: assets/art/ch8/p9..p15.jpg */
+/* Holo-file VIII.2 "Through the Wall": STORY. Facts: ch8 notes, alpha decay, Gamow 1928 (Gurney and Condon independently), barrier vs alpha energy, the 10^-38 odds (paraphrased). Speaker g = Geo hologram (cameo switch). Art: assets/art/ch8/p9..p15.jpg */
 window.CH8_F2_STORY=[
  {img:'../../../assets/art/ch8/p9.jpg',alt:'A cyan hologram of a nucleus sitting in a deep round crater, a ring wall rising around it; a small glowing alpha particle rattles inside the crater, clearly below the rim; Avram looks at it with his arms folded',lines:[
   ['v','Here’s the problem. Inside the nucleus, the alpha is held in by a wall of force. Rutherford fired alphas AT uranium and they bounced off: the wall is higher than that.'],
   ['v','The alphas coming OUT of uranium have only about half that energy.'],
   ['a','So they can’t get over it.'],
   ['v','They can’t. And they do. For years, nobody knew how.']]},
- {img:'../../../assets/art/ch8/p10.jpg',alt:'The Gamow hologram (tall, round glasses, untidy fair hair, cyan) appears beside the crater hologram, pointing at it with a pencil, looking pleased; Vera steps aside to give him room',lines:[
+ {img:'../../../assets/art/ch8/p10.jpg',alt:'The Geo hologram (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, cyan-sepia with faint glitch lines) appears beside the crater hologram, pointing at it with a pencil, looking pleased; Vera steps aside to give him room',lines:[
   ['g','Ah, this one is mine. Summer 1928, Göttingen. I was a young Russian student on leave, and I had just read the new wave mechanics.'],
   ['g','In the old physics, a ball below the rim stays in the crater. Full stop.'],
   ['g','But the particle is also a wave. And a wave does not stop dead at a wall. A little of it leaks into the wall, and out the other side.']]},
- {img:'../../../assets/art/ch8/p11.jpg',alt:'A cyan hologram of a wave inside the crater whose ripples shrink as they pass through the crater wall and continue faintly outside it; Avram traces the faint outside ripple with a finger; the Gamow hologram nods',lines:[
+ {img:'../../../assets/art/ch8/p11.jpg',alt:'A cyan hologram of a wave inside the crater whose ripples shrink as they pass through the crater wall and continue faintly outside it; Avram traces the faint outside ripple with a finger; the Geo hologram nods',lines:[
   ['a','So there’s a tiny chance it’s just… outside.'],
   ['g','Exactly. Tiny. For uranium, each time the alpha hits the wall, the chance is about one in ten to the thirty-eight.'],
   ['g','But it hits the wall about ten to the twenty-one times a second. Multiply. On average it takes about ten to the seventeen seconds: billions of years. Which is uranium’s half-life.'],
@@ -199,11 +199,11 @@ window.CH8_F2_STORY=[
   ['g','Now the beautiful part. A little more energy makes the wall thinner where the particle meets it, and the odds shoot up.'],
   ['g','One of radium’s descendants has odds of about one in ten to the seventeen. Its half-life: a ten-thousandth of a second. Uranium: billions of years. Same idea, huge range.'],
   ['v','A small change in energy, a gigantic change in waiting time. That’s why half-lives run from flashes to the age of the Earth.']]},
- {img:'../../../assets/art/ch8/p13.jpg',alt:'The Gamow hologram mimes throwing a ball at the hangar wall with an exaggerated expression; a cyan ball bounces back; Avram watches, hands in pockets, considering the wall',lines:[
+ {img:'../../../assets/art/ch8/p13.jpg',alt:'The Geo hologram mimes throwing a ball at the hangar wall with an exaggerated expression; a cyan ball bounces back; Avram watches, hands in pockets, considering the wall',lines:[
   ['g','Does it work for a ball you throw at a wall? In principle, yes.'],
   ['g','But the chance is one in ten to the power of ten to the twenty-seven. That is not a number of zeros you can write in the lifetime of the universe.'],
   ['g','So don’t try.']]},
- {img:'../../../assets/art/ch8/p14.jpg',alt:'Avram walks firmly into the hangar wall shoulder-first and bounces gently off, then turns around with a satisfied face and holds up one finger; Vera writes on her tablet without looking up; the Gamow hologram laughs',lines:[
+ {img:'../../../assets/art/ch8/p14.jpg',alt:'Avram walks firmly into the hangar wall shoulder-first and bounces gently off, then turns around with a satisfied face and holds up one finger; Vera writes on her tablet without looking up; the Geo hologram laughs',lines:[
   ['n','(Avram walks into the hangar wall. Firmly.)'],
   ['a','Experiment. One try. Didn’t tunnel. Which matches the theory, which means I just confirmed it.'],
   ['v','That is technically correct.'],
@@ -216,14 +216,13 @@ window.CH8_F2_STORY=[
   ['v','Different department.']]}
 ];
 ```
-Cameo-off variant (`PW_GAMOW_CAMEO=false`): p10–p13 lines spoken by `v` with "Gamow" in the third person (`-nog` art only if the owner declines; flag in section 8). p14's last line becomes `['v','Gamow would call that a real experimentalist.']`.
-Image prompts (sheets L3, L4; Gamow model ch7-H0 on both):
+Image prompts (sheets L3, L4; Geo model ch7-H0 on both):
 - **p9** (lab): cyan hologram nucleus in a deep round crater with a ring wall; a small glowing alpha rattling inside below the rim; Avram, arms folded.
-- **p10** (lab): the Gamow hologram (tall, round glasses, untidy fair hair, cyan, per ch7-H0) beside the crater, pointing with a pencil, pleased; Vera stepping aside.
-- **p11** (lab): cyan wave inside the crater, ripples shrinking through the wall, continuing faintly outside; Avram tracing the faint outside ripple; Gamow hologram nodding.
+- **p10** (lab): the Geo hologram (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, cyan-sepia with faint glitch lines, per the ch7-H0 Geo model) beside the crater, pointing with a pencil, pleased; Vera stepping aside.
+- **p11** (lab): cyan wave inside the crater, ripples shrinking through the wall, continuing faintly outside; Avram tracing the faint outside ripple; Geo hologram nodding.
 - **p12** (lab): two crater holograms side by side, thick wall with a dim slow glow vs thin wall with a bright fast stream; a huge slow clock and a fast spinning small clock (no numerals).
-- **p13** (lab): Gamow hologram miming a throw at the hangar wall, exaggerated expression; a cyan ball bouncing back; Avram, hands in pockets, considering the wall.
-- **p14** (lab): Avram bouncing gently off the hangar wall shoulder-first, then turning with a satisfied face, one finger up; Vera writing on her tablet without looking up; Gamow hologram laughing. Comic, nobody hurt.
+- **p13** (lab): Geo hologram miming a throw at the hangar wall, exaggerated expression; a cyan ball bouncing back; Avram, hands in pockets, considering the wall.
+- **p14** (lab): Avram bouncing gently off the hangar wall shoulder-first, then turning with a satisfied face, one finger up; Vera writing on her tablet without looking up; Geo hologram laughing. Comic, nobody hurt.
 - **p15** (lab): suit from behind; a thin silver ring module clicking into the spine channel above the counter, a faint cyan wave pattern inside; Avram rubbing his shoulder; Vera pointing.
 
 ### VIII.2 TOY: "Barrier Gambler" (`toys.js`, root `#tunnel-root`)
@@ -271,7 +270,7 @@ Part card: `TUNNEL GATE` · online `Tunnel Gate installed on the spine. CORE 2/7
 1. `chapters/ch8/f2/` (title `Holo-file VIII.2 — Through the Wall`): `f2.js` (`CH8_F2_STORY`, `subs[2]`), `toys.js` (`PW_TUNNEL`), `field.js` (`PW_FT82={flag(row),correct(pow),file()->{rowOk,powOk,extra},stars:()=>s}`). Cameo switch as Chapter VII.
 2. Art `p9..p15`.
 3. Store: `sub(8,2)`, `best(8,'toy',2,s)`, `best(8,'ft',2,s)`.
-4. iPad test: energy slider in 0.05 MeV steps on touch; log clock labels legible at portrait width; cameo off → Vera lines; reload; offline.
+4. iPad test: energy slider in 0.05 MeV steps on touch; log clock labels legible at portrait width; reload; offline.
 
 ---
 ## VIII.3 "The Ghost Particle" (f3) · STRETCH · CORE · Part: GHOST DETECTOR · patches v8.6 to v8.9
@@ -420,7 +419,7 @@ Sources: notes "Artificial Transmutation", "Atom Smashers" (Rutherford 1919, Bla
 
 ### VIII.4 STORY (`chapters/ch8/f4/story.js`)
 ```js
-/* Holo-file VIII.4 "Smashing It on Purpose": STORY. Facts: ch8 notes, Rutherford 1919 (N-14 + alpha -> O-17 + p), Blackett's 1925 photo, Gamow at Cambridge 1928/29, Cockcroft and Walton 1932 (Li-7 + p -> 2 He-4), Lawrence's cyclotron (paraphrased). Speaker g = Gamow hologram. Art: assets/art/ch8/p23..p29.jpg */
+/* Holo-file VIII.4 "Smashing It on Purpose": STORY. Facts: ch8 notes, Rutherford 1919 (N-14 + alpha -> O-17 + p), Blackett's 1925 photo, Gamow at Cambridge 1928/29, Cockcroft and Walton 1932 (Li-7 + p -> 2 He-4), Lawrence's cyclotron (paraphrased). Speaker g = Geo hologram. Art: assets/art/ch8/p23..p29.jpg */
 window.CH8_F4_STORY=[
  {img:'../../../assets/art/ch8/p23.jpg',alt:'A cyan hologram of a cloud-chamber photograph: many straight thick tracks, and one that splits into a fork, one long thin branch and one short thick branch; Vera circles the fork with a finger; Avram squints at it',lines:[
   ['v','1919. Rutherford fired alphas into nitrogen gas and out came protons. Nitrogen was turning into oxygen. On purpose, for the first time.'],
@@ -460,10 +459,9 @@ window.CH8_F4_STORY=[
   ['a','Elbows off the console. Got it.']]}
 ];
 ```
-Cameo-off variant: p24–p25 `g` lines become `v` in the third person ("Gamow ran the tunnelling sums the other way…").
-Image prompts (sheets L6, H3; Gamow model on H3 for p24):
+Image prompts (sheets L6, H3; Geo model on H3 for p24):
 - **p23** (lab): cyan cloud-chamber photo hologram with many straight thick tracks and one forked track (long thin branch, short thick branch); Vera circling the fork; Avram squinting.
-- **p24** (historical): Cambridge c. 1929; young George Gamow (tall, untidy fair hair, round glasses, per ch7-H0, NOT a hologram here) in Rutherford's cluttered office explaining a curve on paper; Ernest Rutherford, big, moustached, waistcoat, frowning, pipe.
+- **p24** (historical): Cambridge c. 1929; young Geo (George Gamow) (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, per ch7-H0, NOT a hologram here) in Rutherford's cluttered office explaining a curve on paper; Ernest Rutherford, big, moustached, waistcoat, frowning, pipe.
 - **p25** (historical): Cambridge 1932; a tall stack of glass columns and metal domes with sparks in a dark lab; Cockcroft and Walton, two young men in jackets, crouched in a small dark box at the base peering at a screen; Rutherford leaning behind.
 - **p26** (lab): cyan balance hologram; lithium nucleus + proton on one pan, two helium nuclei on the other sitting slightly lighter with a burst of speed lines; Avram reading the balance.
 - **p27** (lab): cyan cyclotron hologram (two flat D-shaped halves, a glowing spiral); a small console timing light dying as Avram leans an elbow on the console; Vera writing on her tablet without looking up.
@@ -545,7 +543,7 @@ Sources: notes "Fermi's neutrons", "Fission", "Washington, January 1939" (Gamow 
 
 ### VIII.5 STORY (`chapters/ch8/f5/story.js`)
 ```js
-/* Holo-file VIII.5 "The Chain": STORY. Facts: ch8 notes, Fermi (Rome, 1934, slow neutrons), Hahn and Strassmann (barium, Dec 1938), Meitner and Frisch (fission), Washington Jan 1939 (Gamow firsthand), 2.5 neutrons per fission, U-235 0.7%, Chicago 2 Dec 1942 (paraphrased; one serious line on the bomb). Speaker g = Gamow hologram. Art: assets/art/ch8/p30..p37.jpg */
+/* Holo-file VIII.5 "The Chain": STORY. Facts: ch8 notes, Fermi (Rome, 1934, slow neutrons), Hahn and Strassmann (barium, Dec 1938), Meitner and Frisch (fission), Washington Jan 1939 (Gamow firsthand), 2.5 neutrons per fission, U-235 0.7%, Chicago 2 Dec 1942 (paraphrased; one serious line on the bomb). Speaker g = Geo hologram. Art: assets/art/ch8/p30..p37.jpg */
 window.CH8_F5_STORY=[
  {img:'../../../assets/art/ch8/p30.jpg',alt:'Rome, 1934: in a sunny lab corridor, Enrico Fermi and young colleagues hurry along carrying small radioactive samples at arm’s length; one bench has a block of white wax with a small source inside, and a counter beside it',lines:[
   ['n','ROME, 1934.'],
@@ -591,13 +589,12 @@ window.CH8_F5_STORY=[
   ['v','Not more. Toy: hold the line.']]}
 ];
 ```
-Cameo-off variant: p33–p34 `g` lines become `v` in the third person ("Gamow ran the meeting…", "Next morning Oppenheimer phoned Gamow…").
-Image prompts (sheets L7, H3, H4; Gamow model on H4 for p33, p34):
+Image prompts (sheets L7, H3, H4; Geo model on H4 for p33, p34):
 - **p30** (historical): Rome 1934; sunny lab corridor, Enrico Fermi and young colleagues hurrying with small samples at arm's length; a bench with a block of white wax around a small source and a counter.
 - **p31** (lab): cyan hologram of a fast neutron bouncing off equal-mass hydrogen nuclei like billiard balls, slowing; a slow neutron lingering by a large nucleus and being swallowed; Avram racking invisible billiard balls.
 - **p32** (historical): split scene; left: Berlin December 1938, Otto Hahn (solid, moustache) and Fritz Strassmann at a bench with flasks, puzzled; right: snowy Swedish woodland path, Lise Meitner (small, dark-haired, winter coat) walking with nephew Otto Frisch on skis, sketching a drop splitting in a notebook.
-- **p33** (historical): Washington, January 1939; crowded wood-panelled room; Niels Bohr (tall, gentle) at the front; Fermi writing fast at a blackboard; young Gamow at the side; a sleepy reporter in the back sitting up with a notepad.
-- **p34** (historical): morning; young Gamow in pyjamas and dressing gown with an old candlestick telephone, startled; a newspaper on the table; Washington rooftops outside.
+- **p33** (historical): Washington, January 1939; crowded wood-panelled room; Niels Bohr (tall, gentle) at the front; Fermi writing fast at a blackboard; young Geo (very tall, lanky, pen behind his ear) at the side; a sleepy reporter in the back sitting up with a notepad.
+- **p34** (historical): morning; young Geo (very tall, lanky, untidy fair hair, pen on the bedside table) in pyjamas and dressing gown with an old candlestick telephone, startled; a newspaper on the table; Washington rooftops outside.
 - **p35** (lab): cyan hologram chain reaction as a branching glowing tree; beside it a version where grey rods catch most branches and the tree stays the same width; Vera standing still; Avram watching. **No explosion imagery.**
 - **p36** (historical): Chicago, 2 December 1942; under concrete stadium stands, a converted squash court; a huge dark pile of graphite blocks; Fermi in a suit with a slide rule, calm; people on a balcony; a man on a ladder with an axe beside a rope holding a safety rod; frost on windows. No team names, no logos.
 - **p37** (lab): suit from behind; slim silver control rods sliding into a sleeve on the spine channel, steady cyan glow; Avram watching a level bar hold flat; Vera nodding once.
@@ -676,7 +673,7 @@ Sources: notes "Thermonuclear reactions" (contraction, Eddington's temperature, 
 
 ### VIII.6 STORY (`chapters/ch8/f6/story.js`)
 ```js
-/* Holo-file VIII.6 "The Sun's Recipe": STORY. Facts: ch8 notes, Helmholtz-Kelvin contraction (too short), Eddington (core of millions of degrees), Atkinson and Houtermans 1929 (tunnelling in the Sun), Bethe and Weizsacker (carbon cycle), Critchfield (proton-proton chain), Sun loses about 4x10^11 tonnes a day, controlled fusion (paraphrased; Gamow's 1961 hopes marked; modern status BONUS). Speaker g = Gamow hologram. Art: assets/art/ch8/p38..p44.jpg */
+/* Holo-file VIII.6 "The Sun's Recipe": STORY. Facts: ch8 notes, Helmholtz-Kelvin contraction (too short), Eddington (core of millions of degrees), Atkinson and Houtermans 1929 (tunnelling in the Sun), Bethe and Weizsacker (carbon cycle), Critchfield (proton-proton chain), Sun loses about 4x10^11 tonnes a day, controlled fusion (paraphrased; Gamow's 1961 hopes marked; modern status BONUS). Speaker g = Geo hologram. Art: assets/art/ch8/p38..p44.jpg */
 window.CH8_F6_STORY=[
  {img:'../../../assets/art/ch8/p38.jpg',alt:'A cyan hologram of the Sun hanging over the hangar table; beside it a hologram of a heap of coal burning out quickly and a slowly shrinking ball, both running out long before a long timeline of rock layers and fossils ends; Avram looks from the Sun to the timeline',lines:[
   ['v','The Sun has been shining for billions of years. The rocks say so. If it were coal, it would burn out in a few thousand.'],
@@ -687,7 +684,7 @@ window.CH8_F6_STORY=[
   ['v','Eddington worked out that the Sun’s centre is at millions of degrees: about fifteen million, by today’s figure. Protons there are fast, but still far too slow to get over each other’s walls.'],
   ['a','Tunnelling.'],
   ['v','Tunnelling. Plus the fact that they keep colliding, for billions of years. A tiny chance per hit, repeated forever, is a sure thing.']]},
- {img:'../../../assets/art/ch8/p40.jpg',alt:'Göttingen hills in 1929: two young men walking on a country path, Robert Atkinson, a tall Englishman with a pipe, and Fritz Houtermans, lively, dark-haired, gesturing at the setting sun; the Gamow hologram stands in the corner of the scene, pointing at them proudly',lines:[
+ {img:'../../../assets/art/ch8/p40.jpg',alt:'Göttingen hills in 1929: two young men walking on a country path, Robert Atkinson, a tall Englishman with a pipe, and Fritz Houtermans, lively, dark-haired, gesturing at the setting sun; the Geo hologram stands in the corner of the scene, pointing at them proudly',lines:[
   ['g','1929. Atkinson and Houtermans, my friends, used my new tunnelling idea on the Sun. It worked: nuclear reactions in the hot centre, fed by heat. Thermonuclear.'],
   ['g','They gave their paper a playful title about cooking helium in a pot. The editor of the journal had no sense of humour and changed it.'],
   ['v','Editors. Consistently the villains of this book.']]},
@@ -714,11 +711,10 @@ window.CH8_F6_STORY=[
   ['v','Down the spine, where the plan said. One file left. Toy: hold the plasma.']]}
 ];
 ```
-Cameo-off variant: p40 `g` lines become `v` in the third person ("Atkinson and Houtermans, Gamow's friends, used his new tunnelling idea…").
-Image prompts (sheets L8, L9, H5; Gamow model on H5 for p40):
+Image prompts (sheets L8, L9, H5; Geo model on H5 for p40):
 - **p38** (lab): cyan Sun hologram over the hangar table; a coal heap burning out quickly and a slowly shrinking ball, both fading long before a long timeline of rock layers and fossils ends; Avram looking between them.
 - **p39** (lab): cyan cutaway Sun with a glowing core of countless rushing protons; a small wall between two protons, one tunnelling through; Vera pointing.
-- **p40** (historical, with Gamow hologram inset): hills near Göttingen 1929; Robert Atkinson (tall Englishman, pipe) and Fritz Houtermans (lively, dark-haired) walking a country path, gesturing at the setting sun; the cyan Gamow hologram in a corner pointing proudly.
+- **p40** (historical, with Geo hologram inset): hills near Göttingen 1929; Robert Atkinson (tall Englishman, pipe) and Fritz Houtermans (lively, dark-haired) walking a country path, gesturing at the setting sun; the cyan Geo hologram in a corner pointing proudly.
 - **p41** (lab): two cyan recipe holograms: a ring of carbon, nitrogen and oxygen nuclei passing protons and releasing a helium each loop; a ladder of hydrogen → deuterium → helium-3 → helium-4; four protons in, one helium out on both.
 - **p42** (lab): cyan hologram of a person beside a hologram Sun, each with a tiny heat meter (no numbers), the person's meter higher; Avram staring at his own hand; Vera with one eyebrow raised, otherwise a neutral expression.
 - **p43** (lab): cyan ring-shaped vacuum chamber with a twisted glowing plasma held off the walls by coils; a second plasma column pinching thin and wriggling; Avram trying to steady it with his hands.
@@ -864,15 +860,18 @@ window.CH8_F7_STORY=[
   ['a','And energy too. Quanta. Charge comes in one fixed lump. Light comes in lumps.'],
   ['v','Pieces all the way down, as far as anyone has cut.'],
   ['n','CASE CLOSED: DEMOCRITUS. THE WORLD COMES IN PIECES.']]},
- {img:'../../../assets/art/ch8/p52.jpg',alt:'Quiet late evening in the hangar, the diagnostic panels all green; Vera stands at the console holding her tablet, reading from it; a soft ledger hologram shows two columns of tally marks (no text), one long and one short; Avram leans on a stool; then she closes the tablet with both hands',lines:[
+ {img:'../../../assets/art/ch8/p52.jpg',alt:'Quiet late evening in the hangar, the diagnostic panels all green; Vera stands at the console holding her tablet, reading from it; a soft ledger hologram shows two columns of tally marks (no text), one long and one short; Avram leans on a stool; at the edge of the table a small translucent Geo hologram (very tall, lanky, pen behind his ear) lounges and gives a lazy wave; then she closes the tablet with both hands',lines:[
   ['n','FULL-SUIT DIAGNOSTICS: 14 OF 14 SYSTEMS GREEN.'],
   ['v','Final Ledger. Avram: fifteen. Vera: two.'],
   ['a','Fifteen to two.'],
   ['v','Avram Effect log: three entries. Test rig, warning light, cyclotron. Pattern confirmed, mechanism unknown. Filed under open cases, permanently.'],
   ['v','Open cases kept honestly open: Faraday’s gravity, the shape of the universe, whether Andromeda is antimatter, the mirror’s missing partner, 137.'],
   ['a','That’s a lot of open.'],
+  ['g','Keep a few open. A universe with every box ticked would be a very dull place.'],
+  ['v','Professor. You’re not on the diagnostics.'],
+  ['g','I’m in the footnotes. The footnotes are where the good stuff lives.'],
   ['v','That’s the job. Closing.'],
-  ['n','(She closes the tablet.)']]},
+  ['n','(She closes the tablet. The Geo hologram flickers, tips an imaginary hat, and glitches out.)']]},
  {img:'../../../assets/art/ch8/p53.jpg',alt:'The finished suit stands at full height in the hangar at night, red and silver, the chest plain and smooth, the spine core glowing a steady cyan visible as a halo behind it; beside it a calm hologram of Democritus and one small hologram duck sitting on the table edge; Avram stands in front of the suit, grinning; Vera stands next to him and, for the first and only time, gives a full, warm, open smile',lines:[
   ['n','SUIT COMPLETE. 14 OF 14 SYSTEMS. ALL CHAPTERS.'],
   ['a','We built it.'],
@@ -892,7 +891,7 @@ Image prompts (sheets L10, L11, L12, H5; **p53 is the cover image of the whole g
 - **p49** (lab): cyan hologram of cobalt atoms in a strong magnet, spins aligned, electrons streaming mostly from one end; Avram explaining with both hands like a teacher; Vera, arms crossed, making a mark on her tablet, neutral expression.
 - **p50** (lab): an abstract glowing shape of three tally groups (no digits, no text) turning over the table; Vera looking straight at it, tablet lowered, completely still, calm neutral expression; Avram watching her.
 - **p51** (lab): cyan Democritus hologram (bearded old Greek philosopher, simple robe) beside the table, where a hologram loaf breaks into crumbs, grains, atoms, a nucleus, protons and neutrons, and light quanta; Avram facing Democritus; stamp-shaped glow.
-- **p52** (lab): quiet late evening, all panels green; Vera at the console reading from her tablet, then closing it with both hands; a soft hologram with two columns of tally marks, one long, one short (no text); Avram leaning on a stool.
+- **p52** (lab, Geo model ref added in the Geo pass): quiet late evening, all panels green; Vera at the console reading from her tablet, then closing it with both hands; a soft hologram with two columns of tally marks, one long, one short (no text); Avram leaning on a stool; at the table’s edge a small translucent cyan-sepia Geo hologram (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, faint glitch lines) leaning back and giving a lazy two-finger wave. Vera neutral (her one full smile is p53 only).
 - **p53** (lab, COVER): the finished suit at full height, night hangar, red and silver, **chest plain and smooth, no badge, no circle, no glow on the chest**, the spine core glowing steady cyan as a halo behind it; a calm Democritus hologram and **one small hologram duck** on the table edge; Avram grinning in front of the suit; **Vera, for the first and only time, a full, warm, open smile**. Teen-appropriate: two lab partners proud of a finished project.
 
 ### VIII.7 TOY: "Mirror Test" (`toys.js`, root `#mirror-root`)
@@ -1017,7 +1016,7 @@ Image prompts: **a5** (historical, H5): Cambridge observatory study 1931; Arthur
 
 ### 6.1 iPad tests (Safari, portrait and landscape)
 - **T1** Picker: 7 cards, STRETCH chips on 3 and 4, FINAL chip on 7, Core badge.
-- **T2** Every story panel's first frame is painted (no blank); `g` lines show the Gamow chip; cameo off works.
+- **T2** Every story panel's first frame is painted (no blank); `g` lines show the Geo chip (including the new p52 line).
 - **T3** VIII.1 tray of 1,000 dots smooth; α/β buttons debounced.
 - **T4** VIII.2 energy slider 0.05 MeV steps by touch; log clock legible.
 - **T5** VIII.3 two-flash strip zoomable; 44 px targets.
@@ -1035,22 +1034,22 @@ Image prompts: **a5** (historical, H5): Cambridge observatory study 1931; Arthur
 |---|---|---|---|
 | L1 | lab | p1, p3, p5 | both canonical Avram images, swatch, Vera sheet, Avram lab sheet |
 | L2 | lab | p6, p7, p8 | same |
-| L3 | lab | p9, p10, p11, p12 | same + `ch7-H0` Gamow model |
-| L4 | lab | p13, p14, p15 | same + `ch7-H0` Gamow model |
+| L3 | lab | p9, p10, p11, p12 | same + `ch7-H0` Geo model |
+| L4 | lab | p13, p14, p15 | same + `ch7-H0` Geo model |
 | L5 | lab | p16, p18, p21, p22 | lab refs |
 | L6 | lab | p23, p26, p27, p28 | lab refs |
 | L7 | lab | p29, p31, p35, p37 | lab refs |
 | L8 | lab | p38, p39, p41 | lab refs |
 | L9 | lab | p42, p43, p44, a4 | lab refs |
 | L10 | lab | p45, p47, p48, p49 | lab refs |
-| L11 | lab | p50, p51, p52, a6 | lab refs |
+| L11 | lab | p50, p51, p52, a6 | lab refs + `ch7-H0` Geo model (p52) |
 | L12 | lab (COVER) | p53 alone | lab refs; **full smile, one duck, plain chest, spine glow** checked by eye before keeping |
 | H1 | historical | p2, p4, a1 | `ref-hist-pythagoras.jpg` only |
 | H2 | historical | p17, p19, p20, a2 | historical ref |
 | H3 | historical | p24, p25, p30, a3 | historical ref + `ch7-H0` (young Gamow, p24) |
 | H4 | historical | p32, p33, p34, p36 | historical ref + `ch7-H0` (p33, p34) |
 | H5 | historical | p40, p46, a5 | historical ref + `ch7-H0` (hologram inset, p40) |
-No new model sheet (H0 reused from Chapter VII). No `-nog` variants unless the owner turns the cameo off.
+No new model sheet in this chapter: the Geo model sheet `ch7-H0` (prompt in `GEO.md`) is reused. No `-nog` variants (Geo is not optional). **Geo pass:** sheet L11 (p50, p51, p52, a6) now also passes `ch7-H0` Geo model, because p52 gains a Geo hologram. Call count unchanged (17).
 **Counts: 59 images (53 story + 6 archive: a1–a6) · 41 lab, 18 historical · 17 generation calls (L1–L12, H1–H5).** Archive records reuse p1, p4, p19, p24, p32, p33, p40, p43, p46, p48, p50 (no extra cost).
 
 ---
@@ -1085,7 +1084,7 @@ No new model sheet (H0 reused from Chapter VII). No `-nog` variants unless the o
 - **The Ledger:** enters VIII at Avram 14, Vera 1 → VIII.2 Avram 15 → VIII.7 Vera 2. **Final: AVRAM 15, VERA 2** (read out in p52, printed in v8.25).
 - **Avram Effect log:** 1 (VII.5 test rig), 2 (VII.7 warning light), **3 (VIII.4 cyclotron)**. Closed as "open, permanently" in p52.
 - **The duck:** once in Chapter VIII (p53, the finale bookend). Gamow's survival-curve passage also mentions a duck; VIII.1 leaves it out so the single appearance lands in the finale.
-- **Gamow cameo:** VIII.2, VIII.4, VIII.5, VIII.6 (all his own firsthand material), switchable.
+- **Geo:** VIII.2, VIII.4, VIII.5, VIII.6 (his own firsthand material) and a short cameo in the finale p52 (owner, 2026-12-11). Not optional.
 - **Hand-offs paid:** VII "We open it" → p1. Chapter V `smasherTeaser` → p25. Chapter VI time dilation → p47. Democritus (I) → p51. Faraday gravity cold case → `gravityColdFinal` (still OPEN). OPEN CASE type kept, with `otherHalf` and `integerMass` added; `closedUniverse` and Andromeda remain open on the `caseBoard`.
 - **The Core sits on the spine.** Every suit prompt in this chapter repeats: chest plain red and silver, no badge, no circle, no chest glow.
 - **STRETCH cut fallback:** if VIII.3/VIII.4 are cut, entry 3 of the Avram Effect log moves to VIII.6 p40 with this replacement line after Gamow's: `['n','(Avram leans on the star map. It flickers. AVRAM EFFECT LOG: THREE.)']`, and `smasherTeaser`'s payoff becomes the v8.13 line "Cockcroft and Walton, 1932: lithium split with a few hundred thousand volts (Chapter V teaser: closed)".
@@ -1094,7 +1093,7 @@ No new model sheet (H0 reused from Chapter VII). No `-nog` variants unless the o
 ## 9. OPEN QUESTIONS (defaults used if no answer)
 1. **Vera's single full smile:** p53 as the very last image of the game (default), or on the finale screen only? Default: p53, which is also the finale screen.
 2. **Last line:** "NEXT: you." (default) or a quieter "Suit complete."? Default: "NEXT: you."
-3. **Gamow cameo in the finale:** none (default; the last scene belongs to Avram and Vera) or a brief wave in p52?
+3. ~~Gamow cameo in the finale~~ **Resolved (owner, 2026-12-11):** Geo appears in p52, briefly.
 4. **Chien-Shiung Wu:** named as BONUS (default) or left out to stay strictly with the book?
 5. **Ledger score:** final 15–2 (default). Should Vera's second point come earlier or stay as the very last Ledger entry?
 6. **STRETCH:** build VIII.3 and VIII.4 (default) or cut to `REQ[8]=[1,2,5,6,7]`?
