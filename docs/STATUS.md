@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 4:26 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 6:10 PM ET.
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`7ef2f41`** (**build v15** is live: Chapter IV complete, IV.4 Crowd Physics and IV.5 Rainbow Fingerprints, Heat Management and Spectral Scanner online, hub zone on `back`). **v14** was live at `54ecd09` (site) / `94e9667` (status tip, `backup/main-94e9667`).
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`13dd9ce`** (**build v17** is live: Chapter V complete, V.1–V.5, Regen Charger and Radio Link online, LITE/DEEP CODE switch, math and vector pop-ups). **v15** was live at `7ef2f41` (site) / `5170412` (status tip, `backup/main-5170412`). **v16** was an unpublished milestone, not a live publish: branch `milestone/v16` at `4147a42` (Chapter V M1+M2, V.1–V.3).
 
 | In the live site | GitHub |
 |---|---|
@@ -37,9 +37,9 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 | `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
 | `backup/main-719cb1c` | `719cb1c` | Chapter III complete (build v13), before Chapter IV |
 | `backup/main-94e9667` | `94e9667` | Chapter IV.1–IV.3 (build v14), before IV.4–IV.5 |
+| `backup/main-5170412` | `5170412` | Chapter IV complete (build v15), before Chapter V |
+| `milestone/v16` | `4147a42` | unpublished milestone: Chapter V M1+M2 (V.1–V.3), not a live publish |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
-
-Store `shots-v15` is split into `shots-v15.part00` and `shots-v15.part01`. Join with `cat shots-v15.part00 shots-v15.part01 > shots-v15.tar.gz`. Joined sha256 starts `30bab3cf` and ends `d0`.
 
 ## ★ OWNER: PLEASE TEST ON iPAD
 
@@ -68,6 +68,20 @@ Nothing below has been tried on a real iPad yet; the bot tests headless only. Op
 | 19 | IV.4 Crowd Physics → TOY, M1 Demon | **Press and hold** the HOLD TO OPEN DOOR button with a thumb: the door opens instantly, no text selection or callout; the gas animation stays smooth. Can you reach a 40 % gap in 60 s? (Too hard / too easy? #24) | #23, #24 |
 | 20 | IV.4 → M2 Tiny Demon, M3 Smell Clock | Tiny Demon feels jittery and usually fails; after two failed runs the explanation card appears and M2 is ticked. The time dials open the number keypad. | #23 |
 | 21 | IV.5 Rainbow Fingerprints → TOY and FIELD TEST | Sodium yellow and copper green are easy to tell apart; tap library cards to overlay lines; the ±50 K buttons help fine-tune; finish all five Chapter IV files → the **CHAPTER IV COMPLETE** box shows on IV.5's PATCH NOTES with "◀ Back to the suit". | #23, #25 |
+| 22 | Hub → SOURCE CODE vault, then any lesson → SOURCE CODE tab (build-ch5 and later) | The **LITE / DEEP CODE** switch at the top: LITE on first visit; tap DEEP CODE and cards with a deeper form get an amber DEEP tag and show the real notation (e.g. Newton’s 2nd law as F = dp/dt). Open one: the amber note, the SYMBOL KEY chips (d, ∂, ∇·, ∫, ∮, δ) and tapping d or ∫ inside the equation explain it in plain words; long ones (string wave equation, Stefan) scroll sideways if needed and nothing is cut off. Cards with no deeper form say “Same in LITE and DEEP CODE”. Flip it in a lesson, open the vault: it remembers. Works in flight mode. | #26 |
+| 23 | Hub, both orientations | **SOURCE CODE** button now sits **above** LAB ARCHIVE; both tap easily, nothing overlaps the build label. | #27 |
+| 24 | SOURCE CODE vault → The rocket rule (and Polarisation, The rainbow, Entropy) | Tap **ln** (or cos / tan) in the equation or its green “what is it?” chip: the math tool opens. In **ln**, drag the orange point on the ln curve with a finger: the blue twin on eˣ follows, mirrored across the dashed y = x line; the page does not scroll; the box scrolls if it is taller than the screen. cos and tan: drag the triangle corner; the sides used light up. | #29 |
+| 25 | Hub → tile **V** → File V (v16 milestone, not live) | Five cards: V.1–V.3 playable, V.4–V.5 marked “IN THE NEXT BUILD”. | v16 |
+| 26 | V.1 Sparks & Fluids → TOY | Coulomb's Balance: slider + MEASURE, the dial wobbles; find n ≈ 2 with 3 readings (RECHARGE adds 3), predict 4 cm and 12 cm; M3 electroscope: charge it without touching (near → ground → off → away). FIELD TEST Levitation Contract: ± steppers give fine control. | v16 |
+| 27 | V.2 Frog Legs & the Pile → TOY | Add cells with +/− **and by dragging from the tray** with a finger (page must not scroll); pick a wire; LIT / DIM / BURNOUT; M2 bench: work out the hidden resistance. FIELD TEST Brown-Out Triage: the copper budget caps the sliders. | v16 |
+| 28 | V.3 The Compass Twitch → TOY Motor Rhythm | **Most important:** tap the big TAP TO FLIP zone with a thumb on the beat: every tap registers instantly (no zoom, no callout, no delay); 60 and 120 rpm are fair; 180 rpm with no marker is hard but possible (watch the brush spark, or SOUND ON). Too hard / too easy? FIELD TEST Hidden Cable: tap the strip to place the compass. | v16 |
+| 29 | V.4 The Bookbinder → TOY Shake the Magnet (landscape) | **Two thumbs at once:** one drags the magnet in and out of the coil, the other holds the big FLIP pad on the out-strokes. Both must work together (no page scroll, no zoom, no callout). Shaking without FLIP gets nowhere (NET ≈ 0); with FLIP the battery fills in under 20 s. M2: TEST the three windings, then fill in 12 s with “eight joined at the ends”. In portrait a “turn the iPad sideways” hint shows. | v17 |
+| 30 | V.4 → FIELD TEST Plating Shop | − / + set each metal’s charge per ion; the timer slider and ±1 buttons; PLATE gives grams. | v17 |
+| 31 | V.5 The Field Becomes a Wave → TOY Tune the Station | Turn the dial with a **one-finger circular drag** (outer ring coarse, small centre knob fine); the signal bar and waveform clean up at a station; hold on the voice for 2 s: the message appears as text (and is read aloud only if SOUND is on). M2: pick spheres and coil; the energy bar sloshes; the pendulum ghost shows the target. | v17 |
+| 32 | V.5 → FIELD TEST Moon Ping | The forecast and speed boxes open the number keypad; drag the orange gate on the trace with a finger. | v17 |
+| 33 | Finish V.5 → PATCH NOTES, then the hub | **CHAPTER V COMPLETE** box with “◀ Back to the suit”; on the hub the right arm of the suit lights. Archive: 13 Chapter V records open. | v17 |
+| 34 | SOURCE CODE → Newton’s 2nd law (or Coulomb, Oersted, Maxwell in DEEP CODE) | The new **VECTOR** chip (“what is it?”): drag the orange arrow tip (size, angle, x and y parts update; the dimmed legs follow); in the second picture drag A or B and watch the green A + B. In DEEP CODE, tap E or B in Maxwell’s equations: the symbol line offers “a vector ›”. | #33 |
+| 35 | V.2 → FIELD TEST Brown-Out Triage | Push a wire slider past the copper budget: it stops, the number beside it shows the real (capped) value and the header says BUDGET FULL. | #34 |
 
 ## ★ OPEN QUESTIONS AND ITEMS FOR THE OWNER
 
@@ -75,7 +89,7 @@ Short list of what I need from you now, each with my recommendation. The full nu
 
 1. **#19 Mystery Lamp (III.6 Expert, my design, the script had none): keep or replace?** → **Keep.** It reuses the III.6 toy, teaches a real skill (measure the band spacing, then work out the colour), is labelled BONUS, and costs nothing more. Replace only if you have a specific idea.
 2. ~~**Expert Mission name.**~~ **Decided (owner, 2026-12-11, 3:44 PM ET): OVERDRIVE.** `PW_EXPERT_LABEL='OVERDRIVE'` in `assets/js/store.js` (v14): the III.4 and III.6 missions now read “OVERDRIVE · HOLD THE CARD” / “OVERDRIVE · MYSTERY LAMP”, badges “OVERDRIVE · OPTIONAL · BONUS, NOT IN THE BOOK”; checked to fit at all three test sizes.
-3. **"FULL VERSION" label in SOURCE CODE** (`PW_SC_FULL_LABEL`, the hidden slot for the full form of a law). → Suggest **"DEEP CODE"** (alternatives: "UNLOCKED SOURCE", "ROOT ACCESS"). One-line change.
+3. ~~**"FULL VERSION" label in SOURCE CODE.**~~ **Decided (owner, 2026-12-11, 4:35 PM ET / 16:35): DEEP CODE.** `PW_SC_FULL_LABEL='DEEP CODE'`. Built in build-ch5 M1 as a two-position **LITE / DEEP CODE** switch at the top of the vault and of every lesson SOURCE CODE tab (LITE is the default; the choice is remembered and shared). 23 cards have a DEEP CODE form (list in CHANGES.md); the story, toys and Field Tests stay calculus-free.
 4. **"Suit Boosters"** (optional section for lessons that turn out too hard; working name, not final). → Keep "Suit Boosters" unless you prefer "Hyper Features"; I'd avoid "Weapons".
 5. **Intro rework (#17).** You said it needs more work; I'm waiting for details. → Tell me what bothers you (length, music, text, the art, Skip); meanwhile I won't touch it.
 6. **#16 Chapter III art flaws** (eight minor ones, listed in section 6). → **Fix later**, in one reroll pass after Chapter IV, so image budget goes to new chapters first. Chapter IV flaws are logged in `tools/sheets/ch4-ART-REVIEW.md` the same way.
@@ -87,6 +101,8 @@ Short list of what I need from you now, each with my recommendation. The full nu
 12. **Chapter IV difficulty:** IV.1's line-drawing and IV.2's exchange-rate measurement are deliberately noisy (you must spread readings / take enough drops). → Keep; tune after your iPad test.
 13. **IV.4 Shutter Duty tuning (#24, new in v15):** script targets kept (M1 40 %, M2 15 %); I tuned speeds, door size and noise so luck alone can't pass. A perfect robot demon reaches 44–60 %, a careless one 21–31 %. → Playtest M1; if it's too hard I'll use the script's "easier" setting (30 %).
 14. **IV.5 library cards (#25):** tap to overlay instead of drag-and-drop, same as #21. → Keep tap unless you prefer drag.
+
+15. **Chapter V script questions (script section 9): built with the script's defaults, my recommendation in each case is to keep them:** (a) new `coil` hub icon (done; V.4 and V.5 got new `regen` and `radio` part icons) → keep; (b) Vera's first personal line in V.4 (“Nobody gave him a lab. He washed bottles.” → “…You okay?” / “Fine.”), as scripted → keep (it's one beat, then she moves on); (c) V.4 two-thumb toy, landscape with a rotate hint in portrait → keep, simplify only if your iPad test (row 29) says it's awkward (the fallback would be an auto-flip “rectifier” upgrade); (d) Ampère's Napoleon joke → keep; (e) Moon Ping's BONUS cable-slowed pulse → keep (labelled BONUS, it teaches that the speed depends on the medium); (f) both Chapter VI setups (radio delay in the finale, gravity cold case assigned to Einstein) → keep. Also: the V.1 electroscope uses tap buttons, not free drag (PATCH-LIST #31).
 
 ## 2. Built but not yet checked by the owner
 
