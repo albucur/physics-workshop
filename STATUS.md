@@ -11,7 +11,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**: **build-ch4a (v14)** is live (published 2026-12-11): **`main` `54ecd09`**, STATUS follow-up `94e9667`. **Chapter IV opens** with IV.1 Hot or Not, IV.2 The Cannon Borer, IV.3 The Engine Law (13 SOURCE CODE cards, 4 archive records, all 47 Chapter IV images); Expert missions read **OVERDRIVE**. Build archive: store `build-ch4a/site-final.tar.gz` (sha256 `26579cd1…b3f5`); v13 `build-ch3d/site-final.tar.gz` (`ee10d9a7…31e2`); v12 `build-ch3c/site-final.tar.gz` (`f18f7843…b711`). **Next: build-ch4b (v15)**, built locally, NOT pushed (store: `build-ch4b/site-final.tar.gz`; box `/workspace/build-ch4/site`): v14 + **Chapter IV complete**: IV.4 Crowd Physics and IV.5 Rainbow Fingerprints (toys, Field Tests, 10 more SOURCE CODE cards, 3 more archive records), the CHAPTER IV COMPLETE box (HEAT MANAGEMENT + SPECTRAL SCANNER ONLINE), hub zone moved to `back`. Tests (`tools/test_v15.py`, 1366×1024, 1024×768, 768×1024): **727 pass, 0 fail, 0 overflow, 0 JS errors**; 289 screenshots.
+**https://albucur.github.io/physics-workshop/index.html**, `main` = **`7ef2f41`** (**build v15** is live: Chapter IV complete, IV.4 Crowd Physics and IV.5 Rainbow Fingerprints, Heat Management and Spectral Scanner online, hub zone on `back`). **v14** was live at `54ecd09` (site) / `94e9667` (status tip, `backup/main-94e9667`).
 
 | In the live site | GitHub |
 |---|---|
@@ -30,10 +30,16 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
-| … | … | later backups, one per publish (listed in the repo's branch list) |
-| `backup/main-fb0a737` | `fb0a737` | the site just before v13 went live |
-| `backup/main-719cb1c` | `719cb1c` | latest backup: the site just before v14 went live (v13 + STATUS) |
+| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
+| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
+| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
+| `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
+| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
+| `backup/main-719cb1c` | `719cb1c` | Chapter III complete (build v13), before Chapter IV |
+| `backup/main-94e9667` | `94e9667` | Chapter IV.1–IV.3 (build v14), before IV.4–IV.5 |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
+
+Store `shots-v15` is split into `shots-v15.part00` and `shots-v15.part01`. Join with `cat shots-v15.part00 shots-v15.part01 > shots-v15.tar.gz`. Joined sha256 starts `30bab3cf` and ends `d0`.
 
 ## ★ OWNER: PLEASE TEST ON iPAD
 
