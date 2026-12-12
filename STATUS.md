@@ -11,6 +11,9 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
+## 0. v26 milestone · Sat 2026-12-12 ET
+**v26 = the Build the Suit teaser is the app intro** (owner t67u). Gate poster + WATCH THE TEASER / SKIP TO WORKSHOP, theater (assets/js/teaser.js) with play/pause, scrub, mute, full screen, Esc; seen state in pw.ui.v1.teaserSeen; hub WATCH INTRO replay; coded 40 s intro kept as the offline fallback; MP4 20.6 MB at 1920x1080 (not precached, the service worker passes /video/ through). Cache pw-v26, build v26. Tests: tools/test_teaser.py (3 viewports + service worker + offline), results in CHANGES.md v26.
+
 ## 0. v25 milestone (published) · Sat 2026-12-12, 7:02 AM ET
 **v25 = 10 v22 patches + Chapters VI–VIII + Geo + Suit Finale + all VERA ASKS checkrides.** Published on `main` at `3ca0b680e853b17d6e0563f0b5e41e27f24a9001` (`3ca0b68`). Backup branch `backup/main-2f19548` points at `2f195480e87224fb5b1cf065a3d769ee75c309cb` (main just before this publish). Archive: store `backups/v25-ch8/site-v25-ch8.tar.gz` (+ `.sha256`), sha256 `3432c3b4847368830eb3a1106c3eb10718edd36a6db0ac674e9bd88f53f57f92`. Cache `pw-v25`, `PW_BUILD='build v25'`.
 - Chapter VIII (The Atomic Nucleus and Elementary Particles) + Suit Finale + final VERA ASKS. File VIII picker (STRETCH on VIII.3/VIII.4, FINAL on VIII.7), VIII.1–VIII.7 (53 story panels incl. Geo in VIII.2/4/5/6 and the p52 finale cameo, 6 archive images), seven real canvas toys, seven Field Tests, 18 Archive records, 16 SOURCE CODE cards (topic Nucleus), chapters/finale/, Professor Mode built list I–VIII. VERA ASKS Ch VIII: 30 items 8/8/8/6 (10 tools / 5 commit / 15 argue). HEAVIER MATH flags: C8E6, C8J4. Decisions: docs/plans/V25-DECISION-LOG.md.

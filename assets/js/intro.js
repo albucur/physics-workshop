@@ -12,6 +12,7 @@
     Skip on in-game navigation (same-origin referrer, incl. the Back links) and on history back/forward. */
  function shouldPlay(){
   if(q==='on')return true;
+  if(ui().teaserSeen)return false; /* v26: seen or skipped once: straight to the Workshop; replay with the hub's WATCH INTRO */
   let type='navigate';try{const e=performance.getEntriesByType('navigation')[0];if(e&&e.type)type=e.type}catch(x){}
   if(type==='reload')return true;
   if(type==='back_forward'||type==='prerender')return false;
@@ -61,7 +62,7 @@
  btnSound.addEventListener('click',e=>{e.stopPropagation();unlock();muted=!muted;setui({muted});soundLabel();
   if(muted){if(music)music.pause();Object.values(clips).forEach(a=>a.pause())}else{if(ac&&ac.resume)ac.resume();startMusic()}});
  // first tap anywhere unlocks audio (iPad needs a gesture); sound plays unless muted
- ov.addEventListener('pointerdown',()=>unlock(),{once:false});
+ ov.addEventListener('pointerdown',()=>{if(!gated)unlock()},{once:false});
  let start=performance.now(), pausedAt=0, done=false, gated=true, shotIx=-1, lineOn=new Set(), pillN=0;
  function now(){return gated?0:pausedAt?pausedAt:(performance.now()-start)/1000}
  document.addEventListener('visibilitychange',()=>{if(gated)return;if(document.hidden){pausedAt=now();if(music)music.pause()}else if(pausedAt){start=performance.now()-pausedAt*1000;pausedAt=0;if(!muted&&unlocked)startMusic()}});
@@ -90,13 +91,13 @@
   btnEnter.style.display=t>=37.2?'inline-block':'none';
   if(t>=DUR){finish('end');return}
   requestAnimationFrame(tick)}
- function finish(why){if(done)return;done=true;setui({introSeen:true,introVer:1});
+ function finish(why){if(done)return;done=true;setui({introSeen:true,introVer:1,teaserSeen:true,teaserVer:1});
   if(music)music.pause();Object.values(clips).forEach(a=>a.pause());
   ov.classList.add('out');setTimeout(()=>{ov.remove();const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},320);
   window.PW_INTRO_DONE=why}
  btnSkip.addEventListener('click',e=>{e.stopPropagation();finish('skip')});
  btnEnter.addEventListener('click',e=>{e.stopPropagation();finish('enter')});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')finish('skip')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!window.PW_TEASER_OPEN)finish('skip')});
  /* bfcache restore (Back into the hub while the intro was still on screen): no intro */
  window.addEventListener('pageshow',e=>{if(e.persisted){done=true;if(music)music.pause();Object.values(clips).forEach(a=>a.pause());ov.remove();window.PW_INTRO_DONE='bfcache'}});
  /* v22 static gate: the intro opens still, with two buttons. ENGAGE uses this tap (a real user gesture) to unlock Web Audio and
@@ -105,7 +106,11 @@
   if(ac&&ac.resume)ac.resume();start=performance.now();startMusic();ov.classList.remove('gated');
   const g=$('#igate');if(g)g.remove();showShot(0);shotIx=0;requestAnimationFrame(tick)}
  const bE=$('#iengage'),bJ=$('#ijump');
- if(bE)bE.addEventListener('click',e=>{e.stopPropagation();engage()});
+ /* v26: the gate's primary button plays the 3-minute teaser (this tap is the gesture that lets it start with sound).
+    If the video cannot load (offline first visit), fall back to the coded 40 s intro below. */
+ function teaser(){const T=window.PW_TEASER;if(!T){engage();return}
+  T.open({autoplay:true,fallback:true,onclose:why=>{if(why==='error')engage();else finish(why==='end'?'teaser':'teaser-'+why)}})}
+ if(bE)bE.addEventListener('click',e=>{e.stopPropagation();teaser()});
  if(bJ)bJ.addEventListener('click',e=>{e.stopPropagation();finish('jump')});
  window.PW_INTRO={finish,engage,gated:()=>gated,now:()=>now(),jump(t){start=performance.now()-t*1000}};
  if(!$('#igate')){gated=false;requestAnimationFrame(tick)}

@@ -9,6 +9,7 @@
 <title>The Workshop — Build the Suit</title>
 <link rel="stylesheet" href="assets/css/shared.css">
 <link rel="stylesheet" href="assets/css/intro.css">
+<link rel="stylesheet" href="assets/css/teaser.css">
 <link rel="stylesheet" href="assets/css/save.css">
 <link rel="stylesheet" href="assets/css/admin.css">
 <style>
@@ -91,7 +92,7 @@
    <h1 class="hd">The <em>Workshop</em></h1>
    <div class="sub">Eight systems. Twenty-six giants of physics. Stand on their shoulders to build the suit.</div>
   </div>
-  <div class="hbtns"><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
+  <div class="hbtns"><button id="watchintro" type="button" title="Play the Build the Suit teaser again">▶ WATCH INTRO</button><span class="sep">·</span><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
  </header>
 
  <section class="wall" aria-label="Blueprint wall">
@@ -124,12 +125,12 @@
  <div id="ver" aria-hidden="true"></div>
 </div>
 <div id="intro" class="gated" role="dialog" aria-label="Intro">
- <div class="bg" style="background-image:url(assets/art/intro/lab.jpg)"></div>
- <div class="stage"><img class="shot on" src="assets/art/intro/lab.jpg" alt="The holo-lab at night, the unfinished suit on its stand"></div>
+ <div class="bg" style="background-image:url(assets/video/teaser-poster.jpg)"></div>
+ <div class="stage"><img class="shot on" src="assets/video/teaser-poster.jpg" alt="Build the Suit: Vera, Avram and the unfinished suit in the holo-lab"></div>
  <div class="title"><h1>BUILD THE SUIT</h1><p>A physics workshop in eight chapters</p></div>
  <div class="tag"></div><div class="pills"></div>
  <div class="caps"><button class="ib" id="ienter">ENTER THE WORKSHOP</button></div>
- <div class="gate" id="igate"><button class="ib pri" id="iengage" type="button">▶ ENGAGE <small>intro · sound on</small></button><button class="ib" id="ijump" type="button">JUMP TO WORKSHOP ›</button></div>
+ <div class="gate" id="igate"><button class="ib pri" id="iengage" type="button">▶ WATCH THE TEASER <small>3 min · full sound</small></button><button class="ib" id="ijump" type="button">SKIP TO WORKSHOP ›</button></div>
  <button class="ib" id="isound" aria-pressed="true">♪ SOUND ON</button>
  <button class="ib" id="iskip">SKIP ›</button>
 </div>
@@ -192,6 +193,7 @@
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
+<script src="assets/js/teaser.js"></script>
 <script src="assets/js/intro.js"></script>
 </body>
 </html>

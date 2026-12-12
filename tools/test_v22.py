@@ -34,7 +34,7 @@ try:
    ok(pg.evaluate("PW_INTRO.now()")==0,f'{sz} nothing plays before ENGAGE')
    shot('intro-gate');over('intro-gate')
    pg.click('#ijump');pg.wait_for_timeout(600);ok(pg.locator('#intro').count()==0 and pg.evaluate("window.PW_INTRO_DONE")=='jump',f'{sz} JUMP goes straight to the Workshop')
-   pg.reload();pg.wait_for_timeout(800);pg.click('#iengage');pg.wait_for_timeout(1500)
+   pg.goto(B+'?intro=on');pg.wait_for_timeout(800);pg.evaluate('PW_INTRO.engage()');pg.wait_for_timeout(1500)  # v26: the gate button plays the teaser (tools/test_teaser.py); the coded intro stays as the offline fallback
    ok(pg.locator('#intro.gated').count()==0 and pg.evaluate("PW_INTRO.now()")>0.8,f'{sz} ENGAGE starts the intro')
    ok(pg.locator('#isound').inner_text().strip()=='♪ SOUND ON' and pg.evaluate("!(JSON.parse(localStorage.getItem('pw.ui.v1')||'{}').muted)"),f'{sz} ENGAGE turns sound ON')
    ok(pg.locator('#iskip').is_visible(),f'{sz} SKIP visible during playback')

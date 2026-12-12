@@ -1,3 +1,12 @@
+## v26 (2026-12-12 ET): the teaser becomes the intro
+- New: assets/video/build-the-suit-teaser.mp4 (1920x1080, 30 fps, H.264 High + AAC stereo 48 kHz, faststart, 178.7 s, 20.6 MB, about -14 LUFS) and assets/video/teaser-poster.jpg (frame 0 title card, 1920x1080). Re-encoded from the final 2560x1440 teaser with 2-pass 780k video + 128k audio.
+- New: assets/js/teaser.js + assets/css/teaser.css = the teaser theater (poster, PLAY INTRO beside SKIP TO WORKSHOP, play/pause, scrub bar, mute, full screen; Esc skips). window.PW_TEASER.open({autoplay,fallback,onclose}).
+- Intro gate: now shows the teaser poster; primary button WATCH THE TEASER (its tap is the gesture that starts the video with sound), secondary SKIP TO WORKSHOP. End, skip and Esc fade into the Workshop (PW_INTRO_DONE teaser / teaser-skip / jump). If the MP4 cannot load (offline first visit) the old coded 40 s intro runs as the fallback (intro.js untouched otherwise; PATCH-LIST #17 still open).
+- Seen state: pw.ui.v1.teaserSeen set on first play, skip, close or end; a returning visitor goes straight to the Workshop (?intro=on forces the gate). Players who only saw the old intro still get the teaser once.
+- Hub: WATCH INTRO button in the header (left of SAVE / RESTORE) opens the theater armed on the poster.
+- sw pw-v26: teaser.js, teaser.css and the poster are precached; /video/ (like /audio/) is never intercepted, the MP4 is not precached, so install and offline boot stay light.
+- Tests: new tools/test_teaser.py (+ tools/rangeserver.py, a Range-capable static server because python's http.server cannot seek video); test_v22 gate flow now forces ?intro=on and calls PW_INTRO.engage() for the coded intro; version strings pw-v26 / build v26.
+
 ## v25 (2026-12-12 ET, local)
 - Chapter VIII (final): chapters/ch8/ (picker + f1–f7), ch8lib.js (CH8 engine, win flips game.complete), ch8.css; 59 images in assets/art/ch8 (sheets tools/sheets/ch8-*, prompts tools/prompts-ch8; Geo model ch7-H0 reused).
 - Toys: real canvas sims for VIII.1–VIII.7 (dice tray, barrier gambler, missing energy, cyclotron, rod bank, magnetic bottle, mirror test); Field Tests FT81–FT87.

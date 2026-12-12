@@ -41,5 +41,5 @@
 #intro .gate .ib.pri{background:var(--cyan);color:#02212b;box-shadow:0 0 22px rgba(59,227,255,.55)}
 #intro .gate .ib small{display:block;font:600 .6875rem var(--font,system-ui);letter-spacing:.08em;opacity:.8;margin-top:2px}
 #intro.gated #iskip,#intro.gated #isound,#intro.gated .caps{display:none}
-#intro.gated .title{opacity:1!important;bottom:calc(30% - 20px)}
-@media (orientation:portrait){#intro.gated .title{bottom:auto;top:calc(12vh + 56.25vw - 120px)}}
+#intro.gated .title{display:none}
+/* v26: the gate shows the teaser poster (title card baked in), so the HTML title stays hidden until the coded fallback intro runs */

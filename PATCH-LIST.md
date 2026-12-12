@@ -4,6 +4,10 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v26 (2026-12-12 ET)
+- **added** (t67u) Teaser video is the app intro: gate poster, WATCH THE TEASER / SKIP TO WORKSHOP, seen state, hub WATCH INTRO replay. Coded 40 s intro stays as offline fallback.
+- **open / test on iPad:** teaser starts with sound on the ENGAGE tap (Safari); landscape and portrait controls; full-screen button (iOS uses the native player); scrub bar; the video needs a connection (not cached offline).
+
 ## v20 (local, 2026-12-12): fixed / added
 - **fixed** (t18u) Law card opened from VERA ASKS closed to the Source Code page; now returns to the checkride.
 - **added** (t18u/t19u) Professor Mode SHOW ANSWER with BACK TO QUESTION / NEXT QUESTION; Jupiter ending line; checklist + distractions briefing copy; crew & Spaceport Ferrum art strip; gravity pun at the top of Vera's intro; Spaceport Ferrum rename; `fieldlines` card id; tile copy "Think from first principles."

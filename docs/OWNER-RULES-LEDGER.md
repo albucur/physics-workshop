@@ -190,3 +190,6 @@ Ids below are the owner's turn numbers in the 2026-12-11/12 night session (they 
 - **Owner rule (12-12):** never write the old outside-the-book long label in UI or copy; "BONUS:" alone is the owner's internal cue for material outside Gamow's book. Done everywhere in v22.
 - **Owner rule (12-12):** in VERA ASKS plans and questions, don't lower target difficulty; flag any item needing heavier mid-high-school math (logs, quadratics, trig, multi-step algebra) and ask when in doubt.
 - **t30u-t33u** Overnight plan: patch rebuild first (v22), then chapter by chapter in milestones incl. each chapter's checkride; grade 9-10 checkrides for VI-VIII rebalance toward conceptual, with clean numericals. No publish at each step; progressive store backups kept.
+
+## v26 (2026-12-12 ET)
+- **t67u** Work the final teaser into the app's intro; whatever else is in the app is good as it is; build, publish, usual workflow. Implemented: teaser replaces the gate's ENGAGE intro, seen/skipped is remembered, hub has WATCH INTRO.

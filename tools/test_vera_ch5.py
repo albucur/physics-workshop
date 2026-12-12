@@ -154,7 +154,7 @@ ok(not re.search(r'\d+/\d+\s*g\b',src) and all(x in src for x in ['0.17 g','0.38
 ok(not any(w in src.lower() for w in ['derivative','integral','dt/dx','d/dt','∫']),'no calculus')
 ok(not any(w in src.lower() for w in ['iron man','stark','marvel','jarvis','arc reactor']),'no brand names')
 ok('Port'+' Ferrum' not in src.replace('Spaceport Ferrum',''),'no old city name in data')
-sw=open('sw.js').read();ok("CACHE='pw-v25'" in sw and 'chapters/ch5/vera.html' in sw and 'chapters/ch5/vera-data.js' in sw,'sw pw-v25 precaches Ch V VERA ASKS');ok("PW_BUILD='build v25'" in open('assets/js/admin.js').read(),'build label v21')
+sw=open('sw.js').read();ok("CACHE='pw-v26'" in sw and 'chapters/ch5/vera.html' in sw and 'chapters/ch5/vera-data.js' in sw,'sw pw-v26 precaches Ch V VERA ASKS');ok("PW_BUILD='build v26'" in open('assets/js/admin.js').read(),'build label v21')
 miss=subprocess.run(['node','-e',"const fs=require('fs');let L=[];global.self={addEventListener(){}};const src=fs.readFileSync('sw.js','utf8').replace(/self\\.addEventListener[\\s\\S]*$/,'');eval(src.replace('const PRE=','L=')+';');console.log(JSON.stringify(L.filter(f=>f!=='./'&&!fs.existsSync(f))))"],capture_output=True,text=True)
 ok(miss.stdout.strip()=='[]',f'every precached path exists ({miss.stdout.strip()[:200]} {miss.stderr[:200]})')
 R['errors']=errs
