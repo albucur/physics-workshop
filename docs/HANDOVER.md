@@ -292,7 +292,7 @@ Rollback: `git push origin backup/main-<S>:main --force` ONLY with the owner's e
 |---|---|
 | `main` | the live site (GitHub Pages) |
 | `book-notes` | paraphrased book notes (`docs/source-notes/`) and script backups (`docs/content-scripts/`), plus a `docs/STATUS.md` mirror; **not the site** |
-| `backup/main-<sha>` | the site just BEFORE a publish. Before each publish, create one, then keep only the previous one or two and prune the older ones. Kept now: `backup/main-c73622c` (`c73622c`) and `backup/main-b23f8d5` (`b23f8d5`, the site just before v18) |
+| `backup/main-<sha>` | the site just BEFORE a publish. Before each publish, create one, then keep only the previous one or two and prune the older ones. Kept now: `backup/main-79f3dff` (`79f3dff`, main just before the VERA ASKS authoring guide) and `backup/main-c73622c` (`c73622c`) |
 
 **Persistent store (the bot's own, survives box replacement):** `backups/<name>/site-final.tar.gz` with sha256s in `STATUS.md`: `build-ch3b/c/d`, `build-ch4a/b`, `build-ch5a` (v16), `build-ch5b` (v17), `build-vera3` (v18, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`), `progress/` (VERA ASKS drafts, saves), `handover-1/` (this handover build). **Box:** `/workspace/build-*` working folders (lost if the box is replaced; the store and GitHub are the durable copies). If a store path is missing, use the GitHub backup branches.
 
