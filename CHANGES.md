@@ -196,3 +196,9 @@ Script: `content-scripts/ch3-script.md` (sha 90e24fd2…). Cache `pw-v11`, build
 New: `chapters/ch3/{index.html,ch3.css,ch3lib.js}`, `chapters/ch3/f1/{index.html,story.js,toys.js,field.js}`, `assets/js/sctab.js`, `assets/art/ch3/*` (52 incl. spare), `docs/style/ref-swatch-suit.jpg`, `tools/sheets/ch3-*`, `tools/prompts-ch3/used/*`, `tools/test_v11.py`, `tools/overflow.js`.
 Changed: `assets/css/*.css`, `admin/admin.css`, every page's inline font sizes (px → rem), `assets/js/{store.js,chapters.js,intro.js,sourcecode.js,sourcecode-data.js,admin.js,admin-console.js}`, `archive/{index.html,records.js}`, `source/index.html`, `chapters/ch1/f1–f4/{index.html,fN.js}`, `chapters/ch2/{ch2lib.js,f1–f4/index.html}`, `sw.js` (pw-v11 + Chapter III files), `PATCH-LIST.md`, `STATUS.md`.
 Deviation from the script: III.1 uses the shared `ch3lib.js` + `ch3.css` (as Chapter II does) instead of separate `f1.css`/`f1.js`, and the toy draws on a canvas instead of an SVG.
+
+## v21 (2026-12-12 ET)
+- VERA ASKS · Chapter V checkride (Power, Coils & Radio): 30 questions (8 Moon / 8 Mars / 8 Earth / 6 cloaked Jupiter), four new mini-sims (compass, race, coilmag, slosh), VERA tile on the Chapter V page, hub FLIGHT CERTIFIED stamp, Ch V Jupiter ending line.
+- Owner patch t25u: the STANDING ORDER banner no longer repeats at the top of every question.
+- Chapter V cleanups: Vera unlock lines for 5.1–5.5, distinct "Charge induction" / "Magnetic induction" card titles, dead code removed.
+- sw.js pw-v21; build v21.

@@ -1,5 +1,5 @@
 /* Offline cache: stale-while-revalidate for same-origin GETs. Bump CACHE when you change the precache list. */
-const CACHE='pw-v20';
+const CACHE='pw-v21';
 const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','assets/js/store.js','assets/js/icons.js',
  'archive/index.html','archive/record.html','archive/records.js','chapters/ch1/index.html','chapters/ch1/preview.html','chapters/ch1/preview.js',
  'chapters/ch1/f1/index.html','chapters/ch1/f1/f1.css','chapters/ch1/f1/story.js','chapters/ch1/f1/toy.js','chapters/ch1/f1/f1.js',
@@ -28,7 +28,7 @@ const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','as
  ...[1,2,3,4,5].flatMap(k=>['index.html','story.js','toys.js','field.js'].map(f=>'chapters/ch5/f'+k+'/'+f)),
  ...Array.from({length:43},(_,i)=>'assets/art/ch5/p'+(i+1)+'.jpg'),
  ...Array.from({length:6},(_,i)=>'assets/art/ch5/a'+(i+1)+'.jpg'),
- 'assets/js/vera-config.js','assets/js/vera-asks.js','assets/css/vera-asks.css','chapters/ch3/vera.html','chapters/ch3/vera-data.js','chapters/ch2/vera.html','chapters/ch2/vera-data.js','chapters/ch4/vera.html','chapters/ch4/vera-data.js','assets/js/vera-tile.js',
+ 'assets/js/vera-config.js','assets/js/vera-asks.js','assets/css/vera-asks.css','chapters/ch3/vera.html','chapters/ch3/vera-data.js','chapters/ch2/vera.html','chapters/ch2/vera-data.js','chapters/ch4/vera.html','chapters/ch4/vera-data.js','chapters/ch5/vera.html','chapters/ch5/vera-data.js','assets/js/vera-tile.js',
  ...['v-stern','v-sceptic','v-facepalm','v-tick','v-smile','v-argue','fen-eager','fen-sheepish','fen-confused','fen-sorry','s-liftoff','s-turbulence','u-torque','u-slick','u-glare','u-ferrum'].map(n=>'assets/art/vera/'+n+'.jpg')];
 /* Intro audio is not precached and not intercepted: iPad Safari needs real range (206) responses for media. */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});

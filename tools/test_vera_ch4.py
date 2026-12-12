@@ -60,6 +60,7 @@ try:
    for tier,ids in ALL.items():
      for iid in ids:
        c=run_item(tier,iid,True);ok(c==1,f'{sz} {iid} right -> 1 ({c})')
+       ok(pg.locator('.va-run .va-stem').count()==0,f'{sz} {iid} no per-question Standing Order banner (t25u)')
        if iid in SIMS:
          ok(pg.locator('.va-sim.on svg').count()==1 and pg.locator('.va-simcap').count()==1,f'{sz} {iid} sim {SIMS[iid]} ran')
          pg.locator('.va-sim.on').scroll_into_view_if_needed();shot('sim-'+SIMS[iid],el='.va-sim.on')
@@ -143,7 +144,7 @@ ok(not re.search(r'\d+/\d+\s*g\b',src) and all(x in src for x in ['0.17 g','0.38
 ok(not any(w in src.lower() for w in ['derivative','integral','dt/dx','d/dt','∫']),'no calculus')
 ok(not any(w in src.lower() for w in ['iron man','stark','marvel','jarvis','arc reactor']),'no brand names')
 ok('Port'+' Ferrum' not in src.replace('Spaceport Ferrum',''),'no old city name in data')
-sw=open('sw.js').read();ok("CACHE='pw-v20'" in sw and 'chapters/ch4/vera.html' in sw and 'chapters/ch4/vera-data.js' in sw,'sw pw-v20 precaches Ch IV VERA ASKS')
+sw=open('sw.js').read();ok("CACHE='pw-v21'" in sw and 'chapters/ch4/vera.html' in sw and 'chapters/ch4/vera-data.js' in sw,'sw pw-v21 precaches Ch IV VERA ASKS')
 miss=subprocess.run(['node','-e',"const fs=require('fs');let L=[];global.self={addEventListener(){}};const src=fs.readFileSync('sw.js','utf8').replace(/self\\.addEventListener[\\s\\S]*$/,'');eval(src.replace('const PRE=','L=')+';');console.log(JSON.stringify(L.filter(f=>f!=='./'&&!fs.existsSync(f))))"],capture_output=True,text=True)
 ok(miss.stdout.strip()=='[]',f'every precached path exists ({miss.stdout.strip()[:200]} {miss.stderr[:200]})')
 R['errors']=errs

@@ -23,7 +23,12 @@ window.PW_SC_VERA={
  '4.2':'Heat is motion, and it has a price. Fuel in, work out, heat out. The ledger always balances.',
  '4.3':'There is a ceiling on every engine, and no machine runs forever. Avram\u2019s generator has been filed under fiction.',
  '4.4':'You can\u2019t follow one molecule, so follow all of them. The averages are boringly reliable.',
- '4.5':'Hot things glow by temperature; thin gases sign their names in lines. The scanner reads both.'};
+ '4.5':'Hot things glow by temperature; thin gases sign their names in lines. The scanner reads both.',
+ '5.1':'Two kinds of charge, one inverse square. Like charges push, unlike pull. The static buffer finally knows which is which.',
+ '5.2':'Stack the cells, add the push, mind the resistance. Volts are joules per coulomb. The power cell is back from the dead. Unlike the frog.',
+ '5.3':'A current makes a magnet; flip it twice a turn and you have a motor. The arm moves. Try not to wave.',
+ '5.4':'A changing field makes a current, and charge plates metal by the gram. The Regen Charger works. It is still not free.',
+ '5.5':'The field became a wave, and the wave had the speed of light. The radio link is live. Speak clearly; I am listening.'};
 window.PW_SC=[];
 /* ===== I.1 Strings & Atoms ===== */
 PW_SC.push(
@@ -575,7 +580,7 @@ PW_SC.push(
 
 );
 
-/* ---------- Chapter V (build-ch5 M2: V.1–V.3). Same card shape as above. ---------- */
+/* ---------- Chapter V (V.1–V.5, 24 cards). Same card shape as above. ---------- */
 PW_SC.push(
 {id:'earthmagnet',ch:5,sub:1,topic:'Magnetism',kind:'law',title:'The Earth is a giant magnet',
  plain:'A ball carved from magnetic rock makes a tiny compass point just the way real compasses point on Earth. So the Earth itself behaves like one big magnet with two poles.',
@@ -593,7 +598,7 @@ PW_SC.push(
  sym:[['q1','q_1','charge on the first object (+ or \u2212)','coulomb (C)'],['q2','q_2','charge on the second object','coulomb (C)']],
  ex:'Hands-Off Charge: the amber rod is resinous (\u2212); the electroscope ends up vitreous (+), the opposite kind.',
  who:'Charles du Fay (names: resinous and vitreous)',when:'1730s',limits:'Franklin later renamed them negative and positive.',bonus:''},
-{id:'induction',ch:5,sub:1,topic:'Electricity',kind:'prop',title:'Induction: charged things pull neutral things',
+{id:'induction',ch:5,sub:1,topic:'Electricity',kind:'prop',title:'Charge induction: charged things pull neutral things',
  plain:'Bring a charged rod near neutral paper: inside the paper the opposite kind slides closer and the same kind is pushed away. The near side pulls harder than the far side pushes, so the paper jumps to the rod.',
  eq:null,eqFull:null,sym:[],
  ex:'Hands-Off Charge: rod near, finger on, finger off, rod away: the electroscope is charged without a touch.',
@@ -683,7 +688,7 @@ PW_SC.push(
  sym:[['m','m','mass deposited by the same charge','gram (g)'],['Aw','A','atomic weight of the metal','g per mole'],['n','n','charges carried by each ion (1, 2, 3 …)','count']],
  ex:'Plating Shop: silver 108/1, copper 63.5/2, aluminium 27/3; metal X 58.7 and 29.35 g gives n = 2.',
  who:'Michael Faraday',when:'1834',limits:'',bonus:'The 96,500 coulombs (26.8 A·h) per chunk-mole is BONUS DATA.'},
-{id:'faradaylaw',ch:5,sub:4,topic:'Magnetism',kind:'law',title:'Induction: a changing field makes a current',
+{id:'faradaylaw',ch:5,sub:4,topic:'Magnetism',kind:'law',title:'Magnetic induction: a changing field makes a current',
  plain:'A magnet sitting still in a coil does nothing. Move it, or switch a nearby current on or off, and a current flows. The faster the change, the bigger the push; in and out push opposite ways.',
  eq:'\\S{E}{\\mathcal{E}}\\propto\\dfrac{\\Delta\\S{Phi}{\\Phi}}{\\Delta\\S{t}{t}}',
  eqFull:'\\begin{gathered}\\S{E}{\\mathcal{E}}=-\\dfrac{\\Dd\\S{Phi}{\\Phi}}{\\Dd\\S{t}{t}}\\\\ \\Doi\\S{Ev}{\\vec E}\\cdot\\Dd\\vec\\ell=-\\dfrac{\\Dd\\S{Phi}{\\Phi}}{\\Dd\\S{t}{t}}\\end{gathered}',

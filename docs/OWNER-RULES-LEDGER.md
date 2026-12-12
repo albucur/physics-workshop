@@ -180,3 +180,8 @@ Ids below are the owner's turn numbers in the 2026-12-11/12 night session (they 
 | t20u | 12-12 | Patches as Milestone 1, Ch IV VERA ASKS as Milestone 2, publish after both check out. | BUILT (v20) | STATUS |
 | t21u | 12-12 | The gravity pun goes at the **top of Vera's intro** ("Pick a planet. Beat its gravity" or such). | BUILT (v20) | vera-asks.js punLine |
 | t22u–t23u | 12-12 | Chapter-page VERA ASKS tile: drop "no timer" and the units line; say **"Think from first principles."** | BUILT (v20) | vera-tile.js |
+
+## v21 (2026-12-12 ET)
+- **t25u** "Delete Standing Order at top of each Q, we show it on the checkride rules page, is enough, clutters the screen." Done: the per-question STANDING ORDER banner is gone from every question screen (engine renderRun); the Pilot's Checklist stays on the Pre-Flight Briefing and the intro stem stays on the checkride home page. Suites assert the banner is absent on questions and the checklist present on the briefing.
+- **t25u** Chapter V plan approved "go with your recos" (P = V·I and I²R as BONUS derivations, ratio-only T ∝ √(LC), C5R5 ~900,000× follow-up and C5J6 3×10¹⁰ kept). Jupiter anchors the difficulty spectrum.
+- **t25u** 90-card deck: dumped in as-is to evaluate scroll speed; if cumbersome, next step is per-subject jump buttons or a two-level (chapter → laws) picker. Not built yet; waiting on the owner's look.

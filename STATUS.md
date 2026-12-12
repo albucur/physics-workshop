@@ -341,3 +341,7 @@ Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14
 - No credentials in files.
 - Backups (owner, later rule): before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune older ones; no GitHub push to `main` without the owner's approval.
 - Full list of standing rules: `docs/HANDOVER.md` section 3.
+
+## v21 (built and verified locally 2026-12-12 ET; awaiting publish)
+- Chapter V VERA ASKS + t25u Standing Order removal. All 9 Playwright suites green; 200-seed numeric sanity green; secret grep clean.
+- Archive: backups/v21-ch5-vera/site-v21-ch5-vera.tar.gz (+ .sha256). Published main SHA: (Cloud Agent to stamp).

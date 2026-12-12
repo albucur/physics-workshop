@@ -75,3 +75,10 @@ Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 - 2026-12-11 build-source: #14 admin password changed to the owner's standard one (hash regenerated from `PW_ADMIN_PASSWORD`; password never in files).
 - 2026-12-11 build-source: SOURCE CODE, the vault of 22 real physics laws for Chapters I and II: LAW DECRYPTED hologram, tap-a-symbol legend, KaTeX offline, MATH TOOL: sine (owner t41u/t42u/t43u).
 - 2026-12-11 build-ch4a (v14): Chapter IV opens with IV.1–IV.3 (toys, Field Tests, 13 SOURCE CODE cards, 4 archive records); all 47 Chapter IV images; PW_EXPERT_LABEL constant set to OVERDRIVE (owner, 3:44 PM ET); joule-eq card equation shortened to fit (J/cal).
+
+## v21
+- DONE: VERA ASKS Chapter V (30 items, sims compass/race/coilmag/slosh, tile + hub stamp Power, Coils & Radio).
+- DONE (t25u): per-question STANDING ORDER banner removed.
+- DONE: PW_SC_VERA unlock lines for 5.1–5.5; card titles "Charge induction…" / "Magnetic induction…" (ids unchanged); dead IN THE NEXT BUILD branch removed from chapters/ch5/index.html; stale build-ch5 comment fixed.
+- OPEN: 90-card PICK YOUR TOOLS deck: owner to judge scroll speed; fallback = subject jump buttons or a two-level picker.
+- OPEN: VERA ASKS Chapter V iPad check.

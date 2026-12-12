@@ -574,3 +574,9 @@ This is a **[REC] template**, not approved content. Chapter IV is "Heat as Energ
 - `assets/js/vera-asks.js`, `assets/js/vera-config.js`, `assets/css/vera-asks.css`, `chapters/ch3/vera.html`.
 - `tools/test_vera.py`; `CHANGES.md` (v18 section); `STATUS.md` (iPad rows 36 to 42, open questions 6 to 9); `PATCH-LIST.md` #36, #37.
 - Design Page (plan and earlier drafts): https://cursor.com/canvas/store-099590a6-7252-4efc-ad5a-11abb7fab2c7/c0155bd0-de2c-46f4-af5f-45ef5551ea4c
+
+## 14c. v21 notes (Chapter V)
+- No per-question STANDING ORDER banner (owner t25u): the stem shows only on the checkride home; the checklist lives in the Pre-Flight Briefing.
+- Chapter V data file uses plain string concatenation (no template literals); same item schema.
+- New sims: compass, race, coilmag, slosh. Sim callbacks clamp u to >= 0 (the first animation frame can carry a timestamp slightly before performance.now(), which made negative SVG radii).
+- Formulas not on a card (P = V·I, I²R, T ∝ √(LC)) are marked bonus:1 and derived in the BUILT STEP / steps as "BONUS, NOT IN THE BOOK".

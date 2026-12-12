@@ -59,7 +59,7 @@ try:
        c,_=run_item(tier,iid,True);ok(c==1,f'{sz} {iid} right answer -> credit 1 ({c})')
        if iid in('M1','M2','M3','M4','M5','R4','E1','J1') and sz=='land':
          shot('fmt-'+iid,True,key=True)
-       ok(pg.locator('.va-run .va-stem').count()==1,f'{sz} {iid} units stem shown')
+       ok(pg.locator('.va-run .va-stem').count()==0,f'{sz} {iid} no per-question Standing Order banner (t25u)')
        if tier=='earth':ok(pg.locator('.va-built').count()==1,f'{sz} {iid} names its BUILT STEP')
        c,sh=run_item(tier,iid,False,seed=5);ok(c==0 and sh,f'{sz} {iid} wrong -> credit 0 + turbulence ({c},{sh})')
        if iid=='M1':shot('turbulence',True,key=True)
@@ -163,8 +163,8 @@ try:
   cfg=pg.evaluate("PW_VERA.cfg.tiers.map(t=>[t.key,t.g,t.draw,t.pass])");ok(cfg==[['moon',0.17,5,4],['mars',0.38,4,3],['earth',1,3,2],['jupiter',2.53,3,2]],f'config tiers {cfg}')
 finally:
  srv.terminate()
-sw=open('sw.js').read();ok("CACHE='pw-v20'" in sw and 'vera-asks.js' in sw and 'assets/art/vera/' in sw,'sw pw-v20 precaches VERA ASKS')
-ok("PW_BUILD='build v20'" in open('assets/js/admin.js').read(),'build label v20')
+sw=open('sw.js').read();ok("CACHE='pw-v21'" in sw and 'vera-asks.js' in sw and 'assets/art/vera/' in sw,'sw pw-v21 precaches VERA ASKS')
+ok("PW_BUILD='build v21'" in open('assets/js/admin.js').read(),'build label v20')
 src=open('chapters/ch3/vera-data.js').read()+open('assets/js/vera-asks.js').read()
 ok(not any(w in src.lower() for w in ['iron man','stark','marvel','jarvis','arc reactor']),'no forbidden brand names')
 ok('scratch' not in open('assets/js/vera-asks.js').read().lower(),'no scratch pad')

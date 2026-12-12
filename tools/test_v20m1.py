@@ -53,6 +53,7 @@ try:
      ok('Good pilots follow checklists:' in bt and 'scratch paper' in bt and 'step by step' in bt and 'before you lock it in' in bt and 'Units on every answer' in bt,f'{sz} ch{ch} checklist copy')
      ok('Good pilots ignore distractions' in bt and 'SOURCE CODE deck' in bt,f'{sz} ch{ch} distractions copy')
      ok('Jupiter' not in bt,f'{sz} ch{ch} briefing keeps Jupiter secret')
+     bc=pg.inner_text('.va-brief .va-bcheck');ok('PILOT' in bc.upper() and 'Good pilots follow checklists:' in bc,f'{sz} ch{ch} Pilot checklist stays on the briefing (t25u)')
      st=pg.inner_text('.va-home .va-stem');ok(st.lower().count('good pilots follow checklists')==1 and 'units' in st,f'{sz} ch{ch} stem')
      pg.wait_for_function("[...document.querySelectorAll('.va-crew img')].every(i=>i.complete)",timeout=10000)
      nat=pg.evaluate("[...document.querySelectorAll('.va-crew img')].map(i=>[i.dataset.zoom,i.naturalWidth,Math.round(i.getBoundingClientRect().width)])")
@@ -153,7 +154,7 @@ finally:
 rg=subprocess.run(['rg','-n','Port Ferrum','--glob','!tools/test_v20m1.py','.'],capture_output=True,text=True).stdout
 left=[l for l in rg.splitlines() if re.search(r'(?<!Space)Port Ferrum',l)]
 ok(not left,f'no "Port Ferrum" left ({left[:3]})')
-sw=open('sw.js').read();ok("CACHE='pw-v20'" in sw and all(n in sw for n in ['u-torque','u-slick','u-glare','u-ferrum']),'sw pw-v20 precaches the universe art')
+sw=open('sw.js').read();ok("CACHE='pw-v21'" in sw and all(n in sw for n in ['u-torque','u-slick','u-glare','u-ferrum']),'sw pw-v21 precaches the universe art')
 ok(all(os.path.getsize(f'assets/art/vera/{n}.jpg')<65000 for n in ['u-torque','u-slick','u-glare','u-ferrum']),'universe art under 65 KB each')
 ok('arrive in the next build' not in open('chapters/ch4/index.html').read(),'Ch IV stale banner removed')
 ok('scratch' not in open('assets/js/vera-asks.js').read().lower(),'engine still has no scratch pad')
