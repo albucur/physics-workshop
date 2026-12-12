@@ -4,6 +4,12 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v20 (local, 2026-12-12): fixed / added
+- **fixed** (t18u) Law card opened from VERA ASKS closed to the Source Code page; now returns to the checkride.
+- **added** (t18u/t19u) Professor Mode SHOW ANSWER with BACK TO QUESTION / NEXT QUESTION; Jupiter ending line; checklist + distractions briefing copy; crew & Spaceport Ferrum art strip; gravity pun at the top of Vera's intro; Spaceport Ferrum rename; `fieldlines` card id; tile copy "Think from first principles."
+- **added** Chapter IV VERA ASKS (30 items, sims plateau / echo / walk / fringes).
+- **open / test on iPad:** Chapter IV difficulty (owner t17u: the underlying thermodynamics may be heavy for end of middle school; tune after the guinea-pig run); heavier-math items C4R5, C4R8, C4J4, C4J5; walk/fringes sims legible in portrait.
+
 ## v19 (local, 2026-12-11): fixed / added
 - **fixed** (t14u) START CHECKRIDE covered the planets on the File III tile (the inline button's padding overlapped the planet row). Now a block below a planet chip row; shared `assets/js/vera-tile.js`; bounding-box test.
 - **added** (t14u) Professor Mode SKIP QUESTION (top ribbon), pre-flight briefing (Fen, altitude/pass rules, fuel, certification), good-habits stem, tap-to-enlarge Vera/Fen portraits.

@@ -697,7 +697,7 @@ PW_SC.push(
  eq:null,eqFull:null,sym:[],
  ex:'Archive: \u201cFaraday\u2019s Diary\u201d. He tried for years before the heavy glass worked.',
  who:'Michael Faraday',when:'1845',limits:'',bonus:''},
-{id:'lines',ch:5,sub:4,topic:'Magnetism',kind:'prop',title:'Lines of force',
+{id:'fieldlines',ch:5,sub:4,topic:'Magnetism',kind:'prop',title:'Lines of force',
  plain:'Faraday pictured invisible lines running from charge to charge and from pole to pole. Where they crowd together the push is strong. Iron filings draw them.',
  eq:null,eqFull:null,sym:[],
  ex:'V.5: Maxwell turns these lines into equations.',

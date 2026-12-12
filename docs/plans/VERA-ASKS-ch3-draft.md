@@ -12,7 +12,7 @@ Vera is the examiner; the question is whether Avram can fly the suit solo. Each 
 | Liftoff on Earth | 1 g | Construct the missing step; spot where the law stops working | 3 per run, pool 5 |
 | Jupiter (hidden) | 2.5 g | Vera argues back: defend or concede | 2–3 per run, pool 3 |
 
-Universe: Port Ferrum; villains Mister Slick (frictionless ice), Torque (strongman, tow cables), The Glare (light cannons). Calculus-free; beyond-the-book marked BONUS.
+Universe: Spaceport Ferrum; villains Mister Slick (frictionless ice), Torque (strongman, tow cables), The Glare (light cannons). Calculus-free; beyond-the-book marked BONUS.
 
 ## The rookie
 - Option 1 (pick): **Fenwick Pell, "Fen"**. Option 2: Ollie Brisk.

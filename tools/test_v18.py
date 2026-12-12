@@ -333,7 +333,7 @@ pw=os.environ.get('PW_ADMIN_PASSWORD','')
 if pw:
   h=open('assets/js/admin.js').read().split("PW_ADMIN_HASH='")[1][:64];ok(hashlib.sha256(pw.encode()).hexdigest()==h,'admin hash matches PW_ADMIN_PASSWORD (not printed)')
 R['errors']=errs
-sw=open('sw.js').read();ok("CACHE='pw-v19'" in sw and '[1,2,3,4,5].flatMap' in sw and "chapters/ch4/f'+k" in sw and "assets/art/ch4/p'" in sw,'sw pw-v19 precaches Chapter IV (f1–f5)');ok("PW_BUILD='build v19'" in open('assets/js/admin.js').read(),'build label v16')
+sw=open('sw.js').read();ok("CACHE='pw-v20'" in sw and '[1,2,3,4,5].flatMap' in sw and "chapters/ch4/f'+k" in sw and "assets/art/ch4/p'" in sw,'sw pw-v20 precaches Chapter IV (f1–f5)');ok("PW_BUILD='build v20'" in open('assets/js/admin.js').read(),'build label v16')
 import re as _re;ok("window.PW_EXPERT_LABEL='OVERDRIVE'" in open('assets/js/store.js').read(),'PW_EXPERT_LABEL is OVERDRIVE')
 json.dump(R,open('tools/shots/v18/results.json','w'),indent=1,ensure_ascii=False)
 print('PASS',len(R['pass']),'FAIL',len(R['fail']));[print(' FAIL',f) for f in R['fail']]

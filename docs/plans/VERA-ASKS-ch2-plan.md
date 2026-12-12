@@ -18,7 +18,7 @@ Chapter I gets no checkride (owner t9u: too thin). **Chapter II is the first che
 - Stem on every checkride: "Give units with every answer. A number without units is not an answer." Every numeric item below states its answer unit (and direction where it matters).
 - No scratch pad, no timer, no calculus. Flashes and shakes fine. Jupiter is **CLOAKED** until a perfect Earth run.
 - Pass (unchanged config): Moon 4/5, Mars 3/4, Earth 2/3, Jupiter 2/3; half credit after a hint.
-- World: Port Ferrum (harbour, lab, rescue drills); Mister Slick (ice), Torque (muscle, vehicles), The Glare (light cannons). Original names only; no brands. Fenwick "Fen" Pell is the lab-coat intern in every FIND THE BUG.
+- World: Spaceport Ferrum (harbour, lab, rescue drills); Mister Slick (ice), Torque (muscle, vehicles), The Glare (light cannons). Original names only; no brands. Fenwick "Fen" Pell is the lab-coat intern in every FIND THE BUG.
 - Weight is given in newtons wherever a Chapter II law needs it (weight = mass × g is Chapter III). Only buoyancy (Ch I, which carries g in its own formula) is allowed to build a weight from a density.
 - Chapter tags: I, II. Anything beyond Gamow's Chapters I–II is marked **BONUS, NOT IN THE BOOK** (items E4, J2, J4 carry a BONUS part).
 - Deck for PICK YOUR TOOLS: the 22 Chapter I + II cards (ids below). Verified in `sourcecode-data.js`.
@@ -48,7 +48,7 @@ Chapter I gets no checkride (owner t9u: too thin). **Chapter II is the first che
     3. Special case passed off as general: "The anvil: everyone knows a stone beats a feather." (true only when air drag matters).
     4. Goofy / Vera-dismissive: "The wrench. Anvils are scared of heights." (Vera: "Noted for your file.")
   - Follow-up (assumption): "Which assumption makes your answer true?" Correct: no air (or other drag) favours one of them. Decoys: they have the same weight; they start from less than 10 m.
-- **C2M4 · FIND THE BUG** — Fen fits a heavier bob to the Port Ferrum clock-tower pendulum to slow its ticks; the tower now rings the wrong hours. Tag: Ch II.
+- **C2M4 · FIND THE BUG** — Fen fits a heavier bob to the Spaceport Ferrum clock-tower pendulum to slow its ticks; the tower now rings the wrong hours. Tag: Ch II.
   - Cards: `pendulum` [II], `aristotle-fall` [II]
   - Insight / step: Exactly one wrong line: "a heavy bob drags harder, so it swings slower". Weight does not change the time of a swing; only the string length does.
   - Trap / limit: Aristotle's "heavier is faster/slower"; why-choices: weight matters, swing size matters (a plausible misreading), only length matters (correct). No numeric part (the book gives no formula for the time).
@@ -124,7 +124,7 @@ Every Earth item names its constructed step (`built`, shown as BUILT STEP) and e
   - BUILT STEP: Call the unknown height of the wedge h. It is the same for both faces, so it cancels: the cable pull from sled 1 is W₁·h/ℓ₁, and the pull that sled 2 needs is W₂·h/ℓ₂ ÷ 2 strands; set them equal. (An auxiliary quantity that is named, used, and cancels.)
   - Insight / step: Balance the pull in the cable on each side; each side's pull is its weight × h ÷ face length.
   - Trap / limit: Equal weights ("balanced means equal"); forgetting the 2 strands; using face length ratio the wrong way round. Limit: smooth faces and ideal pulleys (no friction); Stevinus's own "no perpetual motion" argument.
-- **C2E2 · COMMIT, THEN SEE (+ limits)** — A Port Ferrum shooting-range trick: Avram aims his dart gun straight at a can hanging 8 m up, 25 m away; the can is released the instant he fires. Hit or miss, and what is the least muzzle speed that still hits before the can reaches the ground (1.00 g)? Tag: Ch II.
+- **C2E2 · COMMIT, THEN SEE (+ limits)** — A Spaceport Ferrum shooting-range trick: Avram aims his dart gun straight at a can hanging 8 m up, 25 m away; the can is released the instant he fires. Hit or miss, and what is the least muzzle speed that still hits before the can reaches the ground (1.00 g)? Tag: Ch II.
   - Cards: `projectile` [II], `fall-alike` [II], `relativity` [II], `freefall` [II]
   - Prediction options: miss, the dart passes above (it drops from the line); miss, the dart passes below because the can falls too; hit, at any muzzle speed fast enough to arrive in time (correct).
   - Answer: speed, **m/s** (≈ 20.6 m/s).
@@ -140,7 +140,7 @@ Every Earth item names its constructed step (`built`, shown as BUILT STEP) and e
   - Insight / step: Similar triangles with the image give 20 × 3 ÷ (3 + 9) = 5 m. The ferry's speed does not matter (Galileo's ship).
   - Trap / limit: Midway; adding the ferry's speed. Limits follow-up: needs a smooth flat mirror (rough surfaces scatter) and smooth, straight ferry motion.
   - **New sim: `mirror`.**
-- **C2E4 · PICK YOUR TOOLS (+ limits)** — (APPROVED SWAP, t12u) The Port Ferrum museum's "solid gold" crown has been swapped: the replica's mass is M g (1,000–2,000), and lowered into a brim-full jar it spills V cm³ of water. Gold 19.3 g/cm³, silver 10.5 g/cm³: how many grams are gold? Tag: Ch I.
+- **C2E4 · PICK YOUR TOOLS (+ limits)** — (APPROVED SWAP, t12u) The Spaceport Ferrum museum's "solid gold" crown has been swapped: the replica's mass is M g (1,000–2,000), and lowered into a brim-full jar it spills V cm³ of water. Gold 19.3 g/cm³, silver 10.5 g/cm³: how many grams are gold? Tag: Ch I.
   - Cards: `density` [I] (buoyancy accepted as the one extra card)
   - Answer: mass, **g** (kg accepted).
   - BUILT STEP: name a helper unknown V_g (gold volume); silver fills the rest, V − V_g; 19.3·V_g + 10.5·(V − V_g) = M.
@@ -213,7 +213,7 @@ Checklist:
 - [x] Every numeric item gives its answer unit (s, m, N, cm, km, km/s, AU, days, degrees, m/s) and a direction where it matters; M4 has no numeric part by design.
 - [x] Gravity written in decimals of g (0.17 g, 0.38 g, 1.00 g, 2.53 g); no fractions of g; no calculus; no scratch pad.
 - [x] Every Earth item (E1–E5) names a BUILT STEP: helper height that cancels (E1), falling frame (E2), mirror image (E3), thin-ellipse construction (E4), ghost water (E5); each ends with a limits follow-up.
-- [x] Port Ferrum cast only (Mister Slick, Torque, The Glare, Fen, Port Ferrum dock/lab/harbour); no brands.
+- [x] Spaceport Ferrum cast only (Mister Slick, Torque, The Glare, Fen, Spaceport Ferrum dock/lab/harbour); no brands.
 - [x] Chapter II law ids only; BONUS marked on E4, J1 (system name), J2 (data), J4 (number).
 - [x] Fits the engine schema (id prefix `C2M/C2R/C2E/C2J`; `ch:2`; `part:'Targeting & Trajectory'`).
 

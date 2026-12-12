@@ -14,7 +14,7 @@ Contents
 7. The six formats and when to use each
 8. Multiple choice: the four traps in detail
 9. Limits, hidden assumptions and "where does the law break"
-10. Universe, cast and voice (Port Ferrum, villains, Vera, Fen)
+10. Universe, cast and voice (Spaceport Ferrum, villains, Vera, Fen)
 11. Art rules
 12. Numbers, units, randomisation and sanity
 13. The item schema, field by field, with examples
@@ -106,7 +106,7 @@ Apply all of these to every item and every chapter:
 
 1. **[OWNER] No memorisation, no plug-and-chug.** Test concepts, how they connect and how they apply. A word problem must need a first-principles step.
 2. **[OWNER] Not school-like.** Comic-hero world, dry Vera, flight framing.
-3. **[OWNER] Own universe** with original names (Port Ferrum; villains Mister Slick, Torque, The Glare). No comic-book superhero brands or character names (brands are a soft rule; keep them out).
+3. **[OWNER] Own universe** with original names (Spaceport Ferrum; villains Mister Slick, Torque, The Glare). No comic-book superhero brands or character names (brands are a soft rule; keep them out).
 4. **[OWNER] Calculus-free**, like the story, toys and Field Tests. (Calculus belongs only in DEEP CODE.)
 5. **[OWNER] Paraphrase the book, never quote it.** Mark anything beyond the book **BONUS, NOT IN THE BOOK** (or BONUS DATA for values).
 6. **[OWNER] Multiple choice is rare**, and when used always has exactly the four traps (section 8).
@@ -303,8 +303,8 @@ Ways to test it, from Chapter III:
 
 ## 10. Universe, cast and voice
 
-### 10.1 Port Ferrum and the villains
-- **Setting:** the hero world is **Port Ferrum**, a comic-book city with labs, harbours, plazas, drones and rescue drills. It has a comic-book superhero feel but original names [OWNER: "real world of... a comic-book superhero world"; brands soft-avoided].
+### 10.1 Spaceport Ferrum and the villains
+- **Setting:** the hero world is **Spaceport Ferrum**, a comic-book city with labs, harbours, plazas, drones and rescue drills. It has a comic-book superhero feel but original names [OWNER: "real world of... a comic-book superhero world"; brands soft-avoided].
 - **Villains of the week [BUILT]:**
   - **Mister Slick**: frictionless ice; freezes the plaza.
   - **Torque**: strongman; tow cables, getaway van, tug of war.
@@ -433,6 +433,16 @@ The file ends with `window.PW_VERA_DATA={ch:3, part:'Thrust & Flight', items, ho
 - **Portrait pop-up:** every Vera/Fen portrait (and the liftoff/turbulence scene) inside `#vera-root` is tappable: a lightbox shows the 480 px art with a caption; closes on ✕, a tap outside, or Escape; Enter/Space opens from the keyboard. Desktop hover: zoom-in cursor and a soft glow. `PW_VERA.zoom(name)`.
 - **Chapter tile:** shared `assets/js/vera-tile.js` (`PW_VERA_TILE(ch, roman, nFiles, slotId)`); the planets sit in their own chip row and START CHECKRIDE is a block below them (the old inline button covered the planets).
 
+## 14b. Engine/UI features added in v20 Milestone 1 (owner t17u–t23u, 2026-12-12)
+- **Spaceport Ferrum:** the city is now **Spaceport Ferrum** everywhere (renamed in v20, owner t19u).
+- **Professor Mode SHOW ANSWER:** a ribbon button beside SKIP QUESTION (run only; hidden on planets/results and outside Professor Mode). It opens an answer-key preview (`#va-peek`) inside `#va-fb`: the exact answer, cards, right option, wrong line or plan, BUILT STEP, worked solution and KEY. Nothing is scored or locked. **BACK TO QUESTION** closes it and scrolls to the question; **NEXT QUESTION ▶** skips on (same as SKIP); the ribbon button toggles (label HIDE ANSWER while open). Plumbing: `ansBtn()`, `keyLines()`, `showAnswer()`, `hideAnswer()`.
+- **Law cards from VERA ASKS:** REVIEW THESE CARDS links use `source/index.html?from=vera-chN#id`; the card's ✕ / Escape / tap-outside returns to `chapters/chN/vera.html` (history back when it came from there). Direct Source Code browsing is unchanged.
+- **Jupiter ending:** clearing the heaviest planet says "Cleared Jupiter. There isn’t a heavier planet in this system. Take the bow; just don’t expect me to clap." (override `D.topLine`).
+- **Intro gravity pun** (t21u: top of Vera's intro, not in Certification): "RULE ONE · Difficulty here is a matter of gravity. Same as real rocketry: the deeper the well, the more thrust it takes to climb out…", built from the visible tiers (cloaked planets stay unnamed); override `D.punLine`.
+- **Briefing:** PILOT’S CHECKLIST panel ("Good pilots follow checklists:" from `CFG.checklist`; "Good pilots ignore distractions…" from `CFG.distract`) and a **CREW & SPACEPORT FERRUM** strip: 56 px tappable thumbnails + one punchy line each (Vera, Fen, Torque, Mister Slick, The Glare, Spaceport Ferrum; override `D.crew`). Art: `assets/art/vera/u-torque|u-slick|u-glare|u-ferrum.jpg` (480 px).
+- **Stem** now opens "Good pilots follow checklists:". **Chapter tile copy** (t22u/t23u): "Moon, then Mars, then Earth. Think from first principles." (shared `vera-tile.js`, so Ch II, III and IV all get it).
+- **Card id:** Ch V.4 "Lines of force" is now `fieldlines` (Ch IV.5 keeps `lines`). Test: `tools/test_v20m1.py`.
+
 ## 15. Tuning knobs (`assets/js/vera-config.js`)
 
 The ONE place to tune; the engine and every chapter's data read it. [OWNER t66u] made tunability a requirement because Earth difficulty is unknown.
@@ -478,7 +488,7 @@ This is a **[REC] template**, not approved content. Chapter IV is "Heat as Energ
 
 **Step 2. Find the misconceptions and limits.** For each concept note the natural wrong guess and the hidden assumptions (for example: temperature is not heat; a heat engine cannot turn all heat into work; "absolute zero" is a limit; ideal-gas assumptions).
 
-**Step 3. Draft Moon (8 items, draw 5): recognition and application.** One law, used once, in a Port Ferrum job. Example sketches:
+**Step 3. Draft Moon (8 items, draw 5): recognition and application.** One law, used once, in a Spaceport Ferrum job. Example sketches:
 - C4M1 tools: a villain's heat ray warms a tank; how much energy to raise it by a given amount (heat and temperature, not just "hot"). Trap: confusing temperature with energy.
 - C4M2 bug: Fen converts a thermometer reading with the wrong offset. 
 - C4M3 commit: which way does heat flow between a hot suit plate and cold water (sim to add).

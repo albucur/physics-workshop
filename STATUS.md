@@ -11,6 +11,13 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
+## 0. v20 milestone (built, tested, packed; awaiting Cloud Agent publish) · Sat 2026-12-12, ~1:45 AM ET
+**v20 = owner t17u–t23u patches (Milestone 1) + Chapter IV VERA ASKS checkride (Milestone 2).** Archive: store `backups/v20-ch4-vera/site-v20-ch4-vera.tar.gz` (+ `.sha256`). The Cloud Agent stamps the published `main` SHA here after pushing (owner t15u: auto-publish on green, keep 1–2 backups; t16u: report SHAs only if something deviates).
+- Chapter IV checkride (part **Heat Management**): `chapters/ch4/vera.html`, `chapters/ch4/vera-data.js` (30 items C4M1–8, C4R1–8, C4E1–8, C4J1–6), sims `plateau`, `echo`, `walk`, `fringes`; File IV tile; hub stamp.
+- Milestone 1: Law-card return, SHOW ANSWER, Jupiter ending, briefing copy, crew strip, gravity pun, Spaceport Ferrum, `fieldlines`, tile copy.
+- Tests: new `tools/test_vera_ch4.py`, `tools/test_v20m1.py`. Results: CHANGES.md v20.
+- **iPad checklist for v20:** finish IV.1–IV.5 → File IV tile → Moon/Mars/Earth (sims plateau, echo, walk, fringes readable) · Professor Mode SHOW ANSWER → BACK / NEXT · a REVIEW card → ✕ returns to VERA ASKS · crew strip thumbnails · hub stamp Heat Management.
+
 ## 0. v19 milestone (published) · Fri 2026-12-11, 11:21 PM ET
 **v19 = Chapter II VERA ASKS checkride + owner t14u engine/UI patches.** Published on `main` at `11427889c0a049ab9ef6af58629b6f11606136fb` (`1142788`). Backup branch `backup/main-c1495a3` points at `c1495a3c405830784847dd1f5ce98f55d00126ea` (main just before this publish). Built and tested in the box working copy `/workspace/physics-workshop`; archive in store `backups/v19-ch2-vera/site-v19-ch2-vera.tar.gz` (+ `.sha256`), sha256 `df4fada3a65af717f3a2ce97a5063acd0a83b5fc307006650262c205ae64daef`. Cache `pw-v19`, `PW_BUILD='build v19'`.
 - Chapter II checkride (tests Chapters I + II; suit part **Targeting & Trajectory**): `chapters/ch2/vera.html`, `chapters/ch2/vera-data.js` (23 items C2M1–C2M8, C2R1–C2R6, C2E1–C2E5, C2J1–C2J4; owner t12u swaps: C2E4 crown alloy, C2M8 bug-only), 3 new sims `drips`, `canshot`, `mirror`; tile on File II (locked until II.1–II.4 are done), hub stamp.

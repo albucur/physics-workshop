@@ -31,6 +31,12 @@
  /* ?from=chN/fK: Back returns to that lesson's SOURCE CODE tab (owner, v11); otherwise Back goes to the hub */
  const fr=(new URLSearchParams(location.search).get('from')||'').match(/^ch(\d)\/f(\d)$/);
  if(fr){const bk=document.getElementById('vault-back');bk.href='../chapters/ch'+fr[1]+'/f'+fr[2]+'/index.html#code';bk.textContent='◀ File '+['','I','II','III','IV','V','VI','VII','VIII'][+fr[1]]+'.'+fr[2]}
+ /* ?from=vera-chN (owner t18u): a card opened from VERA ASKS "REVIEW THESE CARDS" closes straight back to that checkride; direct browsing is unchanged */
+ const fv=(new URLSearchParams(location.search).get('from')||'').match(/^vera-ch(\d)$/),veraURL=fv?'../chapters/ch'+fv[1]+'/vera.html':null;
+ if(fv){const bk=document.getElementById('vault-back');bk.href=veraURL;bk.textContent='◀ VERA ASKS';document.getElementById('sc-x').setAttribute('aria-label','Close and return to VERA ASKS')}
+ let fromVera=false;
+ function backToVera(){const u=new URL(veraURL,location.href);let ref=null;try{ref=document.referrer?new URL(document.referrer):null}catch(e){}
+  if(ref&&ref.pathname===u.pathname&&history.length>1)history.back();else location.href=u.href}
  const X=PW_SCX, p=PW_STORE.get(), el=document.getElementById('cards'), fl=document.getElementById('filters');
  let topic='All';
  fl.before(X.modeSwitch());
@@ -52,13 +58,13 @@
  }
  const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
  function show(c){X.detail(c,body);dlg.classList.add('on');document.documentElement.classList.add('sc-lock');history.replaceState(null,'',location.search+'#'+c.id);dlg.querySelector('#sc-x').focus()}
- function hide(){dlg.classList.remove('on');document.documentElement.classList.remove('sc-lock');X.closeTool();history.replaceState(null,'',location.pathname+location.search)}
+ function hide(){if(fromVera){fromVera=false;dlg.classList.remove('on');X.closeTool();backToVera();return}dlg.classList.remove('on');document.documentElement.classList.remove('sc-lock');X.closeTool();history.replaceState(null,'',location.pathname+location.search)}
  document.getElementById('sc-x').onclick=hide;dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('sc-tool'))X.closeTool();else hide()}});
  render();
  window.addEventListener('pw-scmode',()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)});
  let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>el.querySelectorAll('.ce').forEach(X.fitEq),120)});
- const h=location.hash.slice(1),c=PW_SC.find(x=>x.id===h);if(c&&X.unlocked(c,p))show(c);
+ const h=location.hash.slice(1),c=PW_SC.find(x=>x.id===h);if(c&&X.unlocked(c,p)){show(c);if(veraURL)fromVera=true}
  window.PW_VAULT={render,show,hide};
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

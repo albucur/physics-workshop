@@ -2,7 +2,7 @@
 
 > **Filed in the repo** on Fri 2026-12-11 (ET) from the owner's authoring pack, content unchanged except this note. Index: [`docs/OWNER-RULES-LEDGER.md`](../OWNER-RULES-LEDGER.md) · checkrides: [`docs/VERA-ASKS-AUTHORING.md`](../VERA-ASKS-AUTHORING.md).
 
-How to make new art, video and character appearances that match what is already shipped. Companion to `docs/STYLE-FINGERPRINT.md` (Chapter I-era detail, palette, crop rules) and `docs/VERA-ASKS-AUTHORING.md` sections 10 and 11 (Port Ferrum, Fen, Vera examiner art). Tags: **[OWNER]**, **[BUILT]**, **[REC]**.
+How to make new art, video and character appearances that match what is already shipped. Companion to `docs/STYLE-FINGERPRINT.md` (Chapter I-era detail, palette, crop rules) and `docs/VERA-ASKS-AUTHORING.md` sections 10 and 11 (Spaceport Ferrum, Fen, Vera examiner art). Tags: **[OWNER]**, **[BUILT]**, **[REC]**.
 
 ## 1. Style [OWNER, BUILT]
 - **"Holo Lab"**: anime / game-cinematic painted illustration; a **brighter dusk-lit** high-tech inventor's lab with a city skyline window; **cyan holograms with warm amber accents**; clean expressive faces; painterly lighting; medium-bright and readable. The owner **rejected an all-blue, too-dark look**: always a warm/cool contrast (warm lamp or sunset one side, cyan rim the other). Approved swatch: `refs/swatch-v2.jpg` (= `docs/style/holo-lab-swatch-v2-approved.jpg`).
@@ -24,7 +24,7 @@ How to make new art, video and character appearances that match what is already 
 | **Vera** (about 17) | long dark ponytail, big dark eyes, sharp brows, navy blazer, light-grey tee, dark trousers, glowing tablet; default face a deadpan "really?" with one eyebrow up. **Teen-appropriate always: never romantic, flirty or sexualised; no bedroom or intimate settings.** Smiles rarely. Uses her **full expression range** matched to each beat [OWNER t47u: "We are using all Vera's different expressions right in different situations/reactions as to not be monotonous"]. | `docs/style/characters/vera-model-sheet.jpg`. **Examiner look only on the VERA ASKS tab** [OWNER t65u]: reading glasses low on the nose, clipboard, hair pinned up, sceptical or stern; glasses off for the certification smile, in the lab. |
 | **Fen (Fenwick Pell, "the Intern")** | about 19, oversized lab coat, goggles pushed up on the forehead, sticky notes; kind, absent-minded [OWNER t64u]. VERA ASKS only so far. Owner may want him older or younger. | `assets/art/vera/fen-*.jpg`, `tools/sheets/vera/fen.jpg` |
 | **Geo** | see `GEO.md` | `tools/sheets/ch7-H0/geo-model.jpg` (to be made) |
-| **Port Ferrum villains** (VERA ASKS only) | **Mister Slick** (frictionless ice), **Torque** (strongman, cables), **The Glare** (light cannons). Comic-book-city tone, original names. | scenes in `assets/art/vera/s-*.jpg` |
+| **Spaceport Ferrum villains** (VERA ASKS only) | **Mister Slick** (frictionless ice), **Torque** (strongman, cables), **The Glare** (light cannons). Comic-book-city tone, original names. | scenes in `assets/art/vera/s-*.jpg`; portraits `u-torque`, `u-slick`, `u-glare`, city `u-ferrum` (v20; sheet `tools/sheets/vera/universe.jpg`) |
 | **Historical figures** | expressive, human, humorous, never statues. State the look in words and pass a good earlier panel as a ref for recurring figures (Archimedes: short white-grey hair and beard in all panels). | **historical-only** style crop |
 
 ## 4. Two kinds of sheets (never mix) [OWNER, rule 4]

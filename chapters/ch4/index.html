@@ -8,6 +8,7 @@
 <title>File IV — Heat as Energy</title>
 <link rel="stylesheet" href="../../assets/css/shared.css">
 <link rel="stylesheet" href="ch4.css">
+<link rel="stylesheet" href="../../assets/css/vera-asks.css">
 <style>
  .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
  @media(max-width:560px){.subs{grid-template-columns:1fr}}
@@ -28,11 +29,13 @@
 <div class="wrap">
  <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
   <h1 class="hd"><small>HOLO-FILE IV · HEAT AS ENERGY</small>Pick a file</h1></div>
- <p class="lead">Chapter IV: heat stops being a mystery fluid and becomes motion, money and a law nobody can cheat. Two systems: <span class="chip">HEAT MANAGEMENT</span> <span class="chip">SPECTRAL SCANNER</span>. Five files, any order. Each one brings a part online: <b>IV.1</b> Thermal Sensors, <b>IV.2</b> Energy Ledger, <b>IV.3</b> Cooling Loop, <b>IV.4</b> Acoustic Sensors Mk II + Flow Governor, <b>IV.5</b> Spectral Scanner. Each file has an optional Field Test. Files IV.4 and IV.5 arrive in the next build.</p>
+ <p class="lead">Chapter IV: heat stops being a mystery fluid and becomes motion, money and a law nobody can cheat. Two systems: <span class="chip">HEAT MANAGEMENT</span> <span class="chip">SPECTRAL SCANNER</span>. Five files, any order. Each one brings a part online: <b>IV.1</b> Thermal Sensors, <b>IV.2</b> Energy Ledger, <b>IV.3</b> Cooling Loop, <b>IV.4</b> Acoustic Sensors Mk II + Flow Governor, <b>IV.5</b> Spectral Scanner. Each file has an optional Field Test.</p>
  <div class="subs" id="subs"></div>
+ <div id="va-tile-slot"></div>
 </div>
 <script src="../../assets/js/store.js"></script>
 <script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/vera-tile.js"></script>
 <script>
 const SUBS=[
  {n:1,t:'Hot or Not',who:'Galileo · Boyle · Black',q:'The suit just cooked itself and you didn\u2019t notice. Turns out nobody could measure \u201chot\u201d for about two thousand years.',href:'f1/index.html',img:'../../assets/art/ch4/p7.jpg',state:'play'},
@@ -51,6 +54,8 @@ SUBS.forEach(s=>{
   '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'IN THE NEXT BUILD')+'</span>';
  if(s.state==='soon')a.removeAttribute('href');
  g.appendChild(a)});
+/* VERA ASKS tile (shared: assets/js/vera-tile.js) */
+PW_VERA_TILE(4,'IV',5,'va-tile-slot');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script>
 </body></html>

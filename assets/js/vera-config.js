@@ -19,5 +19,7 @@ window.PW_VERA_CONFIG={
  toolsExtra:1,         /* PICK YOUR TOOLS: extra (unneeded) cards allowed on top of the right ones */
  tolDefault:0.03,      /* numeric tolerance (fraction) when a question doesn't set its own */
  flash:true,           /* white flash on turbulence (owner: flashes are fine) */
- stem:'Give units with every answer: a number without units is not an answer. Good pilot habits: show your work on scratch paper, go step by step, and check your answer before you lock it in.'
+ stem:'Good pilots follow checklists: units on every answer (a number without units is not an answer), show your work on scratch paper, go step by step, and check your answer before you lock it in.',
+ checklist:['Units on every answer. A number without units is not an answer.','Show your work on scratch paper.','Go step by step.','Check your answer before you lock it in.'], /* briefing checklist (owner t18u) */
+ distract:'Your SOURCE CODE deck holds every law you have decoded, later chapters included, and most of them have nothing to do with the question. Pick only the cards the job needs: one spare is forgiven, a toolbox dumped on the floor is not.' 
 };

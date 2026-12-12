@@ -163,8 +163,8 @@ try:
   cfg=pg.evaluate("PW_VERA.cfg.tiers.map(t=>[t.key,t.g,t.draw,t.pass])");ok(cfg==[['moon',0.17,5,4],['mars',0.38,4,3],['earth',1,3,2],['jupiter',2.53,3,2]],f'config tiers {cfg}')
 finally:
  srv.terminate()
-sw=open('sw.js').read();ok("CACHE='pw-v19'" in sw and 'vera-asks.js' in sw and 'assets/art/vera/' in sw,'sw pw-v19 precaches VERA ASKS')
-ok("PW_BUILD='build v19'" in open('assets/js/admin.js').read(),'build label v19')
+sw=open('sw.js').read();ok("CACHE='pw-v20'" in sw and 'vera-asks.js' in sw and 'assets/art/vera/' in sw,'sw pw-v20 precaches VERA ASKS')
+ok("PW_BUILD='build v20'" in open('assets/js/admin.js').read(),'build label v20')
 src=open('chapters/ch3/vera-data.js').read()+open('assets/js/vera-asks.js').read()
 ok(not any(w in src.lower() for w in ['iron man','stark','marvel','jarvis','arc reactor']),'no forbidden brand names')
 ok('scratch' not in open('assets/js/vera-asks.js').read().lower(),'no scratch pad')
