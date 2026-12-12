@@ -17,3 +17,6 @@ html.pw-adm body{padding-top:38px}
 #pw-adm-dlg .shake{animation:pwshake .3s}
 @keyframes pwshake{20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){#pw-adm-dlg .shake{animation:none}}
+
+/* ribbon page tools (VERA ASKS skip, v19) */
+#pw-adm-bar .bt.tool{background:#06323d;border-color:#3be3ff;color:#c9f7ff}#pw-adm-bar .bt[hidden]{display:none}

@@ -35,6 +35,7 @@
 </div>
 <script src="../../assets/js/store.js"></script>
 <script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/vera-tile.js"></script>
 <script>
 const SUBS=[
  {n:1,t:'Three Laws and a Bad Roommate',who:'Newton',q:'The universe\u2019s rulebook, written during a lockdown by a man who cut a door for his cat. And then smaller doors for the kittens.',href:'f1/index.html',img:'../../assets/art/ch3/p1.jpg',state:'play'},
@@ -54,12 +55,8 @@ SUBS.forEach(s=>{
   '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'IN THE NEXT BUILD')+'</span>';
  if(s.state==='soon')a.removeAttribute('href');
  g.appendChild(a)});
-/* VERA ASKS tile: locked until every Chapter III file is done (Professor Mode: always open) */
-(function(){const ok=window.PW_ADMIN||PW_STORE.chapterDone(3),v=(PW_STORE.chapter(3).vera)||{},t=v.tiers||{};
- const pl=k=>'<span class="'+((t[k]||{}).cleared?'clr':'')+'">'+({moon:'🌑',mars:'🔴',earth:'🌍'})[k]+'</span>';
- const a=document.createElement(ok?'a':'div');a.className='va-tile'+(ok?'':' locked');if(ok)a.href='vera.html';a.id='va-tile';
- a.innerHTML='<img src="../../assets/art/vera/'+(v.cert?'v-tick':'v-stern')+'.jpg" alt=""><div><h3>VERA ASKS · CHECKRIDE'+(v.cert?' · FLIGHT CERTIFIED ✓':'')+'</h3><p>'+(ok?'Vera tests whether you can fly the suit solo. Moon, then Mars, then Earth. No timer. Units, always.':'🔒 Vera: “Finish the files. Then we’ll see.” (unlocks after all six Chapter III files)')+'</p><div class="pls">'+pl('moon')+pl('mars')+pl('earth')+(t.earth&&t.earth.perfect?'<span class="clr">🪐</span>':'')+'</div>'+(ok?'<span class="btn primary">'+(v.cert?'FLY AGAIN':'START CHECKRIDE')+'</span>':'')+'</div>';
- document.getElementById('va-tile-slot').appendChild(a)})();
+/* VERA ASKS tile (shared: assets/js/vera-tile.js) */
+PW_VERA_TILE(3,'III',6,'va-tile-slot');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script>
 </body></html>

@@ -1,7 +1,7 @@
 /* Professor Mode (admin). Spec: content-scripts/ADMIN-MODE.md. Light client-side protection only: the hash below is public.
    Load right after store.js on every page. Normal visitors see nothing except the small version label on the hub. */
 (function(){
- const PW_BUILD='build v18';
+ const PW_BUILD='build v19';
  const PW_ADMIN_HASH='a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a';
  const SK='pw.admin', SW='pw.admin.w';
  let on=false,wr=false;
@@ -68,5 +68,9 @@
   if(v){v.textContent=PW_BUILD;css();longpress(v)}
   if(on)banner();
  });
- window.PW_ADMIN_API={real:real,exit:exit,sha256:sha256,writes:()=>wr,build:PW_BUILD};
+ /* Page tools in the ribbon (e.g. VERA ASKS 'SKIP QUESTION', owner t14u): ribbon(id,label,onclick,show). Safe to call before the banner exists. */
+ function ribbon(id,label,fn,show){const go=()=>{const bar=document.getElementById('pw-adm-bar');if(!bar)return;let b=document.getElementById(id);
+  if(!b){b=document.createElement('button');b.type='button';b.className='bt tool';b.id=id;b.textContent=label;bar.insertBefore(b,bar.querySelector('.sp').nextSibling)}b.onclick=fn;b.hidden=!show};
+  if(document.getElementById('pw-adm-bar'))go();else ready(go)}
+ window.PW_ADMIN_API={real:real,exit:exit,sha256:sha256,writes:()=>wr,build:PW_BUILD,ribbon:ribbon};
 })();

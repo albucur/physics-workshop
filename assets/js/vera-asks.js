@@ -34,13 +34,38 @@ function planet(k,sz){sz=sz||64;const P={moon:['#c9ccd6','#8d93a3',''],mars:['#e
  return '<svg class="va-planet" viewBox="0 0 64 64" width="'+sz+'" height="'+sz+'" aria-hidden="true"><defs><radialGradient id="pg'+k+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+P[0]+'"/><stop offset="1" stop-color="'+P[1]+'"/></radialGradient><clipPath id="pc'+k+'"><circle cx="32" cy="32" r="28"/></clipPath></defs><circle cx="32" cy="32" r="28" fill="url(#pg'+k+')"/><g clip-path="url(#pc'+k+')">'+cr+P[2]+'</g></svg>'}
 /* ---------- state ---------- */
 let S=null, root=null;
-function portrait(name,cls){return '<img class="va-face '+(cls||'')+'" src="'+ART+name+'.jpg" alt="">'}
+const CAP={'v-stern':'Vera, examiner mode','v-sceptic':'Vera, unconvinced','v-facepalm':'Vera, after your answer','v-tick':'Vera, satisfied (briefly)','v-smile':'Vera, glasses off. Rare.','v-argue':'Vera, arguing back',
+ 'fen-eager':'Fen (Fenwick Pell), the Intern: eager','fen-sheepish':'Fen, the Intern: sheepish','fen-confused':'Fen, the Intern: confused','fen-sorry':'Fen, the Intern: sorry','s-liftoff':'Liftoff','s-turbulence':'Turbulence'};
+const capOf=n=>CAP[n]||n, whoOf=n=>n.startsWith('fen')?'FEN · THE INTERN':n.startsWith('v-')?'VERA · EXAMINER':'VERA ASKS';
+/* portraits are 480 px art shown small: every one is tappable and opens full size (owner t14u) */
+function portrait(name,cls){return '<img class="va-face '+(cls||'')+'" src="'+ART+name+'.jpg" alt="'+esc(capOf(name))+'" data-zoom="'+name+'" tabindex="0" role="button" title="Tap to enlarge">'}
+let zoomPrev=null;
+function zoom(name){closeZoom();zoomPrev=document.activeElement;const z=document.createElement('div');z.className='va-zoom';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');z.setAttribute('aria-label',capOf(name));
+ z.innerHTML='<figure><img src="'+ART+name+'.jpg" alt="'+esc(capOf(name))+'" width="480" height="480"><figcaption><b class="hd">'+whoOf(name)+'</b>'+esc(capOf(name))+'</figcaption><button type="button" class="va-zx" aria-label="Close">✕</button></figure>';
+ z.addEventListener('click',ev=>{if(ev.target===z||ev.target.closest('.va-zx'))closeZoom()});document.body.appendChild(z);try{z.querySelector('.va-zx').focus({preventScroll:true})}catch(x){}}
+function closeZoom(){const z=document.querySelector('.va-zoom');if(!z)return;z.remove();if(zoomPrev&&zoomPrev.focus)try{zoomPrev.focus({preventScroll:true})}catch(x){}zoomPrev=null}
+document.addEventListener('click',ev=>{const im=ev.target.closest&&ev.target.closest('img[data-zoom]');if(im&&root&&root.contains(im)){ev.preventDefault();zoom(im.dataset.zoom)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeZoom();else if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches&&ev.target.matches('#vera-root img[data-zoom]')){ev.preventDefault();zoom(ev.target.dataset.zoom)}});
+/* Professor Mode: SKIP QUESTION lives in the top ribbon (admin.js), never in the question panel (owner t14u) */
+function skipBtn(on){if(window.PW_ADMIN&&window.PW_ADMIN_API&&PW_ADMIN_API.ribbon)PW_ADMIN_API.ribbon('pw-adm-skip','SKIP QUESTION ▶▶',skip,!!on)}
+function skip(){if(!S||!S.items[S.k])return;const cur=S.items[S.k];if(!cur.done){cur.credit=0;cur.skipped=true;cur.done=true}
+ S.alt=S.items.reduce((a,x)=>a+x.credit,0);S.k++;renderRun();window.scrollTo(0,0)}
 function start(tierKey,seed,ids){const t=tierOf(tierKey);seed=seed==null?(Date.now()%2147483647):seed;const R=rng(seed);
  const pool=D.items.filter(i=>i.tier===tierKey);const pick=ids?ids.map(id=>D.items.find(i=>i.id===id)):R.shuffle(pool).slice(0,Math.min(t.draw,pool.length));
  S={tier:t,seed,R,items:pick.map(it=>({it,p:it.gen?it.gen(R,gOf(tierKey)):{},credit:0,hint:false,parts:[]})),k:0,fuel:CFG.fuelStart,alt:0,wrongs:0};
  renderRun()}
 /* ---------- layout: tier select ---------- */
-function home(){S=null;const v=prog();
+/* ---------- pre-flight briefing (owner t14u): Fen, altitude/pass rules, fuel & hints, certification ---------- */
+function briefing(v){const T=CFG.tiers,first=!T.some(t=>(v.tiers[t.key]||{}).runs),cert=T.find(t=>t.certifies),hid=T.find(t=>t.hidden);
+ const fen=D.fenLine||'Fenwick Pell. Lab coat, two pens, no idea where either of them is. He gets one little part of every job: a line of maths, a label, a wire. In FIND THE BUG, that little part has quietly wrecked your work: a clock that still runs fast, a beam that never reaches its target, a crew booked on the wrong shuttle. Find his ONE wrong line, then say why it is wrong. The lines before it are fine. Usually.';
+ return '<details class="va-brief"'+(first?' open':'')+'><summary class="hd">PRE-FLIGHT BRIEFING <small>'+(first?'read it once, then fly':'tap to read it again')+'</small></summary><div class="va-bgrid">'+
+  '<section class="va-bfen">'+portrait('fen-eager','sm')+'<div><h3 class="hd">MEET FEN · “THE INTERN”</h3><p>'+esc(fen)+'</p><p class="va-bv"><b>VERA</b>I call him the Intern. He has a name. I don’t use it.</p></div></section>'+
+  '<section><h3 class="hd">ALTITUDE = LIFTOFF</h3><p>The bar beside each question is your altitude. A clean answer is <b class="ok">THRUST +1</b>; partly right, or right after a hint, is <b class="mid">+'+CFG.partCredit+'</b>; wrong is <b class="bad">TURBULENCE</b>. Climb past the dashed line before the questions run out and you lift off. Questions are drawn at random every flight. No timer.</p>'+
+   '<ul class="va-rules">'+T.map(t=>{const show=!t.hidden||tierOpen(t);return '<li><i class="dot '+(show?t.key:'cloak')+'"></i><b>'+(show?esc(t.name):'Cloaked planet')+'</b><span>'+(show?t.g.toFixed(2)+' g · ':'')+t.pass+' of '+t.draw+' to lift off</span></li>'}).join('')+'</ul></section>'+
+  '<div class="va-bcol"><section><h3 class="hd">FUEL &amp; HINTS</h3><p>Every flight launches with <b>'+CFG.fuelStart+' fuel</b>. A hint costs <b>'+CFG.hintCost+'</b>, one per question, and that question can then earn at most <b>+'+CFG.hintCredit+'</b>. Run the tank dry and you fly the rest on your own. Units on every answer, always.</p></section>'+
+  '<section><h3 class="hd">CERTIFICATION</h3><p>Clear each planet to open the next. Clear <b>'+esc(cert?cert.name:'the last planet')+'</b> and the suit part <b>'+esc(D.part||'')+'</b> is stamped <b class="ok">FLIGHT CERTIFIED</b> on the Workshop hub.'+(hid?' A <b>perfect</b> '+esc(tierOf(hid.unlock.replace('perfect:','')).name)+' flight uncloaks one more planet. I won’t say which. It’s big.':'')+'</p></section></div>'+
+ '</div></details>'}
+function home(){S=null;skipBtn(false);closeZoom();const v=prog();
  let h='<div class="va-home">'+portrait('v-stern','big')+'<div class="va-intro"><div class="va-tag hd">VERA ASKS · CHECKRIDE</div><p class="va-say"><b>VERA</b>'+esc(D.homeLine||'I\u2019m the examiner. You\u2019re the pilot, allegedly. Pick a planet; heavier gravity, harder questions.')+'</p>'+
   '<p class="va-stem">'+esc(CFG.stem)+'</p>'+(v.cert?'<div class="va-certline hd">'+esc(D.part)+' · FLIGHT CERTIFIED ✓</div>':'')+'</div></div><div class="va-tiers">';
  CFG.tiers.forEach(t=>{if(!tierVisible(t)){h+='<div class="va-tier hidden"><div class="pl">?</div><div class="nm hd">???</div><div class="gx">CLOAKED</div><div class="st">Some planets only show up for perfect pilots.</div></div>';return}
@@ -48,13 +73,13 @@ function home(){S=null;const v=prog();
   h+='<button class="va-tier '+(open?'open':'locked')+(r.cleared?' cleared':'')+'" data-t="'+t.key+'" '+(open?'':'aria-disabled="true"')+'>'+planet(t.key,72)+
    '<div class="nm hd">'+(t.hidden?'':'Liftoff on ')+esc(t.name)+'</div><div class="gx">'+t.g.toFixed(2)+' g</div><div class="st">'+
    (open?(r.cleared?'CLEARED ✓ · best '+fmt(r.best,1)+'/'+t.draw:(r.runs?'best '+fmt(r.best||0,1)+'/'+t.draw+' · need '+t.pass:t.draw+' questions · need '+t.pass+' to lift off')):'🔒 '+(t.unlock==='chapter'?'finish every file first':'clear '+tierOf(t.unlock.replace('perfect:','')).name+' first'))+'</div></button>'});
- h+='</div>';root.innerHTML=h;
+ h+='</div>'+briefing(v);root.innerHTML=h;
  $$('.va-tier.open',root).forEach(b=>b.onclick=()=>start(b.dataset.t))}
 /* ---------- run screen ---------- */
 function bar(){const t=S.tier,alt=Math.max(0,Math.min(1,S.alt/t.draw)),gl=t.pass/t.draw;
  return '<div class="va-bar" style="--alt:'+(alt*100)+'%;--gl:'+(gl*100)+'%"><div class="lbl hd">ALT</div><div class="tube"><div class="fill"></div><div class="gline"><span>'+t.g.toFixed(2)+' g</span></div><div class="suit">▲</div></div>'+
   '<div class="lbl hd">FUEL</div><div class="fuel"><div style="width:'+S.fuel+'%"></div></div><div class="cnt">'+(S.k+1>S.items.length?S.items.length:S.k+1)+' / '+S.items.length+'</div></div>'}
-function renderRun(){const cur=S.items[S.k];if(!cur){return results()}
+function renderRun(){const cur=S.items[S.k];if(!cur){return results()}skipBtn(true);
  const it=cur.it;cur.stage=0;cur.parts=[];
  root.innerHTML='<div class="va-run"><div class="va-side">'+bar()+'</div><div class="va-main"><div class="va-head"><span class="va-tag hd">'+planet(S.tier.key,26)+' '+esc(S.tier.name)+' · '+S.tier.g.toFixed(2)+' g</span><span class="va-fmt hd">'+FMT[it.fmt]+'</span><span class="va-chs">'+esc(it.tags||'')+'</span></div>'+
   '<p class="va-stem">'+esc(CFG.stem)+'</p><h2 class="va-title">'+esc(it.id)+' · '+esc(it.title)+(it.bonus?' <span class="chip va-bonus">BONUS</span>':'')+'</h2>'+
@@ -74,11 +99,11 @@ function stage(){const cur=S.items[S.k],it=cur.it,st=stages(it)[cur.stage],w=$('
   cur.parts.push({st,ok:r.ok});const v=document.createElement('div');v.className='va-verdict '+(r.ok?'ok':'bad');v.innerHTML=r.msg||'';if(r.msg)box.appendChild(v);
   if(!r.ok)turb();
   const next=()=>{cur.stage++;if(cur.stage<stages(it).length)stage();else finish()};
-  if(r.after)r.after(next);else next()}}
+  const run=S,k=S.k;if(r.after)r.after(()=>{if(S===run&&S.k===k)next()});else next()}}
 function turb(){S.wrongs++;const m=$('.va-run');if(!m)return;m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
  const f=$('.va-flash');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
  const b=$('.va-bar');if(b){b.classList.add('dip');setTimeout(()=>b&&b.classList.remove('dip'),900)}}
-function finish(){const cur=S.items[S.k],it=cur.it,ps=cur.parts;const main=ps[0].ok,all=ps.every(x=>x.ok);
+function finish(){const cur=S.items[S.k],it=cur.it,ps=cur.parts;cur.done=true;const main=ps[0].ok,all=ps.every(x=>x.ok);
  let c=all?1:(it.fmt==='argue'?(ps[0].ok||ps[1].ok?CFG.partCredit:0):(main&&ps.filter(x=>x.ok).length>=ps.length/2?CFG.partCredit:0));
  if(cur.hint)c=Math.min(c,CFG.hintCredit);cur.credit=c;S.alt+=c;$('.va-side').innerHTML=bar();
  const fb=$('#va-fb'),good=c===1;
@@ -88,7 +113,7 @@ function finish(){const cur=S.items[S.k],it=cur.it,ps=cur.parts;const main=ps[0]
   '<div class="va-ctl"><span class="sp"></span><button class="btn primary" id="va-next" type="button">'+(S.k+1<S.items.length?'NEXT QUESTION ▶':'SEE THE RESULT ▶')+'</button></div>';
  $('#va-hint').disabled=true;$('#va-next').onclick=()=>{S.k++;renderRun();window.scrollTo(0,0)};fb.scrollIntoView&&fb.scrollIntoView({block:'nearest'})}
 /* ---------- results + certification ---------- */
-function results(){const t=S.tier,sc=S.items.reduce((a,x)=>a+x.credit,0),pass=sc>=t.pass-1e-9,perfect=sc>=S.items.length-1e-9;
+function results(){skipBtn(false);const t=S.tier,sc=S.items.reduce((a,x)=>a+x.credit,0),pass=sc>=t.pass-1e-9,perfect=sc>=S.items.length-1e-9;
  const v=prog(),r=Object.assign({runs:0,best:0},v.tiers[t.key]);r.runs++;r.best=Math.max(r.best,sc);if(pass)r.cleared=true;if(perfect)r.perfect=true;v.tiers[t.key]=r;
  let cert=false,firstCert=false;if(pass&&t.certifies){cert=true;if(!v.cert){firstCert=true;v.cert=true}}
  const nowJup=perfect&&CFG.tiers.some(x=>x.unlock==='perfect:'+t.key)&&!(prog().tiers[t.key]||{}).perfect;
@@ -96,7 +121,7 @@ function results(){const t=S.tier,sc=S.items.reduce((a,x)=>a+x.credit,0),pass=sc
  const review=[...new Set(S.items.filter(x=>x.credit<1).flatMap(x=>x.it.review||x.it.cards||[]))];
  const cards=(window.PW_SC||[]).filter(c=>review.includes(c.id));
  root.innerHTML='<div class="va-results '+(pass?'up':'down')+'">'+bar()+'<div class="va-rbody">'+(cert?'<div class="va-stamp hd">'+esc(D.part)+'<br>FLIGHT CERTIFIED</div>':'')+
-  '<img class="va-scene" src="'+ART+(pass?'s-liftoff':'s-turbulence')+'.jpg" alt="">'+'<div class="va-big hd">'+(pass?'LIFTOFF':'NOT TODAY')+'</div><div class="va-score">'+fmt(sc,1)+' / '+S.items.length+' thrust · needed '+t.pass+' on '+esc(t.name)+' ('+t.g.toFixed(2)+' g)</div>'+
+  '<img class="va-scene" src="'+ART+(pass?'s-liftoff':'s-turbulence')+'.jpg" alt="'+(pass?'Liftoff':'Turbulence')+'" data-zoom="'+(pass?'s-liftoff':'s-turbulence')+'" tabindex="0" role="button" title="Tap to enlarge">'+'<div class="va-big hd">'+(pass?'LIFTOFF':'NOT TODAY')+'</div><div class="va-score">'+fmt(sc,1)+' / '+S.items.length+' thrust · needed '+t.pass+' on '+esc(t.name)+' ('+t.g.toFixed(2)+' g)'+(S.items.some(x=>x.skipped)?' · '+S.items.filter(x=>x.skipped).length+' skipped in Professor Mode':'')+'</div>'+
   '<div class="va-vera">'+portrait(cert&&firstCert?'v-smile':pass?'v-tick':'v-facepalm',cert&&firstCert?'cert':'sm')+'<p><b>VERA</b>'+esc(cert&&firstCert?(D.certLine||'Glasses off. That was flying. Don\u2019t let it go to your head; it\u2019s already big enough.'):pass?(t.certifies?'Certified. Again. Fine.':'Cleared. Don\u2019t celebrate; the next planet is heavier.'):'You hit the ground with style. Review these and come back.')+'</p></div>'+
   (nowJup?'<p class="va-jup">'+planet('jupiter',40)+' Perfect run. Something big just showed up on the planet list.</p>':'')+
   (cards.length?'<div class="va-review"><div class="hd">REVIEW THESE CARDS</div>'+cards.map(c=>'<a class="chip" href="../../source/index.html#'+c.id+'">'+esc(c.title)+'</a>').join(' ')+'</div>':'')+
@@ -181,6 +206,32 @@ const SIMS={
   [100,200,300].map((x,i)=>'<g transform="translate('+x+',70)"><rect x="-6" y="-50" width="12" height="100" fill="#3be3ff" opacity="'+(i===1?0:.6)+'" id="f'+i+'"/><text y="64" text-anchor="middle" class="t" id="ft'+i+'">'+(i===0?'0°':i===2?'90°':'')+'</text></g>').join('')+'<text id="fo" x="390" y="20" text-anchor="end" class="t big">0 %</text></svg>';
   setTimeout(()=>{anim(1500,u=>{el.querySelector('#f1').setAttribute('opacity',.6*u);el.querySelector('#ft1').textContent='45°';el.querySelector('#ls2').setAttribute('stop-opacity',.12*u);el.querySelector('#fo').textContent=(12.5*u).toFixed(1)+' %'},done)},700)}
 };
+/* ---------- Chapter II sims: drips (C2M6), canshot (C2E2), mirror (C2E3) ---------- */
+Object.assign(SIMS,{
+ drips(el,p,done){const n=p.n,X=s=>30+340*s,Y=s=>30+80*s;
+  let h='<svg viewBox="0 0 400 170" class="sim"><line x1="30" y1="38" x2="370" y2="118" stroke="#8d93a3" stroke-width="5" stroke-linecap="round"/><rect x="4" y="2" width="20" height="22" rx="4" fill="#3be3ff" opacity=".45"/><circle id="dd" cx="14" cy="30" r="3.5" fill="#3be3ff" opacity="0"/>';
+  for(let k=1;k<=n;k++){const s=k*k/(n*n),x=X(s),y=Y(s)+8,up=k%2===0;h+='<g id="dm'+k+'" opacity=".15"><line x1="'+x+'" y1="'+(y-12)+'" x2="'+x+'" y2="'+(y+12)+'" stroke="#ffb84a" stroke-width="2.5"/><text x="'+x+'" y="'+(up?y-18:y+26)+'" text-anchor="middle" class="t">'+k+': '+fmt(p.d1*k*k,0)+' cm</text></g>'}
+  h+='<circle id="db" cx="30" cy="30" r="7" fill="#ff5a5a"/><text id="dt" x="392" y="20" text-anchor="end" class="t big">drip 0</text><text x="200" y="162" text-anchor="middle" class="t">marks at '+Array.from({length:n},(_,i)=>(i+1)*(i+1)).join(', ')+' × the first drip’s distance</text></svg>';el.innerHTML=h;
+  const q=s=>el.querySelector(s);let last=0;anim(3400,u=>{const s=u*u;q('#db').setAttribute('cx',X(s));q('#db').setAttribute('cy',Y(s));const k=Math.min(n,Math.floor(u*n+1e-6));
+   if(k>last){for(let j=last+1;j<=k;j++)q('#dm'+j).setAttribute('opacity','1');last=k;q('#dt').textContent='drip '+k;q('#dd').setAttribute('opacity','1');setTimeout(()=>{const d=q('#dd');d&&d.setAttribute('opacity','0')},180)}},done)},
+ canshot(el,p,done){const D=p.D,H=p.H,g=9.81,sc=Math.min(320/D,120/H),gx=30,gy=150,X=x=>gx+x*sc,Y=y=>gy-y*sc,cx=X(D);
+  const L=Math.hypot(D,H),v=1.3*p.vmin,c=D/L,s=H/L,T=L/v;
+  el.innerHTML='<svg viewBox="0 0 400 175" class="sim"><line x1="0" y1="'+(gy+8)+'" x2="400" y2="'+(gy+8)+'" stroke="#6b6f7a" stroke-width="3"/><line x1="'+gx+'" y1="'+gy+'" x2="'+cx+'" y2="'+Y(H)+'" stroke="#3be3ff" stroke-dasharray="5 5" opacity=".8"/>'+
+   '<rect x="'+(gx-14)+'" y="'+(gy-5)+'" width="20" height="10" rx="2" fill="#c9ccd6" transform="rotate('+(-Math.atan2(H,D)*180/Math.PI)+' '+gx+' '+gy+')"/><line x1="'+cx+'" y1="'+(Y(H)-30)+'" x2="'+cx+'" y2="'+(Y(H)-9)+'" stroke="#8d93a3" id="cw"/>'+
+   '<rect id="can" x="'+(cx-6)+'" y="'+(Y(H)-9)+'" width="12" height="16" rx="2" fill="#ffb84a"/><circle id="dart" cx="'+gx+'" cy="'+gy+'" r="4" fill="#ff5a5a"/><path id="tr" d="" stroke="#ff5a5a" fill="none" stroke-width="1.5" opacity=".7"/>'+
+   '<text x="8" y="16" class="t">dashed: the sight line · speed shown: 1.3 × the least speed</text><text id="ct" x="8" y="40" class="t big"></text></svg>';
+  const q=k=>el.querySelector(k);let path='M'+gx+' '+gy;q('#cw').setAttribute('opacity','.4');
+  anim(2600,u=>{const t=u*T,dx=v*c*t,dy=v*s*t-0.5*g*t*t,cy=H-0.5*g*t*t;q('#dart').setAttribute('cx',X(dx));q('#dart').setAttribute('cy',Y(dy));path+=' L'+X(dx).toFixed(1)+' '+Y(dy).toFixed(1);q('#tr').setAttribute('d',path);
+   q('#can').setAttribute('y',Y(cy)-9);q('#ct').textContent='t = '+t.toFixed(2)+' s'},()=>{q('#ct').textContent='HIT · both fell '+fmt(0.5*g*T*T,1)+' m';done()})},
+ mirror(el,p,done){const a=p.a,b=p.b,D=p.D,sc=Math.min(300/D,78/b),my=100,ax=50,X=x=>ax+x*sc,A=[X(0),my-a*sc],Sn=[X(D),my-b*sc],I=[X(D),my+b*sc],B=[X(p.x),my];
+  el.innerHTML='<svg viewBox="0 0 400 200" class="sim"><rect x="8" y="6" width="384" height="188" rx="26" fill="none" stroke="#2c3d66" stroke-width="2"/><line x1="20" y1="'+my+'" x2="380" y2="'+my+'" stroke="#bfe9ff" stroke-width="4"/><text x="384" y="'+(my-6)+'" text-anchor="end" class="t">mirror strip</text>'+
+   '<text x="24" y="188" class="t">ferry → '+p.v+' m/s, smooth (top view)</text><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+I[0]+'" y2="'+I[1]+'" stroke="#ffb84a" stroke-dasharray="5 5" opacity="0" id="ml"/>'+
+   '<circle cx="'+I[0]+'" cy="'+I[1]+'" r="6" fill="none" stroke="#ffb84a" stroke-dasharray="2 2" id="mi" opacity="0"/><text x="'+(I[0]-4)+'" y="'+(I[1]-12)+'" text-anchor="end" class="t" id="mit" opacity="0">sensor’s mirror image</text>'+
+   '<circle cx="'+A[0]+'" cy="'+A[1]+'" r="7" fill="#ff5a5a"/><text x="'+A[0]+'" y="'+(A[1]-11)+'" text-anchor="middle" class="t">Avram</text><rect x="'+(Sn[0]-6)+'" y="'+(Sn[1]-6)+'" width="12" height="12" fill="#3be3ff"/><text x="'+(Sn[0]-10)+'" y="'+(Sn[1]+4)+'" text-anchor="end" class="t">sensor</text>'+
+   '<polyline id="bm" points="" fill="none" stroke="#ff5a5a" stroke-width="2.5"/><circle id="bp" cx="'+B[0]+'" cy="'+B[1]+'" r="5" fill="#5dffb0" opacity="0"/><text id="bt" x="'+B[0]+'" y="'+(my+18)+'" text-anchor="middle" class="t" opacity="0">'+fmt(p.x,1)+' m along</text></svg>';
+  const q=k=>el.querySelector(k);setTimeout(()=>{['#ml','#mi','#mit'].forEach(k=>q(k).setAttribute('opacity','.9'))},250);
+  anim(2600,u=>{let pts;if(u<.5){const f=u/.5;pts=A.join(',')+' '+(A[0]+(B[0]-A[0])*f)+','+(A[1]+(B[1]-A[1])*f)}else{const f=(u-.5)/.5;pts=A.join(',')+' '+B.join(',')+' '+(B[0]+(Sn[0]-B[0])*f)+','+(B[1]+(Sn[1]-B[1])*f);q('#bp').setAttribute('opacity','1');q('#bt').setAttribute('opacity','1')}q('#bm').setAttribute('points',pts)},done)}
+});
 /* ---------- test hooks (headless suite only; harmless in play) ---------- */
 function autoPart(ok){const cur=S.items[S.k],it=cur.it,st=stages(it)[cur.stage],b=$$('.va-part').pop();
  if(st==='deck'){$$('.va-card',b).forEach(x=>{if(ok?it.cards.includes(x.dataset.id):x.dataset.id==='atoms')x.classList.add('on')})}
@@ -190,7 +241,7 @@ function autoPart(ok){const cur=S.items[S.k],it=cur.it,st=stages(it)[cur.stage],
  else if(st==='line'){$$('.va-opt',b)[ok?it.bad:(it.bad+1)%$$('.va-opt',b).length].classList.add('on')}
  else if(st==='order'){const n=it.steps(cur.p).length;cur.plan=ok?[...Array(n).keys()].map(i=>cur.pool.find(x=>x.i===i)):cur.pool.slice().reverse();cur.drawPlan()}
  $('#va-go').click()}
-window.PW_VERA={cfg:CFG,data:D,start,home,state:()=>S,stages,rng,fmt,gOf,prog,tierOpen,autoPart,SIMS,PARTS};
+window.PW_VERA={cfg:CFG,data:D,start,home,skip,zoom,closeZoom,state:()=>S,stages,rng,fmt,gOf,prog,tierOpen,autoPart,SIMS,PARTS};
 function boot(){D=window.PW_VERA_DATA||D;window.PW_VERA.data=D;root=document.getElementById('vera-root');if(!root)return;
  if(!chapterReady()){root.innerHTML='<div class="va-home">'+portrait('v-stern','big')+'<div class="va-intro"><div class="va-tag hd">VERA ASKS · CHECKRIDE · LOCKED</div><p class="va-say"><b>VERA</b>Finish the files. Then we\u2019ll see.</p></div></div>';return}
  home()}

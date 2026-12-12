@@ -156,7 +156,10 @@ Pools are about 1.5 to 2 times the run size [REC, from the design brief], so a r
 
 ### 5.3 Earth: creative construction, plus limits
 - **Goal [OWNER]:** "a bit of creativity": introduce something that is not in the problem, as in geometry ("let AB be the bisecting segment") or algebra ("let x+y be S and xy=P"), and also spot limits, hidden assumptions and simplifications.
-- **Each Earth item must name its constructed step** (the plan called it "BUILT STEP"; the built items carry a `built` text shown after the answer). If you cannot name one, the item is not an Earth item.
+- **[OWNER t12u, 2026-12-11] Earth does NOT have to be all BUILT STEP.** A valid Earth item may instead **combine two concepts** (e.g. Archimedes feeding Stevinus) or **apply a law iteratively over a couple of steps**. Use a `built` text when there is a constructed step; otherwise make the combination or the iteration the point of the item.
+- **[OWNER t12u] Keep trigonometry light:** above Avram's level but introduced at a basic level, so it may be used, not featured. Prefer rise ÷ length ratios; **no inverse trig** (no arcsin steps). **Keep numerical ellipse maths light** too (no degenerate-orbit tricks; give any cube roots needed).
+- **Owner balance note (t12u):** the Chapter II set is a tad heavy on numbers vs concept testing; acceptable for now; tune after the guinea-pig playtest.
+- **Earth items usually name their constructed step** (the rule below predates t12u) (the plan called it "BUILT STEP"; the built items carry a `built` text shown after the answer). If you cannot name one, the item is not an Earth item.
 - **Creativity paths used in Chapter III** (all [BUILT], good templates):
   - **Introduce an unknown and a complement** (the S = x + y idea): E1, Avram and Mister Slick haul one rope on frictionless ice; let x = Avram's slide, then Slick's is D − x; equal forces give masses times distances in balance; the meeting point is the centre of mass, which never moves. Trap: splitting it 50/50.
   - **Introduce a reference case so an unknown constant cancels:** E2, weigh a hidden asteroid base from a probe's orbit with no G given; use the Moon as a reference orbit and divide the two orbit laws.
@@ -423,6 +426,13 @@ The file ends with `window.PW_VERA_DATA={ch:3, part:'Thrust & Flight', items, ho
 - **Progress [BUILT]:** `PW_STORE` chapter entry `vera:{tiers:{key:{runs,best,cleared,perfect}},cert}`; included in the save code.
 - **Offline:** all Vera files are in the `sw.js` precache list; add new ones.
 
+## 14a. Engine/UI features added in v19 (owner t14u, 2026-12-11)
+- **Professor Mode SKIP QUESTION:** while Professor Mode is on and a checkride run is in progress, a `SKIP QUESTION ▶▶` button appears in the **top Professor Mode ribbon** (never in the question panel). It advances one question (or to the results after the last); a skipped question scores 0 and the results line says how many were skipped. Hidden on the planet screen and on results. Plumbing: `PW_ADMIN_API.ribbon(id,label,onclick,show)` in `assets/js/admin.js` (any page can add a ribbon tool); the engine calls it from `renderRun()` / `home()` / `results()`; `PW_VERA.skip()`. Sim callbacks from a skipped question are ignored (run/question token).
+- **Pre-flight briefing** on the planet screen (`briefing()` in the engine): a collapsible PRE-FLIGHT BRIEFING, open until the first flight, then collapsed. Four panels in Vera's voice: **Meet Fen · "the Intern"** (Fen portrait; per-chapter override `D.fenLine`), **Altitude = Liftoff** (THRUST +1 / +0.5 / TURBULENCE; pass rules per planet read from `vera-config.js`; the cloaked planet shows only as "Cloaked planet · 2 of 3"), **Fuel & hints** (fuelStart, hintCost, hintCredit from the config), **Certification** (clear the certifying tier → FLIGHT CERTIFIED on the hub; a perfect run uncloaks one more planet). The metaphor is **altitude** (matches the ALT bar), not escape velocity.
+- **Stem** (`vera-config.js` `stem`): units rule plus good habits: show your work on scratch paper, go step by step, check before you lock it in. (Paper only: the app still has no scratch pad.)
+- **Portrait pop-up:** every Vera/Fen portrait (and the liftoff/turbulence scene) inside `#vera-root` is tappable: a lightbox shows the 480 px art with a caption; closes on ✕, a tap outside, or Escape; Enter/Space opens from the keyboard. Desktop hover: zoom-in cursor and a soft glow. `PW_VERA.zoom(name)`.
+- **Chapter tile:** shared `assets/js/vera-tile.js` (`PW_VERA_TILE(ch, roman, nFiles, slotId)`); the planets sit in their own chip row and START CHECKRIDE is a block below them (the old inline button covered the planets).
+
 ## 15. Tuning knobs (`assets/js/vera-config.js`)
 
 The ONE place to tune; the engine and every chapter's data read it. [OWNER t66u] made tunability a requirement because Earth difficulty is unknown.
@@ -519,6 +529,9 @@ This is a **[REC] template**, not approved content. Chapter IV is "Heat as Energ
 - Old test docstring still says "Jupiter J1-J3" and "hidden"; harmless.
 
 ## 19. Checklist for adding a chapter
+
+(v19: also add the tile with `PW_VERA_TILE(...)` and the `vera-asks.css` link on the chapter page; precache `vera.html` and `vera-data.js` in `sw.js`. Chapter II is the reference for a checkride that tests Chapters I–II only: `tools/test_vera_ch2.py`.)
+
 
 - [ ] Read this guide, HANDOVER section 7, the Chapter III plan and data file.
 - [ ] Inventory concepts of chapters 1 to N and list SOURCE CODE card ids.

@@ -2,6 +2,17 @@
 
 Built on the box in `/workspace/build-ch5/site`; v17 and v18 are now LIVE (v18 = `main` `09aaabf`; v15 was `main` `7ef2f41`). Owner rule (5:10 PM ET): milestones are saved as numbered versions, not published. v16 (unpublished milestone) = M2. **v17 = Chapter V complete** (cache `pw-v17`, `PW_BUILD='build v17'`), to be published live by the bot after this save. Live is v15 until then.
 
+
+## v19 = Chapter II VERA ASKS + owner t14u patches (2026-12-11, `11:15 PM ET), base v18 + authoring-pack docs; LOCAL ONLY (not committed, not pushed)
+- **Chapter II checkride** (tests Chapters I + II; part **Targeting & Trajectory**): `chapters/ch2/vera.html`, `chapters/ch2/vera-data.js`, 23 items (Moon C2M1–C2M8, Mars C2R1–C2R6, Earth C2E1–C2E5, Jupiter C2J1–C2J4, CLOAKED). Owner t12u: C2E4 = crown alloy (helper V_g and V − V_g), C2M8 = FIND THE BUG only (no inverse sine), trig/ellipse arithmetic light, later-chapter distractor cards kept. New sims `drips` (C2M6), `canshot` (C2E2), `mirror` (C2E3). Tile on File II, hub stamp (generic).
+- **t14u (1)** Professor Mode **SKIP QUESTION ▶▶** in the top ribbon during a run (`PW_ADMIN_API.ribbon` in `admin.js`; `PW_VERA.skip()`; skipped = 0 credit, counted on the results line; stale sim callbacks ignored).
+- **t14u (2)** START CHECKRIDE no longer covers the planets: shared `assets/js/vera-tile.js` (planet chip row, button block below), used by File II and File III.
+- **t14u (3)** **PRE-FLIGHT BRIEFING** on the planet screen: Meet Fen "the Intern" (portrait + spiel), Altitude = Liftoff (THRUST/partial/TURBULENCE, pass rules per planet from the config, cloaked planet unnamed), Fuel & hints, Certification. Open until the first flight, then collapsed.
+- **t14u (4)** Stem: units + "show your work on scratch paper, go step by step, and check your answer before you lock it in".
+- **t14u (5)** Vera/Fen portraits and scene art open a 480 px lightbox (tap/click/Enter; closes on ✕, tap outside, Escape); hover glow + zoom-in cursor on desktop.
+- **Version:** cache `pw-v19`, `PW_BUILD='build v19'`; sw precaches `chapters/ch2/vera.html`, `chapters/ch2/vera-data.js`, `assets/js/vera-tile.js`.
+- **Tests (headless, 1366×1024 / 1024×768 / 768×1024):** new `test_vera_ch2` 378/378; `test_vera` 346/346; `test_v18` 726/726 (admin-password check skipped: PW_ADMIN_PASSWORD unset); `test_toggle` 183/183; `test_ch5m2` 202/202; `test_ch5m3` 217/217. 0 overflow, 0 page errors.
+
 ## v18 = VERA ASKS · Chapter III checkride (2026-12-11, ~8:15 PM ET), base v17; LIVE since the v18 publish (`main` `09aaabf`)
 - **Engine** `assets/js/vera-asks.js` (reusable: a chapter adds `vera.html` + `vera-data.js`), **one tuning object** `assets/js/vera-config.js` (tiers, g, draw size, pass credit, fuel, hint cost/cap, tolerance, flash, the units stem), styles `assets/css/vera-asks.css`.
 - **Formats:** PICK YOUR TOOLS (whole I–III deck + unlocked later cards; then number + unit + direction, unit conversion where sensible), MULTIPLE CHOICE (shuffled; traps labelled after locking; assumption follow-up), COMMIT, THEN SEE (mini sims: glide, orbit, cable, filters), FIND THE BUG (Fen's lines → why), PLAN THE FLIGHT (tap in, drag ⋮⋮ to reorder, decoys), VERA ARGUES BACK (stance → her push-back → hold or switch).

@@ -11,6 +11,13 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
+## 0. v19 milestone (LOCAL ONLY, not committed or pushed) · 2026-12-11, `11:15 PM ET
+**v19 = Chapter II VERA ASKS checkride + owner t14u engine/UI patches.** Built and tested in the box working copy `/workspace/physics-workshop`; archive in store `backups/v19-ch2-vera/site-v19-ch2-vera.tar.gz` (+ `.sha256`). Cache `pw-v19`, `PW_BUILD='build v19'`. Awaiting the owner's OK to publish (publish-only Cloud Agent flow, HANDOVER §15).
+- Chapter II checkride (tests Chapters I + II; suit part **Targeting & Trajectory**): `chapters/ch2/vera.html`, `chapters/ch2/vera-data.js` (23 items C2M1–C2M8, C2R1–C2R6, C2E1–C2E5, C2J1–C2J4; owner t12u swaps: C2E4 crown alloy, C2M8 bug-only), 3 new sims `drips`, `canshot`, `mirror`; tile on File II (locked until II.1–II.4 are done), hub stamp.
+- t14u patches: Professor Mode ribbon SKIP QUESTION; START CHECKRIDE no longer covers the planets (Ch II + III, shared `assets/js/vera-tile.js`); PRE-FLIGHT BRIEFING with Fen + altitude/pass rules + fuel/hints + certification; stem with good habits; tap-to-enlarge portraits.
+- Tests: new `tools/test_vera_ch2.py`; version strings bumped in `test_vera`, `test_v18`, `test_ch5m2`, `test_ch5m3`. Results: CHANGES.md v19.
+- **iPad checklist for v19:** File II tile after finishing II.1–II.4 (planets visible above the button) · read the briefing, tap Fen's and Vera's portraits (lightbox opens; closes on ✕ / tap outside) · fly Moon → Mars → Earth (sims drips / canshot / mirror readable, plan drag works) · FLIGHT CERTIFIED on the hub's Chapter II tile · Professor Mode: SKIP QUESTION in the top ribbon walks through a run · File III tile button no longer covers the planets.
+
 ## 1. Live now
 
 **https://albucur.github.io/physics-workshop/index.html: v18 is LIVE** (owner-approved publish, 2026-12-11): the v18 site is **`09aaabf`**. The docs tip is **`17366a9`** (authoring-pack docs update, `17366a9620738ac45c573ed307ed095dd1f07d02`). Cache `pw-v18`, build label `build v18`. v18 = **Chapters I to V complete + VERA ASKS (Chapter III checkride)**. Build archive: store `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`. Last regression (2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024): `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Nothing has been tried on a real iPad yet.**

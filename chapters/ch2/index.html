@@ -8,6 +8,7 @@
 <title>Holo-file II — Targeting &amp; Trajectory</title>
 <link rel="stylesheet" href="../../assets/css/shared.css">
 <link rel="stylesheet" href="ch2.css">
+<link rel="stylesheet" href="../../assets/css/vera-asks.css">
 <style>
  .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
  @media(max-width:560px){.subs{grid-template-columns:1fr}}
@@ -30,9 +31,11 @@
   <h1 class="hd"><small>HOLO-FILE II · TARGETING &amp; TRAJECTORY</small>Pick a file</h1></div>
  <p class="lead">Chapter II: the sky gets a rulebook, gravity gets slowed down, and a stone falls straight down a moving ship’s mast. Four files, any order. Each one brings part of the left-arm targeting system online: <b>II.1</b> Orbit Tracker, <b>II.2</b> Fall Sensor, <b>II.3</b> Ballistic Computer, <b>II.4</b> Star Scope. Each file has an optional Field Test.</p>
  <div class="subs" id="subs"></div>
+ <div id="va-tile-slot"></div>
 </div>
 <script src="../../assets/js/store.js"></script>
 <script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/vera-tile.js"></script>
 <script>
 const SUBS=[
  {n:1,t:'The Sky\u2019s Rulebook',who:'Copernicus · Tycho · Kepler',q:'Ninth miss. The bin has not moved once. Let\u2019s start with something that moves predictably: planets.',href:'f1/index.html',img:'../../assets/art/ch2/p1.jpg',state:'play'},
@@ -49,6 +52,8 @@ SUBS.forEach(s=>{
   '<h3>II.'+s.n+' · '+s.t+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+'<div class="who">'+(toy[s.n]?'Toy '+st(toy[s.n]):'')+(ftb[s.n]?' · Field Test '+st(ftb[s.n]):'')+'</div>'+
   '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'COMING NEXT · PEEK')+'</span>';
  g.appendChild(a)});
+/* VERA ASKS tile (shared: assets/js/vera-tile.js) */
+PW_VERA_TILE(2,'II',4,'va-tile-slot');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script>
 </body></html>

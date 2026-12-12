@@ -156,3 +156,12 @@ The Vera Asks authoring guide is already in the repo: https://github.com/albucur
 https://github.com/albucur/physics-workshop/blob/main/docs/VERA-ASKS-AUTHORING.md
 
 **Status of these gaps after filing (2026-12-11):** items 1 to 7 are covered by the filed guides. Item 8: `docs/HANDOVER.md` §12 now follows the pruning rule (fixed). Item 11: `docs/STYLE-FINGERPRINT.md` (and `tools/PROMPTS_V2.md`) now say the Avram refs are in `refs/` in the public repo (fixed). Items 2 (no generator for `docs/plans/SOURCE-CODE.md`), 9, 10 (brand words in ban lists; held until the owner approves) and 12 stay open; they are listed in `STATUS.md`.
+
+
+# 12. Same-day additions (2026-12-11, v19)
+
+| id | Time | Instruction (paraphrase) | Status | Documented in |
+|---|---|---|---|---|
+| t12u | 12-11, 10:29 PM ET | Chapter II VERA ASKS plan approved. A tad thin on concept testing / heavy on numbers: fine for now, minor balance tweaks only; test balance and difficulty on the guinea pig. Keep trig light (allowed, not prominent); keep numerical ellipse maths light. Keep later-chapter distractor cards. Swap C2E4 for the crown-alloy reserve item. C2M8: find the bug, no numeric (inverse-sine) part. Earth need not be all "build step": combining two concepts or applying iteratively for a couple of steps is valid; put this in the authoring guide. | BUILT (v19, local) / STANDING | VERA-ASKS-AUTHORING §5.3, plans/VERA-ASKS-ch2-plan.md |
+| t13u | 12-11 | Hold the build until the owner's patches arrive. | DONE | — |
+| t14u | 12-11 | (1) Professor Mode can skip checkride questions via a button in the Professor Mode top ribbon (not the panel). (2) On the chapter page START CHECKRIDE covered the planets: fix. (3) Checkride intro: introduce Fen with his whole spiel; explain pass rules (altitude, as the run animation uses), fuel and hints. (4) Stem: add good habits (show work on scratch paper, step by step, verify before submitting). (5) Vera/Fen art too small beside the text: pop it to its drawn size on tap / hover / click. | BUILT (v19, local) | VERA-ASKS-AUTHORING §14a |

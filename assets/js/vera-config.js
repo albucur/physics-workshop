@@ -19,5 +19,5 @@ window.PW_VERA_CONFIG={
  toolsExtra:1,         /* PICK YOUR TOOLS: extra (unneeded) cards allowed on top of the right ones */
  tolDefault:0.03,      /* numeric tolerance (fraction) when a question doesn't set its own */
  flash:true,           /* white flash on turbulence (owner: flashes are fine) */
- stem:'Give units with every answer. A number without units is not an answer.'
+ stem:'Give units with every answer: a number without units is not an answer. Good pilot habits: show your work on scratch paper, go step by step, and check your answer before you lock it in.'
 };

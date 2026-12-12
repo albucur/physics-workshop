@@ -4,6 +4,12 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v19 (local, 2026-12-11): fixed / added
+- **fixed** (t14u) START CHECKRIDE covered the planets on the File III tile (the inline button's padding overlapped the planet row). Now a block below a planet chip row; shared `assets/js/vera-tile.js`; bounding-box test.
+- **added** (t14u) Professor Mode SKIP QUESTION (top ribbon), pre-flight briefing (Fen, altitude/pass rules, fuel, certification), good-habits stem, tap-to-enlarge Vera/Fen portraits.
+- **added** Chapter II VERA ASKS (23 items, sims drips / canshot / mirror).
+- **open / test on iPad:** lightbox on iPad Safari (tap outside closes, no scroll jump); briefing length in portrait; Chapter II difficulty and numbers-vs-concepts balance (owner t12u: tune after the guinea-pig playtest via `vera-config.js` / item swaps).
+
 ## Open
 
 | # | Kind | Item | Note |
