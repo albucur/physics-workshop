@@ -1,6 +1,6 @@
 # HANDOVER v3: Physics Workshop ("Build the Suit")
 
-**Audience: a bot with ZERO prior knowledge.** No chat history, no memory of earlier computers, no access to the owner's accounts or vault. **This repo is the source of truth.** Read this file top to bottom once, then `STATUS.md` (live state, test checklist, open questions), then `PATCH-LIST.md` (known issues). Everything that used to live only in chat, in a bot's store, or on a box has been moved into the repo (`docs/plans/`, `tools/gen/`, `refs/`).
+**Audience: a bot with ZERO prior knowledge.** No chat history, no memory of earlier computers, no access to the owner's accounts or vault. **This repo is the source of truth.** Read this file top to bottom once, then `STATUS.md` (live state, test checklist, open questions), then `PATCH-LIST.md` (known issues). For authoring, the owner's rules ledger is [`docs/OWNER-RULES-LEDGER.md`](OWNER-RULES-LEDGER.md) and the how-to guides are in `docs/authoring/` (index in section 12). Everything that used to live only in chat, in a bot's store, or on a box has been moved into the repo (`docs/plans/`, `tools/gen/`, `refs/`).
 
 This v3 replaces v2 (2026-12-10). v2's chapter-I-era detail (panel numbers, I.1 to I.4 internals) is still true and lives in `docs/SCRIPT-PIPELINE.md`, `docs/CHAPTER-PLANS.md` and `docs/STYLE-FINGERPRINT.md`; those three files are method and history, this file is the map and the rules.
 
@@ -60,6 +60,15 @@ Tech: plain HTML/CSS/JS, **no build step, no CDNs**, works offline (service work
 22. **Milestones, saves, backups**: build one milestone at a time, save each as a numbered version (with a tarball and sha256), and publish live only when a chapter or feature is complete (section 15). Every publish keeps a backup branch.
 23. **Backups (owner, 2026-12-11, later rule; replaces "keep every backup"):** before each publish create `backup/main-<sha>`, then **keep only the previous one or two backup branches and prune the older ones**.
 24. Report times to the owner in **America/New_York** (ET), with the zone label.
+
+**Workflow (owner's standing workflow rules, 2026-12-11; these change only HOW we work, the working build and the repo stay as they are)**
+25. **Build on the bot's own computer, not in a Cursor cloud agent.** Keep the working copy of the repo on the bot's own computer (the box; currently `/workspace/physics-workshop`). Do ALL coding, test runs, typechecks, builds, screenshots and screenshot review there, with the bot's own tools. **The Cursor cloud agent NEVER writes features, NEVER runs the full test and build cycle, and NEVER takes or reads screenshots or images.**
+26. **The Cursor cloud agent ONLY publishes finished, verified work**, through a fresh, short, focused run per publish (never one conversation piling up history). It receives a short, exact job: (a) create `backup/main-<current main sha>` before touching `main`; (b) take archive X and verify SHA-256 Y, and STOP if it does not match; (c) replace `main`'s content with the archive, keeping the folders the owner names (normally `refs/` and `.nojekyll`), commit with message Z and push; (d) make a follow-up commit updating `STATUS.md` with the new sha; (e) run quick live checks (the named URLs return 200, the version string shows) and report the shas. If a publish run fails, nothing is lost: the build is already saved in the store. Details: section 15.
+27. **Milestones and saves.** Split all work into conservative milestones, not dozens of tiny rebuilds and not one giant one. After each milestone, save a numbered version: an archive in the persistent store with its SHA-256 (optionally a `milestone/vNN` branch). **Never publish partial milestones live:** publish only when a feature or section is complete, or when the owner asks. Never leave large amounts of work uncommitted or unsaved.
+28. **Backups:** before every publish create `backup/main-<sha>`; **keep only the previous one or two backups (branches AND archives) and prune older ones** (see rule 23).
+29. **Documentation stays current:** keep `STATUS.md` current after every step (what's live, the shas, test results, what's waiting on the owner, open questions, the "please test" checklist); keep `docs/HANDOVER.md` and `README.md` so a bot with zero knowledge could pick up the work (project, links, architecture, file map, build/test/publish procedure, standing rules, current state, roadmap); keep a patch list of open fixes and requests (`PATCH-LIST.md`). Never put credentials, passwords or tokens in any file.
+30. **Cost and stability:** avoid re-reading images or long logs over and over (look at a screenshot once, note what you saw, move on); run long jobs in the background and check results rather than re-running everything after an error; if something crashes, resume from the last saved milestone, don't redo work; send the owner progress updates only at real milestones, about every 10 to 20 minutes at most, unless something important happens.
+31. **Documentation-only refreshes done locally** (such as this baseline pass) stay local and uncommitted until the owner approves publishing them.
 
 ## 4. Architecture and file map
 
@@ -195,7 +204,9 @@ The owner decided (2026-12-11): George Gamow appears as a hologram called **Geo*
 
 **The milestone rule.** Build ONE milestone at a time (for example "lessons 1 to 3" or "the SOURCE CODE switch"); **save each as a numbered version** (tarball + sha256 in a store, optionally a `milestone/vNN` branch); **publish live only when a chapter or a whole feature is complete** (the owner is playtesting on a real iPad, so do not push half-chapters). The owner does not want his usage burnt on a long single run, so report after each milestone.
 
-**Store backups and sha256.** After every milestone: `tar czf site-final.tar.gz` of the site (exclude `tools/shots/`), `sha256sum` it, write the sha into `STATUS.md`, and copy the tarball to the persistent store (`backups/<name>/site-final.tar.gz`) and, when you can push, to GitHub (backup branch). Never delete older tarballs.
+**Store backups and sha256.** After every milestone: `tar czf site-final.tar.gz` of the site (exclude `tools/shots/`), `sha256sum` it, write the sha into `STATUS.md`, and copy the tarball to the persistent store (`backups/<name>/site-final.tar.gz`) and, when you can push, to GitHub (backup branch). **Retention (owner, later rule t70u; replaces "Never delete older tarballs"):** keep only the previous one or two backup branches AND store archives (the current one plus the previous rebuild, at worst one before it) and prune older ones (rules 23 and 28).
+
+**Authoring pack (owner, 2026-12-11; read before writing any content):** [`docs/OWNER-RULES-LEDGER.md`](OWNER-RULES-LEDGER.md) (every owner instruction, with an appendix of audit gaps) · [`authoring/MATH-POPUPS.md`](authoring/MATH-POPUPS.md) · [`authoring/SOURCE-CODE-CARDS.md`](authoring/SOURCE-CODE-CARDS.md) · [`authoring/CHAPTER-FROM-GAMOW.md`](authoring/CHAPTER-FROM-GAMOW.md) (the full chapter method, including Field Tests, stretch lessons, OVERDRIVE and chapter wraps; it wins over `docs/SCRIPT-PIPELINE.md`) · [`authoring/GEO.md`](authoring/GEO.md) · [`authoring/ART-AND-CHARACTERS.md`](authoring/ART-AND-CHARACTERS.md) · [`authoring/UI-AND-PLATFORM.md`](authoring/UI-AND-PLATFORM.md) · [`authoring/LAB-ARCHIVE-AND-PATCH-NOTES.md`](authoring/LAB-ARCHIVE-AND-PATCH-NOTES.md) · [`authoring/OWNER-WORKING-STYLE.md`](authoring/OWNER-WORKING-STYLE.md) (see also rules 25–31 and section 15 for the later local-build workflow) · checkrides: [`VERA-ASKS-AUTHORING.md`](VERA-ASKS-AUTHORING.md).
 
 **Planning docs (all in `docs/plans/`):** `SUIT-PLAN.md` (14 systems, 43 sub-lessons, archive plan, Vera's arc, content flags, BONUS list, owner questions P1 to P12) · `ch2-script.md` … `ch8-script.md` · `SOURCE-CODE.md` · `GEO.md` · `ADMIN-MODE.md` · `INTRO-AND-SAVE.md` · `VERA-ASKS-ch3-plan.md` and `-draft.md` · `stretch/STRETCH-INDEX.md` (audit of the 7 stretch lessons III.4, III.6, VI.4, VII.2, VII.7, VIII.3, VIII.4). `docs/CHAPTER-PLANS.md` is the older, secondary Chapter I-era plan.
 
@@ -243,7 +254,27 @@ Headless Chrome through Playwright. **Runs from the site root** (`python3 tools/
 
 ## 15. Release and publish procedure
 
-Never push to `main` without the owner's explicit OK. Steps (the live site is GitHub Pages from `main`). Before each publish, create `backup/main-<sha>` and keep only the previous one or two backup branches, pruning the older ones:
+Never push to `main` without the owner's explicit OK.
+
+**Division of work (owner's standing workflow, rules 25 to 31).** All building, testing, screenshots and review happen on the bot's own computer. The Cursor cloud agent never writes features, runs the full test/build cycle, or takes or reviews screenshots; it is used ONLY to publish a finished, verified store archive, in a fresh, short, focused run for each publish.
+
+**A. Local work (the building bot, on the box):**
+
+1. **Finish and test** the milestone in the local working copy (`/workspace/physics-workshop`): all suites in section 14 pass; version bumped in `sw.js` (`pw-vNN`) and `admin.js` (`PW_BUILD`) for a release; `STATUS.md`, `PATCH-LIST.md`, `CHANGES.md` updated; secret grep clean (section 15.1).
+2. **Package and save:** `tar czf site-vNN.tar.gz` of the tree (exclude `.git` and `tools/shots/`; `git archive --format=tar.gz HEAD` works for a committed tree), compute `sha256sum`, write `site-vNN.tar.gz.sha256` beside it, and save both in the persistent store under `backups/<name>/`. Do this after every milestone; do not publish partial milestones.
+
+**B. Publish job for the Cursor cloud agent (only after the owner's OK; one fresh, focused run):**
+
+  a. **Backup first:** create `backup/main-<current main sha>` (the short sha of `main`'s current HEAD) and push it. Confirm it exists on GitHub before continuing. Then prune older `backup/main-*` branches so only the previous one or two remain.
+  b. **Take archive X and verify SHA-256 Y** (compare with the recorded `.sha256`). **Stop if it does not match.**
+  c. **Replace `main`'s content** with the archive, keeping any folders the owner names (normally **`refs/`** and **`.nojekyll`**), commit with message Z (e.g. "vNN: <what>") and push `main`.
+  d. **Follow-up commit** updating `STATUS.md` with the new `main` sha, the backup branch and the archive sha; push (this commit's sha is the `<S>` for the next backup).
+  e. **Quick live checks** (Pages takes about a minute): the named URLs return 200 (e.g. `curl -sI https://albucur.github.io/physics-workshop/index.html`), and `sw.js` shows the new `pw-vNN` version string. Report the shas.
+
+(The building bot may prepare the exact job text; a smoke of changed lessons against the live URL is done on the bot's own computer, never by the cloud agent with screenshots.)
+
+**Earlier step list (still valid as the detail behind B; kept for reference):**
+
 
 1. **Finish and test** the build in a work folder (`site/`): all suites in section 14 pass; version bumped in `sw.js` (`pw-vNN`) and `admin.js` (`PW_BUILD`); `STATUS.md`, `PATCH-LIST.md`, `CHANGES.md` updated; secret grep clean (section 15.1).
 2. **Package**: `tar czf site-final.tar.gz` (exclude `tools/shots/`), sha256 into STATUS, copy to the store.
@@ -295,6 +326,8 @@ Rollback: `git push origin backup/main-<S>:main --force` ONLY with the owner's e
 | `backup/main-<sha>` | the site just BEFORE a publish. Before each publish, create one, then keep only the previous one or two and prune the older ones. Kept now: `backup/main-79f3dff` (`79f3dff`, main just before the VERA ASKS authoring guide) and `backup/main-c73622c` (`c73622c`) |
 
 **Persistent store (the bot's own, survives box replacement):** `backups/<name>/site-final.tar.gz` with sha256s in `STATUS.md`: `build-ch3b/c/d`, `build-ch4a/b`, `build-ch5a` (v16), `build-ch5b` (v17), `build-vera3` (v18, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`), `progress/` (VERA ASKS drafts, saves), `handover-1/` (this handover build). **Box:** `/workspace/build-*` working folders (lost if the box is replaced; the store and GitHub are the durable copies). If a store path is missing, use the GitHub backup branches.
+
+**Current store and box (baseline pass, 2026-12-11):** the current bot's persistent store root is `/cursor/stores/store-13b0c2c3-487f-4374-bcd2-26c007576d80/backups/`. It starts with the verified v18 baseline `v18-baseline/site-v18-baseline.tar.gz` (made with `git archive` from `main` `6dcac5c`, the docs tip that includes `docs/VERA-ASKS-AUTHORING.md`; sha256 in `v18-baseline/site-v18-baseline.tar.gz.sha256` and in `STATUS.md`). The earlier store folders listed above belong to the previous bot's store. **Box working copy:** `/workspace/physics-workshop` (clone of `main`); Playwright venv `/workspace/pw-venv`; `/workspace/build-vera3/shots` exists so `test_vera.py` can write its shots; `/usr/bin/google-chrome` is present.
 
 ## 20. Lessons learned (keep these)
 

@@ -1,6 +1,6 @@
 # Image prompts, Holo Lab era (exact text used 2026-12-10)
 
-Tool: `GenerateImage` (the bot's image tool). Reference images are passed with `reference_image_paths`. See `docs/STYLE-FINGERPRINT.md` for the rules and the reference files (now under `refs/` in the portable zip, and `docs/style/` in the repo).
+Tool: `GenerateImage` (the bot's image tool). Reference images are passed with `reference_image_paths`. See `docs/STYLE-FINGERPRINT.md` for the rules and the reference files (now under `refs/` in the public repo, kept on every publish, and `docs/style/` in the repo).
 Result images: `docs/style/characters/` (model sheets) and `tools/sheets/ch1-I1/` (story sheets). Crops: `assets/art/ch1/pN.jpg` via `tools/crop_sheet.py --w 576`.
 
 ## 1. Vera model sheet (16:9). Refs: swatch-v2
