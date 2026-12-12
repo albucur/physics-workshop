@@ -36,8 +36,7 @@ Hard rules in one line each (the full list is HANDOVER section 3): paraphrase th
 |---|---|
 | `main` | The live site. Pages builds from here. Push only with the owner's OK, after a backup branch exists. |
 | `book-notes` | Paraphrased book notes (`docs/source-notes/ch1..ch8`) and script backups (`docs/content-scripts/`), plus a mirror of `docs/STATUS.md`. Not the site. |
-| `backup/main-<sha>` | The site as it was just before a publish (`-50e9af5`, `-7991869`, `-188b816`, `-88cfd10`, `-6e8d25b`, `-383701d`, `-fb0a737`, `-719cb1c`, `-94e9667`, `-5170412`, `-b23f8d5`). **Keep all until the owner says to prune.** |
-| `milestone/v16` | Saved milestone (Chapter V lessons 1 to 3), never live on its own. |
+| `backup/main-<sha>` | The site just before a publish. Before each publish, create `backup/main-<sha>`, then keep only the previous one or two and prune the older ones. Kept now: `backup/main-c73622c` and `backup/main-b23f8d5`. |
 
 ## Rules of the repo
 - Public repo: everything derived from the book is paraphrased in our own words, never quoted at length.

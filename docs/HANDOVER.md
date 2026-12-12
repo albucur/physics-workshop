@@ -241,12 +241,12 @@ Headless Chrome through Playwright. **Runs from the site root** (`python3 tools/
 
 ## 15. Release and publish procedure
 
-Never push to `main` without the owner's explicit OK. Steps (the live site is GitHub Pages from `main`; the owner has asked that the previous site always be kept as a backup branch):
+Never push to `main` without the owner's explicit OK. Steps (the live site is GitHub Pages from `main`). Before each publish, create `backup/main-<sha>` and keep only the previous one or two backup branches, pruning the older ones:
 
 1. **Finish and test** the build in a work folder (`site/`): all suites in section 14 pass; version bumped in `sw.js` (`pw-vNN`) and `admin.js` (`PW_BUILD`); `STATUS.md`, `PATCH-LIST.md`, `CHANGES.md` updated; secret grep clean (section 15.1).
 2. **Package**: `tar czf site-final.tar.gz` (exclude `tools/shots/`), sha256 into STATUS, copy to the store.
 3. **Clone** the repo fresh: `git clone https://github.com/albucur/physics-workshop`, check out `main`, note `STATUS` HEAD sha (the latest commit; this is `<S>`).
-4. **Backup first:** `git branch backup/main-<S> <S>` and `git push origin backup/main-<S>` (use the short sha of main's current HEAD, which is the STATUS follow-up commit of the previous release). Confirm the branch exists on GitHub before continuing.
+4. **Backup first:** `git branch backup/main-<S> <S>` and `git push origin backup/main-<S>` (use the short sha of main's current HEAD, which is the STATUS follow-up commit of the previous release). Confirm the branch exists on GitHub before continuing. Then delete older `backup/main-*` branches so only the latest one or two remain.
 5. **Replace main's content** with the new site: remove everything tracked EXCEPT `.git` and **`refs/`** (and keep `.nojekyll`), unpack the tarball over it, `git add -A`, commit "vNN: <what>", push `main`.
 6. **STATUS follow-up commit:** `STATUS.md` must name the new `main` sha, the backup branch just made and the tarball sha; commit "STATUS: vNN live <sha>" and push (this commit's sha is the `<S>` for the NEXT release).
 7. **Book-notes sync:** on branch `book-notes`, update `docs/STATUS.md` to the same STATUS (and any new `docs/content-scripts/` or `docs/source-notes/` files) and push that branch; do not touch `main` from it. (After this handover the planning docs also live on `main` in `docs/plans/`; keep `book-notes` as the paraphrased book-notes and script backup.)
@@ -289,9 +289,8 @@ Rollback: `git push origin backup/main-<S>:main --force` ONLY with the owner's e
 | Branch | What |
 |---|---|
 | `main` | the live site (GitHub Pages) |
-| `book-notes` | paraphrased book notes (`docs/source-notes/`) and script backups (`docs/content-scripts/`), plus a `docs/STATUS.md` mirror; **not the site**; its tip was `e41623f` at v18 |
-| `backup/main-<sha>` | the site just BEFORE a publish: `-50e9af5` (before Chapter II), `-7991869`, `-188b816`, `-88cfd10`, `-6e8d25b`, `-383701d`, `-fb0a737`, `-719cb1c`, `-94e9667`, `-5170412`, `-b23f8d5` (the site just before v18) |
-| `milestone/v16` | `4147a42`: the saved v16 milestone (Chapter V V.1–V.3), never live on its own |
+| `book-notes` | paraphrased book notes (`docs/source-notes/`) and script backups (`docs/content-scripts/`), plus a `docs/STATUS.md` mirror; **not the site** |
+| `backup/main-<sha>` | the site just BEFORE a publish. Before each publish, create one, then keep only the previous one or two and prune the older ones. Kept now: `backup/main-c73622c` (`c73622c`) and `backup/main-b23f8d5` (`b23f8d5`, the site just before v18) |
 
 **Persistent store (the bot's own, survives box replacement):** `backups/<name>/site-final.tar.gz` with sha256s in `STATUS.md`: `build-ch3b/c/d`, `build-ch4a/b`, `build-ch5a` (v16), `build-ch5b` (v17), `build-vera3` (v18, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`), `progress/` (VERA ASKS drafts, saves), `handover-1/` (this handover build). **Box:** `/workspace/build-*` working folders (lost if the box is replaced; the store and GitHub are the durable copies). If a store path is missing, use the GitHub backup branches.
 
