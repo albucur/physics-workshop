@@ -127,7 +127,7 @@ Toy `<h2>`: **Toy: River Launch Race**. Lead: *Two identical launches, one river
 **Difficulty.** Easier: ±3 s, M2 range shown narrower. Harder: M2 with timing noise ±0.3 s per race.
 **SVG (900x420).** Top-down river with flow arrows (speed-scaled), two boats with wakes, a dock, a buoy and the far bank; two race clocks. M4: side view of two toothed wheels on a long shaft (distance compressed with a break symbol), a lamp, a detector, an rpm dial.
 **Hook.** `window.PW_RIVER={mission:()=>m, predict(tu,tc)->{pass}, race()->{tu,tc,diff}, setRiver(v)->{pass}, rpm(f)->{lit}, light(c)->{pass}}`.
-**Drummer's tie-in.** *Play to a click track coming through a speaker across the room and you're a few milliseconds late: sound has a speed. Drummers on big stages use in-ear monitors for exactly this reason. Light has the same problem, just a million times smaller.* (BONUS, NOT IN THE BOOK.)
+**Drummer's tie-in.** *Play to a click track coming through a speaker across the room and you're a few milliseconds late: sound has a speed. Drummers on big stages use in-ear monitors for exactly this reason. Light has the same problem, just a million times smaller.* (BONUS.)
 
 ### VI.1 FIELD TEST: "The Duck Overboard" (FORECAST) · optional
 **Scenario.** *Rescue drill on the river. Each run, the duck falls off the boat at the bridge (Gamow's original: a bottle). The rower notices after a random time, turns at once and rows back at the same water-speed. The duck is picked up a known distance below the bridge. Before the drone footage plays, forecast the river's speed. Three runs, three new sets of numbers.*
@@ -231,7 +231,7 @@ window.CH6_F2_STORY=[
   ['v','Yes. Each side says the other is slow. No contradiction, as long as they never come back together to compare. That’s a whole other argument.']]},
  {img:'../../../assets/art/ch6/p18.jpg',alt:'A cyan hologram of the Earth with a small satellite carrying a glowing clock in orbit and a matching clock on the ground, linked by a radio beam; tiny cosmic-ray particles streak down through the atmosphere in the background',lines:[
   ['v','Can you test it? Gamow suggests putting an atomic clock on a satellite and comparing it by radio with one on the ground.'],
-  ['v','BONUS, NOT IN THE BOOK: it’s been done many times. Navigation satellites correct their clocks for it every day, or your map would drift kilometres. And particles from cosmic rays live longer when they move fast. That one is in a later chapter.'],
+  ['v','BONUS: it’s been done many times. Navigation satellites correct their clocks for it every day, or your map would drift kilometres. And particles from cosmic rays live longer when they move fast. That one is in a later chapter.'],
   ['a','So my phone’s map uses relativity.'],
   ['v','Every time it finds you.']]},
  {img:'../../../assets/art/ch6/p19.jpg',alt:'The suit’s forearm with a slim silver chronometer band glowing cyan around the wrist; a small cyan display shows two clocks being corrected toward each other by a radio pulse; Avram looks at his wrist; Vera checks hers',lines:[
@@ -269,7 +269,7 @@ Toy `<h2>`: **Toy: Train Sync**. Lead: *A 100 m car with a lantern at each end. 
 ### VI.2 FIELD TEST: "Prove It With a Satellite" (FORECAST) · optional
 **Scenario.** *Gamow's proposed test, our mission. A satellite carries an atomic clock; a matching one stays in the lab. Design the flight so the orbiting clock falls behind by exactly 1 microsecond (±10%) from speed alone. Then forecast what a navigation satellite's clock loses per day.*
 **One level up.** The toy showed the effect at big fractions of light speed. Here speeds are tiny (thousandths of a percent of c), so the player must use the small-speed form and long times, and design an experiment instead of watching one.
-**Physics.** For v ≪ c, lag `Δ ≈ T·v²/(2c²)`. Orbit choices: LOW (7.7 km/s, 3.29×10⁻¹⁰) → T ≈ 3,040 s ≈ **51 min** for 1 µs; HIGH (3.9 km/s, 8.45×10⁻¹¹) → T ≈ 3.3 h. Navigation-satellite forecast: 3.87 km/s for 1 day → **≈ 7.2 µs/day** (BONUS, NOT IN THE BOOK: this is the speed part only; gravity makes the same clock run FASTER by about 45 µs/day, which file five explains; real satellites correct for both).
+**Physics.** For v ≪ c, lag `Δ ≈ T·v²/(2c²)`. Orbit choices: LOW (7.7 km/s, 3.29×10⁻¹⁰) → T ≈ 3,040 s ≈ **51 min** for 1 µs; HIGH (3.9 km/s, 8.45×10⁻¹¹) → T ≈ 3.3 h. Navigation-satellite forecast: 3.87 km/s for 1 day → **≈ 7.2 µs/day** (BONUS: this is the speed part only; gravity makes the same clock run FASTER by about 45 µs/day, which file five explains; real satellites correct for both).
 **Inputs.** Orbit picker (LOW / HIGH), mission length (minutes, 1-min steps), `PREDICT` (type the lag in µs), `FLY` (shows the radio comparison); then the per-day forecast box.
 **Stars.** ★ lag 0.9–1.1 µs · ★ done with the shortest mission (LOW orbit, 46–56 min) · ★ per-day forecast within ±10% (6.5–7.9 µs).
 **Text.** `Clock lag after {T}: {d} µs. {verdict}` with `Experiment approved.` / `Too small to detect cleanly.` / `Overkill: the mission costs too much.`
@@ -362,7 +362,7 @@ window.CH6_F3_STORY=[
   ['v','Keep pushing something and it gains speed more and more slowly. Its inertia grows: mass goes up by the same factor clocks slow down.'],
   ['v','At nine-tenths of light speed, about 2.3 times heavier. At light speed, infinite. That’s the speed limit, enforced.'],
   ['a','Has anyone seen it?'],
-  ['v','BONUS, NOT IN THE BOOK: yes. Fast electrons in early 1900s experiments, and every particle accelerator since, get heavier exactly as predicted.']]},
+  ['v','BONUS: yes. Fast electrons in early 1900s experiments, and every particle accelerator since, get heavier exactly as predicted.']]},
  {img:'../../../assets/art/ch6/p25.jpg',alt:'A Russian laboratory around 1900: Pyotr Lebedev, a bearded scientist, peers at a tiny vane suspended in an evacuated glass bulb while a bright beam of light strikes it; in a framed picture on the wall a comet’s tail streams away from the Sun',lines:[
   ['n','PYOTR LEBEDEV. MOSCOW.'],
   ['v','Light pushes. Maxwell predicted it; Lebedev measured it with tiny vanes in a vacuum. Small on Earth, but in space it pushes comet tails away from the Sun.'],
@@ -442,7 +442,7 @@ Toy `<h2>`: **Toy: Speed Adder**. Lead: *Each thruster stage boosts you by 0.6c 
   <li><span class="tag new">NEW FEATURE</span>Also in reverse: energy can become a particle pair.</li>
   <li><span class="tag new">INSTALLED</span>MASS-ENERGY METER. Win the toy to bring it online.</li></ul></div>
  <div class="pn"><h3>v6.9 — HOTFIX: YOU CAN'T SEE THE SHRINK</h3><ul>
-  <li><span class="tag fix">FIX</span>BONUS, NOT IN THE BOOK: in 1959 it was worked out that a fast object photographed with a camera looks rotated, not squashed, because light from its far parts left earlier. Contraction is measured, not seen. See the MYTH BUSTED record.</li>
+  <li><span class="tag fix">FIX</span>BONUS: in 1959 it was worked out that a fast object photographed with a camera looks rotated, not squashed, because light from its far parts left earlier. Contraction is measured, not seen. See the MYTH BUSTED record.</li>
   <li><span class="tag note">NEXT</span>VI.4: time becomes a direction.</li></ul></div>
 </div>
 ```
@@ -455,14 +455,14 @@ Part card: `MASS-ENERGY METER` · online `Mass-Energy Meter installed. Shows sui
    ['n','MYTH BUSTED. CLAIM: A FAST ROD WOULD PHOTOGRAPH AS SHORTER.'],
    ['v','Gamow imagines two airliners passing at near light speed. Measure the other plane’s rod with clocks and signals, and it’s shorter. Agreed.'],
    ['a','So a photo would show it squished.'],
-   ['v','That’s the myth. BONUS, NOT IN THE BOOK: in 1959 physicists noticed a camera catches light that left different parts of the rod at different times. The rod looks rotated, not squashed.'],
+   ['v','That’s the myth. BONUS: in 1959 physicists noticed a camera catches light that left different parts of the rod at different times. The rod looks rotated, not squashed.'],
    ['v','The contraction is real. It just isn’t a picture. Measurement and seeing aren’t the same thing.'],
    ['n','VERDICT: SHRINK REAL, PHOTO MYTH. BUSTED.']]}]},
  letter1939:{type:'HOLO-RECORD',title:'The letter',sub:'Chapter VI · 1939',panels:[
   {img:'../assets/art/ch6/a3.jpg',alt:'Albert Einstein in his sixties, white hair, in a cardigan, sitting at a plain wooden table on a summer porch, pen in hand, looking down at a short typed letter with a grave, thoughtful expression; quiet afternoon light',lines:[
    ['n','HOLO-RECORD. 1939.'],
    ['v','Einstein hated war all his life. In 1939, worried that Germany might build a bomb from the mass-energy idea, he signed a letter to President Roosevelt urging the United States to look into it.'],
-   ['v','BONUS, NOT IN THE BOOK: he did not work on the bomb itself, and he later said signing that letter was something he regretted.'],
+   ['v','BONUS: he did not work on the bomb itself, and he later said signing that letter was something he regretted.'],
    ['a','Because of what came after.'],
    ['v','Yes. The equation is just true. What people do with it is the hard part.'],
    ['n','FILED.']]}]},
@@ -509,7 +509,7 @@ window.CH6_F4_STORY=[
  {img:'../../../assets/art/ch6/p30.jpg',alt:'Hermann Minkowski, a German mathematician in his forties with a dark moustache, wire-rimmed glasses and a high collar, stands before a large audience in a lecture hall in 1908, gesturing at a chalkboard covered with crossed diagonal lines',lines:[
   ['n','1908. HERMANN MINKOWSKI.'],
   ['v','Minkowski, a German mathematician who followed Einstein’s papers closely, said: treat time as a fourth direction, alongside the three of space. One four-dimensional world.'],
-  ['v','BONUS, NOT IN THE BOOK: he had once been Einstein’s maths teacher in Zurich, and he announced that space and time by themselves would fade into shadows.'],
+  ['v','BONUS: he had once been Einstein’s maths teacher in Zurich, and he announced that space and time by themselves would fade into shadows.'],
   ['a','Dramatic.'],
   ['v','And right. His four-dimensional picture is how physicists draw relativity to this day. Einstein needed it later for gravity.']]},
  {img:'../../../assets/art/ch6/p31.jpg',alt:'A cyan hologram of a spacetime diagram: a vertical time axis, a horizontal space axis, a glowing double cone opening up and down from a point where Avram’s figure stands; a wiggly world-line rises through the point',lines:[
@@ -602,7 +602,7 @@ Toy `<h2>`: **Toy: Cone Dispatcher**. Lead: *Events dot a spacetime map (time up
 Part card: `SPACETIME MAP` · online `Spacetime Map installed. Your light cone, on the visor.` · offline `Sort the map, flip the party and fail to flip a signal to bring this part online.`
 
 ### VI.4 LAB ARCHIVE record (unlock `subs[4]`; if STRETCH is cut, drop it with the file)
-New in the stretch audit; reuses `p34` so no new image. Uses the light-delay figures from the Field Test (Moon 1.3 s, Mars 12.5 min, Jupiter 43 min, Saturn 80 min, Pluto 5.3 h are modern round values, BONUS, NOT IN THE BOOK; Gamow's Mercury to Pluto figure is about 5 h 20 min).
+New in the stretch audit; reuses `p34` so no new image. Uses the light-delay figures from the Field Test (Moon 1.3 s, Mars 12.5 min, Jupiter 43 min, Saturn 80 min, Pluto 5.3 h are modern round values, BONUS; Gamow's Mercury to Pluto figure is about 5 h 20 min).
 ```js
  sizeOfNow:{type:'HOLO-RECORD',title:'The size of "now"',sub:'Chapter VI · how far away is this moment?',panels:[
   {img:'../assets/art/ch6/p34.jpg',alt:'The visor cone over the solar-system star map, each planet labelled only by a glowing delay bar',lines:[
@@ -647,7 +647,7 @@ window.CH6_F5_STORY=[
   ['v','You can only see stars beside the Sun when the Moon blocks it. Einstein predicted starlight grazing the Sun would bend by 1.75 seconds of arc: about the width of a coin seen from two kilometres.'],
   ['v','An expedition photographed the stars during the eclipse and compared their positions with a night-time photo months earlier.'],
   ['a','And?'],
-  ['v','Shifted. By Einstein’s amount. (BONUS, NOT IN THE BOOK: a Newton-style calculation gives only half.)']]},
+  ['v','Shifted. By Einstein’s amount. (BONUS: a Newton-style calculation gives only half.)']]},
  {img:'../../../assets/art/ch6/p38.jpg',alt:'Albert Einstein, about 40, with bushy dark-greying hair, in a study in Berlin, holding an opened telegram and smiling calmly; a student beside him looks thrilled',lines:[
   ['n','BERLIN. THE NEWS ARRIVES.'],
   ['v','When Einstein was told, he just smiled. Gamow says he would have been more surprised if it had come out wrong.'],
@@ -781,7 +781,7 @@ Part card: `GRAVITY-AWARE NAV` · online `Gravity-Aware Nav installed. Paths plo
    ['v','On a sphere, area grows slower than on a flat sheet as you go outward. In curved space, the same is true of volume.'],
    ['v','So count galaxies at greater and greater distances. Too few: space is closed, like a sphere. Too many: open, like a saddle. Edwin Hubble tried at Mount Wilson.'],
    ['a','And?'],
-   ['v','In Gamow’s day the counts weren’t good enough. BONUS, NOT IN THE BOOK: modern measurements say very close to flat. The case is still being argued.'],
+   ['v','In Gamow’s day the counts weren’t good enough. BONUS: modern measurements say very close to flat. The case is still being argued.'],
    ['n','STATUS: OPEN.']]}]},
  gravityCold6:{type:'COLD CASE',title:'UPDATE: Faraday’s gravity link',sub:'Opened Chapter V · reviewed Chapter VI',panels:[
   {img:'../assets/art/ch6/p43.jpg',alt:'Old Einstein in his cluttered Princeton study, late at night',lines:[
@@ -872,7 +872,7 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
   - Equivalence-principle date: kept out of captions. Michelson–Morley numbers in VI.1 are Gamow's simplified ones.
 - **1919 eclipse:** Gamow says "Africa" and mentions German astronomers blocked by the war. The confirming expeditions were British, to Príncipe (an island off West Africa) and Sobral, Brazil. Story says "an expedition… off Africa", no nationality; nothing false printed.
 - **Rotating-platform sign:** Gamow's platform gives ratio > π (negative). Kept.
-- **BONUS, NOT IN THE BOOK (labelled in the UI):** navigation satellites correcting clocks (VI.2 p18, FT); the gravity part (+45 µs/day) in the VI.2 FT; Minkowski as Einstein's teacher and his "shadows" line; fast-electron mass increase observed; Newton-style "half" deflection; Einstein not working on the bomb and his regret; the 1959 "you can't see the shrink" hotfix (Terrell/Penrose; names not printed); modern "close to flat" universe; drummer tie-ins; the 200 kg suit mass; FT probe distances and the rover planets.
+- **BONUS (labelled in the UI):** navigation satellites correcting clocks (VI.2 p18, FT); the gravity part (+45 µs/day) in the VI.2 FT; Minkowski as Einstein's teacher and his "shadows" line; fast-electron mass increase observed; Newton-style "half" deflection; Einstein not working on the bomb and his regret; the 1959 "you can't see the shrink" hotfix (Terrell/Penrose; names not printed); modern "close to flat" universe; drummer tie-ins; the 200 kg suit mass; FT probe distances and the rover planets.
 - **Callbacks checked:** radio delay "ten-millionth of a second across this hangar" (V.5 finale) → VI.1 p1 and VI.2 p11. Mercury cold case (Ch III, assigned Einstein) → closed VI.5 (p42, `mercuryClosed`). Faraday's gravity link (Ch V `gravityCold`) → still cold (`gravityCold6`). Galileo's cabin (Ch II p25) → CLOSED (partial) VI.2, completed by acceleration in VI.5 patch v6.14. Fizeau's 44% (VI.1) → closed VI.3. Brownian paper = Chapter IV. Photoelectric paper → Chapter VII hand-off. Mesons "later chapter".
 - **Teen-safety:** the bomb is mentioned once in the story (p27, Vera serious) and once in the archive (`letter1939`, calm, no explosion imagery). The whisky bottle became the duck. No "cocktail party" wording (just "a party"). Gordian knot: no violence.
 - **Brand check:** no brands, no airline names ("two airliners"). Plain chest in every lab prompt. No banned words (Iron Man, Stark, Marvel, Pepper, Jarvis, arc reactor, repulsor): grep-checked.

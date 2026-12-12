@@ -1,0 +1,6 @@
+/* VII.6 Field Test "Narrow vs Wide Slit" (v24). Spot s(w) = w + 2Lλ/w, L = 1 m, λ = 0.5 nm (BONUS). w* ≈ 31.6 µm, s_min ≈ 63 µm. Hook PW_FT76. */
+(function(){const s=w=>w+2*1*0.5e-9/(w*1e-6)*1e6;
+CH7.quiz('ft-root',{hook:'PW_FT76',missions:[
+ {n:'Best Slit',t:'Spot = w + 2Lλ/w with L = 1 m, λ = 0.5 nm. Slide the slit to the smallest spot, then type the width and the spot.',sim:b=>{const r=CH7.el('div',{class:'row'});b.appendChild(r);const o=CH7.el('p',{class:'readout'});const sl=CH7.slider(r,'Slit width',5,200,0.1,100,x=>x.toFixed(1)+' µm',x=>o.textContent='Slit '+x.toFixed(1)+' µm → spot '+s(x).toFixed(1)+' µm');b.appendChild(o);return null},f:[{l:'Best w',u:'µm',a:()=>31.6,rel:0.1},{l:'Spot',u:'µm',a:()=>63.2,chk:x=>x>=63&&x<=66}],ok:'Locked.',v:'Narrower isn’t always smaller.'},
+ {n:'Client Targets',t:'The client asks for spots of 100 µm and 50 µm.',f:[{l:'100 µm',opts:['—','POSSIBLE','IMPOSSIBLE'],ans:'POSSIBLE'},{l:'50 µm',opts:['—','POSSIBLE','IMPOSSIBLE'],ans:'IMPOSSIBLE'}],ok:'Calls filed.',v:'Your best was about 63 µm. No money buys the rest.'}],
+ win:{msg:'Design filed. The smallest spot is set by physics, not budget.',vera:'Clients hate hearing “impossible”. You said it with numbers. Good.'}},true)})();

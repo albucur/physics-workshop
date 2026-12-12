@@ -12,7 +12,7 @@ Tags: **[OWNER]** owner instruction (ids, times: `docs/OWNER-RULES-LEDGER.md`), 
 
 1. **Cover ALL the book's content** (physics ideas, history, biographies) in an **edgy, funny, memorable, never schoolish** voice. Keep Gamow's own wit, reframed (t23u: "Go with the author's tone/wit etc but feel free to reframe in our edgy, engaging, memorable etc style"). Anything that does not fit a suit part goes to the **Lab Archive**.
 2. **Paraphrase the book. Never quote at length** (the repo is public; no pasted passages, not even letters or diary entries: summarise them). Notes and scripts are in our own words.
-3. **Anything outside the book is marked `BONUS, NOT IN THE BOOK`** in the script, the UI and the archive (values: `BONUS DATA`). Keep it fact-checked.
+3. **Anything outside the book is marked `BONUS`** in the script, the UI and the archive (values: `BONUS DATA`). Keep it fact-checked.
 4. **Do not forget Vera's character throughout** (t23u). Vera is a teen peer, dry, witty, never romantic or sexualised, smiles rarely, uses her full range of expressions. Avram has swagger and self-deprecation; analogies from drums, volleyball and games. The lab console ("n") is short and a little ironic.
 5. **The owner feels free to be improved on** ("always feel free to improve on his lines"): sharpen jokes and names, but keep the intent.
 6. **Brands are a soft rule:** no franchise or product names or look-alikes in text or art (HANDOVER rule 2); the suit chest is a smooth blank red plate.
@@ -71,7 +71,7 @@ Speakers: `n` lab console / narrator, `a` Avram, `v` Vera, `g` Geo (see GEO.md).
 - **Controls are touch-first:** 46 px targets, pointer events, `touch-action:none` on drag areas, no text selection or iOS callouts on hold controls, taps preferred over drag-and-drop where reliability matters (IV.3, IV.5, V.1 use tap), sound only after a first tap with a visual twin, no flashing above 3 Hz.
 - **Spec template per toy** (in the script): name and root id; idea taught; physics (the formula with hidden constants and noise); missions with exact pass tolerances; stars rule; on-screen text strings; Vera lines per event (start, miss, win); difficulty knobs (easier/harder); SVG layout size; test hook `window.PW_X={...}`; the **Drummer's tie-in** (a one-line drum, volleyball or gaming analogy, labelled BONUS when outside the book).
 - **Win sets `ch[N].subs[k]`** (via `PW_STORE.sub`) and stars via `PW_STORE.best(n,'toy',k,stars)`.
-- **Optional OVERDRIVE missions** [OWNER t56u "overdrive is good"; `PW_EXPERT_LABEL`]: a harder optional mission, labelled `OVERDRIVE · OPTIONAL · BONUS, NOT IN THE BOOK`, saved to `ch[N].ex[k]`, never required. The owner first floated a pun name ("MacroHard", t55u); **rejected** in favour of OVERDRIVE.
+- **Optional OVERDRIVE missions** [OWNER t56u "overdrive is good"; `PW_EXPERT_LABEL`]: a harder optional mission, labelled `OVERDRIVE · OPTIONAL · BONUS`, saved to `ch[N].ex[k]`, never required. The owner first floated a pun name ("MacroHard", t55u); **rejected** in favour of OVERDRIVE.
 - **Judge by playtesting** [OWNER t25u: "any toy we just have to see how it tests"]. Put tuning risks in STATUS open questions; the owner relays Avram's feedback.
 - Keep each toy to ≤ 250 lines of JS, offline, no libraries.
 

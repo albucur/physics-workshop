@@ -1,0 +1,8 @@
+/* VIII.7 Field Test "Zoo Ranger" (v25, Gamow's Table 1). Hook PW_FT87. */
+(function(){const G=['—','light','middle','heavy','light itself'],S=['—','stable','decays'];
+const C=[['electron','light','stable'],['neutrino','light','stable'],['muon','light','decays'],['pion','middle','decays'],['kaon','middle','decays'],['proton','heavy','stable'],['neutron (free)','heavy','decays'],['lambda','heavy','decays'],['sigma','heavy','decays'],['xi','heavy','decays'],['photon','light itself','stable']];
+CH8.quiz('ft-root',{hook:'PW_FT87',missions:[
+ {n:'Enclosures',t:'Sort the zoo by mass: light (electron to muon), middle (mesons), heavy (proton and up), and light itself.',f:C.map(c=>({l:c[0],opts:G,ans:c[1]})),ok:'Groups right.',v:'Heavy, middle, light.'},
+ {n:'Who Lives Forever',t:'Mark each as stable or decaying (alone, in empty space).',f:C.map(c=>({l:c[0],opts:S,ans:c[2]})),ok:'Stable set: electron, neutrino, proton, photon.',v:'Inside a nucleus, mostly. Alone, a neutron lasts about a quarter of an hour.'},
+ {n:'The Fake',t:'One more card arrived: “X⁰: neutral, 500 electron masses, stable, seen to decay into two pions.” And “kaon: 966 electron masses, decays in ~10⁻⁸ s.” Which is the forgery?',f:[{l:'Fake',opts:['—','X⁰','kaon'],ans:'X⁰'}],ok:'Stable and decays at once: impossible. Zoo sorted. A pattern without a theory, in 1961. (BONUS: quarks came a few years later.)',v:'Read the card twice.'}],
+ win:{msg:'Zoo sorted.',vera:'Ranger. Badge withheld: plain chest policy.'}},true)})();

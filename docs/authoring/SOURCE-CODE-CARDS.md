@@ -35,12 +35,12 @@ Cards live in `assets/js/sourcecode-data.js` as `PW_SC.push({...})`, grouped by 
 | `eqFull` | the **DEEP CODE** form, or `null` | see section 5; **calculus lives only here** |
 | `sym` | legend `[key, tex, meaning, SI unit]` rows for the LITE equation | every `\S{}` key has a row; units written with names ("newton (N)"), SI first |
 | `symFull` | legend rows for the DEEP form, if different | e.g. `\vec F`, `\vec p` rows |
-| `fullNote` | one sentence under the DEEP equation saying what the deeper form adds | start with `BONUS, NOT IN THE BOOK:` when the content is modern |
+| `fullNote` | one sentence under the DEEP equation saying what the deeper form adds | start with `BONUS:` when the content is modern |
 | `deepBonus` | `true` when the DEEP form itself is beyond the book | shows an amber BONUS tag |
 | `ex` | **worked example taken from the lesson's toy or story** | real numbers from the game (the 6 kg block, the 220 Hz string); `$tex$` allowed |
 | `who`, `when` | who found it, and about when | "Archimedes of Syracuse", "about 250 BC"; groups of people allowed |
 | `limits` | **LIMITS / PATCHED LATER** (for `dep`: PATCHED BY) | honest: where the law stops being exact, what later physics replaced or refined it, and which later chapter does so |
-| `bonus` | text for the red BONUS line, or `''` | anything outside the book: `BONUS, NOT IN THE BOOK: ...` is added automatically around it; use `BONUS DATA` style wording for numbers |
+| `bonus` | text for the red BONUS line, or `''` | anything outside the book: `BONUS: ...` is added automatically around it; use `BONUS DATA` style wording for numbers |
 | `tools` | optional explicit math-tool list | normally empty: the tools are auto-attached (see MATH-POPUPS) |
 
 Add the Vera "LAW DECRYPTED" line for the lesson in `PW_SC_VERA['N.K']` (one line, dry, 8 to 25 words; see 3.2).
@@ -80,7 +80,7 @@ Some lessons are evidence rather than formula (II.4 "No formula this time. Just 
 - **What changes:** cards with `eqFull` swap `eq` for `eqFull`, the legend for `symFull`, show a **DEEP CODE** amber note (with the `fullNote`, a BONUS tag if `deepBonus`, and "LITE: <the simple equation>") and a **SYMBOL KEY** row (d, ∂, ∇, ∇·, ∇×, ∫, ∮, δ) in plain words (`OPS`). Cards **without** a deeper form show "Same in LITE and DEEP CODE: this law has no deeper notation". In LITE, cards that have a deep form carry a hint "A DEEP CODE form exists".
 - **Rule [OWNER, rule 12]: the story, toys, Field Tests and LITE cards are calculus-free for every chapter; calculus appears only in DEEP CODE.** So for each new lesson ask: is there a real calculus form? If yes, add an entry to `PW_SC_DEEP` (keyed by card id): `eqFull`, `symFull` (when the symbols differ), `fullNote`, `deepBonus`. As of v18, 23 cards have one (Newton's second law as F = dp/dt, the rocket equation with ln, Gauss's law for gravity with ∇·, the string wave equation, Stefan's law...).
 - **DEEP writing rules [REC]:** use the macros (`\Dd`, `\Dp`, `\Dn`, `\Ddiv`, `\Dcurl`, `\Di`, `\Doi`, `\Ddelta`, `\vec`, `\hat`, `\ln`) so the symbols become tappable and the vector/log tools attach; keep `\S{key}` marks so the legend works; **one extra idea per card** (do not stack three theorems); explain the *meaning* of each calculus symbol in the `OPS` sentence, not the technique; the `fullNote` says what the form adds ("Newton's own form: force is the rate of change of momentum. For a fixed mass it becomes F = ma").
-- **BONUS rule:** DEEP content beyond the book (Tsiolkovsky, Gauss's law for gravity, full Maxwell form) is marked BONUS (`deepBonus:true`, `fullNote` beginning "BONUS, NOT IN THE BOOK").
+- **BONUS rule:** DEEP content beyond the book (Tsiolkovsky, Gauss's law for gravity, full Maxwell form) is marked BONUS (`deepBonus:true`, `fullNote` beginning "BONUS").
 - **Tests:** `tools/test_toggle.py` (flip the switch, card swaps, "same in both" notes, symbol key, ln tool in DEEP) and the chapter tests (`test_v1x.py`) which assert card counts.
 
 ## 6. Step by step: adding the cards for a new lesson
@@ -101,7 +101,7 @@ Some lessons are evidence rather than formula (II.4 "No formula this time. Just 
 - [ ] LITE equation is calculus-free; DEEP form (if any) is in `PW_SC_DEEP`.
 - [ ] Worked example uses numbers from the lesson's toy or story.
 - [ ] Who, when and limits are honest; deprecated cards say who patched them and where.
-- [ ] Anything outside the book is marked BONUS, NOT IN THE BOOK.
+- [ ] Anything outside the book is marked BONUS.
 - [ ] Paraphrased; no brand or franchise names.
 - [ ] Math tools attach (open the card, see the chip); symbols tappable.
 - [ ] Locked before the lesson, unlocked after; LAW DECRYPTED once.

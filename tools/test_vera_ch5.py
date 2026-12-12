@@ -135,7 +135,7 @@ try:
    sims:['C5M3','C5R5','C5E4','C5E5'].map(id=>I.find(i=>i.id===id).sim),simFns:['compass','race','coilmag','slosh'].every(k=>typeof PW_VERA.SIMS[k]==='function'),
    e1:/900,000/.test(I.find(i=>i.id==='C5R5').follow.opts.find(o=>o.ok).t),r5:/3×10¹⁰/.test(I.find(i=>i.id==='C5J6').text({})),
    deck:PW_SC.filter(c=>c.ch<=5).length,ind:[PW_SC.find(c=>c.id==='induction').title,PW_SC.find(c=>c.id==='faradaylaw').title],vline:['5.1','5.2','5.3','5.4','5.5'].every(k=>PW_SC_VERA[k]&&!/^Decrypted\.$/.test(PW_SC_VERA[k])),
-   bonus:['C5R2','C5E3','C5E8'].every(id=>I.find(i=>i.id===id).bonus&&/BONUS, NOT IN THE BOOK/.test(I.find(i=>i.id===id).built||I.find(i=>i.id===id).steps(I.find(i=>i.id===id).gen(PW_VERA.rng(3),9.81)).join(' '))),lc:/√\(L × C\)/.test(I.find(i=>i.id==='C5E5').built),
+   bonus:['C5R2','C5E3','C5E8'].every(id=>I.find(i=>i.id===id).bonus&&/BONUS:/.test(I.find(i=>i.id===id).built||I.find(i=>i.id===id).steps(I.find(i=>i.id===id).gen(PW_VERA.rng(3),9.81)).join(' '))),lc:/√\(L × C\)/.test(I.find(i=>i.id==='C5E5').built),
    lines:PW_SC.find(c=>c.id==='lines').ch===4&&PW_SC.find(c=>c.id==='fieldlines').ch===5,lines2:!!PW_VERA.data.homeLine&&!!PW_VERA.data.certLine&&!!PW_VERA.data.topLine}})()""")
   ok(meta['n']==30 and meta['tiers']==[8,8,8,6] and meta['ch']==5 and meta['part']=='Power, Coils & Radio',f'30 items 8/8/8/6, ch 5, Power, Coils & Radio ({meta["tiers"]})')
   ok(meta['f']==[9,3,4,4,4,6],f'format counts tools/mc/commit/bug/plan/argue = 9/3/4/4/4/6 ({meta["f"]})')
@@ -144,7 +144,7 @@ try:
   ok(meta['argue'],'argue: one right stance, every option pushes back');ok(meta['earth'],'every Earth item names its BUILT STEP')
   ok(meta['sims']==['compass','race','coilmag','slosh'] and meta['simFns'],'4 new sims wired');ok(meta['e1'],'C5R5 follow-up ~900,000x kept');ok(meta['r5'],'C5J6 3x10^10 read-only kept')
   ok(meta['deck']==90,f'PICK YOUR TOOLS deck = 90 cards ({meta["deck"]})');ok(meta['ind'][0]!=meta['ind'][1] and meta['ind'][0].startswith('Charge induction') and meta['ind'][1].startswith('Magnetic induction'),f'Induction titles distinct {meta["ind"]}')
-  ok(meta['vline'],'PW_SC_VERA lines for 5.1-5.5');ok(meta['bonus'],'P = V·I / I²R marked BONUS, NOT IN THE BOOK in C5R2/C5E3/C5E8');ok(meta['lc'],'C5E5 ratio T ∝ √(L × C)')
+  ok(meta['vline'],'PW_SC_VERA lines for 5.1-5.5');ok(meta['bonus'],'P = V·I / I²R marked BONUS: in C5R2/C5E3/C5E8');ok(meta['lc'],'C5E5 ratio T ∝ √(L × C)')
   ok(meta['lines'],'lines = Ch V, fieldlines = Ch V');ok(meta['lines2'],'home/cert/top lines')
   br.close()
 finally:
@@ -154,7 +154,7 @@ ok(not re.search(r'\d+/\d+\s*g\b',src) and all(x in src for x in ['0.17 g','0.38
 ok(not any(w in src.lower() for w in ['derivative','integral','dt/dx','d/dt','∫']),'no calculus')
 ok(not any(w in src.lower() for w in ['iron man','stark','marvel','jarvis','arc reactor']),'no brand names')
 ok('Port'+' Ferrum' not in src.replace('Spaceport Ferrum',''),'no old city name in data')
-sw=open('sw.js').read();ok("CACHE='pw-v21'" in sw and 'chapters/ch5/vera.html' in sw and 'chapters/ch5/vera-data.js' in sw,'sw pw-v21 precaches Ch V VERA ASKS');ok("PW_BUILD='build v21'" in open('assets/js/admin.js').read(),'build label v21')
+sw=open('sw.js').read();ok("CACHE='pw-v25'" in sw and 'chapters/ch5/vera.html' in sw and 'chapters/ch5/vera-data.js' in sw,'sw pw-v25 precaches Ch V VERA ASKS');ok("PW_BUILD='build v25'" in open('assets/js/admin.js').read(),'build label v21')
 miss=subprocess.run(['node','-e',"const fs=require('fs');let L=[];global.self={addEventListener(){}};const src=fs.readFileSync('sw.js','utf8').replace(/self\\.addEventListener[\\s\\S]*$/,'');eval(src.replace('const PRE=','L=')+';');console.log(JSON.stringify(L.filter(f=>f!=='./'&&!fs.existsSync(f))))"],capture_output=True,text=True)
 ok(miss.stdout.strip()=='[]',f'every precached path exists ({miss.stdout.strip()[:200]} {miss.stderr[:200]})')
 R['errors']=errs

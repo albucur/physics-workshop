@@ -70,7 +70,7 @@ window.ARCHIVE_RECORDS={
    ['v','Yes. And Arabic gave us algebra, the digits we count with, and words like alcohol, alkali, amalgam and almanac. Astronomy also drifted into astrology, and chemistry into alchemy.'],
    ['a','Alchemy. Turning lead into gold.'],
    ['v','Gamow’s joke: alchemy is the ancestor of turning one element into another, which physicists finally did for real. Chapter VIII.'],
-   ['n','NOTE: historians often credit the caliph’s son with building up the House of Wisdom. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','NOTE: historians often credit the caliph’s son with building up the House of Wisdom. BONUS.']]}]},
  angels:{type:'HOLO-RECORD',title:'How many angels on a needle?',sub:'Chapter II · the greatest hits of the long pause',panels:[
   {img:'../assets/art/ch2/p2.jpg',alt:'A medieval monastery scriptorium at night: one monk copies a manuscript by candlelight',lines:[
    ['n','HOLO-RECORD. EUROPE, THE LONG PAUSE.'],
@@ -251,7 +251,7 @@ window.ARCHIVE_RECORDS={
    ['v','1635: Duke Ferdinand of Tuscany seals alcohol in a tube so it can’t evaporate. Around 1640 an Italian academy uses mercury, with the air removed from the top. That’s basically the one in your medicine cabinet.'],
    ['a','So Galileo didn’t really invent the thermometer.'],
    ['v','He invented the question. Other people spent fifty years making the answer readable. Gamow says big inventions often take about that long.'],
-   ['n','FILED. SPELLING NOTE: OUR SOURCE NOTES SAY “RAY”; THE USUAL SPELLING IS REY. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','FILED. SPELLING NOTE: OUR SOURCE NOTES SAY “RAY”; THE USUAL SPELLING IS REY. BONUS.']]}]},
  rumford:{type:'RIVALRY FILE',title:'The count, the doctor and the brewer’s son',sub:'Chapter IV · Rumford’s wild life, and Mayer vs Joule',panels:[
   {img:'../assets/art/ch4/p11.jpg',alt:'Rumford watching the cannon being bored at the Munich arsenal',lines:[
    ['n','RIVALRY FILE. MUNICH, 1790s.'],
@@ -264,7 +264,7 @@ window.ARCHIVE_RECORDS={
    ['a','So who wins?'],
    ['v','Gamow gives Mayer the idea and Joule the precise number. Mayer simply ran out of time: his patients came first.'],
    ['a','First to the idea, second to the leaderboard.'],
-   ['v','BONUS, NOT IN THE BOOK: Joule came from a brewing family, which is why the file title calls him the brewer’s son. Temperature control was the family business.']]}]},
+   ['v','BONUS: Joule came from a brewing family, which is why the file title calls him the brewer’s son. Temperature control was the family business.']]}]},
  bellJar:{type:'HOLO-RECORD',title:'Proof by impossible machine',sub:'Chapter IV · how the second law wins arguments, and why it rains',panels:[
   {img:'../assets/art/ch4/a2.jpg',alt:'A 19th-century laboratory bench: a glass bell jar over a dish of water with a thin glass tube standing in it, the water risen inside the tube; a vacuum pump hose attached; tall rain clouds drawn faintly behind as if seen through the window',lines:[
    ['n','HOLO-RECORD. THE SECOND LAW AS A LIE DETECTOR.'],
@@ -287,7 +287,7 @@ window.ARCHIVE_RECORDS={
    ['a','So a duck could drink from the sea on a mountain.'],
    ['v','In a crude estimate, yes. Gamow says himself it’s rough, and admits he couldn’t even get one to work on a muggy Washington summer day.'],
    ['a','The duck has a weather setting.'],
-   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS, NOT IN THE BOOK: our version is a duck. His was a bird.']]}]},
+   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS: our version is a duck. His was a bird.']]}]},
  robotDemon:{type:'HOLO-RECORD',title:'Why can’t a robot demon work?',sub:'Chapter IV · Maxwell’s demon, and why we are so big',panels:[
   {img:'../assets/art/ch4/p32.jpg',alt:'Maxwell sketching the imp at its sliding door',lines:[
    ['n','HOLO-RECORD. THE DEMON PROBLEM.'],
@@ -298,7 +298,7 @@ window.ARCHIVE_RECORDS={
    ['v','A demon built from a few atoms would be shaken by the same molecules it’s trying to sort. Gamow’s picture: a car where the wheels randomly become the steering wheel and the radiator swaps places with the fuel tank.'],
    ['a','That car would crash every second.'],
    ['v','And the demon would make mistakes every second. Too few atoms, too much jitter. You felt it in the toy.'],
-   ['v','BONUS, NOT IN THE BOOK: later physicists added another bill. Even a perfect demon has to remember and then forget what it saw, and forgetting costs energy. The second law still wins.'],
+   ['v','BONUS: later physicists added another bill. Even a perfect demon has to remember and then forget what it saw, and forgetting costs energy. The second law still wins.'],
    ['n','FILED.']]}]},
  lootOdds:{type:'HOLO-RECORD',title:'Loot-drop odds',sub:'Chapter IV · why entropy uses a logarithm',panels:[
   {img:'../assets/art/ch4/a3.jpg',alt:'A cyan hologram loot table hovers in the lab: three glowing item slots, each with its own drop chance shown as a fraction-like bar; Avram, excited, taps the rarest slot; Vera stands back holding a tablet',lines:[
@@ -317,7 +317,7 @@ window.ARCHIVE_RECORDS={
    ['v','An explosion, or a plane or missile flying faster than sound, pushes faster than the molecules can pass it on. The air piles up in front of it in a thin, very high-pressure layer: a shock wave.'],
    ['a','That’s the sonic boom.'],
    ['v','From an explosion the shock spreads out and weakens. A supersonic plane drags a standing shock with it as long as it stays that fast. The suit doesn’t go supersonic. Yet.'],
-   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS.']]}]},
  cavendish:{type:'DELETED SCENE',title:'The man who weighed the Earth',sub:'Chapter V · the quietest genius in London',panels:[
   {img:'../assets/art/ch5/a1.jpg',alt:'A huge quiet Georgian mansion room at night: a shy, plainly dressed older gentleman in an old-fashioned tricorn hat peers through a small telescope at a large wooden case holding two big lead balls and two small ones on a hanging rod',lines:[
    ['n','DELETED SCENE. CLAPHAM, NEAR LONDON. LATE 1700s.'],
@@ -360,7 +360,7 @@ window.ARCHIVE_RECORDS={
    ['v','In 1800, London is where science gets announced. The two men handling the Society’s papers, Carlisle and Nicholson, shelve the letter, repeat the work, and publish first.'],
    ['a','And they got away with it?'],
    ['v','No. Volta’s results reached people through other routes, and the two were branded plagiarists. Gamow says they slipped into obscurity. Volta got the battery and a unit.'],
-   ['v','BONUS, NOT IN THE BOOK: in fairness, Carlisle and Nicholson did discover something real with their copy: the pile could split water into two gases. History remembers that too, just with an asterisk.'],
+   ['v','BONUS: in fairness, Carlisle and Nicholson did discover something real with their copy: the pile could split water into two gases. History remembers that too, just with an asterisk.'],
    ['n','FILED. LESSON: PUBLISHING SOMEONE ELSE’S WORK IS STILL STEALING, EVEN IF YOU REDO IT.']]}]},
  boredLecture:{type:'DELETED SCENE',title:'The lecture nobody cared about',sub:'Chapter V · Oersted’s audience and the sheepish editors',panels:[
   {img:'../assets/art/ch5/p20.jpg',alt:'Oersted’s yawning class as the needle swings',lines:[
@@ -438,7 +438,7 @@ window.ARCHIVE_RECORDS={
    ['v','In Cambridge in the early 1930s, two physicists, Cockcroft and Walton, charge a bank of them to hundreds of thousands of volts and fire hydrogen nuclei down a glass tube. The fast particles split lithium atoms in two.'],
    ['a','They split an atom with a giant Leyden jar.'],
    ['v','Basically. The full story is in Chapter VIII. This is a trailer.'],
-   ['n','FILED. DATE AND VOLTAGE IN OUR NOTES (“1930, 1 MILLION VOLTS”) DISAGREE WITH THE USUAL RECORD (1932, ABOUT 700,000 VOLTS). CHECK BEFORE CHAPTER VIII. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','FILED. DATE AND VOLTAGE IN OUR NOTES (“1930, 1 MILLION VOLTS”) DISAGREE WITH THE USUAL RECORD (1932, ABOUT 700,000 VOLTS). CHECK BEFORE CHAPTER VIII. BONUS.']]}]},
  units5:{type:'HOLO-RECORD',title:'Units confusion',sub:'Chapter V · esu, emu, and a factor of 3×10¹⁰',panels:[
   {img:'../assets/art/ch5/p41.jpg',alt:'The hologram of two mismatched rulers whose ratio becomes a beam of light',lines:[
    ['n','HOLO-RECORD. THE UNITS DESK, PART 2.'],
@@ -449,6 +449,413 @@ window.ARCHIVE_RECORDS={
    ['v','Maxwell mixed the two in his equations, and the factor came out as a speed: the speed of light. The most productive bookkeeping accident in physics.'],
    ['a','And the mho is still ohm backwards.'],
    ['v','Unfortunately.']]}]},
+ fiske:{type:'RIVALRY FILE',title:'Fitzgerald vs the shrinking rapier',sub:'Chapter VI · the stopgap that was half right',panels:[
+  {img:'../assets/art/ch6/p8.jpg',alt:'The still fringes and the cartoon fencer with a disc-shaped sword',lines:[
+   ['n','RIVALRY FILE. FITZGERALD VS THE ETHER WIND.'],
+   ['v','Michelson and Morley found no wind. Fitzgerald’s fix: moving things shrink along their motion, by exactly the factor that hides it. The same for steel, wood and glass.'],
+   ['a','Suspiciously convenient.'],
+   ['v','Physicists thought so too. People tried to explain it with forces between atoms, and failed. Someone wrote a limerick: a young fencer named Fiske was so quick that the shrinking turned his rapier into a disc.'],
+   ['a','Okay, that’s actually funny.'],
+   ['v','Gamow’s verdict: half true. The shrinking is real in a sense, but not because of an ether squeezing things. Einstein’s version: it depends on who’s measuring. File three goes further: you can’t even SEE it.'],
+   ['n','FILED. VERDICT: RIGHT NUMBER, WRONG REASON.']]}]},
+ timeCo:{type:'HOLO-RECORD',title:'Universal Time Company',sub:'Chapter VI · setting the world’s clocks, by hand',panels:[
+  {img:'../assets/art/ch6/a1.jpg',alt:'A cyan hologram of an old-fashioned clerk in a bowler hat carrying a large ship’s chronometer in a wooden box from town to town, setting each church clock; then the same towns with radio masts sending a single time signal; Avram laughs; Vera holds up her wrist',lines:[
+   ['n','HOLO-RECORD. THE UNIVERSAL TIME COMPANY.'],
+   ['v','Newton’s absolute time assumes all the clocks in the universe agree. Gamow imagines a company that makes it so: an employee travels around with a master chronometer, setting every local clock.'],
+   ['a','That’s a terrible job.'],
+   ['v','Old navigators really did carry chronometers to know the time at home. Then radio replaced the clerk: one signal, travelling at light speed, sets everybody.'],
+   ['v','On Earth the delay is tiny. Between planets it’s minutes or hours. That’s where you need Einstein’s rules, not the company’s.'],
+   ['n','FILED. THE COMPANY HAS BEEN DISSOLVED.']]}]},
+ cabinClosed:{type:'COLD CASE',title:'CASE CLOSED (partial): the cabin',sub:'Opened Chapter II · extended Chapter VI',panels:[
+  {img:'../assets/art/ch2/p25.jpg',alt:'Galileo’s calm cabin below deck: fish bowl, flies, a dripping bottle',lines:[
+   ['n','COLD CASE. OPENED: CHAPTER II.'],
+   ['v','Galileo: in a closed cabin on a smoothly moving ship, flies, fish and drips behave as if the ship stood still. Mechanics can’t tell you’re moving.'],
+   ['a','But light could, maybe.']]},
+  {img:'../assets/art/ch6/p14.jpg',alt:'The windowless container lab on the truck, Avram shrugging inside',lines:[
+   ['v','Michelson and Morley tried. Nothing. Einstein made it a law: no experiment of any kind, inside a smoothly moving room, reveals the motion.'],
+   ['a','So why only “partial”?'],
+   ['v','Because Galileo’s rule is for smooth, steady motion. Speeding up, slowing down and gravity are still open. File five.'],
+   ['n','STATUS: CLOSED FOR STEADY MOTION. ACCELERATION: SEE VI.5.']]}]},
+ rodMyth:{type:'MYTH BUSTED',title:'The rod you could photograph shrinking',sub:'Chapter VI · Gamow’s airliners vs a 1959 hotfix',panels:[
+  {img:'../assets/art/ch6/a2.jpg',alt:'A cyan hologram of two airliners passing each other at a ridiculous speed, one carrying a long measuring rod painted in stripes, a special high-speed camera on the other; the photo frame shows the rod looking turned at an angle rather than squashed; Avram squints at it; Vera holds a marker',lines:[
+   ['n','MYTH BUSTED. CLAIM: A FAST ROD WOULD PHOTOGRAPH AS SHORTER.'],
+   ['v','Gamow imagines two airliners passing at near light speed. Measure the other plane’s rod with clocks and signals, and it’s shorter. Agreed.'],
+   ['a','So a photo would show it squished.'],
+   ['v','That’s the myth. BONUS: in 1959 physicists noticed a camera catches light that left different parts of the rod at different times. The rod looks rotated, not squashed.'],
+   ['v','The contraction is real. It just isn’t a picture. Measurement and seeing aren’t the same thing.'],
+   ['n','VERDICT: SHRINK REAL, PHOTO MYTH. BUSTED.']]}]},
+ letter1939:{type:'HOLO-RECORD',title:'The letter',sub:'Chapter VI · 1939',panels:[
+  {img:'../assets/art/ch6/a3.jpg',alt:'Albert Einstein in his sixties, white hair, in a cardigan, sitting at a plain wooden table on a summer porch, pen in hand, looking down at a short typed letter with a grave, thoughtful expression; quiet afternoon light',lines:[
+   ['n','HOLO-RECORD. 1939.'],
+   ['v','Einstein hated war all his life. In 1939, worried that Germany might build a bomb from the mass-energy idea, he signed a letter to President Roosevelt urging the United States to look into it.'],
+   ['v','BONUS: he did not work on the bomb itself, and he later said signing that letter was something he regretted.'],
+   ['a','Because of what came after.'],
+   ['v','Yes. The equation is just true. What people do with it is the hard part.'],
+   ['n','FILED.']]}]},
+ radPressure:{type:'HOLO-RECORD',title:'Light pushes',sub:'Chapter VI · Lebedev and the comets',panels:[
+  {img:'../assets/art/ch6/p25.jpg',alt:'Lebedev with his vane in a glass bulb, a comet picture on the wall',lines:[
+   ['n','HOLO-RECORD. LIGHT PRESSURE.'],
+   ['v','Maxwell’s equations said light should press on what it hits. Lebedev, in Moscow, caught it with tiny vanes hung in a near-vacuum.'],
+   ['a','Why a vacuum?'],
+   ['v','Air heated by the light pushes harder than the light does. He had to get rid of it. And in space, with no air, sunlight pushes comet tails away from the Sun.'],
+   ['n','FILED. LEADS TO E = mc².']]}]},
+ fizeauMystery:{type:'COLD CASE',title:'CASE CLOSED: Fizeau’s 44%',sub:'Opened VI.1 · closed VI.3',panels:[
+  {img:'../assets/art/ch6/p4.jpg',alt:'Fizeau’s cogwheel apparatus',lines:[
+   ['n','COLD CASE. OPENED: VI.1.'],
+   ['v','Fizeau timed light, then sent it through flowing water. The water dragged it along, but only by a bit under half of what you’d expect.'],
+   ['a','Partial drag. Weird.']]},
+  {img:'../assets/art/ch6/p23.jpg',alt:'The water-tube hologram with the dial a little under half',lines:[
+   ['v','Einstein’s adding rule, applied to light in water plus the water’s speed, gives a drag of one minus one over n squared. For water, 0.44.'],
+   ['n','STATUS: CASE CLOSED. 50 YEARS LATE, ON TIME.']]}]},
+ sizeOfNow:{type:'HOLO-RECORD',title:'The size of "now"',sub:'Chapter VI · how far away is this moment?',panels:[
+  {img:'../assets/art/ch6/p34.jpg',alt:'The visor cone over the solar-system star map, each planet labelled only by a glowing delay bar',lines:[
+   ['n','HOLO-RECORD. ONE SENTENCE, SIX DISTANCES.'],
+   ['v','Your "now" has a size. For the Moon it’s about a second. For Mars, about twelve minutes. For Pluto, more than five hours.'],
+   ['a','So when I look at Pluto, I’m looking at this afternoon’s news from this morning.'],
+   ['v','And anything on Pluto that happens in the next five hours is, for you, in the elsewhere. You can’t tell it anything and it can’t tell you.'],
+   ['a','So mission control isn’t late. It’s just in a very large "now".'],
+   ['v','Yes. Plan with delays, not with distances.'],
+   ['n','FILED.']]}]},
+ mercuryClosed:{type:'COLD CASE',title:'CASE CLOSED: Mercury’s extra turn',sub:'Opened Chapter III · closed Chapter VI',panels:[
+  {img:'../assets/art/ch3/a3.jpg',alt:'The Chapter III Mercury case card',lines:[
+   ['n','COLD CASE. OPENED: CHAPTER III. ASSIGNED: EINSTEIN.'],
+   ['v','Newton’s gravity, with all the other planets’ tugs added in, almost explains how Mercury’s orbit slowly turns. A tiny leftover refused to go away.'],
+   ['a','Forty-three seconds of arc a century.']]},
+  {img:'../assets/art/ch6/p42.jpg',alt:'The evidence board with the turning orbit and the glowing stamp',lines:[
+   ['v','Curved spacetime adds exactly that. Mercury is closest to the Sun, where the dent is deepest, so it shows most.'],
+   ['n','STATUS: CASE CLOSED. DETECTIVE: EINSTEIN.']]}]},
+ blackboard:{type:'HOLO-RECORD',title:'The blackboard they kept',sub:'Chapter VI · Einstein’s unfinished theory',panels:[
+  {img:'../assets/art/ch6/a4.jpg',alt:'Early 1930s: Albert Einstein, greying hair, lecturing in a school hall in northern England to rows of attentive schoolgirls in uniforms, a blackboard behind him densely covered with chalk formulas',lines:[
+   ['n','HOLO-RECORD. EARLY 1930s. NORTHERN ENGLAND.'],
+   ['v','Einstein turned down a lecture at a famous university, then gave one on his unified field theory at a girls’ school.'],
+   ['v','The school kept the blackboard with his formulas on it, untouched.'],
+   ['a','Did they understand it?'],
+   ['v','Almost nobody did. Including, it turned out, the theory itself. It never worked.']]},
+  {img:'../assets/art/ch6/p43.jpg',alt:'Old Einstein in his cluttered Princeton study',lines:[
+   ['v','He kept at it for decades. Gamow joked that by now Einstein must know whether he was right.'],
+   ['n','FILED. THEORY STATUS: UNFINISHED.']]}]},
+ closedUniverse:{type:'OPEN CASE',title:'Is the universe closed?',sub:'Chapter VI · curvature on the biggest scale',panels:[
+  {img:'../assets/art/ch6/a5.jpg',alt:'Edwin Hubble, a tall man with a pipe, at the eyepiece end of the huge telescope at Mount Wilson Observatory at night, the dome slit open to the stars; photographic plates of galaxies on a table',lines:[
+   ['n','OPEN CASE. THE SHAPE OF EVERYTHING.'],
+   ['v','On a sphere, area grows slower than on a flat sheet as you go outward. In curved space, the same is true of volume.'],
+   ['v','So count galaxies at greater and greater distances. Too few: space is closed, like a sphere. Too many: open, like a saddle. Edwin Hubble tried at Mount Wilson.'],
+   ['a','And?'],
+   ['v','In Gamow’s day the counts weren’t good enough. BONUS: modern measurements say very close to flat. The case is still being argued.'],
+   ['n','STATUS: OPEN.']]}]},
+ gravityCold6:{type:'COLD CASE',title:'UPDATE: Faraday’s gravity link',sub:'Opened Chapter V · reviewed Chapter VI',panels:[
+  {img:'../assets/art/ch6/p43.jpg',alt:'Old Einstein in his cluttered Princeton study, late at night',lines:[
+   ['n','COLD CASE REVIEW. OPENED: CHAPTER V. ASSIGNED: EINSTEIN.'],
+   ['v','Faraday tried to find a link between gravity and electricity, and failed. Einstein made gravity into geometry and spent forty years trying to do the same to electromagnetism.'],
+   ['a','So even Einstein couldn’t close it.'],
+   ['v','No. It’s the oldest open file in the lab now.'],
+   ['n','STATUS: STILL COLD.']]}]},
+/* ===== v24 Chapter VII (16 records) ===== */
+ crookesGhosts:{type:'DELETED SCENE',title:'Crookes and the ghosts',sub:'Chapter VII · the tube-maker’s other hobby',panels:[
+  {img:'../assets/art/ch7/a1.jpg',alt:'A dim Victorian parlour: Sir William Crookes, bearded, sits at a round table with a notebook and a shaded lamp, sceptical guests around him, a curtained alcove behind; on a side table one of his glowing glass tubes',lines:[
+   ['n','DELETED SCENE. CROOKES, AFTER HOURS.'],
+   ['v','Crookes did first-class work on glowing tubes. Gamow notes that his reputation was partly clouded by something else: he believed in spirits, and spent evenings investigating them.'],
+   ['a','A ghost hunter with a vacuum pump.'],
+   ['v','Careful in the lab, less careful outside it. Being brilliant at one thing doesn’t make you right about everything.'],
+   ['n','CUT FOR LENGTH. KEPT FOR THE LESSON.']]}]},
+ firstXray:{type:'HOLO-RECORD',title:'The first X-ray picture',sub:'Chapter VII · a hand with a ring',panels:[
+  {img:'../assets/art/ch7/p10.jpg',alt:'Röntgen and his wife looking at the X-ray plate of a hand with a ring',lines:[
+   ['n','HOLO-RECORD. WÜRZBURG, 1895.'],
+   ['v','Röntgen worked alone for weeks before telling anyone, checking everything. Then he photographed his wife’s hand: bones and her wedding ring.'],
+   ['a','A love letter, in bones.'],
+   ['v','That’s… actually a nice way to put it. Within months, doctors everywhere were using the rays.'],
+   ['v','BONUS: he was the first person ever given the Nobel Prize in Physics, in 1901, and he never patented the discovery.'],
+   ['n','FILED.']]}]},
+ crocodile:{type:'FIELD NOTE FROM GAMOW',title:'The Crocodile',sub:'Chapter VII · told by the author',panels:[
+  {img:'../assets/art/ch7/p17.jpg',alt:'The Geo hologram beside the crocodile carving hologram',lines:[
+   ['n','FIELD NOTE FROM GAMOW.'],
+   ['g','The name came from Kapitza. Russians think of the crocodile as a symbol of power. Rutherford knew, and liked it, though nobody ever used it to his face.'],
+   ['g','The carving on the new wall was not on any official plan.'],
+   ['a','So someone snuck a crocodile onto a university.'],
+   ['v','A big one.']]},
+  {img:'../assets/art/ch7/p18.jpg',alt:'The stalled motorcycle, the running young Gamow and the shouting Rutherford',lines:[
+   ['g','The tea for Bohr, the motorcycle, the traffic, the roar. I wrote it up as a comic poem in the style of an old nonsense verse. You may have the prose version.'],
+   ['v','Gamow’s honest about it: Rutherford roared at everyone, and everyone loved him anyway.'],
+   ['n','FILED. LEGEND STAMP: CONFIRMED (THE AUTHOR WAS THERE).']]}]},
+ countingFlashes:{type:'HOLO-RECORD',title:'Counting flashes in the dark',sub:'Chapter VII · the most boring job that changed everything',panels:[
+  {img:'../assets/art/ch7/p20.jpg',alt:'Geiger and Marsden at the microscope in the dark room',lines:[
+   ['n','HOLO-RECORD. MANCHESTER.'],
+   ['v','No electronics. Each alpha made a tiny flash on a screen, and a human eye counted it, through a microscope, in the dark.'],
+   ['v','Observers sat in darkness first so their eyes adjusted. Some used drops to widen their pupils.'],
+   ['a','Hours of staring at nothing for one flash.'],
+   ['v','Thousands of flashes. The few at big angles were the whole discovery.'],
+   ['n','FILED.']]}]},
+ kayak:{type:'HOLO-RECORD',title:'Geo’s escape attempt',sub:'Chapter VII · BONUS · the Black Sea, 1932',panels:[
+  {img:'../assets/art/ch7/k4.jpg',alt:'The kayak tilting up a steep wave in the storm',lines:[
+   ['n','HOLO-RECORD. BONUS. SOURCES: GAMOW’S OWN MEMOIR AND BIOGRAPHIES.'],
+   ['v','Summer 1932. Gamow and his wife, Lyubov Vokhmintseva (“Rho”, also a physicist), tried to paddle a collapsible kayak from Crimea toward Turkey, on the far side of the Black Sea. About a hundred and seventy miles by his own estimate.'],
+   ['v','They carried no forecast. Weather forecasts were not for sharing, and asking could draw attention. On the second day the weather turned hostile and they were blown back to a small beach.'],
+   ['a','What did they eat?'],
+   ['v','Strawberries, at least. He mentions them himself.']]},
+  {img:'../assets/art/ch7/k5.jpg',alt:'The tiny beach, the fishermen and the folded kayak',lines:[
+   ['v','After a couple of days in hospital he returned the boat with a report: excellent under open-sea conditions, except in a rough sea. A year later he and Rho got out for good, travelling to a physics conference in Brussels.'],
+   ['a','So the escape that worked was the boring one.'],
+   ['v','Paperwork usually wins. Some details, such as exactly how many miles they covered, are his own estimates, so we keep them loose.'],
+   ['n','FILED. LEGEND STAMP: CONFIRMED (TOLD BY THE AUTHOR).']]}]},
+ comptonBombs:{type:'FIELD NOTE FROM GAMOW',title:'Compton and the four black bombs',sub:'Chapter VII · a cosmic-ray trip, as Gamow tells it',panels:[
+  {img:'../assets/art/ch7/a2.jpg',alt:'A sunny courtyard at a monastery gate in southern Mexico around 1930: uniformed soldiers lift two dark metal spheres with small glass windows out of open wooden cases, alongside lead bricks; Arthur Compton and two helpers in travelling clothes stand by, explaining with open hands; curious porters watch',lines:[
+   ['n','FIELD NOTE FROM GAMOW. AS HE TOLD IT.'],
+   ['v','Compton was measuring cosmic rays near the equator, in southern Mexico. He needed a quiet place with electric power: a monastery with its own power plant, and an abbot who liked science.'],
+   ['v','He arrived with about a dozen cases. Two held instruments that were black metal spheres with little windows.'],
+   ['v','It was a time of conflict between church and government. Soldiers at the gate opened the cases and found “four black bombs” and a lot of lead.'],
+   ['a','Oh no.'],
+   ['v','He was held at the police station for hours, until the American embassy explained. His measurements came out as expected.']]},
+  {img:'../assets/art/ch7/p29.jpg',alt:'Compton in his lab with the racket and the guitar',lines:[
+   ['v','Gamow tells this as a good story, not a court record. He wasn’t there. Details like the exact number of “bombs” may have grown in the telling.'],
+   ['n','LEGEND STAMP: UNSURE (A GOOD STORY, SECOND-HAND).']]}]},
+ bohrWesterns:{type:'FIELD NOTE FROM GAMOW',title:'Bohr’s Westerns',sub:'Chapter VII · told by the author',panels:[
+  {img:'../assets/art/ch7/p33.jpg',alt:'The Geo hologram with the hologram cowboy showdown',lines:[
+   ['n','FIELD NOTE FROM GAMOW. COPENHAGEN.'],
+   ['g','Bohr liked only cowboy films, and could never follow who was related to whom. He would ask, loudly. The rest of us suffered.'],
+   ['g','His theory of the gunfight: the one who decides is slower than the one who reacts. So the villain draws first and still loses.']]},
+  {img:'../assets/art/ch7/p34.jpg',alt:'Bohr and young Gamow with toy pistols in the library',lines:[
+   ['g','We tested it with toy pistols. Bohr was the hero. Nobody survived.'],
+   ['a','Peer-reviewed.'],
+   ['v','Sample size small. Result clear.'],
+   ['n','FILED. LEGEND STAMP: CONFIRMED (THE AUTHOR WAS THERE).']]}]},
+ crossword:{type:'FIELD NOTE FROM GAMOW',title:'The crossword at 1 a.m., and the bank wall',sub:'Chapter VII · Bohr off duty',panels:[
+  {img:'../assets/art/ch7/a3.jpg',alt:'Copenhagen late at night: a tall man in an overcoat, Niels Bohr, climbs carefully up the stone-block front of a bank about two floors high; below on the pavement his wife and two younger men look up; two policemen on their night beat glance over, unconcerned',lines:[
+   ['n','FIELD NOTE FROM GAMOW. TWO NIGHTS.'],
+   ['g','At his country house, Bohr worked all day with his assistant Rosenfeld, then did a crossword. At one in the morning he knocked on Rosenfeld’s door: a seven-letter town ending in “ich”, and he would not tell him the clue.'],
+   ['g','I exaggerate a little. But the truth is in that direction.'],
+   ['g','Another night, walking home in Copenhagen, Bohr climbed the front of a bank, two floors up, and climbed down. Two policemen saw him. One said: oh, that’s only Professor Bohr. And they walked on.'],
+   ['v','He tells you which bits he stretched. That’s why I trust the rest.'],
+   ['n','FILED. LEGEND STAMP: CONFIRMED, MOSTLY (AUTHOR’S OWN WARNING).']]}]},
+ pauliEffect:{type:'FIELD NOTE FROM GAMOW',title:'The Pauli effect',sub:'Chapter VII · a theorist too dangerous for labs',panels:[
+  {img:'../assets/art/ch7/a4.jpg',alt:'Split scene around 1930: on the left a Göttingen laboratory where a glass apparatus bursts with a small comic puff and startled researchers jump back; on the right, through a window, a steam train stands at a small station platform, a round-faced passenger reading a paper inside',lines:[
+   ['n','FIELD NOTE FROM GAMOW.'],
+   ['v','Theorists are famously clumsy with equipment. Pauli was the champion: things broke when he walked in.'],
+   ['v','The record: an apparatus in Professor Franck’s lab at Göttingen exploded for no reason. It was later worked out that Pauli’s train from Zurich to Copenhagen was standing in Göttingen station at that exact moment. Five minutes.'],
+   ['a','He wasn’t even in the building.'],
+   ['v','That’s what makes it the champion case. It’s a legend, told for laughs.'],
+   ['n','FILED. LEGEND STAMP: UNSURE. SEE ALSO: AVRAM EFFECT LOG.']]}]},
+ poemBohr:{type:'HOLO-RECORD',title:'The poem for Bohr',sub:'Chapter VII · a toast in verse',panels:[
+  {img:'../assets/art/ch7/p32.jpg',alt:'Young Bohr and Rutherford shaking hands',lines:[
+   ['n','HOLO-RECORD. A TOAST.'],
+   ['v','A Russian theorist, Vladimir Fock, wrote a mock-grand drinking-song toast to Bohr, which Gamow translated freely. We summarise; we don’t reproduce it.'],
+   ['v','It praises Bohr like an ancient hero: his theory is wonderfully obscure, the old laws of mechanics and continuous motion bow before it, and even the electrons, mid-leap between orbits, salute him.'],
+   ['a','So physicists write fan poems.'],
+   ['v','About each other. Constantly.'],
+   ['n','FILED. FULL TEXT: IN THE BOOK.']]}]},
+ solvay1930:{type:'RIVALRY FILE',title:'Einstein vs Bohr, Brussels 1930',sub:'Chapter VII · the box, the night, the answer',panels:[
+  {img:'../assets/art/ch7/a5.jpg',alt:'Brussels, autumn 1930: Albert Einstein, about 51, with greying bushy hair, and Niels Bohr, tall, in long coats, walk side by side down a leafy street outside a conference hotel, deep in argument, Einstein gesturing with a pipe, Bohr bent forward listening; other delegates follow at a distance',lines:[
+   ['n','RIVALRY FILE. ROUND SIX.'],
+   ['v','Quick version. Einstein: a box of light, a clock-driven shutter, a scale. Know the time the light left and its energy, both exactly. Uncertainty broken.'],
+   ['v','Bohr: to weigh the box it must move in gravity. A clock moved in gravity runs at a changed rate, Einstein’s own result. Exactly enough blur returns.'],
+   ['a','Bohr wins.'],
+   ['v','On points. Einstein agreed there was no contradiction and kept hoping for a deeper, sharper theory for the rest of his life.']]},
+  {img:'../assets/art/ch7/p47.jpg',alt:'The Geo hologram with the box-on-a-spring hologram',lines:[
+   ['g','I later built Bohr’s imaginary apparatus in wood and metal, for lectures. It is much more convincing when you can touch it.'],
+   ['n','FILED. RESULT: BOHR 1, EINSTEIN 0. APPEAL: PENDING (INDEFINITELY).']]}]},
+ matrixAB:{type:'HOLO-RECORD',title:'Matrix mechanics: AB is not BA',sub:'Chapter VII · order matters',panels:[
+  {img:'../assets/art/ch7/p44.jpg',alt:'Schrödinger with his notebook and young Heisenberg with his grid of numbers',lines:[
+   ['n','HOLO-RECORD. HEISENBERG’S GRIDS.'],
+   ['v','Heisenberg replaced each quantity with a grid of numbers. Multiply two grids in one order and you get a different answer than the other order.'],
+   ['v','Gamow’s example: Douglas Malcolm and Malcolm Douglas. Same two names, two different people.'],
+   ['a','Socks then shoes isn’t shoes then socks.'],
+   ['v','Better example. Position-then-momentum minus momentum-then-position isn’t zero: it’s Planck’s h, times that strange i from Chapter VI. That’s uncertainty, in one line.'],
+   ['n','FILED.']]}]},
+ diracBits:{type:'FIELD NOTE FROM GAMOW',title:'Dirac: three bits',sub:'Chapter VII · minus signs, statements and knitting',panels:[
+  {img:'../assets/art/ch7/a6.jpg',alt:'A comfortable 1930s sitting room in Göttingen: Paul Dirac sits very still on a sofa watching a smiling professor’s wife knitting with two long needles and a ball of wool; on a side table a sheet of paper covered in scribbles',lines:[
+   ['n','FIELD NOTE FROM GAMOW.'],
+   ['g','In Göttingen we played a game: write every number from 1 to 100 using only four 2s and any mathematics you like. One is two over two; three is two times two minus two over two.'],
+   ['g','Dirac ended the game. He found a single formula, logs of square roots of square roots of two, that gives any number you want.'],
+   ['g','He once sat watching a professor’s wife knit, went away, and worked out the geometry of how the needles must move. He was disappointed to learn that knitters had known both ways of doing it for centuries.'],
+   ['a','He reinvented knitting.'],
+   ['v','From first principles. Respect.'],
+   ['n','FILED. LEGEND STAMP: CONFIRMED (TOLD BY THE AUTHOR).']]}]},
+ donkey:{type:'HOLO-RECORD',title:'Donkey electrons',sub:'Chapter VII · Gamow’s name for negative mass',panels:[
+  {img:'../assets/art/ch7/p51.jpg',alt:'The donkey-eared ball rolling toward Avram',lines:[
+   ['n','HOLO-RECORD.'],
+   ['v','Negative mass means negative motion energy. A normal electron and a donkey electron chasing each other: one gains energy, the other loses the same. Total: zero. Physics allows it, which is the scary part.']]},
+  {img:'../assets/art/ch7/p52.jpg',alt:'The Dirac-sea hologram with the bubble and the duck',lines:[
+   ['v','Dirac filled the sea so nothing could fall in. Gamow’s deep-sea fish sees bubbles from a sunken ship rising, and decides they have negative weight. The bubble is the positron.'],
+   ['a','And the duck?'],
+   ['v','BONUS. Gamow never met the duck.'],
+   ['n','FILED.']]}]},
+ andromeda:{type:'OPEN CASE',title:'Is Andromeda made of antimatter?',sub:'Chapter VII · one kind, or two?',panels:[
+  {img:'../assets/art/ch7/a7.jpg',alt:'A large cyan hologram of the Andromeda galaxy turning slowly above the hologram table, half tinted normal cyan and half a faint mirrored violet; Avram and Vera stand on either side looking up; a dim warning glow where the two halves meet',lines:[
+   ['n','OPEN CASE.'],
+   ['v','Anti-atoms would behave exactly like atoms. A rock made of antimatter would look like any rock, until it touched a normal one.'],
+   ['v','Our galaxy is probably all one kind; if gas of both kinds met, we’d see the glow of annihilation. But a galaxy millions of light years away? Gamow says light alone can’t tell us.'],
+   ['a','So there could be an anti-Avram out there.'],
+   ['v','Don’t shake hands. And why the universe chose one kind, and how they’d be kept apart: Gamow leaves that to future generations.'],
+   ['n','STATUS: OPEN.']]}]},
+ quantumStats:{type:'HOLO-RECORD',title:'Quantum statistics',sub:'Chapter VII · two ways to fill the seats',panels:[
+  {img:'../assets/art/ch7/p39.jpg',alt:'The shell-seats hologram from VII.5',lines:[
+   ['n','HOLO-RECORD.'],
+   ['v','In a box, even a gas’s energies come in steps. Then it matters how particles share the steps.'],
+   ['v','Particles that obey Pauli’s rule, like electrons, fill steps two at a time: Fermi-Dirac statistics. Particles that don’t can pile into the same step: Bose-Einstein statistics.'],
+   ['a','When does it matter?'],
+   ['v','Electrons in metals, white dwarf stars, and gases near absolute zero. For ordinary air, both look like Chapter IV’s old rules.'],
+   ['v','Gamow jokes that it all becomes crystal clear after about six years of study.'],
+   ['n','FILED.']]}]}
 };
 /* which sub-file opens each record: [chapter, sub-file] (Chapter I records open when the whole chapter is done) */
-window.ARCHIVE_UNLOCK={diary:[5,4],gravityCold:[5,4],coinBattery:[5,4],maxwellSchool:[5,5],smasherTeaser:[5,5],units5:[5,5],dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6],thermoscope:[4,1],rumford:[4,2],bellJar:[4,3],duckSea:[4,3],robotDemon:[4,4],lootOdds:[4,4],shock:[4,4],cavendish:[5,1],backwards:[5,1],overreach:[5,1],stolen:[5,2],boredLecture:[5,3],absent1:[5,3],gadgets:[5,3]};
+window.ARCHIVE_UNLOCK={crookesGhosts:[7,1],firstXray:[7,2],crocodile:[7,3],countingFlashes:[7,3],kayak:[7,3],comptonBombs:[7,4],bohrWesterns:[7,5],crossword:[7,5],pauliEffect:[7,5],poemBohr:[7,5],solvay1930:[7,6],matrixAB:[7,6],diracBits:[7,7],donkey:[7,7],andromeda:[7,7],quantumStats:[7,7],fiske:[6,1],timeCo:[6,2],cabinClosed:[6,2],rodMyth:[6,3],letter1939:[6,3],radPressure:[6,3],fizeauMystery:[6,3],sizeOfNow:[6,4],mercuryClosed:[6,5],blackboard:[6,5],closedUniverse:[6,5],gravityCold6:[6,5],diary:[5,4],gravityCold:[5,4],coinBattery:[5,4],maxwellSchool:[5,5],smasherTeaser:[5,5],units5:[5,5],dedication:[2,1],disclaimer:[2,1],wisdom:[2,1],angels:[2,1],pulse:[2,2],swing:[2,2],legends:[2,4],letter:[2,4],dialogue:[2,3],newtonvs:[3,1],units:[3,1],apple:[3,2],paperplanet:[3,2],mercury:[3,2],wobbleclosed:[3,3],lapland:[3,3],armour:[3,4],candle:[3,5],iceland:[3,6],laterlife:[3,6],thermoscope:[4,1],rumford:[4,2],bellJar:[4,3],duckSea:[4,3],robotDemon:[4,4],lootOdds:[4,4],shock:[4,4],cavendish:[5,1],backwards:[5,1],overreach:[5,1],stolen:[5,2],boredLecture:[5,3],absent1:[5,3],gadgets:[5,3]};
+
+/* v23 cross-links between cold cases and their Chapter VI follow-ups (rendered by record.html; a sealed target shows its unlock file). */
+window.ARCHIVE_RECORDS.mercury.links=[{t:'CASE CLOSED IN VI.5 ›',id:'mercuryClosed'}];
+window.ARCHIVE_RECORDS.gravityCold.links=[{t:'CASE REOPENED IN VI.5 ›',id:'gravityCold6'}];
+window.ARCHIVE_RECORDS.mercuryClosed.links=[{t:'‹ ORIGINAL FILE (III.2)',id:'mercury'}];
+window.ARCHIVE_RECORDS.gravityCold6.links=[{t:'‹ ORIGINAL FILE (V.4)',id:'gravityCold'}];
+
+if(window.ARCHIVE_RECORDS.solvay1930)window.ARCHIVE_RECORDS.solvay1930.links=[{t:'SEE ALSO: CHAPTER VI ›',id:'mercuryClosed'}];
+
+/* ===== v25 Chapter VIII (18 records) ===== */
+Object.assign(window.ARCHIVE_RECORDS,{
+ becquerelRain:{type:'DELETED SCENE',title:'Becquerel’s week of rain',sub:'Chapter VIII · the discovery the weather made',panels:[
+  {img:'../assets/art/ch8/a1.jpg',alt:'A rainy Paris boulevard in late February 1896: people in coats and hats crowd under café awnings and umbrellas, puddles reflecting gas lamps; in a lit upper window a bearded man looks out at the sky with a frown',lines:[
+   ['n','DELETED SCENE. THE FULL WEEK.'],
+   ['v','The plan: put a crystal on a wrapped plate, set it in the sun, develop. It worked, and he did it again. Sunlight, he thought, was the trigger.'],
+   ['v','26 February: cloudy. 27 February: cloudy. Paris hid under café awnings, as Gamow tells it. The plate and crystal went into the drawer.'],
+   ['v','1 March: the sun only came out in patches. He developed the drawer plate anyway, expecting almost nothing.'],
+   ['a','And it was the darkest one yet.'],
+   ['v','Because the rays had been coming out the whole time. The weather did the control experiment for him.'],
+   ['n','CUT FOR LENGTH. LEGEND STAMP: CONFIRMED.']]}]},
+ curieNotebooks:{type:'HOLO-RECORD',title:'Curie’s notebooks',sub:'Chapter VIII · fingerprints that still glow',panels:[
+  {img:'../assets/art/ch8/p4.jpg',alt:'Marie Curie stirring the cauldron of ore residue in the shed',lines:[
+   ['n','HOLO-RECORD.'],
+   ['v','Film laid on Marie Curie’s laboratory notebooks still darkens where her fingers touched the pages.'],
+   ['v','Nobody then knew how dangerous the work was. Her long exposure to radiation caused the illness she died of.'],
+   ['a','She did it anyway.'],
+   ['v','She did it first. Everyone after her was safer because of what she found.'],
+   ['n','FILED.']]}]},
+ prisoner:{type:'DELETED SCENE',title:'The prison-camp lectures',sub:'Chapter VIII · Chadwick and Ellis, 1914–18',panels:[
+  {img:'../assets/art/ch8/a2.jpg',alt:'Inside a wooden internment-camp hut at night, lamplight, Chadwick sketching a nucleus on a slate for Ellis, who takes notes on scrap paper; a makeshift shelf of bottles and wire for experiments',lines:[
+   ['n','DELETED SCENE.'],
+   ['v','Chadwick spent the whole First World War interned in Germany. Not the worst prison: some German scientists even helped the prisoners get a little equipment.'],
+   ['v','So he lectured. One keen student was Ellis, a young officer who had planned a military career.'],
+   ['a','And then he changed his mind.'],
+   ['v','He became a physicist instead. The book’s beta puzzle exists partly because two bored men in a hut talked about nuclei.'],
+   ['n','CUT FOR LENGTH. FILED.']]}]},
+ thievesBaghdad:{type:'FIELD NOTE',title:'Nuclear thieves',sub:'Chapter VIII · Gamow names the neutrinos',panels:[
+  {img:'../assets/art/ch8/p19.jpg',alt:'Pauli writing his letter as a tiny glowing dot drifts out of the window',lines:[
+   ['n','FIELD NOTE.'],
+   ['v','Gamow, who liked a good story, called neutrinos the nucleus’s thieves of Baghdad, after the old tales: they slip in, take the treasure and leave no footprints.'],
+   ['v','Pauli also never put his idea into a paper. He only wrote it in letters and said it at meetings.'],
+   ['a','The ghost particle was a rumour.'],
+   ['v','For three years. Then Fermi made it a theory, and Reines and Cowan made it a fact.'],
+   ['n','FILED.']]}]},
+ excellency:{type:'FIELD NOTE',title:'His Excellency’s driver',sub:'Chapter VIII · Fermi at the gate',panels:[
+  {img:'../assets/art/ch8/a3.jpg',alt:'Rome in the 1930s: a very small, plain, unbranded two-seat car stopped at a grand gate; two guards in dress uniforms with plumed hats lean down to a cheerful balding driver who points politely toward the building; no logos or badges on the car',lines:[
+   ['n','FIELD NOTE. TOLD BY FERMI HIMSELF.'],
+   ['v','Fermi was made a member of the Royal Academy of Italy, which came with the title “Excellency”. He was asked to attend a meeting where the country’s dictator was speaking.'],
+   ['v','He drove up in his very small car. The guards at the gate took one look and stopped him: excellencies arrive in big cars.'],
+   ['a','So what did he say?'],
+   ['v','That he was the driver of His Excellency Fermi. They let him through to wait for his master.'],
+   ['n','FILED. (A few years later he left Italy for good. See VIII.5.)']]}]},
+ admiralty:{type:'DELETED SCENE',title:'Rutherford and the Admiralty',sub:'Chapter VIII · the man who opened the nucleus',panels:[
+  {img:'../assets/art/ch8/p24.jpg',alt:'Rutherford frowning at Gamow’s curve in his cluttered office',lines:[
+   ['n','DELETED SCENE. SERIOUS FILE.'],
+   ['v','During the First World War the navy asked Rutherford to turn his lab over to hunting submarines. He told them that if he could break the atom, that would matter more than the war.'],
+   ['v','Near the end of his life he argued with the physicist Leo Szilard about whether nuclear energy could ever be released in practice. Rutherford doubted it. He died in 1937.'],
+   ['v','Fission was found about two years later, and six years after that an atomic bomb destroyed the city of Hiroshima.'],
+   ['a','He didn’t see that coming.'],
+   ['v','No. Gamow imagines him in heaven, grumbling that people used his discoveries to kill each other. Knowledge doesn’t choose how it’s used. People do.'],
+   ['n','FILED.']]}]},
+ washington1939:{type:'HOLO-RECORD',title:'Washington, January 1939',sub:'Chapter VIII · told by Gamow, who ran the meeting',panels:[
+  {img:'../assets/art/ch8/p33.jpg',alt:'Fermi at the blackboard, Bohr at the front, the reporter sitting up in the back',lines:[
+   ['n','HOLO-RECORD. FIRSTHAND.'],
+   ['v','Gamow organised a yearly small conference in Washington. In January 1939 Bohr came with the fission news, and the meeting forgot its own programme.'],
+   ['v','Merle Tuve sent the reporter out for being in a meeting “too technical” for him. Gamow saw it as the start of secrecy around atomic physics.'],
+   ['v','But enough reached the papers. Labs around the country tried it within days, and Oppenheimer’s call came the next morning.'],
+   ['n','FILED.']]}]},
+ twoOttos:{type:'FIELD NOTE',title:'Note the two Ottos',sub:'Chapter VIII · Hahn, Meitner and Frisch',panels:[
+  {img:'../assets/art/ch8/p32.jpg',alt:'Hahn and Strassmann at their bench; Meitner and Frisch on the snowy path',lines:[
+   ['n','FIELD NOTE.'],
+   ['v','Otto Hahn found the barium; Otto Frisch, with his aunt Lise Meitner, explained it. Gamow points out the two Ottos with a wink.'],
+   ['v','Meitner, who had shared Hahn’s work for decades, had been forced out of Germany months earlier because she was of Jewish descent. She did the decisive thinking in exile.'],
+   ['v','Forty years before, Hahn had been one of the people finding new radioactive substances, the same trail Curie started. Long careers make strange circles.'],
+   ['n','FILED.']]}]},
+ protonTrap:{type:'FIELD NOTE',title:'The proton trap',sub:'Chapter VIII · a title the editor cut',panels:[
+  {img:'../assets/art/ch8/p40.jpg',alt:'Atkinson and Houtermans walking on the hill path',lines:[
+   ['n','FIELD NOTE.'],
+   ['v','Atkinson and Houtermans pictured a nucleus in the Sun that catches protons one by one until it has enough to spit out a helium: a proton trap. They didn’t know which nucleus.'],
+   ['v','About ten years later Bethe and Weizsäcker found it: carbon. The playful title they wanted was replaced by a serious one.'],
+   ['a','What was the title?'],
+   ['v','Something about cooking helium in a pot. Gamow tells it; we don’t print it word for word. The physics survived the editor.'],
+   ['n','FILED.']]}]},
+ perhapsatron:{type:'FIELD NOTE',title:'The Perhapsatron',sub:'Chapter VIII · naming things honestly',panels:[
+  {img:'../assets/art/ch8/p43.jpg',alt:'The ring-shaped plasma chamber hologram',lines:[
+   ['n','FIELD NOTE.'],
+   ['v','Most machines get grand names. Los Alamos called one of its early fusion devices the Perhapsatron: perhaps it will work.'],
+   ['v','Gamow liked that. So do we. BONUS: it is still “perhaps”, sixty-odd years later, but closer.'],
+   ['n','FILED.']]}]},
+ doughnut:{type:'BONUS',title:'Wheeler’s doughnut',sub:'Chapter VIII · a fun idea nobody built',panels:[
+  {img:'../assets/art/ch8/a4.jpg',alt:'A cyan hologram of a gigantic battleship hanging from a cable as thin as a spider’s thread, made of linked glowing rings; Avram looks up at it open-mouthed; Vera checks a reading on her tablet',lines:[
+   ['n','BONUS IDEA FROM THE BOOK (NEVER PUBLISHED).'],
+   ['v','John Wheeler wondered about enormous nuclei shaped like rings, held together by electrons running round them like wire on a coil. Link them into a chain thin as a cobweb.'],
+   ['v','Strong enough to hold a battleship. One problem: a metre of it would weigh about a thousand tonnes.'],
+   ['a','So you’d need a battleship to hold the cable.'],
+   ['v','Gamow included it as fun. Not every idea has to work to be worth thinking.'],
+   ['n','FILED.']]}]},
+ magicNumbers:{type:'MYTH BUSTED',title:'Magic numbers and a birthday',sub:'Chapter VIII · the nuclear shell model',panels:[
+  {img:'../assets/art/ch8/p1.jpg',alt:'The nucleus hologram zoomed to fill the table',lines:[
+   ['n','MYTH BUSTED.'],
+   ['v','Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are extra stable, like full electron shells. Maria Mayer in Chicago and Hans Jensen in Heidelberg explained it independently and shared a Nobel Prize.'],
+   ['v','The book’s footnote says that when they met, they found they shared a birthday.'],
+   ['a','Do they?'],
+   ['v','BONUS check: no. Hers was 28 June 1906, his 25 June 1907. Three days and a year apart. Nice story, not true.'],
+   ['n','MYTH BUSTED. FILED.']]}]},
+ mesonNames:{type:'FIELD NOTE',title:'Naming the meson',sub:'Chapter VIII · a particle with too many names',panels:[
+  {img:'../assets/art/ch8/p46.jpg',alt:'Yukawa drawing two nucleons tossing a ball',lines:[
+   ['n','FIELD NOTE.'],
+   ['v','The new middle-weight particle was called a heavy electron, a light proton, then a mesotron.'],
+   ['v','Heisenberg’s father, a professor of Greek, objected that the “tr” didn’t belong. A French physicist worried that “meson” would be confused with the French word for house.'],
+   ['a','Did they win?'],
+   ['v','Half each. “Meson” stayed. The French got used to it.'],
+   ['n','FILED.']]}]},
+ prank137:{type:'RIVALRY FILE',title:'The 137 prank',sub:'Chapter VIII · Eddington vs three young physicists, 1931',panels:[
+  {img:'../assets/art/ch8/a5.jpg',alt:'Cambridge observatory study, 1931: Arthur Eddington, thin, neat, serious, reading a printed journal with growing irritation; on the desk a slide rule and a tall stack of his own calculations; a window shows a telescope dome at dusk',lines:[
+   ['n','RIVALRY FILE.'],
+   ['v','Eddington built a grand theory that gave 136. When measurements said 137, he found a reason to add one.'],
+   ['v','In January 1931 three young physicists, Beck, Bethe and Riezler, published a “theory” of the coldest possible temperature in the same style. Plug in 137, they claimed, and out comes minus 273 degrees: absolute zero.'],
+   ['a','Does it work?'],
+   ['v','Two times 137, minus one: 273. Pure coincidence, because the degree is a human unit. That was the joke. The journal had to print a note saying it was a parody, and Eddington was not amused.'],
+   ['n','(From behind Vera’s tablet, a laugh. A real one. You don’t see it.)'],
+   ['n','FILED.']]}]},
+ otherHalf:{type:'OPEN CASE',title:'The looking-glass half',sub:'Chapter VIII · where is the mirror partner?',panels:[
+  {img:'../assets/art/ch8/p48.jpg',alt:'The spinning top beside the mirror',lines:[
+   ['n','OPEN CASE.'],
+   ['v','Gamow, after the mirror fell, asked where the “through-the-looking-glass” half of the particles had gone. His book has no answer.'],
+   ['v','BONUS: today’s version is the matter question. Every antiparticle Dirac predicted exists, yet the universe is almost all matter. Why the lopsidedness? Still not settled.'],
+   ['n','CASE OPEN.']]}]},
+ integerMass:{type:'OPEN CASE',title:'Nearly whole numbers',sub:'Chapter VIII · how Gamow ends the book',panels:[
+  {img:'../assets/art/ch8/p50.jpg',alt:'The abstract three-tally shape turning over the table',lines:[
+   ['n','OPEN CASE.'],
+   ['v','Gamow’s last page: measure particle masses in units of 137 electrons and they come out near whole or half numbers. The chance of that being luck, he says, is tiny.'],
+   ['v','He wonders whether prime numbers or the shape of space are behind it, and leaves it there.'],
+   ['a','He ended his book on a question.'],
+   ['v','Good books do.'],
+   ['n','CASE OPEN.']]}]},
+ caseBoard:{type:'CASE FILE',title:'The case board',sub:'Chapter VIII · every stamp in the book',panels:[
+  {img:'../assets/art/ch8/a6.jpg',alt:'A large cyan hologram board floating in the dark hangar, rows of glowing cards connected by thin lines, most marked with a solid stamp shape, a few with an open ring shape; Avram and Vera stand looking up at it from below',lines:[
+   ['n','CASE BOARD.'],
+   ['v','CLOSED: Hipparchus’s wobble (Chapter III). Fizeau’s forty-four percent (Chapter VI). Galileo’s cabin, now with light (Chapters II and VI, partly). Mercury’s extra turn (Chapter VI). The watermelon atom (Chapter VII). Moving clocks (Chapter VIII). Democritus (Chapter VIII).'],
+   ['v','OPEN: Faraday’s gravity. The shape of the universe. Andromeda, matter or antimatter. The looking-glass half. Nearly whole numbers. 137.'],
+   ['a','More open than closed in the hard ones.'],
+   ['v','Physics is a case board that never comes down.'],
+   ['n','FILED.']]}]},
+ gravityColdFinal:{type:'COLD CASE',title:'Faraday’s gravity: final review',sub:'Chapter VIII · still open, honestly',panels:[
+  {img:'../assets/art/ch8/a6.jpg',alt:'The case board hologram with one card glowing amber',lines:[
+   ['n','COLD CASE. FINAL REVIEW.'],
+   ['v','Faraday spent years trying to link gravity to electricity and found nothing. Einstein spent his last decades on a theory joining them. Gamow’s book closes with it unsolved.'],
+   ['v','BONUS: it’s still unsolved. Gravity has not been joined to the quantum world. Gravitational waves were detected in 2015; Einstein would like that.'],
+   ['a','We’re leaving it open?'],
+   ['v','Honestly open is better than falsely closed.'],
+   ['n','CASE OPEN. HANDED ON.']]}]},
+});
+/* v25 cross-links back to earlier chapters */
+(function(A){const L=(k,l)=>{if(A[k])A[k].links=(A[k].links||[]).concat(l)};
+L('gravityColdFinal',[{t:'‹ ORIGINAL FILE (V.4)',id:'gravityCold'},{t:'‹ REOPENED (VI.5)',id:'gravityCold6'}]);
+L('gravityCold6',[{t:'FINAL REVIEW IN VIII.7 ›',id:'gravityColdFinal'}]);
+L('admiralty',[{t:'‹ SEE ALSO: CHAPTER VII · RUTHERFORD',id:'kayak'}]);
+if(A.smasherTeaser)L('smasherTeaser',[{t:'PAID OFF IN VIII.4 ›',id:'admiralty'}]);
+L('otherHalf',[{t:'‹ SEE ALSO: ANDROMEDA (VII)',id:'andromeda'}]);
+L('caseBoard',[{t:'‹ MERCURY (VI.5)',id:'mercuryClosed'},{t:'OPEN: THE MIRROR PARTNER ›',id:'otherHalf'},{t:'OPEN: NEARLY WHOLE NUMBERS ›',id:'integerMass'}]);
+})(window.ARCHIVE_RECORDS);

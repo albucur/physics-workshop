@@ -48,7 +48,7 @@ Rutherford, Cockcroft and Walton, the cyclotron. Toy Cyclotron Rhythm: tune the 
 ## Continuity checks
 - Geo (the Gamow hologram, speaker `g`) stays out of III.4, III.6, VI.4, VII.2 and VIII.3, because those lessons have no firsthand Gamow scene. He appears in VII.7 and VIII.4 (and from VII.3, with the kayak entrance, plus the finale). Not optional (owner, 2026-12-11).
 - Ledger, Vera's smile count and the cold cases are untouched.
-- Material outside Gamow's book is marked "BONUS, NOT IN THE BOOK" in every Expert mission and in the new archive record's figures.
+- Material outside Gamow's book is marked "BONUS" in every Expert mission and in the new archive record's figures.
 
 ## Judgment calls
 1. Fixed in place; no new lesson files (per the steering).

@@ -33,3 +33,13 @@
 #intro.hubshot .stage,#intro.hubshot .bg{opacity:0}
 .slot.sweep{animation:sweep .5s ease-out both}
 @keyframes sweep{from{filter:brightness(2.2);transform:scale(1.06)}to{filter:none;transform:none}}
+
+/* v22 static gate: two canonical buttons before anything plays */
+#intro .gate{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:0 14px;z-index:6}
+@media (orientation:portrait){#intro .gate{bottom:auto;top:calc(12vh + 56.25vw + 24px)}}
+#intro .gate .ib{position:static;min-height:56px;padding:12px 22px;font-size:.9375rem}
+#intro .gate .ib.pri{background:var(--cyan);color:#02212b;box-shadow:0 0 22px rgba(59,227,255,.55)}
+#intro .gate .ib small{display:block;font:600 .6875rem var(--font,system-ui);letter-spacing:.08em;opacity:.8;margin-top:2px}
+#intro.gated #iskip,#intro.gated #isound,#intro.gated .caps{display:none}
+#intro.gated .title{opacity:1!important;bottom:calc(30% - 20px)}
+@media (orientation:portrait){#intro.gated .title{bottom:auto;top:calc(12vh + 56.25vw - 120px)}}

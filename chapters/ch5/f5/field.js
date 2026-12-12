@@ -1,6 +1,6 @@
 /* V.5 Field Test "Moon Ping" (FORECAST). Moon ≈ 60 Earth radii (Chapter III) = 384,400 km (BONUS DATA: average distance); c = 299,792 km/s (the book's 3×10¹⁰ cm/s, refined; BONUS DATA).
    Echo t = 2·384,400/299,792 = 2.564 s. Mystery pulses (one-way distance, round trip): (a) mountain 15 km, 100.0 µs → 300,000 km/s: radio / light; (b) 15 km, 88.0 s → 0.341 km/s: sound (Chapter IV);
-   (c) cable 15 km, 150 µs → 200,000 km/s: an electromagnetic wave slowed by the cable (BONUS, NOT IN THE BOOK).
+   (c) cable 15 km, 150 µs → 200,000 km/s: an electromagnetic wave slowed by the cable (BONUS).
    Stars: forecast within ±0.03 s · echo caught with a gate ≤ 0.10 s wide · all three speeds within ±3 %. Hook: window.PW_FT55. */
 (function(){
  const {el,btn,slider,ft,stars}=CH5, root=document.getElementById('ft-root');
@@ -33,7 +33,7 @@
  function ping(){st.pings++;noise=Array.from({length:410},()=>Math.random());echoShow=true;const caught=ECHO>=st.a&&ECHO<=st.a+st.w;
   const v=!caught?'<span class="bad">Missed: you were listening at the wrong time.</span>':st.w>0.10?'<span class="warn">Caught, but your gate is so wide you heard everything.</span>':'<span class="ok">Caught it. Hello, Moon.</span>';
   po.innerHTML='Echo at '+ECHO.toFixed(3)+' s. Gate '+st.a.toFixed(2)+'–'+(st.a+st.w).toFixed(2)+' s. '+v;if(caught&&st.w<=0.10){st.got[1]=true;score()}draw();return {t:Math.round(ECHO*1000)/1000,caught,narrow:caught&&st.w<=0.10}}
- function label(v){if(v>=250000&&v<=350000)return 'radio / light';if(v>=150000&&v<250000)return 'an electromagnetic wave slowed by the cable <span class="badge-bonus">BONUS, NOT IN THE BOOK</span>';if(v>=0.2&&v<=2)return 'sound';return 'nothing we know travels at that speed'}
+ function label(v){if(v>=250000&&v<=350000)return 'radio / light';if(v>=150000&&v<250000)return 'an electromagnetic wave slowed by the cable <span class="badge-bonus">BONUS</span>';if(v>=0.2&&v<=2)return 'sound';return 'nothing we know travels at that speed'}
  function speed(k,v){if(!P[k]||!isFinite(v))return null;const ok=Math.abs(v-P[k].v)/P[k].v<=0.03;st.sp[k]=ok;const lb=label(v);rows[k].innerHTML=' Pulse '+k+': '+v+' km/s → '+lb+(ok?' <span class="ok">✓</span>':' <span class="bad">✗</span>');
   if(k==='b'&&ok)say.innerHTML='<b>VERA</b>That one\u2019s slow. You\u2019ve met it before, in a hot hangar.';if(['a','b','c'].every(x=>st.sp[x])){st.got[2]=true;score()}return {label:lb.replace(/ <span.*$/,''),ok}}
  function score(){const s=st.got.filter(Boolean).length;if(s>st.best){st.best=s;ft(s)}sc.textContent='Field score: '+stars(st.best);if(st.got.every(Boolean))say.innerHTML='<b>VERA</b>You pinged the Moon and caught the reply. Two and a half seconds. Light\u2019s quick, but space is big.'}

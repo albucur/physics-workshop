@@ -178,17 +178,37 @@ function need(box,msg){let n=$('.va-need',box);if(!n){n=document.createElement('
 function deck(){const all=window.PW_SC||[];const seen=new Set();return all.filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return c.ch<=D.ch||(window.PW_SCX&&PW_SCX.unlocked(c))})}
 const PARTS={
  deck:{render(b,cur,it){const cs=deck();cur.deckOrder=cs.map(c=>c.id);
-   b.innerHTML='<div class="va-lbl hd">1 · PICK YOUR TOOLS <small>from your SOURCE CODE deck ('+cs.length+' cards). Good pilots ignore distractions: pick every law you need, nothing extra.</small></div><div class="va-deck">'+
-   [...new Set(cs.map(c=>c.ch))].map(ch=>'<div class="dk"><span class="dch hd">'+ROM[ch]+'</span>'+cs.filter(c=>c.ch===ch).map(c=>'<button type="button" class="va-card" data-id="'+c.id+'">'+esc(c.title)+'</button>').join('')+'</div>').join('')+'</div>';
-   $$('.va-card',b).forEach(x=>x.onclick=()=>x.classList.toggle('on'));
+   /* v22: one chapter at a time (chapter tabs + topic tabs), selections kept and counted across chapters, no inner scrollbar */
+   const chs=[...new Set(cs.map(c=>c.ch))],TP=c=>c.topic||'Other';
+   b.innerHTML='<div class="va-lbl hd">1 · PICK YOUR TOOLS <small>from your SOURCE CODE deck ('+cs.length+' cards, one chapter at a time). Good pilots ignore distractions: pick every law you need, nothing extra.</small></div>'+
+   '<div class="va-chtabs" role="tablist" aria-label="Chapters">'+chs.map(ch=>'<button type="button" role="tab" class="va-chtab" data-ch="'+ch+'"><span class="hd">'+ROM[ch]+'</span><span class="n" hidden>0</span></button>').join('')+'</div>'+
+   '<div class="va-tptabs" hidden></div>'+
+   '<div class="va-deck">'+chs.map(ch=>{const tps=[...new Set(cs.filter(c=>c.ch===ch).map(TP))];
+     return '<div class="dk" data-ch="'+ch+'"><span class="dch hd">'+ROM[ch]+'</span>'+tps.map(tp=>'<div class="dtp" data-tp="'+esc(tp)+'"><span class="dtl">'+esc(tp)+'</span>'+
+      cs.filter(c=>c.ch===ch&&TP(c)===tp).map(c=>'<button type="button" class="va-card" data-id="'+c.id+'" data-ch="'+ch+'">'+esc(c.title)+'</button>').join('')+'</div>').join('')+'</div>'}).join('')+'</div>'+
+   '<div class="va-picked" aria-live="polite"></div>';
    const dk=$('.va-deck',b);const wrap=document.createElement('div');wrap.className='va-deckwrap';dk.replaceWith(wrap);wrap.appendChild(dk);
-   const more=()=>wrap.classList.toggle('more',dk.scrollHeight-dk.scrollTop-dk.clientHeight>4);dk.addEventListener('scroll',more);setTimeout(more,50);cur.deckMore=more},
+   const tpb=$('.va-tptabs',b),pk=$('.va-picked',b);let curCh=chs.includes(D.ch)?D.ch:chs[chs.length-1],curTp='ALL';
+   const sync=()=>{const on=$$('.va-card.on',b);
+    $$('.va-chtab',b).forEach(t=>{const n=on.filter(x=>x.dataset.ch===t.dataset.ch).length,sp=$('.n',t);sp.textContent=n;sp.hidden=!n;t.classList.toggle('has',n>0);
+     const a=+t.dataset.ch===curCh;t.classList.toggle('on',a);t.setAttribute('aria-selected',a?'true':'false');t.setAttribute('aria-label','Chapter '+ROM[+t.dataset.ch]+(n?', '+n+' picked':''))});
+    pk.innerHTML='<span class="hd">TOOLBELT · '+on.length+' picked</span>'+(on.length?on.map(x=>'<button type="button" class="va-pill" data-id="'+x.dataset.id+'" title="Tap to remove">'+ROM[+x.dataset.ch]+' · '+esc(x.textContent)+' <b aria-hidden="true">✕</b></button>').join(''):'<i>nothing yet: picks from every chapter collect here</i>');
+    $$('.va-pill',pk).forEach(p=>p.onclick=()=>{const c=$('.va-card[data-id="'+p.dataset.id+'"]',b);if(c){c.classList.remove('on');sync()}})};
+   const show=()=>{$$('.dk',dk).forEach(d=>d.hidden=+d.dataset.ch!==curCh);
+    const d=$('.dk[data-ch="'+curCh+'"]',dk),tps=d?$$('.dtp',d).map(x=>x.dataset.tp):[];
+    tpb.innerHTML=tps.length>1?['ALL',...tps].map(t=>'<button type="button" class="va-tptab'+(t===curTp?' on':'')+'" data-tp="'+esc(t)+'">'+esc(t==='ALL'?'ALL TOPICS':t)+'</button>').join(''):'';tpb.hidden=tps.length<2;
+    if(d)$$('.dtp',d).forEach(x=>x.hidden=curTp!=='ALL'&&x.dataset.tp!==curTp);
+    $$('.va-tptab',tpb).forEach(x=>x.onclick=()=>{curTp=x.dataset.tp;show()});sync()};
+   $$('.va-chtab',b).forEach(t=>t.onclick=()=>{curCh=+t.dataset.ch;curTp='ALL';show()});
+   $$('.va-card',b).forEach(x=>x.onclick=()=>{x.classList.toggle('on');sync()});
+   cur.deckSync=sync;cur.deckShow=(c,t)=>{curCh=c;curTp=t||'ALL';show()};cur.deckMore=()=>{};show()},
   check(b,cur,it){const on=$$('.va-card.on',b).map(x=>x.dataset.id);if(!on.length)return need(b,'Pick at least one card.');
    const req=it.cards,ok=req.every(r=>on.includes(r)||(it.cardsAlt&&it.cardsAlt[r]&&it.cardsAlt[r].some(a=>on.includes(a))))&&on.length<=req.length+CFG.toolsExtra;
    $$('.va-card',b).forEach(x=>{if(req.includes(x.dataset.id))x.classList.add('need')});
    /* collapse the deck to the chosen + correct cards, so the feedback sits cleanly below */
    const alts=it.cardsAlt||{};$$('.va-card',b).forEach(x=>{const id=x.dataset.id;const keep=x.classList.contains('on')||req.includes(id)||req.some(r=>alts[r]&&alts[r].includes(id));if(!keep)x.remove()});
-   $$('.va-deck .dk',b).forEach(d=>{if(!d.querySelector('.va-card'))d.remove()});const dk2=$('.va-deck',b);dk2.classList.add('done');dk2.parentElement.classList.remove('more');
+   $$('.va-deck .dtp',b).forEach(d=>{if(!d.querySelector('.va-card'))d.remove()});$$('.va-deck .dk',b).forEach(d=>{if(!d.querySelector('.va-card'))d.remove()});
+   $$('.va-chtabs,.va-tptabs,.va-picked',b).forEach(e=>e.hidden=true);$$('.va-deck .dk,.va-deck .dtp',b).forEach(e=>e.hidden=false);const dk2=$('.va-deck',b);dk2.classList.add('done');dk2.parentElement.classList.remove('more');
    const names=req.map(r=>((window.PW_SC||[]).find(c=>c.id===r)||{title:r}).title);
    return {ok,msg:ok?'<b>VERA</b> Right tools. Now use them.':'<b>VERA</b> '+(on.length>req.length+CFG.toolsExtra?'You emptied the toolbox on the floor. ':'Not quite. ')+'You need: '+esc(names.join(' + '))+'.'}}},
  num:{render(b,cur,it){const a=it.ask,us=S.R.shuffle(a.units);
@@ -366,9 +386,66 @@ Object.assign(SIMS,{
    const w=(ph/Math.PI)%1;q('#sw').setAttribute('r',(20+60*w).toFixed(1));q('#sw').setAttribute('opacity',(0.6*(1-w)*dk).toFixed(2));
    q('#st').textContent=ee/dk<0.06?'spheres empty → coil full':em/dk<0.06?'spheres full → coil empty':''},()=>{q('#st').textContent='energy sloshes, then fades';done()})}
 });
+/* ---------- Chapter VI sims: lightclock (C6M2), veladd (C6R1), elevator (C6R6), emc2 (C6E4) ---------- */
+Object.assign(SIMS,{
+ lightclock(el,p,done){const y0=40,y1=150,xs=[80,170];
+  el.innerHTML='<svg viewBox="0 0 400 175" class="sim"><text x="80" y="18" text-anchor="middle" class="t">bench clock</text><text x="270" y="18" text-anchor="middle" class="t">sled at 0.6c (seen from the dock)</text>'+
+   '<line x1="60" y1="'+y0+'" x2="100" y2="'+y0+'" stroke="#c9ccd6" stroke-width="4"/><line x1="60" y1="'+y1+'" x2="100" y2="'+y1+'" stroke="#c9ccd6" stroke-width="4"/><circle id="lb" cx="80" cy="'+y1+'" r="5" fill="#ffd84a"/>'+
+   '<g id="ls"><line x1="-20" y1="'+y0+'" x2="20" y2="'+y0+'" stroke="#c9ccd6" stroke-width="4"/><line x1="-20" y1="'+y1+'" x2="20" y2="'+y1+'" stroke="#c9ccd6" stroke-width="4"/></g><polyline id="lz" fill="none" stroke="#3be3ff" stroke-width="2" points=""/><circle id="lm" cx="170" cy="'+y1+'" r="5" fill="#ffd84a"/>'+
+   '<text id="lt" x="392" y="168" text-anchor="end" class="t big">γ = 1.25: one tick = '+fmt(1.25*p.T0,2)+' ns</text></svg>';
+  const q=k=>el.querySelector(k),H=y1-y0,D=0.75*H;let pts=[];
+  anim(4000,u=>{u=Math.max(0,u);const n=2.5*u,ph=n%1,up=Math.floor(n)%2===0,y=up?y1-H*ph:y0+H*ph;q('#lb').setAttribute('cy',y.toFixed(1));
+   const n2=n/1.25,ph2=n2%1,up2=Math.floor(n2)%2===0,x=170+D*n2,y2=up2?y1-H*ph2:y0+H*ph2;q('#ls').setAttribute('transform','translate('+x.toFixed(1)+',0)');q('#lm').setAttribute('cx',x.toFixed(1));q('#lm').setAttribute('cy',y2.toFixed(1));
+   pts.push(x.toFixed(1)+','+y2.toFixed(1));q('#lz').setAttribute('points',pts.join(' '))},done)},
+ veladd(el,p,done){const v=p.v,V=2*v/(1+v*v),X=x=>40+x*160;
+  el.innerHTML='<svg viewBox="0 0 400 175" class="sim"><line x1="40" y1="60" x2="360" y2="60" stroke="#2c3d66"/><line x1="'+X(1)+'" y1="30" x2="'+X(1)+'" y2="160" stroke="#ff5a5a" stroke-width="3"/><text x="'+(X(1)+4)+'" y="28" class="t">c</text>'+
+   '<text x="8" y="18" class="t">grey: Galileo adds · cyan: Einstein adds</text><rect id="vg" x="40" y="80" width="0" height="18" fill="#8d93a3"/><rect id="vc" x="40" y="110" width="0" height="18" fill="#3be3ff"/>'+
+   '<text id="vgt" x="44" y="94" class="t"></text><text id="vct" x="44" y="124" class="t"></text><text x="392" y="168" text-anchor="end" class="t big">'+v+'c ⊕ '+v+'c = '+fmt(V,3)+'c</text></svg>';
+  const q=k=>el.querySelector(k);
+  anim(3200,u=>{u=Math.max(0,u);const g=2*v*u,c=V*u;q('#vg').setAttribute('width',(g*160).toFixed(1));q('#vc').setAttribute('width',(c*160).toFixed(1));q('#vgt').textContent=fmt(g,2)+'c';q('#vct').textContent=fmt(c,3)+'c'},done)},
+ elevator(el,p,done){
+  el.innerHTML='<svg viewBox="0 0 400 175" class="sim"><g id="cab"><rect x="110" y="50" width="180" height="92" fill="#101e3c" stroke="#3be3ff" stroke-width="2"/><rect x="112" y="128" width="20" height="10" fill="#ffd84a"/><path id="beam" d="" stroke="#ffd84a" stroke-width="3" fill="none"/></g>'+
+   '<polygon id="fl" points="185,150 215,150 200,172" fill="#ff8c3a" opacity=".8"/><text x="8" y="18" class="t">cabin pushed at 1 g · beam droop exaggerated 10¹⁵×</text><text id="et" x="392" y="168" text-anchor="end" class="t big"></text></svg>';
+  const q=k=>el.querySelector(k);
+  anim(3400,u=>{u=Math.max(0,u);const lift=-18*u*u,xs=132+156*u;let d='M132,'+(110)+' ';for(let k=1;k<=20;k++){const f=k/20*u;d+='L'+(132+156*f).toFixed(1)+','+(110+40*f*f).toFixed(1)+' '}
+   q('#beam').setAttribute('d',d);q('#cab').setAttribute('transform','translate(0,'+lift.toFixed(1)+')');q('#fl').setAttribute('transform','translate(0,'+lift.toFixed(1)+')');
+   q('#et').textContent=u>=1?'beam lands low: '+fmt(p.w/0.3,0)+' ns to cross':''},done)},
+ emc2(el,p,done){const m=p.m;
+  el.innerHTML='<svg viewBox="0 0 400 175" class="sim"><text x="8" y="18" class="t">fuel '+m+' kg → products + energy</text><rect x="60" y="40" width="60" height="100" fill="none" stroke="#2c3d66"/><rect id="eb" x="60" y="40" width="60" height="100" fill="#c9884a"/>'+
+   '<text x="90" y="158" text-anchor="middle" class="t">mass</text><rect x="260" y="40" width="60" height="100" fill="none" stroke="#2c3d66"/><rect id="ee" x="260" y="140" width="60" height="0" fill="#ffd84a"/><text x="290" y="158" text-anchor="middle" class="t">energy</text>'+
+   '<text id="em" x="200" y="80" text-anchor="middle" class="t"></text><text id="eE" x="392" y="168" text-anchor="end" class="t big"></text></svg>';
+  const q=k=>el.querySelector(k);
+  anim(3400,u=>{u=Math.max(0,u);const lost=0.001*m*u;q('#eb').setAttribute('y',(40+100*0.1*u).toFixed(1));q('#eb').setAttribute('height',(100-100*0.1*u).toFixed(1));
+   q('#ee').setAttribute('y',(140-100*u).toFixed(1));q('#ee').setAttribute('height',(100*u).toFixed(1));q('#em').textContent='mass lost: '+fmt(lost*1000,1)+' g (shown ×100)';q('#eE').textContent='E = '+fmt(90*m*u,0)+' TJ'},done)}
+});
+/* ---------- Chapter VII sims: photogate (C7M3), bohrjump (C7R2), uncert (C7E3), pair (C7J1) ---------- */
+Object.assign(SIMS,{
+ photogate(el,p,done){el.innerHTML='<svg viewBox="0 0 400 160" class="sim"><rect x="250" y="30" width="12" height="100" fill="#c9ccd6"/><text x="256" y="148" text-anchor="middle" class="t">sodium 2.36 eV</text><g id="rd"></g><g id="vi"></g><g id="el"></g><text id="tx" x="10" y="18" class="t">red 700 nm: 1.77 eV per packet</text></svg>';
+  const q=k=>el.querySelector(k);anim(4000,u=>{u=Math.max(0,u);const red=u<0.5;q('#tx').textContent=red?'bright red: 1.77 eV each · no electrons':'dim violet: 3.10 eV each · K = 0.74 eV';let s='';for(let i=0;i<(red?14:3);i++){const x=20+((u*900+i*37)%230);s+='<circle cx="'+x.toFixed(0)+'" cy="'+(40+i*6%90)+'" r="4" fill="'+(red?'#ff4a4a':'#8a5cff')+'"/>'}q('#rd').innerHTML=s;q('#el').innerHTML=red?'':'<circle cx="'+(262+((u-0.5)*600%120)).toFixed(0)+'" cy="80" r="5" fill="#7ff0ff"/>'},done)},
+ bohrjump(el,p,done){el.innerHTML='<svg viewBox="0 0 400 170" class="sim"><line x1="40" y1="150" x2="200" y2="150" stroke="#7ff0ff" stroke-width="3"/><line x1="40" y1="45" x2="200" y2="45" stroke="#7ff0ff" stroke-width="3"/><line x1="40" y1="25" x2="200" y2="25" stroke="#7ff0ff" stroke-width="3"/><text x="205" y="153" class="t">−13.6</text><text x="205" y="48" class="t">−3.40</text><text x="205" y="22" class="t">−1.51</text><circle id="e" cx="90" cy="25" r="7" fill="#ffb84a"/><circle id="f" cx="150" cy="25" r="7" fill="#ffb84a"/><text id="tx" x="240" y="90" class="t"></text></svg>';
+  const q=k=>el.querySelector(k);anim(4000,u=>{u=Math.max(0,u);q('#e').setAttribute('cy',(25+125*Math.min(1,u*2)).toFixed(0));const y=u<0.5?25+20*u*2:45+105*Math.min(1,(u-0.5)*2);q('#f').setAttribute('cy',y.toFixed(0));q('#tx').textContent=u<0.5?'12.09 eV':'1.89 + 10.2 = 12.09 eV'},done)},
+ uncert(el,p,done){el.innerHTML='<svg viewBox="0 0 400 160" class="sim"><circle id="b" cx="120" cy="80" r="40" fill="rgba(127,240,255,.5)"/><line id="k" x1="120" y1="80" x2="160" y2="80" stroke="#ffb84a" stroke-width="5"/><text id="tx" x="390" y="150" text-anchor="end" class="t big"></text></svg>';
+  const q=k=>el.querySelector(k);anim(4000,u=>{u=Math.max(0,u);const dx=0.5-0.4*u,r=80*dx,kv=1.46*0.5/dx;q('#b').setAttribute('r',r.toFixed(1));q('#k').setAttribute('x2',(120+kv*22).toFixed(0));q('#tx').textContent='Δx '+dx.toFixed(2)+' nm · Δv '+kv.toFixed(1)+'×10⁶ m/s'},done)},
+ pair(el,p,done){el.innerHTML='<svg viewBox="0 0 400 160" class="sim"><rect x="20" y="20" width="300" height="20" fill="#23365f"/><rect id="g" x="20" y="20" width="0" height="20" fill="#ffd84a"/><line x1="20" y1="15" x2="20" y2="45" stroke="#fff"/><line x1="320" y1="12" x2="320" y2="48" stroke="#ff6b7a" stroke-width="3"/><text x="320" y="62" text-anchor="middle" class="t">1.022 MeV</text><text id="tx" x="20" y="110" class="t big"></text></svg>';
+  const q=k=>el.querySelector(k);anim(3500,u=>{u=Math.max(0,u);q('#g').setAttribute('width',(300*0.9/1.022*Math.min(1,u*1.3)).toFixed(0));q('#tx').textContent=u>0.8?'0.9 MeV: short by 0.122 MeV. No pair.':'charging gamma…'},done)}
+});
+
+/* ---------- Chapter VIII sims (v25): halving (C8M3), decaywalk (C8R2), chain (C8E3), ironpeak (C8J1) ---------- */
+Object.assign(SIMS,{
+ halving(el,p,done){el.innerHTML='<svg viewBox="0 0 400 160" class="sim"><g id="dots"></g><text id="tx" x="10" y="150" class="t big"></text></svg>';const q=k=>el.querySelector(k);let h='';for(let i=0;i<64;i++)h+='<circle cx="'+(20+(i%16)*22)+'" cy="'+(20+Math.floor(i/16)*24)+'" r="7" fill="#7ff0ff"/>';q('#dots').innerHTML=h;const cs=[...el.querySelectorAll('circle')];
+  anim(3400,u=>{u=Math.max(0,u);const n=Math.min(4,Math.floor(u*5)),left=64/Math.pow(2,n);cs.forEach((c,i)=>c.setAttribute('fill',i<left?'#7ff0ff':'#33404f'));q('#tx').textContent=n+' half-lives: '+left+' of 64 left ('+(n?'1/'+Math.pow(2,n):'all')+')'},done)},
+ decaywalk(el,p,done){el.innerHTML='<svg viewBox="0 0 400 160" class="sim"><g id="tiles"></g><circle id="m" r="9" cy="70" fill="#ffb84a"/><text id="tx" x="10" y="140" class="t big"></text></svg>';const q=k=>el.querySelector(k);let h='';for(let z=80;z<=92;z++)h+='<rect x="'+(10+(z-80)*29)+'" y="55" width="25" height="30" fill="'+(z===82?'#4a5a70':'#18263a')+'"/>';q('#tiles').innerHTML=h;
+  const steps=[[92,238]];let Z=92,A=238;for(let i=0;i<8;i++){Z-=2;A-=4;steps.push([Z,A]);if(i<6){Z+=1;steps.push([Z,A])}}
+  anim(3400,u=>{u=Math.max(0,u);const s=steps[Math.min(steps.length-1,Math.floor(u*steps.length))];q('#m').setAttribute('cx',22+(s[0]-80)*29);q('#tx').textContent='Z '+s[0]+' · A '+s[1]+(s[0]===82&&s[1]===206?' · lead-206: 8 α, 6 β':'')},done)},
+ chain(el,p,done){el.innerHTML='<svg viewBox="0 0 400 160" class="sim"><g id="a"></g><g id="b"></g><text x="10" y="18" class="t">k = 2 (no rods)</text><text x="210" y="18" class="t">k = 1 (rods catch the rest)</text><rect x="0" y="138" width="400" height="22" fill="#0b1424"/><text id="tx" x="10" y="154" class="t"></text></svg>';const q=k=>el.querySelector(k);
+  anim(3400,u=>{u=Math.max(0,u);const g=Math.min(5,Math.floor(u*6));let a='',b='';for(let i=0;i<=g;i++){const n=Math.pow(2,i);for(let j=0;j<Math.min(n,32);j++)a+='<circle cx="'+(10+j*(180/Math.min(n,32)))+'" cy="'+(30+i*22)+'" r="3" fill="#ffb84a"/>';b+='<circle cx="300" cy="'+(30+i*22)+'" r="4" fill="#5dffb0"/>'}q('#a').innerHTML=a;q('#b').innerHTML=b;q('#tx').textContent='generation '+g+': '+Math.pow(2,g)+' neutrons (k = 2) vs 1 (k = 1)'},done)},
+ ironpeak(el,p,done){el.innerHTML='<svg viewBox="0 0 400 160" class="sim"><polyline id="cv" fill="none" stroke="#7ff0ff" stroke-width="3"/><circle id="fe" r="6" fill="#ffb84a"/><text id="tx" x="10" y="152" class="t big"></text><text x="20" y="20" class="t">binding energy per nucleon ↑</text></svg>';const q=k=>el.querySelector(k);const B=A=>A<4?2+A:A<56?7.1+1.7*(A-4)/52:8.8-1.2*(A-56)/182;const X=A=>20+A*1.5,Y=b=>140-b*13;
+  anim(3400,u=>{u=Math.max(0,u);let pts='';for(let A=1;A<=238*Math.min(1,u*1.2);A+=3)pts+=X(A)+','+Y(B(A))+' ';q('#cv').setAttribute('points',pts);q('#fe').setAttribute('cx',X(56));q('#fe').setAttribute('cy',Y(8.8));q('#tx').textContent=u>0.8?'Iron peak: fusion up left, fission up right.':'plotting…'},done)}
+});
+
 /* ---------- test hooks (headless suite only; harmless in play) ---------- */
 function autoPart(ok){const cur=S.items[S.k],it=cur.it,st=stages(it)[cur.stage],b=$$('.va-part').pop();
- if(st==='deck'){$$('.va-card',b).forEach(x=>{if(ok?it.cards.includes(x.dataset.id):x.dataset.id==='atoms')x.classList.add('on')})}
+ if(st==='deck'){$$('.va-card',b).forEach(x=>{if(ok?it.cards.includes(x.dataset.id):x.dataset.id==='atoms')x.classList.add('on')});if(cur.deckSync)cur.deckSync()}
  else if(st==='num'){const a=it.ask,v=a.val(cur.p);$('input',b).value=String(ok?v:v*1.5+1);$('select',b).value=a.unit;if(a.dir)$('select.dir',b).value=a.dirOk}
  else if(st==='mc'||st==='follow'||st==='why'||st==='stance'||st==='hold'){const arr={mc:cur.mcOrder,follow:cur.fOrder,why:cur.wOrder,stance:cur.sOrder,hold:cur.sOrder}[st];const i=arr.findIndex(o=>!!o.ok===ok);$$('.va-opt',b).forEach(x=>x.classList.remove('on'));$$('.va-opt',b)[i].classList.add('on')}
  else if(st==='predict'){const i=it.predict.opts.findIndex(o=>!!o.ok===ok);$$('.va-opt',b)[i].classList.add('on')}

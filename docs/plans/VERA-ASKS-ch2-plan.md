@@ -20,7 +20,7 @@ Chapter I gets no checkride (owner t9u: too thin). **Chapter II is the first che
 - Pass (unchanged config): Moon 4/5, Mars 3/4, Earth 2/3, Jupiter 2/3; half credit after a hint.
 - World: Spaceport Ferrum (harbour, lab, rescue drills); Mister Slick (ice), Torque (muscle, vehicles), The Glare (light cannons). Original names only; no brands. Fenwick "Fen" Pell is the lab-coat intern in every FIND THE BUG.
 - Weight is given in newtons wherever a Chapter II law needs it (weight = mass × g is Chapter III). Only buoyancy (Ch I, which carries g in its own formula) is allowed to build a weight from a density.
-- Chapter tags: I, II. Anything beyond Gamow's Chapters I–II is marked **BONUS, NOT IN THE BOOK** (items E4, J2, J4 carry a BONUS part).
+- Chapter tags: I, II. Anything beyond Gamow's Chapters I–II is marked **BONUS** (items E4, J2, J4 carry a BONUS part).
 - Deck for PICK YOUR TOOLS: the 22 Chapter I + II cards (ids below). Verified in `sourcecode-data.js`.
 
 ## Verified SOURCE CODE cards (ch 1 and ch 2, 22 cards)
@@ -175,14 +175,14 @@ All four give Vera's claim, then the stance options defend / concede / split / d
   - Trap / limit: Defending for any motion; conceding even for a steady ship.
 - **C2J4 · VERA ARGUES BACK** — "Pythagoras: halve a string, double its frequency. A pendulum is a string with a weight, so halve the pendulum and it ticks twice as fast." Defend or concede? Tag: Ch I + II (BONUS number).
   - Cards: `pitch` [I], `pendulum` [II], `intervals` [I]
-  - Correct: SPLIT. Defend: a shorter pendulum does tick faster, and weight does not change anything. Concede: the "doubles" is borrowed from strings; a pendulum is a different thing, and halving its length speeds it up by only about 1.4 times (BONUS, NOT IN THE BOOK: the square-root rule).
+  - Correct: SPLIT. Defend: a shorter pendulum does tick faster, and weight does not change anything. Concede: the "doubles" is borrowed from strings; a pendulum is a different thing, and halving its length speeds it up by only about 1.4 times (BONUS: the square-root rule).
   - Dodge: "A string makes a note; a pendulum is silent." (true, irrelevant). Goofy: "Pendulums are just slow strings. Vera, I rest my case."
   - Trap / limit: Borrowing one law for a similar-looking system; also a "big swing, same time" reminder only for small swings.
 
 ## Reserve pool (not drawn by default)
 - (Crown alloy moved into the pool as C2E4.)
 - Fall into the Sun (BONUS, degenerate ellipse; ex-C2E4): retired by the owner as too heavy on ellipse arithmetic.
-- Galileo's chord: slide times down chords of a circle (BONUS, not in the book).
+- Galileo's chord: slide times down chords of a circle (BONUS).
 - Copernican circle vs ellipse (Kepler 1): a circle cannot fit the planet's positions; the toy's "string and two pins" step.
 - Two-way pulley with a lever (pure Ch I).
 - Pythagorean fourth/fifth/octave chain on a monochord: tune three strings to a 2:3:4 chord (Ch I only).

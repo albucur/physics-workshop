@@ -58,7 +58,7 @@
  }
  const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
  function show(c){X.detail(c,body);dlg.classList.add('on');document.documentElement.classList.add('sc-lock');history.replaceState(null,'',location.search+'#'+c.id);dlg.querySelector('#sc-x').focus()}
- function hide(){if(fromVera){fromVera=false;dlg.classList.remove('on');X.closeTool();backToVera();return}dlg.classList.remove('on');document.documentElement.classList.remove('sc-lock');X.closeTool();history.replaceState(null,'',location.pathname+location.search)}
+ function hide(){if(X.unpeek(body))return;if(fromVera){fromVera=false;dlg.classList.remove('on');X.closeTool();backToVera();return}dlg.classList.remove('on');document.documentElement.classList.remove('sc-lock');X.closeTool();history.replaceState(null,'',location.pathname+location.search)}
  document.getElementById('sc-x').onclick=hide;dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('sc-tool'))X.closeTool();else hide()}});
  render();

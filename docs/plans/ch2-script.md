@@ -294,7 +294,7 @@ Add to `archive/records.js` (same shape as Chapter I records; image paths relati
    ['v','Yes. And Arabic gave us algebra, the digits we count with, and words like alcohol, alkali, amalgam and almanac. Astronomy also drifted into astrology, and chemistry into alchemy.'],
    ['a','Alchemy. Turning lead into gold.'],
    ['v','Gamow’s joke: alchemy is the ancestor of turning one element into another, which physicists finally did for real. Chapter VIII.'],
-   ['n','NOTE: historians often credit the caliph’s son with building up the House of Wisdom. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','NOTE: historians often credit the caliph’s son with building up the House of Wisdom. BONUS.']]}]},
  angels:{type:'HOLO-RECORD',title:'How many angels on a needle?',sub:'Chapter II · the greatest hits of the long pause',panels:[
   {img:'../assets/art/ch2/p2.jpg',alt:'A medieval monastery scriptorium at night: one monk copies a manuscript by candlelight',lines:[
    ['n','HOLO-RECORD. EUROPE, THE LONG PAUSE.'],
@@ -403,7 +403,7 @@ Per-panel image prompts:
 ### II.2 TOY: "Ramp & Water Clock" (`chapters/ch2/f2/toys.js`, root `#ramp-root`)
 Toy `<h2>`: **Toy: Ramp & Water Clock**. Lead: *Gravity is too fast, so we dilute it. The water clock drips every half second. Put flags where the ball will be at each drip. You have one jar of water: five runs, total. No numbers on the ramp until you've earned them.*
 
-**Physics.** Ramp length `L = 400 cm`. Drip period `τ = 0.5 s`. Acceleration along the ramp `a = g·sinθ·f`, `g = 981 cm/s²`, `f` = friction noise drawn per run uniformly in [0.98, 1.00]. Distance at drip n: `d(n) = ½·a·(nτ)²`. Distance at drip 1: `d1 = 122.6·sinθ·f` cm. Ratios 1:3:5:7 per drip, 1:4:9:16 totals. (The rolling-ball factor 5/7 is deliberately left out to match Gamow's ideal ramp: note it in the toy's source comment as BONUS, NOT IN THE BOOK, off.)
+**Physics.** Ramp length `L = 400 cm`. Drip period `τ = 0.5 s`. Acceleration along the ramp `a = g·sinθ·f`, `g = 981 cm/s²`, `f` = friction noise drawn per run uniformly in [0.98, 1.00]. Distance at drip n: `d(n) = ½·a·(nτ)²`. Distance at drip 1: `d1 = 122.6·sinθ·f` cm. Ratios 1:3:5:7 per drip, 1:4:9:16 totals. (The rolling-ball factor 5/7 is deliberately left out to match Gamow's ideal ramp: note it in the toy's source comment as BONUS, off.)
 Reference: θ = 10°: d1 = 21.3 cm; drips 2..4: 85.2, 191.6, 340.6 cm. θ = 20°: d1 = 41.9; end of ramp at drip `√(400/41.9) = 3.09`. θ = 30°: d1 = 61.3. Vertical: 122.6 cm.
 
 **Run budget.** `RUNS LEFT: 5` shared across the three missions. A run = pressing RELEASE. At 0, `REFILL THE JAR` resets all missions with a new noise seed (stars drop). Never a dead end.
@@ -949,7 +949,7 @@ Crops: `python3 tools/crop_sheet.py tools/sheets/ch2-L1/sheet.jpg assets/art/ch2
 - **Paraphrase only.** Kepler's dedication, Galileo's telescope account, the Dialogue, the 1633 confession and the Diodati letter are all quoted in full in the book; every line above is our own wording. No sentence of the book is reproduced.
 - **"Probably"** kept for Osiander's preface; "probably never happened" for the tower; "unsure" for the cathedral lamp; "didn't happen" for "and yet it moves" (Gamow's position).
 - **Dropped from notes on purpose:** the "Moor" remark and the dated phrasing about Arab history; "antler" from the word list (not Arabic); Gamow's Lysenkoism joke (needs too much background for a 14-year-old); the dog-and-doggerel anecdote is mentioned only as "a silly anecdote" because the notes don't give its details.
-- **BONUS, NOT IN THE BOOK:** Jupiter's four moons' periods and distances (II.4 toy data); the plain distances and years for Mercury to Mars and Rock Y = Jupiter (II.1, the squared/cubed columns ARE the book's); "he ended up counting four" (p32); the House of Wisdom note about the caliph's son; Rock X, Veldt, the moons, rover, drone and truck numbers are invented scenarios (no label needed, they are clearly fiction).
+- **BONUS:** Jupiter's four moons' periods and distances (II.4 toy data); the plain distances and years for Mercury to Mars and Rock Y = Jupiter (II.1, the squared/cubed columns ARE the book's); "he ended up counting four" (p32); the House of Wisdom note about the caliph's son; Rock X, Veldt, the moons, rover, drone and truck numbers are invented scenarios (no label needed, they are clearly fiction).
 - **Simplifications stated in code comments:** ideal sliding ramp (no rolling factor); no air resistance (the story says so, as Gamow does); pendulum large-swing correction used only in the unscored pulse timer.
 - **Dates used:** 1543, ~800, 1596, 1604, January 7 1610, 1609 (laws one and two), 1581 (age 17), 1632 (Dialogue), June 22 1633 (age 69), January 1633 (letter), January 8 1642. Paris/Bologna/Oxford/Cambridge are named without dates (Gamow's "Paris 1100" is early by most accounts).
 - **Brand check:** no third-party brands, franchise names or vocabulary; the suit's chest stays plain in every prompt; the "foam-ball launcher" is a toy, and the popgun puzzle uses a tin can instead of a kid in a tree.

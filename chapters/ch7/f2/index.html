@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VII.2 — </title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch7.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VII</a>
+  <h1 class="hd"><small>HOLO-FILE VII.2 · STRETCH · X-RAYS AND ISOTOPES</small> <span class="chip stretch">STRETCH</span></h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Through black paper, and through you</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Crystal Shot</h2>
+  <p class="lead">An X-ray beam, a crystal on a turntable, a detector. You get six shots to find three bright angles. Then change the beam and watch the angles move. Then read a parabola screen.</p>
+  <div id="crystal-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Two drummers a little out of step sound mushy; shift one by exactly one beat and they lock together again. Bright angles are where the layers lock. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Customs Lab <span class="chip">AUDIT</span></h2>
+  <div class="ftscen">A supplier ships "pure natural chlorine". Your spectrograph shows its two parabolas with abundance bars. Audit it: compute the average atomic weight, compare to natural chlorine (35.45), and if it's off, estimate how much extra heavy chlorine was slipped in. Then three samples: find the odd one.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VII.2 · Rays That Shouldn't Exist</h2>
+<div class="patch">
+ <div class="pn"><h3>v7.3 — RÖNTGEN: X-RAYS (1895)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Invisible rays from where cathode rays hit metal: through paper and flesh, stopped by metal. First photo: a hand with a wedding ring.</li>
+  <li><span class="tag note">HOW</span>Fast electrons braking in a heavy target ("braking radiation").</li></ul></div>
+ <div class="pn"><h3>v7.4 — LAUE AND THE BRAGGS: CRYSTALS AS RULERS</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Atom layers (~10⁻⁸ cm apart) diffract X-rays. X-rays are waves; crystals can be measured with them. X-ray spectroscopy (the Braggs).</li></ul></div>
+ <div class="pn"><h3>v7.5 — PROUT: ALMOST RIGHT</h3><ul>
+  <li><span class="tag fix">FIX</span>Atomic weights near whole numbers of hydrogen. Ignored for decades because of chlorine (35.46) and cadmium (112.41).</li></ul></div>
+ <div class="pn"><h3>v7.6 — ISOTOPES</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Thomson's positive-ray parabolas: chlorine is 35 and 37, about 3 to 1. Aston: eight kinds of cadmium. Same place in the table, different weights.</li>
+  <li><span class="tag note">CALLBACK</span>Mass defect: a nucleus weighs less than its parts. E = mc² (VI.3) at work.</li>
+  <li><span class="tag new">INSTALLED</span>X-RAY IMAGER Mk I: visor overlay. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>VII.3: a New Zealander fires bullets at gold.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">LIGHT RANGER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f3/index.html" style="text-decoration:none">Next: file VII.3 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH7_K=2;window.CH7_CARD=["X-RAY IMAGER Mk I", "X-ray Imager Mk I installed. Visor overlay sees through soft things, stops at metal.", "Find the bright angles twice and read the parabola screen to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('atom')||PW_ICON('radio')</script>
+<script src="../ch7lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH7.page()</script>
+</body>
+</html>

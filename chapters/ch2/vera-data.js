@@ -235,7 +235,7 @@ const items=[
   {t:'Split: full phases prove Venus goes round the Sun; on their own they don’t prove the Earth does.',ok:1,push:SPLIT_PUSH},
   {t:'Dodge: Venus is only visible near dawn and dusk.',push:'True. Also not what I said.'},
   {t:'The Earth is round, so it must go round things.',push:'Round is a shape, not a timetable.'}],
- sol:p=>['In Ptolemy’s arrangement Venus stays between the Earth and the Sun: only crescents. A FULL Venus means it passes behind the Sun, so it circles the Sun.','But a sky where the Sun circles the Earth and Venus circles the Sun would show the same phases (BONUS, NOT IN THE BOOK: Tycho’s hybrid system).','Kepler’s laws, and later gravity, finish the job for the Earth.'],
+ sol:p=>['In Ptolemy’s arrangement Venus stays between the Earth and the Sun: only crescents. A FULL Venus means it passes behind the Sun, so it circles the Sun.','But a sky where the Sun circles the Earth and Venus circles the Sun would show the same phases (BONUS: Tycho’s hybrid system).','Kepler’s laws, and later gravity, finish the job for the Earth.'],
  insight:'Evidence proves exactly what it proves. Watch where an argument jumps.',
  wrong:'One step is proved, one is a jump. Pull them apart.',
  hint:'What else could circle what, and still give Venus its phases?',snark:'Galileo had a telescope. You have a hint.',review:['venus-phases','jupiter-moons']},
@@ -274,7 +274,7 @@ const items=[
   {t:'Split: a shorter pendulum does tick faster, but “doubles” belongs to vibrating strings; a pendulum follows its own rule.',ok:1,push:SPLIT_PUSH},
   {t:'Dodge: a string makes a note; a pendulum is silent.',push:'True. Silent things can still have a rhythm.'},
   {t:'Pendulums are just slow strings. I rest my case.',push:'Case dismissed.'}],
- sol:p=>['A shorter pendulum swings faster, and the bob’s weight still doesn’t matter (Galileo).','But “halve it, double it” is the string’s rule, not the pendulum’s.','BONUS, NOT IN THE BOOK: the swing time goes as the square root of the length, so half the length ticks only about 1.4× as fast.'],
+ sol:p=>['A shorter pendulum swings faster, and the bob’s weight still doesn’t matter (Galileo).','But “halve it, double it” is the string’s rule, not the pendulum’s.','BONUS: the swing time goes as the square root of the length, so half the length ticks only about 1.4× as fast.'],
  insight:'Similar-looking systems can follow different rules. Test before you borrow.',
  wrong:'Shorter is faster, yes. Twice as fast, no.',
  hint:'Was Pythagoras’ rule ever tested on a swinging weight?',snark:'Two laws, one hint, zero pendulums harmed.',review:['pitch','pendulum','intervals']}

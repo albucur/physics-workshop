@@ -3,7 +3,7 @@
    sym:[[key, symbol tex, meaning, SI unit]], symFull (legend for eqFull), fullNote, ex (worked example from the game), who, when, limits, bonus (text or ''), tools:['sin'] math tools used}.
    Unlock: chapter I lesson 1 = ch[1].built; every other lesson = ch[N].subs[k]. */
 window.PW_SC_FULL_LABEL='DEEP CODE';   /* owner decision 2026-12-11 (LITE / DEEP CODE switch): the only place this label lives */
-window.PW_SC_TOPICS=['Sound','Forces','Fluids','Light','Motion','Orbits','Matter','Heat','Electricity','Magnetism'];
+window.PW_SC_TOPICS=['Sound','Forces','Fluids','Light','Motion','Orbits','Matter','Heat','Electricity','Magnetism','Relativity'];
 window.PW_SC_VERA={
  '1.1':'Decrypted. The universe was running this code long before anyone could read it. Pythagoras read it with one string.',
  '1.2':'Two laws installed, one law crashed. Keep the crash. It\u2019s educational.',
@@ -28,6 +28,11 @@ window.PW_SC_VERA={
  '5.2':'Stack the cells, add the push, mind the resistance. Volts are joules per coulomb. The power cell is back from the dead. Unlike the frog.',
  '5.3':'A current makes a magnet; flip it twice a turn and you have a motor. The arm moves. Try not to wave.',
  '5.4':'A changing field makes a current, and charge plates metal by the gram. The Regen Charger works. It is still not free.',
+ '6.1':'Light has a speed, and the ether wind never blew. Fitzgerald patched it; the patch was half right. The Light Ranger is live.',
+ '6.2':'No ether, no master clock, no universal now. From where I am standing you are still late. Now it is measured.',
+ '6.3':'Speeds refuse to add, mass grows, and energy has weight. E equals m c squared. Try not to lose any.',
+ '6.4':'Four numbers per event and a cone you cannot leave. Causes first. Everything else is negotiable.',
+ '6.5':'Gravity is geometry. Mercury closed, Faraday still cold. The suit flies the straightest line in a curved world.',
  '5.5':'The field became a wave, and the wave had the speed of light. The radio link is live. Speak clearly; I am listening.'};
 window.PW_SC=[];
 /* ===== I.1 Strings & Atoms ===== */
@@ -41,7 +46,7 @@ PW_SC.push(
  ex:'The monochord\u2019s open string plays 220 Hz. Slide the bridge so half the string rings: $L \\to \\tfrac12 L$, so $f = 2 \\times 220 = 440$ Hz, one octave up.',
  who:'Pythagoras and his school',when:'about 500 BC',
  limits:'Pythagoras had the ratios but not the reason. Why a string vibrates this way waited for the physics of waves, about 2,000 years later.',
- bonus:'',fullNote:'BONUS, NOT IN THE BOOK: the full formula with tension and string mass is modern physics.'},
+ bonus:'',fullNote:'BONUS: the full formula with tension and string mass is modern physics.'},
 {id:'intervals',ch:1,sub:1,topic:'Sound',kind:'law',title:'Simple ratios sound sweet',
  plain:'Two notes blend best when their string lengths are in small whole-number ratios: octave 1 : 2, fifth 2 : 3, fourth 3 : 4.',
  eq:'\\dfrac{\\S{L2}{L_2}}{\\S{L1}{L_1}}=\\tfrac12\\,\\text{octave},\\ \\tfrac23\\,\\text{fifth},\\ \\tfrac34\\,\\text{fourth}',
@@ -125,11 +130,11 @@ PW_SC.push(
  ex:'Ptolemy\u2019s own row: 40\u00b0 in air, 29\u00b0 in water. $\\sin 40^\\circ / \\sin 29^\\circ = 0.643 / 0.485 \\approx 1.33$. His 60\u00b0 row (40.5\u00b0 in water) gives 1.33 again. The ratio of the angles themselves does not stay fixed.',
  who:'Measured by Ptolemy; the sine rule found much later by Ibn Sahl, Snell and Descartes',when:'about AD 150; the rule 984 to 1637',
  limits:'Ptolemy had the numbers and a table of sines, and never compared them. Why light bends at all waits for light as a wave (Chapter III).',
- bonus:'the sine rule and its names (Snell\u2019s law) come after the book\u2019s Chapter I; the toy lets you find it yourself.',fullNote:'BONUS, NOT IN THE BOOK: Snell\u2019s law for any two materials.'}
+ bonus:'the sine rule and its names (Snell\u2019s law) come after the book\u2019s Chapter I; the toy lets you find it yourself.',fullNote:'BONUS: Snell\u2019s law for any two materials.'}
 );
 /* ===== II.1 The Sky's Rulebook ===== */
 PW_SC.push(
-{id:'kepler1',ch:2,sub:1,topic:'Orbits',kind:'law',title:'Kepler 1: orbits are ellipses',
+{id:'kepler1',ch:2,sub:1,tools:['ellipse'],topic:'Orbits',kind:'law',title:'Kepler 1: orbits are ellipses',
  plain:'Each planet moves on an ellipse, a stretched circle, with the Sun at one of its two focus points. The other focus is empty.',
  eq:'\\S{r1}{r_1}+\\S{r2}{r_2}=2\\S{a}{a}',eqFull:null,
  sym:[['r1','r_1','distance from the planet to the Sun (one focus)','metre (m) or AU'],['r2','r_2','distance from the planet to the empty focus','metre (m) or AU'],['a','a','semi-major axis: half the ellipse\u2019s long width','metre (m) or AU']],
@@ -154,7 +159,7 @@ PW_SC.push(
  ex:'In years and AU the constant is 1, so $T^2 = a^3$. Rock X at 2.8 AU: $T = 2.8^{1.5} \\approx 4.69$ years. The Field Test does the same for moons: Moon A, 150,000 km, 2 days, sets the constant for that planet.',
  who:'Johannes Kepler',when:'1619',
  limits:'The constant depends on what is being orbited (the Sun, or Jupiter for its moons). Newton explains the number in Chapter III.',
- bonus:'',fullNote:'BONUS, NOT IN THE BOOK: Newton\u2019s form with G and M.'}
+ bonus:'',fullNote:'BONUS: Newton\u2019s form with G and M.'}
 );
 /* ===== II.2 Slow-Motion Gravity ===== */
 PW_SC.push(
@@ -199,7 +204,7 @@ PW_SC.push(
  ex:'The pulse timer: the swings die down, but each one still matches the same number of heartbeats. That is how Galileo could time a lamp in the cathedral with his own pulse.',
  who:'Galileo Galilei',when:'about 1583 onward',
  limits:'True for small swings. Big swings are a little slower: the \u201calmost\u201d in the Archive\u2019s swing-size cold case.',
- bonus:'',fullNote:'BONUS, NOT IN THE BOOK: the full formula. A 1 m pendulum: T = 2\u03c0\u221a(1/9.81) \u2248 2.0 s.'}
+ bonus:'',fullNote:'BONUS: the full formula. A 1 m pendulum: T = 2\u03c0\u221a(1/9.81) \u2248 2.0 s.'}
 );
 /* ===== II.3 Shots & Ships ===== */
 PW_SC.push(
@@ -546,7 +551,7 @@ PW_SC.push(
  plain:'A tiny doorkeeper lets fast molecules one way and slow ones the other, making heat flow from cold to hot for free.',
  eq:'\\S{dS}{\\Delta S}<0\\;?',eqFull:null,sym:[['dS','\\Delta S','change in entropy','J/K']],
  ex:'Shutter Duty: as a big demon you can make a gap for a while; as a tiny jittery demon you mix it again.',
- who:'James Clerk Maxwell',when:'1867',limits:'WONTFIX. A demon small enough to see molecules gets shoved by them; anything with a brain needs a crowd of atoms.',bonus:'Later physicists added that remembering and forgetting costs energy too (not in the book).'},
+ who:'James Clerk Maxwell',when:'1867',limits:'WONTFIX. A demon small enough to see molecules gets shoved by them; anything with a brain needs a crowd of atoms.',bonus:'Later physicists added that remembering and forgetting costs energy too.'},
 {id:'soundT',ch:4,sub:4,topic:'Heat',kind:'law',title:'Sound speed follows temperature',
  plain:'Sound is a push handed from molecule to molecule, so it travels about as fast as they move: it grows with the square root of absolute temperature and does not care how dense the air is.',
  eq:'\\S{v}{v}\\propto\\sqrt{\\S{T}{T}}',eqFull:'\\S{v}{v}=331\\,\\tfrac{\\text{m}}{\\text{s}}\\sqrt{\\dfrac{\\S{T}{T}}{273\\,\\text{K}}}',
@@ -675,7 +680,7 @@ PW_SC.push(
  eq:'\\S{tau}{\\tau}=\\S{N}{N}\\,\\S{I}{I}\\,\\S{A}{A}\\,\\S{B}{B}\\Sin\\S{th}{\\theta}',eqFull:null,
  sym:[['tau','\\tau','turning force (torque)','N\u00b7m'],['N','N','number of turns of wire','count'],['I','I','current','ampere (A)'],['A','A','area of the coil','m\u00b2'],['B','B','magnet\u2019s field','tesla (T)'],['th','\\theta','angle between the coil and the field direction','degree']],
  ex:'Motor Rhythm: tap on the flip point and the torque keeps pushing; miss it and the torque brakes.',
- who:'Faraday\u2019s first motor 1821; working motors by the 1830s',when:'1820s\u20131830s',limits:'',bonus:'The torque formula is BONUS, NOT IN THE BOOK.'},
+ who:'Faraday\u2019s first motor 1821; working motors by the 1830s',when:'1820s\u20131830s',limits:'',bonus:'the torque formula.'},
 {id:'electrolysis1',ch:5,sub:4,topic:'Electricity',kind:'law',title:'Electrolysis, law 1: more charge, more metal',
  plain:'Send electricity through a salt solution and metal collects on the wire. Twice the total electricity, twice the metal.',
  eq:'\\S{m}{m}\\propto\\S{Q}{Q}=\\S{I}{I}\\,\\S{t}{t}',eqFull:null,
@@ -696,7 +701,7 @@ PW_SC.push(
  symFull:[['Ev','\\vec E','electric field pushing charges round the loop','V/m']],
  fullNote:'The minus sign: the induced current always pushes back against the change (Lenz\u2019s rule).',deepBonus:true,
  ex:'Shake the Magnet: in-strokes and out-strokes push opposite ways; hold the magnet still and the charge rate is zero.',
- who:'Michael Faraday (and Joseph Henry)',when:'1831',limits:'',bonus:'The Δ form and the symbol Φ are BONUS, NOT IN THE BOOK.'},
+ who:'Michael Faraday (and Joseph Henry)',when:'1831',limits:'',bonus:'the Δ form and the symbol Φ.'},
 {id:'faradayeffect',ch:5,sub:4,topic:'Light',kind:'prop',title:'Magnetism twists light',
  plain:'A strong magnet twists the polarisation of light passing through heavy glass. Light and magnetism are related.',
  eq:null,eqFull:null,sym:[],
@@ -720,7 +725,7 @@ PW_SC.push(
  symFull:[['E','\\vec E','electric field','V/m'],['B','\\vec B','magnetic field','tesla (T)'],['rho','\\rho','charge per cubic metre','C/m\u00b3'],['e0','\\varepsilon_0','electric constant, 8.85\u00d710\u207b\u00b9\u00b2','F/m'],['mu','\\mu_0','magnetic constant, 4\u03c0\u00d710\u207b\u2077','T\u00b7m/A'],['J','\\vec J','current per square metre','A/m\u00b2'],['t','t','time','second (s)']],
  fullNote:'The modern four-line form (Heaviside\u2019s, 1880s); Maxwell wrote twenty equations.',deepBonus:true,
  ex:'Two Spheres: the electric field of the charged spheres and the magnetic field of the coil keep making each other: the energy sloshes.',
- who:'James Clerk Maxwell',when:'1861\u20131865',limits:'',bonus:'The vector form is BONUS, NOT IN THE BOOK.'},
+ who:'James Clerk Maxwell',when:'1861\u20131865',limits:'',bonus:'the vector form.'},
 {id:'emwave',ch:5,sub:5,topic:'Light',kind:'law',title:'Light is an electromagnetic wave',
  plain:'The ratio between the electric and magnetic units came out as 3\u00d710\u00b9\u2070 cm/s: the speed of light. Light is a very short electromagnetic wave.',
  eq:'\\S{c}{c}\\approx 3\\times10^{10}\\ \\text{cm/s}',
@@ -744,9 +749,106 @@ PW_SC.push(
 
 );
 
+/* ---------- Chapter VI (VI.1–VI.5, 14 cards, v23). Same card shape as above. ---------- */
+PW_SC.push(
+{id:'lightspeed',ch:6,sub:1,topic:'Relativity',kind:'law',title:'Light has a finite speed',
+ plain:'Light (and radio) travels about 300,000 km every second. Fire a pulse, time the echo, halve it: distance = speed × time.',
+ eq:String.raw`\S{d}{d}=\dfrac{\S{c}{c}\,\S{t}{t}}{2}`,eqFull:null,
+ sym:[['d','d','distance to the target','metre (m)'],['c','c','speed of light, about 3×10⁸','m/s'],['t','t','round-trip time of the echo','second (s)']],
+ ex:'Light Ranger: a 0.2 µs echo means the wall is 30 m away. Cogwheel Chopper: 1,800 rpm, 500 teeth, 10 km → c ≈ 300,000 km/s.',
+ who:'Roemer; Fizeau; Foucault',when:'1676; 1849; 1850s',limits:'Slower in water or glass.',bonus:''},
+{id:'ether',ch:6,sub:1,topic:'Relativity',kind:'dep',title:'The ether: light waves through an invisible solid',
+ plain:'Light was thought to ripple through an invisible “ether” filling space, hard as glass for fast jiggles, soft as wax for planets.',
+ eq:null,eqFull:null,sym:[],ex:'VI.1: Kelvin’s sealing-wax patch. VI.2: Einstein cuts the knot.',who:'19th-century physics',when:'1800s',limits:'Deprecated by Michelson–Morley and Einstein.',bonus:''},
+{id:'mmnull',ch:6,sub:1,topic:'Relativity',kind:'prop',title:'Michelson–Morley: no ether wind',
+ plain:'Light split along and across Earth’s motion and recombined showed no shift at all. The speed of light does not depend on which way you move.',
+ eq:null,eqFull:null,sym:[],ex:'River Launch Race: the upstream boat should lose. For light, nothing loses.',who:'Albert Michelson, Edward Morley',when:'1887',limits:'',bonus:''},
+{id:'postulates',ch:6,sub:2,topic:'Relativity',kind:'law',title:'Einstein’s two rules',
+ plain:'1) No experiment inside a smoothly moving room can tell it is moving. 2) Everybody measures the same speed of light, however they move.',
+ eq:String.raw`\S{c}{c}=\text{same for every steady observer}`,eqFull:null,sym:[['c','c','speed of light','m/s']],
+ ex:'Galileo’s cabin, now with light: CASE CLOSED (partial).',who:'Albert Einstein',when:'1905',limits:'Steady motion only; acceleration and gravity: VI.5.',bonus:''},
+{id:'simultaneity',ch:6,sub:2,topic:'Relativity',kind:'prop',title:'“At the same time” depends on who is asking',
+ plain:'Two flashes that are simultaneous for the train crew are not simultaneous for the platform, and the reverse. Neither is wrong.',
+ eq:String.raw`\Delta\S{t}{t}_{\text{platform}}=\S{g}{\gamma}\,\S{b}{\beta}\,\dfrac{\S{L}{L}}{\S{c}{c}}`,eqFull:null,
+ sym:[['t','\\Delta t','time gap the platform sees','second (s)'],['g','\\gamma','stretch factor (see time dilation)','none'],['b','\\beta','speed as a fraction of c, v/c','none'],['L','L','car length','metre (m)'],['c','c','speed of light','m/s']],
+ ex:'Train Sync: at 0.6c a 100 m car gives 250 ns.',who:'Albert Einstein',when:'1905',limits:'',bonus:'The formula is BONUS DATA.'},
+{id:'timedilation',ch:6,sub:2,topic:'Relativity',kind:'law',title:'Moving clocks run slow',
+ plain:'A clock moving past you ticks slower by the factor γ. Each side says the other’s clock is slow.',
+ eq:String.raw`\S{T}{T}=\S{g}{\gamma}\,\S{T0}{T_0},\qquad \S{g}{\gamma}=\dfrac{1}{\sqrt{1-\S{v}{v}^2/\S{c}{c}^2}}`,
+ eqFull:String.raw`\S{tau}{\tau}=\Di\sqrt{1-\dfrac{\S{v}{v}(\S{t}{t})^2}{\S{c}{c}^2}}\;\Dd\S{t}{t}`,
+ sym:[['T','T','time between ticks, seen by you','second (s)'],['T0','T_0','time between ticks on the clock itself','second (s)'],['g','\\gamma','stretch factor','none'],['v','v','clock’s speed','m/s'],['c','c','speed of light','m/s']],
+ symFull:[['tau','\\tau','proper time: what the moving clock itself reads','second (s)'],['v','v(t)','speed, possibly changing','m/s'],['t','t','your time','second (s)']],
+ fullNote:'For a speed that changes, add up the slowed ticks moment by moment.',
+ ex:'Half-Speed Clock: γ = 2 at 0.866c. Clean triples: 0.6c → γ = 1.25, 0.8c → 5/3.',who:'Albert Einstein',when:'1905',limits:'Tiny at everyday speeds: 7 µs a day for a navigation satellite.',bonus:''},
+{id:'lengthcontract',ch:6,sub:3,topic:'Relativity',kind:'law',title:'Moving rods are shorter (measured, not seen)',
+ plain:'A rod moving along its length is measured shorter by the factor γ. A photo shows it rotated, not squashed.',
+ eq:String.raw`\S{L}{L}=\dfrac{\S{L0}{L_0}}{\S{g}{\gamma}}`,eqFull:null,
+ sym:[['L','L','measured length while moving','metre (m)'],['L0','L_0','length at rest','metre (m)'],['g','\\gamma','stretch factor','none']],
+ ex:'Archive: “The rod you could photograph shrinking”.',who:'Fitzgerald; Lorentz; Einstein',when:'1889–1905',limits:'Only along the motion.',bonus:'The “rotated in a photo” result (1959) is BONUS.'},
+{id:'veladd',ch:6,sub:3,topic:'Relativity',kind:'law',title:'Speeds don’t simply add',
+ plain:'Combine two speeds and divide by one plus their product (in units of c). You never pass light.',
+ eq:String.raw`\S{V}{V}=\dfrac{\S{v1}{v_1}+\S{v2}{v_2}}{1+\S{v1}{v_1}\S{v2}{v_2}/\S{c}{c}^2}`,eqFull:null,
+ sym:[['V','V','combined speed','m/s'],['v1','v_1','first speed','m/s'],['v2','v_2','second speed','m/s'],['c','c','speed of light','m/s']],
+ ex:'Speed Adder: 0.5c ⊕ 0.5c = 0.8c; 0.75c ⊕ 0.75c = 0.96c; five 0.6c stages = 0.9981c. Fizeau’s 44%: CASE CLOSED.',who:'Lorentz; Einstein',when:'1904–1905',limits:'',bonus:''},
+{id:'massgrowth',ch:6,sub:3,topic:'Relativity',kind:'law',title:'Mass grows with speed',
+ plain:'Push something faster and it gets harder to push: its mass rises by γ, without limit at light speed.',
+ eq:String.raw`\S{m}{m}=\S{g}{\gamma}\,\S{m0}{m_0}`,eqFull:String.raw`\S{p}{\vec p}=\S{g}{\gamma}\S{m0}{m_0}\S{v}{\vec v},\qquad \S{F}{\vec F}=\dfrac{\Dd\S{p}{\vec p}}{\Dd\S{t}{t}}`,
+ sym:[['m','m','mass at speed','kg'],['m0','m_0','rest mass','kg'],['g','\\gamma','stretch factor','none']],
+ symFull:[['p','\\vec p','momentum','kg·m/s'],['v','\\vec v','velocity','m/s'],['F','\\vec F','force','N'],['t','t','time','s']],fullNote:'Modern books keep m₀ fixed and put γ into the momentum; Newton’s F = dp/dt still holds.',
+ ex:'Weigh the Suit: 200 kg → 459 kg at 0.9c.',who:'Lorentz; Einstein',when:'1904–1905',limits:'',bonus:'Seen in fast electron beams: BONUS.'},
+{id:'emc2',ch:6,sub:3,topic:'Relativity',kind:'law',title:'E = mc²: energy has mass',
+ plain:'Light pushes, so it carries momentum, so energy has mass. Any energy E weighs E ÷ c².',
+ eq:String.raw`\S{E}{E}=\S{m}{m}\,\S{c}{c}^2`,eqFull:String.raw`\S{E}{E}^2=(\S{p}{p}\S{c}{c})^2+(\S{m0}{m_0}\S{c}{c}^2)^2`,
+ sym:[['E','E','energy','joule (J)'],['m','m','mass','kg'],['c','c','speed of light (c² = 9×10¹⁶)','m/s']],
+ symFull:[['p','p','momentum','kg·m/s'],['m0','m_0','rest mass','kg']],fullNote:'For light, m₀ = 0 and E = pc.',deepBonus:true,
+ ex:'Scale or No Scale: burning 1 kg of fuel loses 0.5 µg; a 20 kt bomb under a gram.',who:'Albert Einstein',when:'1905',limits:'',bonus:''},
+{id:'spacetime',ch:6,sub:4,topic:'Relativity',kind:'law',title:'Spacetime: the interval everyone agrees on',
+ plain:'Every event needs four numbers. Observers disagree on time and distance separately, but not on the spacetime interval.',
+ eq:String.raw`\S{s}{s}^2=(\S{c}{c}\,\S{t}{t})^2-\S{x}{x}^2`,eqFull:null,
+ sym:[['s','s','spacetime interval','metre (m)'],['c','c','speed of light','m/s'],['t','t','time between the events','second (s)'],['x','x','distance between the events','metre (m)']],
+ ex:'Cone Dispatcher: positive s² (inside the cone) never flips order.',who:'Hermann Minkowski',when:'1908',limits:'',bonus:''},
+{id:'lightcone',ch:6,sub:4,topic:'Relativity',kind:'prop',title:'The light cone: future, past, elsewhere',
+ plain:'You can reach only events in your future cone and hear only from your past cone. Events in the elsewhere have no fixed order; causes always come first.',
+ eq:null,eqFull:null,sym:[],ex:'Mission Control Calendar: Mars is 12.5 light-minutes of deadline.',who:'Minkowski',when:'1908',limits:'',bonus:''},
+{id:'equivalence',ch:6,sub:5,topic:'Relativity',kind:'law',title:'Equivalence: gravity = acceleration',
+ plain:'A cabin pushed by a rocket feels exactly like gravity; a falling cabin feels none. Since acceleration bends light, gravity bends light, and lower clocks run slower.',
+ eq:String.raw`\dfrac{\Delta\S{f}{f}}{\S{f}{f}}\approx\dfrac{\S{g}{g}\,\S{h}{h}}{\S{c}{c}^2}`,eqFull:null,
+ sym:[['f','f','clock rate (frequency)','Hz'],['g','g','gravity','m/s²'],['h','h','height difference','m'],['c','c','speed of light','m/s']],
+ ex:'Navigation satellites run about 45 µs a day FAST from gravity, 7 µs SLOW from speed.',who:'Albert Einstein',when:'1907–1911',limits:'',bonus:'The clock-rate formula is BONUS DATA.'},
+{id:'curvedspace',ch:6,sub:5,topic:'Relativity',kind:'law',title:'Mass curves spacetime; light bends',
+ plain:'Bodies follow the straightest paths in curved spacetime. Starlight grazing the Sun bends 1.75″, and less further out. Triangles: 180° flat, more on a sphere, less on a saddle.',
+ eq:String.raw`\S{a}{\alpha}=1.75''\cdot\dfrac{\S{R}{R_\odot}}{\S{b}{b}}`,eqFull:String.raw`\S{G}{G_{\mu\nu}}=\dfrac{8\pi\S{GN}{G}}{\S{c}{c}^4}\,\S{T}{T_{\mu\nu}}`,
+ sym:[['a','\\alpha','bending angle','arcsecond (″)'],['R','R_\\odot','Sun’s radius','m'],['b','b','closest distance of the ray','m']],
+ symFull:[['G','G_{\\mu\\nu}','curvature of spacetime','1/m²'],['GN','G','gravitational constant','N·m²/kg²'],['c','c','speed of light','m/s'],['T','T_{\\mu\\nu}','mass-energy and momentum density','J/m³']],fullNote:'Einstein’s field equations: matter tells spacetime how to curve.',deepBonus:true,
+ ex:'Billiard Geodesics: 2 solar radii → 0.875″. Mercury’s extra 43″ per century: CASE CLOSED.',who:'Albert Einstein; Riemann’s geometry',when:'1915; 1919 eclipse',limits:'',bonus:'Newton-style reasoning gets half the bend: BONUS.'}
+);
+
 /* ---------- DEEP CODE forms (owner decision 2026-12-11: LITE / DEEP CODE switch). LITE shows `eq`; DEEP CODE shows `eqFull` with `symFull`
    (legend for symbols that only appear in the deep form) and a short `fullNote`. Operator macros (tappable, explained in the symbol key):
    \Dd = d (tiny change), \Dp = ∂, \Dn = ∇, \Ddiv = ∇·, \Dcurl = ∇×, \Di = ∫, \Doi = ∮, \Ddelta = δ (small amount of). The story, toys and Field Tests never use these. */
+
+/* ===== v24 Chapter VII · Quantum (LITE / DEEP CODE; calculus only in DEEP) ===== */
+window.PW_SC.push(
+{id:'electron',ch:7,sub:1,topic:'Quantum',kind:'law',title:'The electron: charge ÷ mass',plain:'Bend a beam two ways (plates and magnet), cancel the speed, and you get charge ÷ mass: the same for every gas. Every atom contains electrons, 1,840 times lighter than hydrogen.',
+ eq:String.raw`\S{v}{v}=\frac{\S{E}{E}}{\S{B}{B}}`,eqFull:null,sym:[['v','v','beam speed when it flies straight','m/s'],['E','E','electric field between the plates','V/m'],['B','B','magnetic field','tesla (T)']],ex:'Beam Sensor: 182 V and 0.91 mT cancel: v = 2×10⁷ m/s; e/m = 1.76×10¹¹ C/kg.',who:'J. J. Thomson',when:'1897',limits:'',bonus:''},
+{id:'watermelon',ch:7,sub:1,topic:'Quantum',kind:'dep',title:'The watermelon atom',plain:'Positive jelly with electron seeds. Could not explain spectral lines or the bounce-backs. Patched in VII.3.',eq:null,eqFull:null,sym:[],ex:'',who:'J. J. Thomson',when:'1904',limits:'Replaced by the nuclear atom.',bonus:''},
+{id:'bragg',ch:7,sub:2,topic:'Quantum',kind:'law',title:'Crystals as rulers for X-rays',plain:'Layers of atoms reflect X-rays; the reflections add up only when the extra path is a whole number of waves.',eq:String.raw`2\S{d}{d}\sin\S{th}{\theta}=\S{n}{n}\S{lam}{\lambda}`,eqFull:null,sym:[['d','d','layer spacing','nm'],['th','\\theta','glancing angle','degree'],['n','n','whole number 1, 2, 3…',''],['lam','\\lambda','X-ray wavelength','nm']],ex:'Rock salt, d = 0.282 nm, λ = 0.154 nm: bright at 15.8°, 33.1°, 55.0°.',who:'Laue · W. H. and W. L. Bragg',when:'1912–13',limits:'',bonus:'BONUS: the formula itself (the book describes it in words).'},
+{id:'isotopes',ch:7,sub:2,topic:'Quantum',kind:'prop',title:'Isotopes: one element, several weights',plain:'Same chemistry, different mass. Chlorine is about 3/4 chlorine-35 and 1/4 chlorine-37, so it averages 35.45.',eq:String.raw`\bar{\S{m}{m}}=\S{f1}{f_1}\S{m1}{m_1}+\S{f2}{f_2}\S{m2}{m_2}`,eqFull:null,sym:[['m','\\bar m','average atomic mass','u'],['f1','f_1','fraction of isotope 1',''],['m1','m_1','mass of isotope 1','u'],['f2','f_2','fraction of isotope 2',''],['m2','m_2','mass of isotope 2','u']],ex:'0.758 × 34.97 + 0.242 × 36.97 = 35.45.',who:'Aston',when:'1919',limits:'',bonus:'BONUS: modern masses and abundances.'},
+{id:'nucleus',ch:7,sub:3,topic:'Quantum',kind:'law',title:'The nuclear atom',plain:'Almost all the mass and all the positive charge sit in a tiny core, about 1/10,000 of the atom across. Most alphas fly through; a few bounce straight back.',eq:null,eqFull:null,sym:[],ex:'Scatter Radar: bounces bracket the core.',who:'Rutherford · Geiger · Marsden',when:'1911',limits:'',bonus:''},
+{id:'planck',ch:7,sub:4,topic:'Quantum',kind:'law',title:'Light comes in packets: E = hf',plain:'Energy of light is delivered in packets; each packet’s size grows with frequency. Blue packets are bigger than red ones.',eq:String.raw`\S{E}{E}=\S{h}{h}\S{f}{f}`,eqFull:String.raw`\S{E}{E}=\S{h}{h}\S{f}{f}=\frac{\S{h}{h}\S{c}{c}}{\S{lam}{\lambda}}`,sym:[['E','E','energy of one packet (photon)','joule or eV'],['h','h','Planck’s constant, 6.63×10⁻³⁴','J·s'],['f','f','frequency','hertz (Hz)']],symFull:[['c','c','speed of light','m/s'],['lam','\\lambda','wavelength','m']],fullNote:'Handy: E (eV) ≈ 1240 ÷ λ (nm). BONUS form.',ex:'Violet 400 nm: 3.10 eV. Red 700 nm: 1.77 eV.',who:'Max Planck',when:'1900',limits:'',bonus:''},
+{id:'wavespeed',ch:7,sub:4,topic:'Quantum',kind:'law',title:'Wave speed = frequency × wavelength',plain:'For light, c = fλ: double the frequency, halve the wavelength.',eq:String.raw`\S{c}{c}=\S{f}{f}\S{lam}{\lambda}`,eqFull:null,sym:[['c','c','speed of light, 3×10⁸','m/s'],['f','f','frequency','Hz'],['lam','\\lambda','wavelength','m']],ex:'500 nm light: f = 6×10¹⁴ Hz.',who:'',when:'',limits:'',bonus:''},
+{id:'photoelectric',ch:7,sub:4,topic:'Quantum',kind:'law',title:'Photoelectric effect: KE = hf − φ',plain:'One packet kicks out one electron. The electron leaves with the packet’s energy minus the exit fee. Below the threshold colour: nothing, however bright.',eq:String.raw`\S{K}{K}=\S{h}{h}\S{f}{f}-\S{phi}{\varphi}`,eqFull:null,sym:[['K','K','kinetic energy of the electron','eV'],['h','h','Planck’s constant','J·s'],['f','f','frequency of the light','Hz'],['phi','\\varphi','work function (exit fee)','eV']],ex:'Sodium φ = 2.36 eV: violet 3.10 → K = 0.74 eV; red 1.77 → none.',who:'Albert Einstein',when:'1905',limits:'',bonus:'BONUS: the work-function values.'},
+{id:'bohr',ch:7,sub:5,topic:'Quantum',kind:'law',title:'Bohr’s staircase: Eₙ = −13.6/n² eV',plain:'Electrons only live on certain steps. A jump down emits one packet whose energy is exactly the step.',eq:String.raw`\S{E}{E_n}=-\frac{13.6\ \text{eV}}{\S{n}{n}^2}`,eqFull:null,sym:[['E','E_n','energy of step n (hydrogen)','eV'],['n','n','step number 1, 2, 3…','']],ex:'3 → 2: 1.89 eV, 656 nm, red. 2 → 1: 10.2 eV, ultraviolet.',who:'Niels Bohr',when:'1913',limits:'',bonus:'BONUS: the eV values (the book has the formula shape).'},
+{id:'pauli',ch:7,sub:5,topic:'Quantum',kind:'law',title:'Pauli exclusion: one seat per electron',plain:'No two electrons in an atom share the same state, so they fill shells in order. Full shells are calm; nearly-full and nearly-empty shells trade electrons. Chemistry, and the chips in the suit, come from this.',eq:null,eqFull:null,sym:[],ex:'Na gives 1, Cl takes 1: NaCl. Mg gives 2, O takes 2.',who:'Wolfgang Pauli',when:'1925',limits:'',bonus:''},
+{id:'debroglie',ch:7,sub:6,topic:'Quantum',kind:'law',title:'Matter waves: λ = h/p',plain:'Every moving particle has a wavelength; faster or heavier means shorter. Electrons diffract like light.',eq:String.raw`\S{lam}{\lambda}=\frac{\S{h}{h}}{\S{p}{p}}`,eqFull:null,sym:[['lam','\\lambda','wavelength of the particle','m'],['h','h','Planck’s constant','J·s'],['p','p','momentum (mass × speed)','kg·m/s']],ex:'Double the speed: half the wavelength.',who:'Louis de Broglie',when:'1924',limits:'',bonus:''},
+{id:'uncertainty',ch:7,sub:6,topic:'Quantum',kind:'law',title:'Uncertainty: Δx·Δp ≥ ℏ/2',plain:'Sharper position means blurrier speed, and the product never drops below a floor. A law of nature, not a bad instrument.',eq:String.raw`\S{dx}{\Delta x}\,\S{dp}{\Delta p}\ge\frac{\S{hb}{\hbar}}{2}`,eqFull:null,sym:[['dx','\\Delta x','position blur','m'],['dp','\\Delta p','momentum blur','kg·m/s'],['hb','\\hbar','h ÷ 2π','J·s']],ex:'Toy form for an electron: Δx·Δv ≈ 7.3×10⁻⁴ m²/s.',who:'Werner Heisenberg',when:'1927',limits:'',bonus:''},
+{id:'schrodinger',ch:7,sub:6,topic:'Quantum',kind:'law',title:'Probability clouds',plain:'The electron isn’t on a track; its wave says where it is likely to be found. Bright cloud = likely.',eq:String.raw`\S{P}{P}\propto|\S{psi}{\psi}|^2`,eqFull:String.raw`i\S{hb}{\hbar}\frac{\partial\S{psi}{\psi}}{\partial \S{t}{t}}=-\frac{\S{hb}{\hbar}^2}{2\S{m}{m}}\nabla^2\S{psi}{\psi}+\S{V}{V}\S{psi}{\psi}`,sym:[['P','P','chance of finding it there',''],['psi','\\psi','wave function','']],symFull:[['hb','\\hbar','h ÷ 2π','J·s'],['m','m','mass','kg'],['V','V','potential energy','J'],['t','t','time','s']],fullNote:'DEEP CODE only: the Schrödinger equation (partial derivatives).',deepBonus:true,ex:'Ghost orbit: Bohr’s circle becomes a cloud.',who:'Erwin Schrödinger · Max Born',when:'1926',limits:'',bonus:''},
+{id:'tunneling',ch:7,sub:6,topic:'Quantum',kind:'prop',title:'Tunnelling: through walls you can’t climb',plain:'A wave leaks a little through a thin barrier, so a particle sometimes appears on the other side without enough energy to climb over. Gamow used it to explain alpha decay.',eq:null,eqFull:null,sym:[],ex:'Thinner wall, much bigger leak.',who:'George Gamow',when:'1928',limits:'',bonus:'BONUS: tunnelling is told in Chapter VIII of the book; previewed here.'},
+{id:'antimatter',ch:7,sub:7,topic:'Quantum',kind:'law',title:'Antimatter and pair creation',plain:'Dirac’s sea: a hole in it acts like a positive electron. A gamma with at least 2 × 0.511 MeV can make a pair; a pair can vanish back into light.',eq:String.raw`\S{E}{E_{\min}}=2\S{m}{m_e}\S{c}{c}^2`,eqFull:null,sym:[['E','E_{\\min}','threshold energy (1.022 MeV)','MeV'],['m','m_e','electron mass','kg'],['c','c','speed of light','m/s']],ex:'1.33 MeV gamma: 1.022 to rest mass, 0.31 to motion.',who:'Paul Dirac · Carl Anderson',when:'early 1930s',limits:'',bonus:''}
+);
+if(window.PW_SC_TOPICS.indexOf('Quantum')<0)window.PW_SC_TOPICS.push('Quantum');
+Object.assign(window.PW_SC_VERA,{'7.1':'The uncuttable thing has pieces. You weighed one with two knobs. Beam Sensor live.','7.2':'A crystal is a ruler and chlorine is two things pretending to be one. X-ray Imager live.','7.3':'Mostly empty, with a hard little core. Scatter Radar live. The Professor has been told to stop dripping.','7.4':'Colour sets the kick, brightness sets the count. Photocell Skin live.','7.5':'Electrons take the stairs. Exact change only. Level-Logic Chip live.','7.6':'You can’t know both. Not a bad microscope: a law. Probability Engine live.','7.7':'Holes in nothing turned out to be real. Track Camera live. Next: we open the nucleus.'});
+
 window.PW_SC_DEEP={
  freefall:{eqFull:String.raw`\S{v}{v}=\dfrac{\Dd\S{d}{d}}{\Dd\S{t}{t}},\qquad \S{g}{g}=\dfrac{\Dd\S{v}{v}}{\Dd\S{t}{t}}`,
   fullNote:'Speed is how fast distance changes; acceleration is how fast speed changes. Galileo\u2019s two rules follow when g stays constant.'},
@@ -797,3 +899,24 @@ window.PW_SC_DEEP={
  randomwalk:{fullNote:'Time grows with the square of the distance.'}
 };
 PW_SC.forEach(c=>{const d=PW_SC_DEEP[c.id];if(d)Object.assign(c,d)});
+
+/* ===== v25 Chapter VIII · Nucleus (LITE / DEEP CODE; calculus only in DEEP) ===== */
+window.PW_SC.push(
+{id:'radioactivity',ch:8,sub:1,topic:'Nucleus',kind:'law',title:'Three rays: alpha, beta, gamma',plain:'Some nuclei fall apart by themselves. Alpha = a helium nucleus (stopped by paper), beta = a fast electron (stopped by millimetres of aluminium), gamma = very short light (needs centimetres of lead). Heat, cold or acid change nothing: it comes from inside the nucleus.',eq:null,eqFull:null,sym:[],ex:'Hot Sample Handler: paper + 3 mm aluminium + lead.',who:'Becquerel · Marie Curie · Rutherford',when:'1896–1899',limits:'',bonus:''},
+{id:'azrule',ch:8,sub:1,topic:'Nucleus',kind:'law',title:'Conservation of A and Z',plain:'In every decay and reaction the mass number A (protons + neutrons) and the charge Z (protons) add up the same on both sides. Alpha: A − 4, Z − 2. Beta: A same, Z + 1.',eq:String.raw`{}^{\S{A}{A}}_{\S{Z}{Z}}\mathrm{X}\to{}^{A-4}_{Z-2}\mathrm{Y}+{}^{4}_{2}\mathrm{He}`,eqFull:null,sym:[['A','A','mass number: protons + neutrons',''],['Z','Z','atomic number: protons (charge)','']],ex:'U-238 → Pb-206: 8 alphas (A − 32, Z − 16), then 6 betas (Z + 6): 92 − 16 + 6 = 82.',who:'Rutherford · Soddy',when:'1902–1913',limits:'',bonus:''},
+{id:'halflife',ch:8,sub:1,topic:'Nucleus',kind:'law',title:'Half-life',plain:'An atom never ages: the same share decays every tick. After one half-life half are left, after two a quarter, after three an eighth.',eq:String.raw`\S{N}{N}=\S{N0}{N_0}\left(\tfrac12\right)^{\S{t}{t}/\S{T}{T}}`,eqFull:String.raw`\frac{dN}{dt}=-\lambda N\;\Rightarrow\;N=N_0e^{-\lambda t},\quad T=\frac{\ln 2}{\lambda}`,sym:[['N','N','atoms left',''],['N0','N_0','atoms at the start',''],['t','t','time passed','s, years'],['T','T','half-life','same unit as t']],ex:'Half-Life Dice: 10,000 → 500 is ÷20 ≈ 2^4.32, so 4.32 half-lives.',who:'Rutherford · Soddy',when:'1902',limits:'Exact only for large crowds; a single atom is pure chance.',bonus:''},
+{id:'tunnelling8',ch:8,sub:2,topic:'Nucleus',kind:'law',title:'Alpha decay by tunnelling',plain:'The alpha is trapped behind a wall higher than its energy, but as a wave it leaks through. Wait = 1 ÷ (odds per hit × hits per second). A little more energy, enormously shorter wait.',eq:String.raw`\S{tw}{t_{\text{wait}}}=\frac{1}{\S{P}{P}\cdot \S{nu}{\nu}}`,eqFull:null,sym:[['tw','t_{\\text{wait}}','average waiting time','s'],['P','P','odds of getting through per hit',''],['nu','\\nu','hits on the wall per second','1/s']],ex:'Uranium: 1 ÷ (10⁻³⁸ × 10²¹) = 10¹⁷ s ≈ 3 billion years.',who:'Gamow · Gurney · Condon',when:'1928',limits:'',bonus:'BONUS: the toy’s straight-line energy fit (the real curve is the Geiger–Nuttall law).'},
+{id:'neutrino',ch:8,sub:3,topic:'Nucleus',kind:'law',title:'Beta decay and the neutrino',plain:'Beta electrons come out with any energy up to a maximum. Energy is still conserved: an unseen neutral particle, the neutrino, takes the rest.',eq:String.raw`\S{Q}{Q}=\S{Ee}{E_e}+\S{Enu}{E_\nu}`,eqFull:null,sym:[['Q','Q','energy released by the decay','MeV'],['Ee','E_e','electron’s share','MeV'],['Enu','E_\\nu','neutrino’s share','MeV']],ex:'Q = 1.00 MeV, electron 0.40 → ghost 0.60 MeV.',who:'Chadwick · Ellis · Pauli · Fermi · Reines · Cowan',when:'1914–1956',limits:'',bonus:''},
+{id:'neutron',ch:8,sub:3,topic:'Nucleus',kind:'prop',title:'The neutron',plain:'A neutral particle with almost the proton’s mass. Nuclei are protons + neutrons. No charge means no wall: the perfect bullet.',eq:null,eqFull:null,sym:[],ex:'Target Practice: the slow neutron needs no energy to get in.',who:'Chadwick',when:'1932',limits:'',bonus:''},
+{id:'cyclotron',ch:8,sub:4,topic:'Nucleus',kind:'law',title:'Cyclotron beat',plain:'In a magnet a charged particle laps at a beat that does not depend on its speed. Kick it at that beat and it spirals outwards.',eq:String.raw`\S{f}{f}=\frac{\S{q}{q}\S{B}{B}}{2\pi \S{m}{m}}`,eqFull:null,sym:[['f','f','lap frequency','Hz'],['q','q','charge','C'],['B','B','magnetic field','T'],['m','m','mass','kg']],ex:'Protons at 1 T: 15.2 MHz. Alphas: half that.',who:'Lawrence',when:'1931',limits:'Near light speed the lap slows (relativity).',bonus:''},
+{id:'massdefect',ch:8,sub:4,topic:'Nucleus',kind:'law',title:'Mass defect and binding energy',plain:'A nucleus weighs less than its parts. The missing mass is the energy that holds it together: E = Δm·c².',eq:String.raw`\S{E}{E}=\Delta \S{m}{m}\,\S{c}{c}^2`,eqFull:null,sym:[['E','E','binding (or released) energy','J, MeV'],['m','\\Delta m','missing mass','kg, u'],['c','c','speed of light','m/s']],ex:'Lithium-7 + proton → 2 helium-4: about 0.019 u lighter → about 17 MeV. 1 u ↔ 931 MeV.',who:'Einstein · Cockcroft · Walton',when:'1905 / 1932',limits:'',bonus:'BONUS: 1 u ↔ 931 MeV.'},
+{id:'strongforce',ch:8,sub:5,topic:'Nucleus',kind:'prop',title:'Strong force vs Coulomb push',plain:'Protons repel each other. Inside the nucleus a much stronger but very short-range force holds protons and neutrons together. Big nuclei have so many protons that the push almost wins: they split or decay.',eq:null,eqFull:null,sym:[],ex:'Why uranium can split and helium cannot.',who:'Yukawa (the carrier idea)',when:'1935',limits:'',bonus:''},
+{id:'chain',ch:8,sub:5,topic:'Nucleus',kind:'law',title:'Chain reaction: k',plain:'Each fission makes about 2.5 neutrons; f of them cause another fission. k = 2.5 f. Below 1 the chain dies, above 1 it grows, exactly 1 is critical (steady).',eq:String.raw`\S{N}{N_n}=\S{N0}{N_0}\,\S{k}{k}^{\S{n}{n}}`,eqFull:null,sym:[['N','N_n','neutrons after n generations',''],['N0','N_0','neutrons at the start',''],['k','k','multiplication factor',''],['n','n','generation number','']],ex:'k = 1.01 for 100 generations: ×2.7.',who:'Fermi · Szilard',when:'1942',limits:'Real reactors are controllable because some neutrons come out late.',bonus:''},
+{id:'ironpeak',ch:8,sub:6,topic:'Nucleus',kind:'prop',title:'The iron peak: fusion below, fission above',plain:'Binding energy per nucleon rises from hydrogen to iron, then slowly falls. Light nuclei release energy by joining (fusion), heavy ones by splitting (fission). Iron is the bottom of the valley: nothing to gain either way.',eq:null,eqFull:null,sym:[],ex:'Helium-4 ≈ 7.1 MeV per nucleon, iron-56 ≈ 8.8, uranium-235 ≈ 7.6.',who:'Bethe · Weizsäcker',when:'1935–1939',limits:'',bonus:'BONUS: per-nucleon values.'},
+{id:'fusion',ch:8,sub:6,topic:'Nucleus',kind:'law',title:'The Sun’s recipe',plain:'Four protons become one helium nucleus, via the proton chain (Sun) or the carbon cycle (hotter stars). The lost mass, about 0.7%, is the sunshine.',eq:String.raw`4\,{}^1\mathrm{H}\to{}^4\mathrm{He}+\S{E}{E}`,eqFull:null,sym:[['E','E','energy released ≈ 26.7 MeV','MeV']],ex:'Pick a Star: carbon ∝ T¹⁷, proton ∝ T⁴; swap near 18 million K.',who:'Atkinson · Houtermans · Bethe',when:'1929–1939',limits:'',bonus:''},
+{id:'gyroradius',ch:8,sub:6,topic:'Nucleus',kind:'law',title:'Magnetic bottle radius',plain:'A charged particle in a magnet circles. Heavier or faster: bigger circle. Stronger field: smaller.',eq:String.raw`\S{r}{r}=\frac{\S{m}{m}\S{v}{v}}{\S{q}{q}\S{B}{B}}`,eqFull:null,sym:[['r','r','circle radius','m'],['m','m','mass','kg'],['v','v','speed','m/s'],['q','q','charge','C'],['B','B','field','T']],ex:'Deuteron, 1.1×10⁶ m/s, 1 T: 2.3 cm.',who:'',when:'',limits:'',bonus:''},
+{id:'antimatter8',ch:8,sub:7,topic:'Nucleus',kind:'law',title:'Pair production and annihilation',plain:'Enough energy can become a particle and its antiparticle; they meet and turn back into light. Charge, A and energy are all conserved.',eq:String.raw`\S{E}{E_{\min}}=2\S{m}{m}\S{c}{c}^2`,eqFull:null,sym:[['E','E_{\\min}','threshold energy','MeV'],['m','m','particle mass','kg'],['c','c','speed of light','m/s']],ex:'Electron pair: 1.022 MeV.',who:'Dirac · Anderson',when:'1928–1932',limits:'',bonus:''},
+{id:'parity',ch:8,sub:7,topic:'Nucleus',kind:'law',title:'The lopsided mirror',plain:'Cobalt nuclei lined up in a magnet send more electrons one way than the other. The mirror image experiment would not: nature tells left from right in beta decay.',eq:String.raw`\S{a}{a}=\frac{\S{Na}{N_\uparrow}-\S{Nb}{N_\downarrow}}{\S{Na}{N_\uparrow}+\S{Nb}{N_\downarrow}}`,eqFull:null,sym:[['a','a','lopsidedness',''],['Na','N_\\uparrow','count against the spin',''],['Nb','N_\\downarrow','count along the spin','']],ex:'640 vs 360: a = 0.28.',who:'Lee · Yang · Wu',when:'1956–57',limits:'',bonus:'BONUS: Chien-Shiung Wu named.'},
+{id:'zoo',ch:8,sub:7,topic:'Nucleus',kind:'prop',title:'The particle zoo',plain:'Cosmic rays and accelerators turned up muons, pions, kaons, lambdas, sigmas and xis. Light, middle and heavy families; only electron, neutrino, proton and photon live forever alone.',eq:null,eqFull:null,sym:[],ex:'Zoo Ranger. Masses ÷ 137: 1.51, 1.99, 13.40… nobody knows why.',who:'Yukawa · Powell · Rossi',when:'1935–1961',limits:'Open case in the book.',bonus:'BONUS: quarks came a few years later.'}
+);
+Object.assign(window.PW_SC_VERA,{'8.1':'Atoms fall apart on a schedule nobody can predict one at a time. Radiation Counter live.','8.2':'Walls are suggestions, at one in ten to the thirty-eight. Tunnel Gate live.','8.3':'Energy never disappears. It hides in something you didn’t count. Ghost Detector live.','8.4':'Hit the gap on the beat. Particle Gun live.','8.5':'Critical means balanced. Rod Controller live.','8.6':'Four protons in, one helium out, sunshine for change. Star Core live.','8.7':'The mirror is lopsided and 137 won’t explain itself. Suit complete.'});

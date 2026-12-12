@@ -13,7 +13,7 @@ Planning only. No full prompts, no `vera-data.js`, no `vera.html`, no code. Form
 - Pass (config unchanged): Moon 4/5, Mars 3/4, Earth 2/3, Jupiter 2/3; half credit after a hint.
 - World: Spaceport Ferrum; Mister Slick (ice, cold), Torque (muscle, engines, vehicles), The Glare (light cannons, lamps, flames). Fenwick "Fen" Pell is the intern in every FIND THE BUG. Original names only; no brands.
 - Earth items need **not** all be BUILT STEPs: a BUILT STEP, a two-concept combination or a law iterated over a couple of steps all qualify (owner t12u). Each Earth item says which it is and ends with a limits / hidden-assumption part.
-- Anything beyond Gamow is marked **BONUS, NOT IN THE BOOK** (or **BONUS DATA** for standard values: water 4,186 J per kg per °C, 4.19 J per calorie, ice melts at 80 cal/g, ice density 0.92 g/cm³, air density 1.22 kg/m³, sound 331 m/s at 273 K, line wavelengths). Every such value is **given in the stem**; Avram never has to remember a constant.
+- Anything beyond Gamow is marked **BONUS** (or **BONUS DATA** for standard values: water 4,186 J per kg per °C, 4.19 J per calorie, ice melts at 80 cal/g, ice density 0.92 g/cm³, air density 1.22 kg/m³, sound 331 m/s at 273 K, line wavelengths). Every such value is **given in the stem**; Avram never has to remember a constant.
 - Temperatures: the cards use +273 (`gaylussac`: 1/273; `soundT`: 273 K), so this plan uses 273 everywhere.
 - Energy ingredient: a falling weight does work = **weight × drop** (the Brake Heat Field Test's E = m·g·h); no kinetic-energy formula is needed or used.
 
@@ -230,7 +230,7 @@ All six give Vera's confident claim, then the stance options defend / concede / 
   - Trap / limit: Applying a fixed-temperature, low-pressure law without its fine print.
 - **C4J2 · VERA ARGUES BACK** — "In Shutter Duty you sorted hot from cold with nothing but a door. Free temperature gap, no work. The second law is dead." Defend or concede? Tag: Ch IV (BONUS part).
   - Cards: `demon` [IV, dep], `secondlaw` [IV], `entropy` [IV]
-  - Correct: SPLIT. Defend: with a small crowd a gap really can appear by chance; the law is about odds, not an absolute wall. Concede: it cannot be kept up or made into free power: a demon small enough to see molecules is shoved by them, and anything with a brain needs a crowd of atoms (BONUS: later physicists showed that remembering and forgetting costs energy, not in the book).
+  - Correct: SPLIT. Defend: with a small crowd a gap really can appear by chance; the law is about odds, not an absolute wall. Concede: it cannot be kept up or made into free power: a demon small enough to see molecules is shoved by them, and anything with a brain needs a crowd of atoms (BONUS: later physicists showed that remembering and forgetting costs energy, outside the book).
   - Dodge: "The shutter had no friction." Goofy: "Demons work unpaid; that's the free part."
   - Trap / limit: Mistaking "unlikely" for "impossible" and "possible once" for "free".
 - **C4J3 · VERA ARGUES BACK** — "Joule: a falling weight turns into heat at one fixed exchange rate. Rates work both ways: heat the water, run the paddle rig backwards, and the weight climbs back up at the same rate. Free power." Defend or concede? Tag: Ch I/II link + IV.
@@ -246,7 +246,7 @@ All six give Vera's confident claim, then the stance options defend / concede / 
   - Note: the SOURCE CODE already ships an interactive ln math tool on this card in DEEP CODE.
 - **C4J5 · VERA ARGUES BACK** — "A 6,000 K star shines 16× as brightly as a 3,000 K one. So a red 3,000 K star can never outshine a white 6,000 K star." Defend or concede? Tag: Ch III (colour and prism link) + IV (BONUS part). **⚠️ HEAVIER MATH: T⁴ and area ∝ radius² (16× and 4× are given).**
   - Cards: `stefan` [IV], `wien` [IV], `dispersion` [III]
-  - Correct: SPLIT. Defend: for equal patches of surface the hotter one sends out far more light (T⁴). Concede: the card's fine print is "same-size bodies": total light also grows with surface area, so a star with 4× the radius (16× the area) at half the temperature matches it. BONUS: the radius² rule is not in the book.
+  - Correct: SPLIT. Defend: for equal patches of surface the hotter one sends out far more light (T⁴). Concede: the card's fine print is "same-size bodies": total light also grows with surface area, so a star with 4× the radius (16× the area) at half the temperature matches it. BONUS: the radius² rule is outside the book.
   - Dodge: "Red things feel cooler." Goofy: "Red stars are shy."
   - Trap / limit: Per-area law quoted as a total-light law.
   - Gentler variant (optional): drop the radius part; the limit becomes "same size only".

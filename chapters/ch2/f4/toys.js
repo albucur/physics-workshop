@@ -2,7 +2,7 @@
    M1: 8 clear nights out of 20 (3 cloudy shown greyed), 4 moons with periods 1.769/3.551/7.155/16.689 d and swings 5.9/9.4/15.0/26.4 Jupiter radii.
        Tap each dot to tag it I–IV, then CHECK (all dots right).
    M2: Venus phases: lit fraction k = (1+cos α)/2, apparent size ∝ 0.277/distance; match 4 cards (one full) to 4 orbit positions.
-   The moon and Venus numbers are modern values: BONUS, NOT IN THE BOOK. Hook: window.PW_SKY. */
+   The moon and Venus numbers are modern values: BONUS. Hook: window.PW_SKY. */
 (function(){
  const {el,btn,canvas,missions,win}=CH2, root=document.getElementById('toy-root');
  const P=[1.769,3.551,7.155,16.689],A=[5.9,9.4,15.0,26.4],PH=[0.3,1.7,4.1,2.6],NAMES=['I','II','III','IV'];

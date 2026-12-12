@@ -449,7 +449,7 @@ Universe: Spaceport Ferrum; villains Mister Slick (frictionless ice), Torque (st
 | Dodge: the fuel runs out first. | True but irrelevant. Vera: 'Magic battery. Now what?' |
 | Defend: the suit is red, red shifts... something. | Goofy. |
 
-- **Tools / cards:** Newton's second law; Chapter VI preview (BONUS, NOT IN THE BOOK).
+- **Tools / cards:** Newton's second law; Chapter VI preview (BONUS).
 - **Answer:** CONCEDE (partly): F = ma is a low-speed law. As speed approaches light's, the same force gives less and less extra speed, and you never reach it (Chapter VI). Accept also: 'defend it for everyday speeds, concede near light speed'.
 - **Randomised:** Thrust 500–2,000 N; Vera's day count 3e8/a s.
 - **Worked solution:**
@@ -501,7 +501,7 @@ Universe: Spaceport Ferrum; villains Mister Slick (frictionless ice), Torque (st
 | Dodge: the tunnel would melt first. | True but irrelevant. Vera: 'Imaginary cold tunnel. Go on.' |
 | Gravity switches off underground. That's why basements are cosy. | Goofy. |
 
-- **Tools / cards:** Universal gravitation; BONUS, NOT IN THE BOOK: inside a ball only the mass beneath you pulls you in.
+- **Tools / cards:** Universal gravitation; BONUS: inside a ball only the mass beneath you pulls you in.
 - **Answer:** CONCEDE the way she used it: GMm/r² treats the whole Earth as a point at its centre, which only works OUTSIDE it. Going down, the shell above you pulls you every way at once and its pulls cancel (BONUS), so gravity gets WEAKER, reaching zero at the centre.
 - **Randomised:** None (concept).
 - **Worked solution:**

@@ -8,10 +8,11 @@
  const TITLES={1:['Strings & Atoms','The Old Rulebook & the Lever','Eureka! & the War Machines','Alexandria Mirror Lab'],
   2:['The Sky\u2019s Rulebook','Slow-Motion Gravity','Shots & Ships','The Star Messenger'],
   3:['Three Laws and a Bad Roommate','The Apple Question','Gravity\u2019s Receipts','Pressure Points','White Light, Hidden Palette','Wave vs Bullet'],
-  4:['Hot or Not','The Cannon Borer','The Engine Law','Crowd Physics','Rainbow Fingerprints']};
- const BUILT={1:true,2:true,3:true,4:true};
+  4:['Hot or Not','The Cannon Borer','The Engine Law','Crowd Physics','Rainbow Fingerprints'],
+  8:["Rays From Nowhere", "Through the Wall", "The Ghost Particle", "Smashing It on Purpose", "The Chain", "The Sun's Recipe", "Full-Suit Diagnostics"]};
+ const BUILT={1:true,2:true,3:true,4:true,5:true,6:true,7:true,8:true}; /* v25: all eight chapters built */
  /* lessons actually on the site (Chapter III is built one file at a time) */
- const ONSITE={1:4,2:4,3:6,4:5};
+ const ONSITE={1:4,2:4,3:6,4:5,5:5,6:5,7:7,8:7};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const st=n=>n?'\u2605'.repeat(n)+'\u2606'.repeat(Math.max(0,3-n)):'\u2013';
  let ROWS=null;

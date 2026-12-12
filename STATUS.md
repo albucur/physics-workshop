@@ -11,6 +11,19 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
+## 0. v25 milestone (LOCAL, store archive only) · Sat 2026-12-12 ET
+**v25 = Chapter VIII (The Atomic Nucleus and Elementary Particles) + Suit Finale + final VERA ASKS.** File VIII picker (STRETCH on VIII.3/VIII.4, FINAL on VIII.7), VIII.1–VIII.7 (53 story panels incl. Geo in VIII.2/4/5/6 and the p52 finale cameo, 6 archive images), seven real canvas toys, seven Field Tests, 18 Archive records, 16 SOURCE CODE cards (topic Nucleus), chapters/finale/, Professor Mode built list I–VIII. VERA ASKS Ch VIII: 30 items 8/8/8/6 (10 tools / 5 commit / 15 argue). HEAVIER MATH flags: C8E6, C8J4. Not published. Store: backups/v25-ch8/site-v25-ch8.tar.gz. Decisions: docs/plans/V25-DECISION-LOG.md.
+
+## 0. v24 milestone (LOCAL, store archive only) · Sat 2026-12-12, ~5:40 AM ET
+**v24 = Chapter VII (The Law of Quantum) + Chapter VII VERA ASKS.** Built: File VII picker (7 cards, STRETCH on VII.2/VII.7), VII.1–VII.7 pages (55 story panels + Geo's kayak entrance k1–k5 + 7 archive images), Geo speaker g (GEO (HOLO), glitch, reduced-motion safe), seven real canvas toys (beam tube, crystal turntable, gold-foil gallery, photoelectric gate, electron stairs, Heisenberg microscope, track reader), seven Field Tests, 16 Archive records (incl. BONUS kayak), 15 SOURCE CODE cards (topic Quantum, deck 119), hub Chapter VII open (atom icon, helmet zone), Ch VI finale links File VII. VERA ASKS Ch VII: 30 items 8/8/8/6 (18 tools / 4 commit / 8 argue), sims photogate/bohrjump/uncert/pair. HEAVIER MATH flags: C7E5, C7J2, C7J4. Owner to check: Geo's look (tools/sheets/ch7-H0/geo-model.jpg). Not published. Store: backups/v24-ch7/site-v24-ch7.tar.gz. Decisions: docs/plans/V24-DECISION-LOG.md.
+- Secret grep (HANDOVER 15.1), Sat 2026-12-12, ~5:40 AM ET: clean (no token strings, no emails besides the noreply identity; only docs prose hits).
+## 0. v23 milestone (LOCAL, store archive only) · Sat 2026-12-12, ~4:20 AM ET
+**v23 = Chapter VI (Relativistic Revolution) + Chapter VI VERA ASKS.** Built: File VI picker, VI.1–VI.5 pages (story with 44 new panels + 5 archive images, patch notes, part cards, chapter-done box), toys as real touch canvas sims on the mission engine (river race + cogwheel, train sync + light clock, speed adder + suit scale, cone dispatcher with drag-and-drop, curved billiard table with peg triangles), FT64 light-delay dial, 12 Archive records, 14 SOURCE CODE cards (deck 104), hub Chapter VI open. VERA ASKS Ch VI: chapters/ch6/vera.html + vera-data.js (30 items 8/8/8/6; 21 tools, 4 commit, 5 argue), sims lightclock/veladd/elevator/emc2, tile on File VI, hub FLIGHT CERTIFIED (Clocks & Navigation). ⚠️ HEAVIER MATH: C6J3 only. Archive cross-links mercury ↔ mercuryClosed and gravityCold ↔ gravityCold6. Still to do: 4 art flaws; FT61/62/63/65 still form-based. Not published. Store: backups/v23-ch6/site-v23-ch6.tar.gz. Decisions: docs/plans/V23-DECISION-LOG.md.
+
+## 0. v22 milestone (LOCAL, store archive only) · Sat 2026-12-12, ~3:45 AM ET
+**v22 = Milestone 1 patch rebuild** (10 owner patches: PICK YOUR TOOLS chapter/topic tabs + toolbelt, single scroller, 26-giants Workshop line, tile labels on top, BONUS-only wording, static intro gate, drag cues, VECTOR chip, ELLIPSE tool, LITE in-card DEEP CODE preview). Not published (owner t33u: progressive backups only). Store: backups/v22-patches/site-v22-patches.tar.gz. Details: CHANGES.md v22.
+- **iPad checklist for v22:** fresh load, gate, ENGAGE (music + voices on) / JUMP · SKIP mid-intro · hub tiles (labels on top, portrait too) · a checkride PICK YOUR TOOLS: switch chapters, badges, toolbelt pills · Kepler 1 ELLIPSE drag · a LITE card with a deeper form: SEE IN DEEP CODE, BACK / close.
+
 ## 0. v21 milestone (published) · Sat 2026-12-12, 2:46 AM ET
 **v21 = Chapter V VERA ASKS checkride, Standing Order removal, and Ch V cleanups.** Published on `main` at `ef49c8716f7e666ce0eef00edef55c4e53c30028` (`ef49c87`). Backup branch `backup/main-e2da7b3` points at `e2da7b37d27e65ffa237749fe10033525537e3b7` (main just before this publish). Archive: store `backups/v21-ch5-vera/site-v21-ch5-vera.tar.gz` (+ `.sha256`), sha256 `3d1076b679e51cd6a0426419f9628313b6beae59e4719c9bc19728bc12601e26`. Cache `pw-v21`, `PW_BUILD='build v21'`.
 - Chapter V VERA ASKS + t25u Standing Order removal. All 9 Playwright suites green; 200-seed numeric sanity green; secret grep clean.
@@ -135,7 +148,7 @@ Nothing below has been tried on a real iPad yet; the bot tests headless only. Op
 Short list of what I need from you now, each with my recommendation. The full numbered list (all chapters) is in section 5.
 
 1. **#19 Mystery Lamp (III.6 Expert, my design, the script had none): keep or replace?** → **Keep.** It reuses the III.6 toy, teaches a real skill (measure the band spacing, then work out the colour), is labelled BONUS, and costs nothing more. Replace only if you have a specific idea.
-2. ~~**Expert Mission name.**~~ **Decided (owner, 2026-12-11, 3:44 PM ET): OVERDRIVE.** `PW_EXPERT_LABEL='OVERDRIVE'` in `assets/js/store.js` (v14): the III.4 and III.6 missions now read “OVERDRIVE · HOLD THE CARD” / “OVERDRIVE · MYSTERY LAMP”, badges “OVERDRIVE · OPTIONAL · BONUS, NOT IN THE BOOK”; checked to fit at all three test sizes.
+2. ~~**Expert Mission name.**~~ **Decided (owner, 2026-12-11, 3:44 PM ET): OVERDRIVE.** `PW_EXPERT_LABEL='OVERDRIVE'` in `assets/js/store.js` (v14): the III.4 and III.6 missions now read “OVERDRIVE · HOLD THE CARD” / “OVERDRIVE · MYSTERY LAMP”, badges “OVERDRIVE · OPTIONAL · BONUS”; checked to fit at all three test sizes.
 3. ~~**"FULL VERSION" label in SOURCE CODE.**~~ **Decided (owner, 2026-12-11, 4:35 PM ET / 16:35): DEEP CODE.** `PW_SC_FULL_LABEL='DEEP CODE'`. Built in build-ch5 M1 as a two-position **LITE / DEEP CODE** switch at the top of the vault and of every lesson SOURCE CODE tab (LITE is the default; the choice is remembered and shared). 23 cards have a DEEP CODE form (list in CHANGES.md); the story, toys and Field Tests stay calculus-free.
 4. **"Suit Boosters"** (optional section for lessons that turn out too hard; working name, not final). → Keep "Suit Boosters" unless you prefer "Hyper Features"; I'd avoid "Weapons".
 5. **Intro rework (#17).** You said it needs more work; I'm waiting for details. → Tell me what bothers you (length, music, text, the art, Skip); meanwhile I won't touch it.
@@ -281,7 +294,7 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 **Decided**
 - **Geo (owner, [pt37u]):** the Gamow hologram is named **Geo** on screen and in speaker labels (his real nickname among friends); the narrator and Archive still say "George Gamow" for the real person; Vera calls him "Professor" when dry. **He appears, including in the finale** (no switch-off or Vera fallback; the code flag stays as a dev toggle only).
 - **Geo's look:** a lanky, rumpled giant (about 1.9 m), untidy fair hair, crooked mischievous grin, a cartoonist's pen behind one ear; a hologram that glitches when he tells a joke; playful, not an academic in tweed.
-- **Geo's entrance is the kayak escape** (his "splash" intro): the 1932 Black Sea attempt, five panels at the start of VII.3, BONUS, NOT IN THE BOOK, plus an archive record `kayak`. Script: `GEO.md`; facts checked against his memoir.
+- **Geo's entrance is the kayak escape** (his "splash" intro): the 1932 Black Sea attempt, five panels at the start of VII.3, BONUS, plus an archive record `kayak`. Script: `GEO.md`; facts checked against his memoir.
 - **Admin mode ("Professor Mode")** approved and built (see sections 2 and 3).
 - **SOURCE CODE** (owner [t42u]): a vault of the real laws, one card per law, unlocked by finishing lessons; wrong old laws kept as DEPRECATED cards; equations typeset for real; a hidden "full version" slot for later (label to be renamed). **sin gets its own MATH TOOL pop-up** (owner t43u).
 - Vera can smile.
@@ -340,7 +353,7 @@ Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14
 - No third-party brands or trademarks: **a SOFT rule for this private version** (owner, 2026-12-11, 3:44 PM ET). A public release later would rename brands, Avram’s name, etc.
 - Plain chest on the suit: no badge, no circle.
 - Vera is dry and teen-appropriate, never romantic or sexualised.
-- Anything outside Gamow's book is marked "BONUS, NOT IN THE BOOK".
+- Anything outside Gamow's book is marked "BONUS".
 - Lab art passes both canonical Avram refs.
 - `refs/` stays in the repo.
 - No credentials in files.

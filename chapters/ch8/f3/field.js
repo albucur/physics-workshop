@@ -1,0 +1,5 @@
+/* VIII.3 Field Test "Detector Design" (v25). Signal 0.5·t·cov; noise 4t/depthFactor; cost 8t + 60(cov−0.3) + depth. Budget 120. Hook PW_FT83. */
+(function(){const DF={'surface':[1,0],'10 m':[4,10],'20 m':[10,25]};const run=(t,cv,d)=>{const s=0.5*t*cv,n=4*t/DF[d][0],c=8*t+Math.round((cv-0.3)*60)+DF[d][1];return {s,n,c,clean:s>=3&&n<=s+1e-9}};window.PW_FT83_RUN=run;
+CH8.quiz('ft-root',{hook:'PW_FT83',missions:[
+ {n:'Design',t:'Signal/hour = 0.5 × tonnes × coverage. Noise/hour = 4 × tonnes ÷ depth factor (surface 1, 10 m 4, 20 m 10). Cost: 8 per tonne, +6 per 0.1 coverage above 0.3, depth 10 m = 10, 20 m = 25. Need signal ≥ 3/h, noise ≤ signal, cost ≤ 120.',f:[{l:'Tank',u:'t',a:()=>7},{l:'Coverage',a:()=>0.9},{l:'Depth',opts:['—','surface','10 m','20 m'],ans:'20 m'}],chk:v=>{if(!DF[v[2]])return false;const r=run(+v[0],+v[1],v[2]);return r.clean&&r.c<=120},ok:'Detector running. The ghosts get counted.',v:'Big, deep, well-watched. Pick two, pay for the third. Noise > signal? You built a cosmic-ray detector. Go deeper.'}],
+ win:{msg:'Detector built.',vera:'Reines and Cowan took years. You took a minute. Don’t tell them.'}},true)})();

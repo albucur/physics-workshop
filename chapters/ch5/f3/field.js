@@ -22,7 +22,7 @@
  const db=btn(r,'CURRENT: ↑ NORTH','',()=>{st.mdir=st.mdir==='N'?'S':'N';db.textContent='CURRENT: '+(st.mdir==='N'?'↑ NORTH':'↓ SOUTH');draw()});
  btn(r,'MARK','primary',()=>mark(st.mark,st.mdir));btn(r,'NEW CASE','',()=>{newCase();out.textContent='New cable, somewhere else. 4 readings.';});
  const out=el('div',{class:'out'});box.appendChild(out);box.appendChild(say);
- box.appendChild(el('details',null,'<summary>Hint card: the right-hand grip rule</summary><p class="small">Grip the wire with your right hand, thumb along the current. Your fingers curl the way the field circles. Above a cable carrying current north, the field points east, so the needle\u2019s north end swings east. <span class="badge-bonus">BONUS, NOT IN THE BOOK</span></p>'));
+ box.appendChild(el('details',null,'<summary>Hint card: the right-hand grip rule</summary><p class="small">Grip the wire with your right hand, thumb along the current. Your fingers curl the way the field circles. Above a cable carrying current north, the field points east, so the needle\u2019s north end swings east. <span class="badge-bonus">BONUS</span></p>'));
  box.appendChild(el('p',{class:'small'},'Field around a long wire 2×10⁻⁷·I/r tesla (Ampère\u2019s rule in SI units) and Earth\u2019s field 5×10⁻⁵ T <span class="badge-bonus">BONUS DATA</span>.'));
  const sc=el('p',{class:'readout'});root.appendChild(sc);
  function head(){hd.textContent='READINGS LEFT '+(4-st.reads.length)+' · CABLE ~0.5 m DOWN, RUNS NORTH–SOUTH'}

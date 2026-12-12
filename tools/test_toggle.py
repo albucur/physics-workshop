@@ -38,7 +38,7 @@ try:
    sw=pg.evaluate(SWEEP);ok(all(x['err']==0 for x in sw),f'{sz} LITE: no KaTeX errors');ok(all(not x['missing'] for x in sw),f'{sz} LITE: every symbol has a chip')
    ok(all(x['ops']==0 and not x['deep'] for x in sw),f'{sz} LITE: no symbol key / deep notes')
    pg.evaluate("PW_VAULT.show(PW_SC.find(c=>c.id==='newton2'))");pg.wait_for_timeout(300)
-   ok('flip the switch' in pg.inner_text('#sc-body'),f'{sz} LITE detail hints a DEEP CODE form exists')
+   ok(pg.locator('#sc-body .deepbtn').count()==1 and 'SEE THIS CARD IN' in pg.inner_text('#sc-body'),f'{sz} LITE detail offers the in-card DEEP CODE button (v22)')
    shot('detail-newton2-lite');over('detail-lite');pg.evaluate("PW_VAULT.hide()")
    # flip to DEEP
    pg.click('.sc-mode button[data-m=deep]');pg.wait_for_timeout(500)

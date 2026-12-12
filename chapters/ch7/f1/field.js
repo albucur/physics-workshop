@@ -1,0 +1,6 @@
+/* VII.1 Field Test "Particle Customs" (v24, CH7.quiz). Same speed, same field, same charge size: r ∝ m; sign from curl. Hook PW_FT71. */
+(function(){const L=['LIGHT NEGATIVE','LIGHT POSITIVE','HEAVY NEGATIVE','HEAVY POSITIVE'],o=a=>({opts:['—',...L],ans:a});
+CH7.quiz('ft-root',{hook:'PW_FT71',missions:[
+ {n:'Beams A + B',t:'With this magnet, negatives curl clockwise. <b>Beam A</b>: clockwise, radius 1 (electron units). <b>Beam B</b>: counter-clockwise, radius ≈ 1,840. File each.',f:[{l:'Beam A',...o('LIGHT NEGATIVE')},{l:'Beam B',...o('HEAVY POSITIVE')}],ok:'Filed.',v:'Direction gives the sign. Radius gives the mass.'},
+ {n:'Beam C',t:'<b>Beam C</b>: counter-clockwise, but <b>two</b> tracks: radii ≈ 64,400 and 68,080 (electron units). File it, flag it, and give both masses in hydrogen units.',f:[{l:'Beam C',...o('HEAVY POSITIVE')},{l:'Mixed shipment?',opts:['—','NO','YES'],ans:'YES'},{l:'Lighter',u:'× H',a:()=>35,tol:1},{l:'Heavier',u:'× H',a:()=>37,tol:1}],ok:'One crate held two different kinds of the same element.',v:'Two tracks from one crate. Customs would ask questions.'}],
+ win:{msg:'Customs cleared. Thomson found the same thing. Next file.',vera:'Filed. You’d make a decent customs officer. That’s a compliment from me.'}},true)})();

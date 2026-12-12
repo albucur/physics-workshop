@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VI.1 — The Ether Wind</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch6.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VI</a>
+  <h1 class="hd"><small>HOLO-FILE VI.1 · THE SPEED OF LIGHT</small>The Ether Wind</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">The wind that wasn&#x27;t there</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: River Launch Race</h2>
+  <p class="lead">Two identical launches, one river. One goes upstream and back, one goes across and back. Predict the race, then run Michelson&#x27;s question backwards: from the time difference, find the current. Then spin Fizeau&#x27;s wheel until the light gets through.</p>
+  <div id="river-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Play to a click track coming through a speaker across the room and you're a few milliseconds late: sound has a speed. Drummers on big stages use in-ear monitors for exactly this reason. Light has the same problem, just a million times smaller. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: The Duck Overboard <span class="chip">FORECAST</span></h2>
+  <div class="ftscen">Rescue drill on the river. Each run, the duck falls off the boat at the bridge (Gamow&#x27;s original: a bottle). The rower notices after a random time, turns at once and rows back at the same water-speed. The duck is picked up a known distance below the bridge. Before the drone footage plays, forecast the river&#x27;s speed. Three runs, three new sets of numbers.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VI.1 · The Ether Wind</h2>
+<div class="patch">
+ <div class="pn"><h3>v6.0 — ROEMER / FIZEAU / FOUCAULT: LIGHT HAS A SPEED</h3><ul>
+  <li><span class="tag fix">FIX</span>Galileo's lanterns: too slow to catch light. Roemer: first estimate from Jupiter's moons.</li>
+  <li><span class="tag new">NEW FEATURE</span>Fizeau's toothed wheel (1849): about 3×10¹⁰ cm/s. Foucault's spinning mirror: slower in water. Huygens 2, Newton 0 on this one.</li>
+  <li><span class="tag dep">OPEN CASE</span>Light in flowing water is dragged by only ~44% of the flow for water. Nobody knows why. (Solved in VI.3.)</li>
+  <li><span class="tag dep">KNOWN ISSUE</span>The ether: a solid you can walk through, "sealing wax" patch by Kelvin. A mess.</li></ul></div>
+ <div class="pn"><h3>v6.1 — MICHELSON & MORLEY: NULL RESULT (1887)</h3><ul>
+  <li><span class="tag new">TEST</span>Stone slab on mercury, light split along and across the expected ether wind. Expected fringe shift (Gamow's rounded numbers): about 5%.</li>
+  <li><span class="tag dep">RESULT</span><b>NO SHIFT.</b> Not at ground level, not higher up.</li></ul></div>
+ <div class="pn"><h3>v6.2 — FITZGERALD: EMERGENCY PATCH</h3><ul>
+  <li><span class="tag fix">HOTFIX</span>Moving bodies shrink along their motion, by just enough to hide the wind. Half the truth. (See: the limerick, Archive.)</li>
+  <li><span class="tag note">LEDGER</span>Avram 11. <b>Vera 1</b> (lost the overboard puzzle to the raft view). First entry. Logged without comment.</li>
+  <li><span class="tag new">INSTALLED</span>LIGHT RANGER Mk I: visor range-finder. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>VI.2: a patent clerk cuts the knot.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">LIGHT RANGER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f2/index.html" style="text-decoration:none">Next: file VI.2 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH6_K=1;window.CH6_CARD=["LIGHT RANGER Mk I", "Light Ranger Mk I installed. Ping, wait, halve, multiply by light speed: distance to anything in sight.", "Call the race, feel the current, find the point of no return and chop light with a wheel to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('radio')</script>
+<script src="../ch6lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH6.page()</script>
+</body>
+</html>

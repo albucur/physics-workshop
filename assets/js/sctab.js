@@ -27,7 +27,7 @@
   dlg.innerHTML='<div class="pnl"><button class="btn x" type="button" id="sc-x" aria-label="Close">✕</button><div id="sc-body"></div></div>';document.body.appendChild(dlg)}
  const body=dlg.querySelector('#sc-body');
  function show(c){X.detail(c,body);dlg.classList.add('on');document.documentElement.classList.add('sc-lock');dlg.querySelector('#sc-x').focus()}
- function hide(){dlg.classList.remove('on');document.documentElement.classList.remove('sc-lock');X.closeTool()}
+ function hide(){if(X.unpeek&&X.unpeek(body))return;dlg.classList.remove('on');document.documentElement.classList.remove('sc-lock');X.closeTool()}
  dlg.querySelector('#sc-x').onclick=hide;dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on')){if(document.getElementById('sc-tool'))X.closeTool();else hide()}});
  function render(){const p=PW_STORE.get(),g=document.getElementById('code-cards');g.innerHTML='';let open=0;

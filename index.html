@@ -40,9 +40,14 @@
      linear-gradient(160deg,#14306a,#0d2150);
    border:2px solid #2d4f96;box-shadow:0 6px 18px rgba(0,0,0,.5)}
  /* tiles: the system icon is the dominant element; the Roman numeral is a small corner tag (owner request 2026-12-11) */
- .slot .rn{position:absolute;top:8px;left:10px;font:800 0.8125rem var(--head);letter-spacing:.12em;opacity:.85;padding:2px 7px;border-radius:6px;background:rgba(2,10,30,.55);border:1px solid currentColor}
- .slot .ic{width:64%;max-width:150px;margin-top:14px;flex:1 1 auto;min-height:0}
- .slot .icw{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
+ /* v22: label block sits at the TOP of each tile; the icon fills the space below it and can never cut into the text */
+ .slot .lab{flex:none;width:100%;padding:0 18px}
+ .slot .rn{display:inline-block;font:800 0.8125rem var(--head);letter-spacing:.12em;opacity:.85;padding:2px 7px;border-radius:6px;background:rgba(2,10,30,.55);border:1px solid currentColor;margin-bottom:5px}
+ .slot .icw{flex:1 1 0;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;overflow:hidden;padding:6px 0}
+ .slot .ic{height:100%;width:auto;max-width:62%;max-height:150px;min-height:0}
+ .slot .ft{flex:none;min-height:0}
+ /* portrait / narrow: tiles grow with their label instead of squeezing the icon (labels-on-top, v22) */
+ @media (max-aspect-ratio:1/1){.slot{aspect-ratio:auto;min-height:250px}.slot .icw{min-height:76px}.slot .lab{padding:0 2px}.slot .nm{letter-spacing:.05em;font-size:.8125rem}}
  @media(min-aspect-ratio:1/1) and (min-width:700px){.slot{aspect-ratio:1/1}}
  .slot .nm{font:800 0.875rem/1.15 var(--head);letter-spacing:.1em;text-transform:uppercase}
  .slot .pp{font-size:0.6875rem;color:#9fb4dc;margin-top:3px;line-height:1.25}
@@ -84,7 +89,7 @@
  <header>
   <div>
    <h1 class="hd">The <em>Workshop</em></h1>
-   <div class="sub">Eight systems. Eight giants of physics. Build the suit from the ground up.</div>
+   <div class="sub">Eight systems. Twenty-six giants of physics. Stand on their shoulders to build the suit.</div>
   </div>
   <div class="hbtns"><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
  </header>
@@ -118,12 +123,13 @@
  <div class="how">Tap a glowing blueprint to open its holo-file. Finish the toy to bring that part online.</div>
  <div id="ver" aria-hidden="true"></div>
 </div>
-<div id="intro" role="dialog" aria-label="Intro">
+<div id="intro" class="gated" role="dialog" aria-label="Intro">
  <div class="bg" style="background-image:url(assets/art/intro/lab.jpg)"></div>
  <div class="stage"><img class="shot on" src="assets/art/intro/lab.jpg" alt="The holo-lab at night, the unfinished suit on its stand"></div>
  <div class="title"><h1>BUILD THE SUIT</h1><p>A physics workshop in eight chapters</p></div>
  <div class="tag"></div><div class="pills"></div>
  <div class="caps"><button class="ib" id="ienter">ENTER THE WORKSHOP</button></div>
+ <div class="gate" id="igate"><button class="ib pri" id="iengage" type="button">▶ ENGAGE <small>intro · sound on</small></button><button class="ib" id="ijump" type="button">JUMP TO WORKSHOP ›</button></div>
  <button class="ib" id="isound" aria-pressed="true">♪ SOUND ON</button>
  <button class="ib" id="iskip">SKIP ›</button>
 </div>
@@ -168,8 +174,8 @@
    d.className='slot '+(built?'open built':open?'open':'locked')+(window.PW_ADMIN&&!open?' adm':'');
    d.setAttribute('role','button');d.tabIndex=0;
    d.innerHTML=(open?'':'<span class="lk">'+PW_ICON('lock')+'</span>')+
-     '<div class="rn hd" aria-label="Chapter '+c.roman+'">'+c.roman+'</div><div class="icw">'+PW_ICON(c.icon)+'</div>'+
-     '<div><div class="nm">'+c.part+'</div><div class="pp">'+c.people+'</div>'+
+     '<div class="lab"><div class="rn hd" aria-label="Chapter '+c.roman+'">'+c.roman+'</div><div class="nm">'+c.part+'</div><div class="pp">'+c.people+'</div></div>'+
+     '<div class="icw">'+PW_ICON(c.icon)+'</div><div class="ft">'+
      (open?'<span class="go">'+(built?'ONLINE ✓':'OPEN FILE')+'</span>':'')+((PW_STORE.chapter(c.n).vera||{}).cert?'<span class="vcert hd">FLIGHT CERTIFIED</span>':'')+'</div>';
    const go=()=>{ if(open) location.href='chapters/ch'+c.n+'/index.html'; else if(window.PW_ADMIN) toast('PROFESSOR MODE: '+c.part+' has no files yet (not built).'); else toast('Locked — '+c.part+' isn\u2019t built yet. Finish earlier files first.') };
    d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});

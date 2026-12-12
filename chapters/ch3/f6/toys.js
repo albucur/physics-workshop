@@ -2,7 +2,7 @@ const XL=(window.PW_EXPERT_LABEL||'EXPERT');
 /* III.6 toy "Two-Hole Screen" (STRETCH). I(y) = cos²(π·d·y/(λ·L)); Δy = λL/d. Sensor at y = 3.00 mm is DARK if I ≤ 0.05; readable only if Δy ≥ 0.3 mm.
    Rounds: 1 colour locked (yellow), 2 distance locked (1.00 m), 3 gap locked (1.00 mm). Screen and graph live; sensor only on MEASURE.
    Stars: 1 + (each round within 2 measures) + (round 3 on the first measure). Win sets subs[6].
-   M4 EXPERT "Mystery Lamp" (optional; BONUS, NOT IN THE BOOK; our design): gap 0.50 mm, distance free, hidden colour 610 nm.
+   M4 EXPERT "Mystery Lamp" (optional; BONUS; our design): gap 0.50 mm, distance free, hidden colour 610 nm.
    MEASURE shows the band spacing; dial in the wavelength. ✦ within ±10 nm · ✦✦ also with ≤ 2 measures and ≤ 2 answers. Saved in ch[3].ex[6] (never gates progress).
    Hook: window.PW_YOUNG. */
 (function(){
@@ -16,7 +16,7 @@ const XL=(window.PW_EXPERT_LABEL||'EXPERT');
  const Iy=(y,d,L,lam)=>Math.pow(Math.cos(Math.PI*y/sp(d,L,lam)),2);
  const rd=el('div',{class:'readout'});root.appendChild(rd);
  function readout(){if(m.cur()<3){const s=sp(st.d,st.L,st.lambda);rd.textContent='ROUND '+(st.r+1)+' · LOCKED: '+LOCK[st.r].t+' 🔒 · BAND SPACING '+s.toFixed(2)+' mm · SENSOR '+(st.last==null?'–':Math.round(st.last*100)+'%')}
-  else rd.textContent=XL+' · MYSTERY LAMP · GAP 0.50 mm · BONUS, NOT IN THE BOOK'}
+  else rd.textContent=XL+' · MYSTERY LAMP · GAP 0.50 mm · BONUS'}
  function screen(ctx,d,L,lam,hide){ctx.clearRect(0,0,W,H);const s=sp(d,L,lam),c=COL[lam]?COL[lam][1]:'#ff9f0a',rgb=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
   ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(60,240,22,0,7);ctx.fill();ctx.fillStyle=c;ctx.fillRect(100,210,14,60);
   ctx.fillStyle='#8b95a5';ctx.fillRect(170,120,10,240);ctx.fillStyle='#03060d';const gpx=Math.max(8,d*40);ctx.fillRect(170,240-gpx/2-3,10,6);ctx.fillRect(170,240+gpx/2-3,10,6);
@@ -58,7 +58,7 @@ const XL=(window.PW_EXPERT_LABEL||'EXPERT');
    if(i===2&&!st.said[2]){st.said[2]=true;vsay(body,'Gap locked. Colour is now a dial.')}
    ui=()=>{ds.set(st.d);Ls.set(st.L);[...cr.querySelectorAll('.btn')].forEach(x=>x.classList.toggle('on',x.textContent.endsWith(' '+st.lambda)));req()};
    body.appendChild(out);screen(ctx,st.d,st.L,st.lambda)}
-  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">'+XL+' · OPTIONAL · BONUS, NOT IN THE BOOK</span> A lamp with no label. The gap is fixed at 0.50 mm. Move the screen, MEASURE the band spacing, then work out the colour\u2019s wavelength. Two measures and two answers for the full ring.'));
+  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">'+XL+' · OPTIONAL · BONUS</span> A lamp with no label. The gap is fixed at 0.50 mm. Move the screen, MEASURE the band spacing, then work out the colour\u2019s wavelength. Two measures and two answers for the full ring.'));
    const [cv,ctx]=canvas(body,W,H);const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});const sc=el('p',{class:'readout'});
    const paint=()=>{screen(ctx,EXD,st.ex.L,MYST,true);sc.textContent=XL+': measures '+st.ex.meas+' · answers '+st.ex.ans+'  '+'✦'.repeat(st.exLevel)};
    slider(r,'Distance',.5,3,.01,st.ex.L,v=>v.toFixed(2)+' m',v=>{st.ex.L=v;if(sc.isConnected)paint()});

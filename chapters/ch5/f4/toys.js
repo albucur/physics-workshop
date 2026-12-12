@@ -85,7 +85,7 @@
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   if(i===1){const wr=el('div',{class:'row'});b.appendChild(wr);
    Object.keys(WIND).forEach(k=>{const bb=btn(wr,WIND[k].n,'',()=>{wind(k);wr.querySelectorAll('button').forEach(x=>x.classList.remove('primary'));bb.classList.add('primary')});if(k===st.wind)bb.classList.add('primary')});
-   b.appendChild(el('p',{class:'small'},'Same 220 ft of wire every time (Faraday\u2019s October 1831 notes). TEST a winding for 5 s, then RUN: full in 12 s. Rates come from a simple coil-and-load model <span class="badge-bonus">BONUS, NOT IN THE BOOK</span>; the order is Faraday\u2019s own finding.'))}
+   b.appendChild(el('p',{class:'small'},'Same 220 ft of wire every time (Faraday\u2019s October 1831 notes). TEST a winding for 5 s, then RUN: full in 12 s. Rates come from a simple coil-and-load model <span class="badge-bonus">BONUS</span>; the order is Faraday\u2019s own finding.'))}
   const r=el('div',{class:'row'});b.appendChild(r);
   if(i===1)btn(r,'TEST 5 s','',()=>test());
   btn(r,i===0?'START (20 s)':'RUN (12 s)','primary',()=>start());

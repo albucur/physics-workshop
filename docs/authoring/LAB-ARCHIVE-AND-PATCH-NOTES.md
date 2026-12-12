@@ -26,6 +26,6 @@ Tags (CSS): `new`, `fix`, `dep`, `note`. Use `NEW FEATURE`, `HARDWARE`, `THE NUM
 - **Data:** `archive/records.js` `window.ARCHIVE_RECORDS = {id:{type,title,sub,panels:[{img,alt,lines}]}}` (same panel format as `story.js`); the list rows in `archive/index.html` are `[chapter, TYPE, title, teaser, id, subIndex]`; art `assets/art/chN/a1..aK.jpg`.
 - **Unlock:** Chapter I records open when Chapter I is complete; later records open when the lesson `subs[k]` named in the row is done (`PW_ADMIN` opens all, read-only). Locked rows say "SEALED · finish file X to open this record."
 - **Cross-chapter payoffs:** plant a cold case, close it later (precession closes the Chapter I wobble case in III.3; the gravity cold case reopens in VI.5). Add a `REOPENED IN ... ›` or `CLOSED` link.
-- **Rules:** each record is paraphrased, has teen-safe handling of death (a calm sentence, no gore), **BONUS, NOT IN THE BOOK** where applicable, unique id (check collisions in `records.js`), art through the normal art pipeline (2 to 6 panels per record; reuse lesson panels when possible: the `kayak` record reuses k4 and k5).
-- Drop anything not in the book rather than present it as the book's (the Eratosthenes idea was dropped in Chapter I).
+- **Rules:** each record is paraphrased, has teen-safe handling of death (a calm sentence, no gore), **BONUS** where applicable, unique id (check collisions in `records.js`), art through the normal art pipeline (2 to 6 panels per record; reuse lesson panels when possible: the `kayak` record reuses k4 and k5).
+- Drop anything outside the book rather than present it as the book's (the Eratosthenes idea was dropped in Chapter I).
 - Counts: Chapter V has 13 records; Chapter VII plans 15 (owner default: keep all).

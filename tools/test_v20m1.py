@@ -154,7 +154,7 @@ finally:
 rg=subprocess.run(['rg','-n','Port Ferrum','--glob','!tools/test_v20m1.py','.'],capture_output=True,text=True).stdout
 left=[l for l in rg.splitlines() if re.search(r'(?<!Space)Port Ferrum',l)]
 ok(not left,f'no "Port Ferrum" left ({left[:3]})')
-sw=open('sw.js').read();ok("CACHE='pw-v21'" in sw and all(n in sw for n in ['u-torque','u-slick','u-glare','u-ferrum']),'sw pw-v21 precaches the universe art')
+sw=open('sw.js').read();ok("CACHE='pw-v23'" in sw and all(n in sw for n in ['u-torque','u-slick','u-glare','u-ferrum']),'sw pw-v23 precaches the universe art')
 ok(all(os.path.getsize(f'assets/art/vera/{n}.jpg')<65000 for n in ['u-torque','u-slick','u-glare','u-ferrum']),'universe art under 65 KB each')
 ok('arrive in the next build' not in open('chapters/ch4/index.html').read(),'Ch IV stale banner removed')
 ok('scratch' not in open('assets/js/vera-asks.js').read().lower(),'engine still has no scratch pad')

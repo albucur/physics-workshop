@@ -117,7 +117,7 @@ Toy `<h2>`: **Toy: Coulomb's Balance**. Lead: *A bar on a hair-thin thread and a
 **Difficulty.** Easier: noise 0.25°, M2 ±15%. Harder: noise 1°, distances limited to 6–15 cm.
 **SVG (900x420).** Left: tall glass cylinder, a bar on a thread seen from above as it rotates, a dial ring with a needle; a ball on a rod slides along a ruler. Right: log of points and the fitted curve. M3: a glass flask electroscope with two leaves, a rod icon, a finger icon over a ground symbol.
 **Hook.** `window.PW_COULOMB={mission:()=>m, measure(d)->θ, setN(n)->{pass}, predict(d,θ)->{pass}, act(name)->{leaves}, readings:()=>r}`.
-**Drummer's tie-in.** *Halve the distance between your mic and the snare and the hit gets about four times stronger at the mic. Sound spreading out obeys the same inverse-square rule.* (BONUS, NOT IN THE BOOK.)
+**Drummer's tie-in.** *Halve the distance between your mic and the snare and the hit gets about four times stronger at the mic. Sound spreading out obeys the same inverse-square rule.* (BONUS.)
 
 ### V.1 FIELD TEST: "Levitation Contract" (BUDGET BUILD) · optional
 **Scenario.** *A museum wants a floating-ball display: a charged ball fixed in the base, and a charged ball hovering above it, held up by the push alone (inside a clear tube so it can't drift sideways). The test ball weighs 0.020 N and floats at exactly 4.0 cm. The client wants three more balls floating. Set each one's height before you load it, because a wrong height means a smashed ball.*
@@ -286,7 +286,7 @@ Toy `<h2>`: **Toy: Build the Pile**. Lead: *A lamp 5 m away needs between 0.30 a
 **Difficulty.** Easier: window 0.28–0.36 A. Harder: lamp 5 m further (20 m of wire), spool 4 m·mm².
 **SVG (900x420).** Left: a glass stand where cells stack (copper / zinc / brown cloth layers), a counter beside it. Middle: a wire reel with three gauges and a copper gauge bar. Right: a lamp on a post 5 m away (a dashed ruler), an ammeter with a needle. M2: a bench pile dial, coil, galvanometer with a light-spot scale.
 **Hook.** `window.PW_PILE={mission:()=>m, cells(n), gauge(A), connect()->{I,state,copper}, bench(V)->I, setR(r)->{pass}, predict(I)->{pass}}`.
-**Drummer's tie-in.** *A long, thin cable from your electronic kit's pad to the module loses signal. Short, thick cables lose less. Same Ohm, quieter stakes.* (BONUS, NOT IN THE BOOK.)
+**Drummer's tie-in.** *A long, thin cable from your electronic kit's pad to the module loses signal. Short, thick cables lose less. Same Ohm, quieter stakes.* (BONUS.)
 
 ### V.2 FIELD TEST: "Brown-Out Triage" (TRIAGE) · optional
 **Scenario.** *The suit's harness runs three limbs off one 12 V battery: left arm, right arm and legs. Each limb's motors act like a 4 Ω load and need at least 2.85 A to hold a heavy object. Right now the left-arm wire is cooking (thin wire, lots of heat in the wire) and the legs are dim. The right arm is fine but greedy. You have the same total copper (3.6 m·mm²) and must redistribute it.*
@@ -331,7 +331,7 @@ Part card: `POWER CELL Mk I` · online `Power Cell Mk I installed. Stacked cells
    ['v','In 1800, London is where science gets announced. The two men handling the Society’s papers, Carlisle and Nicholson, shelve the letter, repeat the work, and publish first.'],
    ['a','And they got away with it?'],
    ['v','No. Volta’s results reached people through other routes, and the two were branded plagiarists. Gamow says they slipped into obscurity. Volta got the battery and a unit.'],
-   ['v','BONUS, NOT IN THE BOOK: in fairness, Carlisle and Nicholson did discover something real with their copy: the pile could split water into two gases. History remembers that too, just with an asterisk.'],
+   ['v','BONUS: in fairness, Carlisle and Nicholson did discover something real with their copy: the pile could split water into two gases. History remembers that too, just with an asterisk.'],
    ['n','FILED. LESSON: PUBLISHING SOMEONE ELSE’S WORK IS STILL STEALING, EVEN IF YOU REDO IT.']]}]},
 ```
 `R` row: `[5,'RIVALRY FILE','The stolen manuscript','Volta’s letter, and the two men who printed it as theirs.','stolen',2],`
@@ -759,7 +759,7 @@ Toy `<h2>`: **Toy: Tune the Station**. Lead: *Three transmitters crowd one dial,
 ### V.5 FIELD TEST: "Moon Ping" (FORECAST) · optional
 **Scenario.** *The Radio Link's first range test: bounce a pulse off the Moon. The echo will be buried in noise, so you have to know WHEN to listen. Then the lab's sensors pick up three mystery pulses: identify what each one is by its speed.*
 **One level up.** The toy found a station by frequency. Here the player uses the speed Maxwell predicted, the Moon's distance (60 Earth radii, from Chapter III) and timing to forecast an echo, then runs it backwards to identify unknown waves.
-**Physics.** Moon about 60 Earth radii away (Chapter III) = 384,400 km (BONUS DATA: average distance); c = 299,792 km/s (the book's 3×10¹⁰ cm/s, refined; BONUS DATA). Echo `t = 2·384,400/299,792 = 2.564 s`. Mystery pulses (distance one way, round-trip time): (a) radar off a mountain 15 km away, 100.0 µs → 300,000 km/s: **radio / light**; (b) a pulse 15 km away, 88.0 s → 341 m/s: **sound** (Chapter IV); (c) a pulse down a 15 km cable and back, 150 µs → 200,000 km/s: **an electromagnetic wave slowed by the cable** (BONUS, NOT IN THE BOOK).
+**Physics.** Moon about 60 Earth radii away (Chapter III) = 384,400 km (BONUS DATA: average distance); c = 299,792 km/s (the book's 3×10¹⁰ cm/s, refined; BONUS DATA). Echo `t = 2·384,400/299,792 = 2.564 s`. Mystery pulses (distance one way, round-trip time): (a) radar off a mountain 15 km away, 100.0 µs → 300,000 km/s: **radio / light**; (b) a pulse 15 km away, 88.0 s → 341 m/s: **sound** (Chapter IV); (c) a pulse down a 15 km cable and back, 150 µs → 200,000 km/s: **an electromagnetic wave slowed by the cable** (BONUS).
 **Inputs.** Step 1: type the echo forecast (s). Step 2: set a listening gate (start time and width, 0.01 s) on a noisy trace; `PING` shows whether the echo lands inside. Step 3: type each mystery pulse's speed (km/s); the lab labels it from the player's number.
 **Stars.** ★ forecast within ±0.03 s · ★ the echo caught with a gate no wider than 0.10 s · ★ all three speeds within ±3%.
 **Text.** `Echo at {t} s. Gate {a}–{b} s. {verdict}` with `Caught it. Hello, Moon.` / `Missed: you were listening at the wrong time.` / `Caught, but your gate is so wide you heard everything.`; mystery `Pulse {x}: {v} km/s → {label}`.
@@ -806,7 +806,7 @@ Part card: `RADIO LINK Mk I` · online `Radio Link Mk I installed. Antenna fin o
    ['v','In Cambridge in the early 1930s, two physicists, Cockcroft and Walton, charge a bank of them to hundreds of thousands of volts and fire hydrogen nuclei down a glass tube. The fast particles split lithium atoms in two.'],
    ['a','They split an atom with a giant Leyden jar.'],
    ['v','Basically. The full story is in Chapter VIII. This is a trailer.'],
-   ['n','FILED. DATE AND VOLTAGE IN OUR NOTES (“1930, 1 MILLION VOLTS”) DISAGREE WITH THE USUAL RECORD (1932, ABOUT 700,000 VOLTS). CHECK BEFORE CHAPTER VIII. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','FILED. DATE AND VOLTAGE IN OUR NOTES (“1930, 1 MILLION VOLTS”) DISAGREE WITH THE USUAL RECORD (1932, ABOUT 700,000 VOLTS). CHECK BEFORE CHAPTER VIII. BONUS.']]}]},
  units5:{type:'HOLO-RECORD',title:'Units confusion',sub:'Chapter V · esu, emu, and a factor of 3×10¹⁰',panels:[
   {img:'../assets/art/ch5/p41.jpg',alt:'The hologram of two mismatched rulers whose ratio becomes a beam of light',lines:[
    ['n','HOLO-RECORD. THE UNITS DESK, PART 2.'],
@@ -889,7 +889,7 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
 - **Corrections applied from SUIT-PLAN:** Franklin's book title is not printed. Cavendish's fortune is "very rich", not a figure; the line about women is omitted. Cockcroft–Walton "1930, 1 million volts" is not used in the story; the teaser record says "early 1930s, hundreds of thousands of volts" and flags the mismatch (usual record: 1932, about 700 kV). Hertz is one panel.
 - **Left out on purpose:** Ampère's third anecdote in the notes (truncated, about a lecture-room habit) is not used.
 - **Notes ambiguity:** the coin battery: our notes say seven halfpence with zinc discs cut from a zinc piece and six or seven salted-paper discs. The story says "seven halfpenny coins, seven discs of zinc, and paper soaked in salt water". Verify the count against the book.
-- **BONUS, NOT IN THE BOOK (labelled in the UI):** cell voltage 0.75 V and 0.2 Ω; copper resistivity 0.017; the lamp and harness numbers; Ampère's rule in SI (2×10⁻⁷ I/r) and Earth's field 5×10⁻⁵ T; the right-hand grip rule; the winding factors in V.4 M2 (ordering from Faraday's own notes); 26.8 A·h = 96,500 C; atomic weights 58.7 and 52.0; `T = 2π√(LC)`; c = 299,792 km/s and the Moon at 384,400 km; the cable-slowed pulse; Carlisle and Nicholson's water-splitting; the drummer tie-ins for V.1 and V.2; dates for Davy's hiring (1812–13) and Coulomb (1780s).
+- **BONUS (labelled in the UI):** cell voltage 0.75 V and 0.2 Ω; copper resistivity 0.017; the lamp and harness numbers; Ampère's rule in SI (2×10⁻⁷ I/r) and Earth's field 5×10⁻⁵ T; the right-hand grip rule; the winding factors in V.4 M2 (ordering from Faraday's own notes); 26.8 A·h = 96,500 C; atomic weights 58.7 and 52.0; `T = 2π√(LC)`; c = 299,792 km/s and the Moon at 384,400 km; the cable-slowed pulse; Carlisle and Nicholson's water-splitting; the drummer tie-ins for V.1 and V.2; dates for Davy's hiring (1812–13) and Coulomb (1780s).
 - **Callbacks checked:** amber and Magnes are from Chapter I (f1). Maxwell's demon is Chapter IV (p32). The Moon's 60 Earth radii is Chapter III. Sound speed is Chapter IV.
 - **Teen-safety:** Franklin's kite comes with an explicit "never try this" (story and patch notes). The eel and frog panels are comic and not gory. The coin battery record is a mention, not a recipe, and says "an adult and safety gear". No lightning on people.
 - **Brand check:** no brands. "Repulsors" is not used anywhere; Coil Drive is in the joints and gloves (no glowing palms). Plain chest in every lab prompt. Napoleon appears unnamed in art (period uniform only) and named in text, as in the book.

@@ -1,7 +1,44 @@
+## v25 (2026-12-12 ET, local)
+- Chapter VIII (final): chapters/ch8/ (picker + f1–f7), ch8lib.js (CH8 engine, win flips game.complete), ch8.css; 59 images in assets/art/ch8 (sheets tools/sheets/ch8-*, prompts tools/prompts-ch8; Geo model ch7-H0 reused).
+- Toys: real canvas sims for VIII.1–VIII.7 (dice tray, barrier gambler, missing energy, cyclotron, rod bank, magnetic bottle, mirror test); Field Tests FT81–FT87.
+- Suit Finale: chapters/finale/ (p53 painted on first frame, SUIT COMPLETE / NEXT: you. as HTML). VIII.7 win and chapter-done link to it.
+- Archive: 18 Ch VIII records + rows (old teaser rows replaced), cross-links to V, VI, VII. SOURCE CODE: 16 Ch VIII cards, topic Nucleus, PW_SC_VERA 8.1–8.7 (deck 135, tabs I–VIII).
+- store REQ 8 + game.complete, chapters.js VIII open, Professor Mode BUILT I–VIII (ONSITE 8:7, VIII titles), sw pw-v25, PW_BUILD build v25; Ch VII finale links File VIII.
+- VERA ASKS Ch VIII (final checkride): 30 items, sims halving/decaywalk/chain/ironpeak; HEAVIER MATH C8E6, C8J4; tools/test_ch8.py, tools/test_vera_ch8.py.
+
+## v24 (2026-12-12 ET, local)
+- Chapter VII: chapters/ch7/ (picker + f1–f7), ch7lib.js (CH7 engine + speaker g / Geo glitch), ch7.css; 67 images in assets/art/ch7 (sheets tools/sheets/ch7-*, prompts tools/prompts-ch7, Geo model ch7-H0).
+- Toys: real canvas sims for VII.1–VII.7; Field Tests FT71–FT77 on the mission engine.
+- Archive: 16 Ch VII records + rows (FIELD NOTE FROM GAMOW type, Geo lines). SOURCE CODE: 15 Ch VII cards, topic Quantum, PW_SC_VERA 7.1–7.7.
+- store REQ 7, chapters.js VII open, admin ONSITE 7:7, sw pw-v24, PW_BUILD build v24; Ch VI finale links File VII.
+- VERA ASKS Ch VII: 30 items, sims photogate/bohrjump/uncert/pair; tools/test_ch7.py, tools/test_vera_ch7.py.
+
+## v23 (2026-12-12 ET, local)
+- Ch VI toys: real canvas sims for VI.1–VI.5 (sim fields feed the mission engine); FT64 light-delay dial; FT64 request E answer fixed to 498 min; Archive cross-links III mercury ↔ VI.5 closed, V gravity ↔ VI.5 reopened.
+- Chapter VI: chapters/ch6/ (picker + f1–f5), ch6lib.js with CH6.quiz mission engine, ch6.css; 49 images in assets/art/ch6 (sheets tools/sheets/ch6-*, prompts tools/prompts-ch6).
+- Archive: 12 Ch VI records + rows. SOURCE CODE: 14 Ch VI cards, topic Relativity, PW_SC_VERA 6.1–6.5.
+- store REQ 6, chapters.js VI open, admin ONSITE 5/6, sw pw-v23 precache Ch VI, PW_BUILD build v23.
+- Tests: new tools/test_ch6.py (235/235 over 3 sizes); all core suites green.
+- VERA ASKS Ch VI: 30 items, 4 sims (lightclock, veladd, elevator, emc2), tile, Jupiter ending; tools/test_vera_ch6.py 372/372.
+- Pending: bespoke canvas sims for the five toys; archive cross-links; 4 art flaws.
+
 # CHANGES: build-ch5 (Chapter V complete: v17) + VERA ASKS (v18)
 
 Built on the box in `/workspace/build-ch5/site`; v17 and v18 are now LIVE (v18 = `main` `09aaabf`; v15 was `main` `7ef2f41`). Owner rule (5:10 PM ET): milestones are saved as numbered versions, not published. v16 (unpublished milestone) = M2. **v17 = Chapter V complete** (cache `pw-v17`, `PW_BUILD='build v17'`), to be published live by the bot after this save. Live is v15 until then.
 
+
+## v22 = Milestone 1 patch rebuild (2026-12-12, ~3:45 AM ET), base v21; LOCAL milestone (store archive only, not published, owner t33u)
+- **PICK YOUR TOOLS picker:** one chapter at a time with chapter tabs (amber badge = cards picked in that chapter) + topic tabs (ALL TOPICS / per topic); a TOOLBELT row lists every pick across chapters (tap a pill to drop it). After LOCK IT IN the tabs fold away and the chosen + needed cards from all chapters show together.
+- **Double scrollbar fixed:** the deck no longer has its own max-height/overflow scroller; the page is the only vertical scroller (desktop and iPad).
+- **Workshop line:** "Eight systems. Twenty-six giants of physics. Stand on their shoulders to build the suit." (26 = distinct names on the eight tiles; Maxwell counted once). Intro tag now "EIGHT SYSTEMS. 26 GIANTS."
+- **Workshop tiles:** numeral + system name + people sit at the TOP of each tile; the icon fills the space below and can't cut into text. Portrait tiles grow with their label (min-height) instead of shrinking the icon.
+- **Old outside-the-book label removed everywhere** (app, archive, data, docs, tests): the label is just "BONUS". Three card bonus lines reworded so they don't read "BONUS: ... is BONUS".
+- **Static intro gate:** the intro opens still with **ENGAGE (intro, sound on)** and **JUMP TO WORKSHOP**. ENGAGE uses that tap to unlock Web Audio and starts with sound ON; SKIP shows and works during playback. PW_INTRO.engage() added.
+- **Drag cues** (yellow LIVE line) on every live MATH TOOL: sin/cos/tan (white dot at the ladder tip), ln/e (orange/blue dots), VECTOR (white rings at the arrow tips), ELLIPSE.
+- **VECTOR chip:** the vector math-tool chip on Law cards reads **VECTOR** (the pop-up still labels its arrow v).
+- **ELLIPSE math tool:** new live pop-up on Kepler 1 (r1 + r2 = 2a, e = c/a): drag the planet round the orbit (sum stays 2.00 = 2a), drag the empty focus or the slider to change e.
+- **LITE one-card DEEP CODE preview:** LITE cards with a deeper form get a **SEE THIS CARD IN DEEP CODE** button; the preview shows a DEEP CODE PREVIEW bar with **BACK TO LITE CARD**; close / Escape / backdrop first return to the LITE card; the global switch never changes.
+- Version: sw pw-v22, PW_BUILD 'build v22'. New test tools/test_v22.py.
 
 ## v20 = Chapter IV VERA ASKS + owner t15u–t23u patches (2026-12-12, ~1:45 AM ET), base v19; LOCAL until the Cloud Agent publish
 - **Milestone 1 (owner t17u–t23u):** Law card opened from REVIEW THESE CARDS closes back to the checkride (`source/index.html?from=vera-chN`); Professor Mode **SHOW ANSWER** in the ribbon (answer key in `#va-fb`, nothing scored; BACK TO QUESTION / NEXT QUESTION / toggle); Jupiter's own ending line (`D.topLine`); briefing "Good pilots follow checklists:" + "Good pilots ignore distractions…"; crew & Spaceport Ferrum strip (Vera, Fen, Torque, Mister Slick, The Glare, Spaceport Ferrum; art `assets/art/vera/u-*.jpg`); gravity-sets-difficulty pun at the top of Vera's intro; **Port → Spaceport Ferrum** everywhere; Ch V card id `lines` → `fieldlines`; chapter tile copy "Think from first principles." (no "no timer", no units line); stale Ch IV banner removed.
@@ -38,7 +75,7 @@ Built on the box in `/workspace/build-ch5/site`; v17 and v18 are now LIVE (v18 =
 
 ## v17 = Chapter V complete (2026-12-11, ~6:10 PM ET): V.4, V.5, the chapter wrap, VECTOR tool
 - **V.4 The Bookbinder** (part REGEN CHARGER Mk I, new icon `regen`). Story, patch notes and records from the script (Vera's first personal line as scripted; Ledger Avram 11). TOY **Shake the Magnet**: two-thumb multi-touch (`pointerId` tracking): drag a bar magnet through a coil while holding FLIP on the out-strokes. Charge rate = 0.25·g·s·|v| (finger speed capped at 60 cm/s; s = +1 for IN without FLIP or OUT with FLIP); a still magnet gives nothing, shaking without FLIP nets ≈ 0 (NET arrow). M1: fill in 20 s (g = 1). M2 Faraday's Rewire: TEST one long coil (×0.35), eight joined at the ends (×1.5), one helix (×0.3), then fill in 12 s: only the parallel winding makes it (rates from a simple coil-and-load model, BONUS). Stars: 1 + M1 ≤ 15 s + M2 in ≤ 2 tests. Rotate hint in portrait; keyboard F = FLIP. FIELD TEST **Plating Shop** (one level up): use Faraday's two laws on unknown metals (X: 58.7 → 29.35 g ⇒ charge 2; Y: 52.0 → 17.3 g ⇒ 3), then set the timer for 2.0 g at 2 A (54.8 min, ±5 %); 26.8 A·h = 96,500 C is BONUS DATA; Vera's “two amps, not one” hint.
-- **V.5 The Field Becomes a Wave** (part RADIO LINK Mk I, new icon `radio`; chapter finale, Vera's one smile is in the script art). TOY **Tune the Station**: vintage dial with a one-finger circular drag (outer ring coarse, inner knob fine, ± buttons); resonance A(f) with Q = 60, stations 0.920 / 1.000 / 1.070 MHz, the voice station random each run; 60 s receiver battery; lock = within ±0.004 MHz for 2 s; the message is shown as text and read aloud only with SOUND on. M2 Two Spheres: pick C and L so T = 2π√(LC) = 2.0 µs ± 3 % (BONUS DATA formula); big coils leak (decay ∝ coil size); best pair 1.25 mH + 80 pF. Stars: 1 + ≥ 30 s battery left + lowest-loss pair. FIELD TEST **Moon Ping**: forecast the echo (2 × 384,400 / 299,792 = 2.564 s, both numbers BONUS DATA), drag a listening gate (≤ 0.10 s wide for the star), identify three pulses by speed (radio/light 300,000 km/s; sound 0.341 km/s; cable-slowed wave 200,000 km/s, BONUS, NOT IN THE BOOK).
+- **V.5 The Field Becomes a Wave** (part RADIO LINK Mk I, new icon `radio`; chapter finale, Vera's one smile is in the script art). TOY **Tune the Station**: vintage dial with a one-finger circular drag (outer ring coarse, inner knob fine, ± buttons); resonance A(f) with Q = 60, stations 0.920 / 1.000 / 1.070 MHz, the voice station random each run; 60 s receiver battery; lock = within ±0.004 MHz for 2 s; the message is shown as text and read aloud only with SOUND on. M2 Two Spheres: pick C and L so T = 2π√(LC) = 2.0 µs ± 3 % (BONUS DATA formula); big coils leak (decay ∝ coil size); best pair 1.25 mH + 80 pF. Stars: 1 + ≥ 30 s battery left + lowest-loss pair. FIELD TEST **Moon Ping**: forecast the echo (2 × 384,400 / 299,792 = 2.564 s, both numbers BONUS DATA), drag a listening gate (≤ 0.10 s wide for the star), identify three pulses by speed (radio/light 300,000 km/s; sound 0.341 km/s; cable-slowed wave 200,000 km/s, BONUS).
 - **Chapter wrap:** V.5 shows the **CHAPTER V COMPLETE** box (POWER SYSTEMS + COIL DRIVE + RADIO LINK ONLINE, “◀ Back to the suit”) once all five files are done; `chapterDone(5)` lights the hub's right-arm zone (`armR`); picker shows all five files.
 - **Archive:** 6 new records (diary, gravityCold, coinBattery · maxwellSchool, smasherTeaser, units5) → 13 Chapter V records; the old “Faraday, the self-taught genius” placeholder row is replaced by the script's rows.
 - **SOURCE CODE: 10 new cards** (90 total; 24 in Chapter V): V.4 electrolysis1, electrolysis2, faradaylaw (LITE Δ form; DEEP ℰ = −dΦ/dt and ∮E·dl = −dΦ/dt, BONUS), faradayeffect, lines · V.5 field, maxwell (LITE in words; DEEP the four equations with ∇· and ∇×, BONUS), emwave (DEEP c = 1/√(μ₀ε₀), BONUS), oscillator (T = 2π√(LC), BONUS DATA), hertz. 31 cards now have a DEEP CODE form. Calculus only in DEEP CODE.

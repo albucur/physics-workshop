@@ -1,0 +1,7 @@
+/* VII.3 Field Test "Probe the Vault" (v24). Same scatter rule as the toy; cases described as probe logs. Hook PW_FT73. */
+(function(){const T=['—','UNIFORM','ONE CORE','TWO CORES'];
+CH7.quiz('ft-root',{hook:'PW_FT73',missions:[
+ {n:'Module A',t:'Probe log, 12 probes from the left and 8 from the top: every deflection under 3°, no bounces.',f:[{l:'Filed as',opts:T,ans:'UNIFORM'}],ok:'Uniform. No bounces after twenty probes is also an answer.',v:'No bounces after ten probes is also an answer.'},
+ {n:'Module B',t:'From the left, bounces at heights 7.2 → 10.8 (cells), hard swerves just outside. From the top: bounces at 4.1 → 7.9.',f:[{l:'Filed as',opts:T,ans:'ONE CORE'},{l:'Radius',u:'cells',a:()=>2.0,rel:0.15}],ok:'One core, radius 2.',v:'Half the width of the bounce band.'},
+ {n:'Module C',t:'From the left, bounces at 3.8 → 6.2 and again at 13.8 → 16.2. From the top, one band 8.8 → 11.2 (they line up).',f:[{l:'Filed as',opts:T,ans:'TWO CORES'},{l:'Radius each',u:'cells',a:()=>1.2,rel:0.15}],ok:'Two cores, 1.2 each.',v:'Bounces at two heights. Look from the side.'}],
+ win:{msg:'Case filed: Rutherford’s method works on boxes too.',vera:'You’d have saved Geiger a lot of evenings.'}},true)})();

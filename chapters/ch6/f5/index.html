@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VI.5 — Gravity Is Geometry</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch6.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VI</a>
+  <h1 class="hd"><small>HOLO-FILE VI.5 · CURVED SPACE</small>Gravity Is Geometry</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Mass bends the map, and the map steers the planets</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Billiard Geodesics</h2>
+  <p class="lead">The table&#x27;s cloth sags where the mass is. Roll balls past the dip and watch them bend. Slow balls bend more; light, the fastest thing there is, bends least. Then find a hidden dip with nothing but a protractor.</p>
+  <div id="geo-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A drum skin pressed in the middle: tap near the dip and the stick rolls toward it. Nothing pulled it. The skin's shape did. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Rover Survey <span class="chip">CASE FILE</span></h2>
+  <div class="ftscen">A rover can&#x27;t see the shape of the world it&#x27;s on. At each survey site it drives out a distance r in every direction, then drives the full circle and logs the circumference C. File each site: FLAT, POSITIVE (sphere-like) or NEGATIVE (saddle-like), and where it&#x27;s positive, estimate the world&#x27;s radius.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VI.5 · Gravity Is Geometry</h2>
+<div class="patch">
+ <div class="pn"><h3>v6.12 — EQUIVALENCE PRINCIPLE</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A rocket-pushed cabin feels exactly like gravity; free fall cancels it. Acceleration bends light, so gravity does.</li></ul></div>
+ <div class="pn"><h3>v6.13 — STARLIGHT BENDS (1919)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Light grazing the Sun bends 1.75″ (BONUS: Newton-style reasoning gets half). Confirmed by the 1919 eclipse expedition off Africa. Einstein smiled.</li></ul></div>
+ <div class="pn"><h3>v6.14 — CURVED SPACETIME (RIEMANN'S GEOMETRY)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Mass curves spacetime; bodies follow geodesics (straightest paths). Triangles: 180° flat, more on a sphere, less on a saddle.</li>
+  <li><span class="tag new">NEW FEATURE</span>Spinning platform: rim/diameter > π. Negative curvature.</li>
+  <li><span class="tag fix">FIX</span>Newton's gravity = first approximation. Mercury's extra 43″/century explained.</li>
+  <li><span class="tag note">CASE</span>Mercury (Chapter III): CLOSED. Cabin (II.3): now fully CLOSED, acceleration included.</li></ul></div>
+ <div class="pn"><h3>v6.15 — UNIFIED FIELD THEORY: NOT SHIPPED</h3><ul>
+  <li><span class="tag note">OPEN</span>Einstein worked ~40 years to make electromagnetism geometry too, until 1955. No success.</li>
+  <li><span class="tag note">CASE</span>Faraday's gravity–electricity link (Chapter V): STILL COLD.</li>
+  <li><span class="tag new">INSTALLED</span>GRAVITY-AWARE NAV. Win the toy to bring it online.</li>
+  <li><span class="tag note">SYSTEM</span>CLOCKS & NAVIGATION ONLINE. Ledger: Avram 13, Vera 1.</li>
+  <li><span class="tag note">NEXT</span>Chapter VII: the other 1905 paper. Light comes in packets.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">GRAVITY-AWARE NAV · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="chapter-done" id="chapter-done" hidden><b class="hd">CHAPTER VI COMPLETE ✓</b><span>CLOCKS &amp; NAVIGATION ONLINE. Light Ranger, Chrono-Sync, Mass-Energy Meter, Spacetime Map and Gravity-Aware Nav: the suit knows where it is, when it is, and which way is straight in a curved world. Next: Chapter VII, the other 1905 paper.</span><a class="btn" href="../../ch7/index.html" style="text-decoration:none">File VII ▶</a><a class="btn primary" href="../../../index.html" style="text-decoration:none">◀ Back to the suit</a></div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Back to File VI ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH6_K=5;window.CH6_CARD=["GRAVITY-AWARE NAV", "Gravity-Aware Nav installed. Paths plotted through curved spacetime. CLOCKS & NAVIGATION ONLINE.", "Bank around the dip, find the hidden one and bend some starlight to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('clock')</script>
+<script src="../ch6lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH6.page()</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* VII.5 Field Test "Chemistry Printer" (v24). Outer electrons H1 Li1 Na1 Mg2 O6 F7 Cl7; full or empty. Hook PW_FT75. */
+(function(){CH7.quiz('ft-root',{hook:'PW_FT75',missions:[
+ {n:'Orders',t:'Outer electrons: H 1 (its shell holds 2), Li 1, Na 1, Mg 2, O 6, F 7, Cl 7. For each order, how many electrons move (or are shared) per molecule?',f:[{l:'NaCl: moved',a:()=>1,tol:0},{l:'LiF: moved',a:()=>1,tol:0},{l:'MgO: moved',a:()=>2,tol:0},{l:'H₂O: shared pairs',a:()=>2,tol:0}],ok:'All orders shipped.',v:'Magnesium has two to give. Oxygen wants two.'},
+ {n:'Bonus Compound',t:'Leftovers: Na, Cl, Cl, H, O, Mg. One magnesium and some chlorine: how many Cl atoms per Mg make a valid compound?',f:[{l:'Cl per Mg',a:()=>2,tol:0}],ok:'MgCl₂: shells closed.',v:'Full or empty. Nothing in between.'}],
+ win:{msg:'Chemistry is just electrons looking for full shells.',vera:'Printed. Mendeleev would want to see your table.'}},true)})();

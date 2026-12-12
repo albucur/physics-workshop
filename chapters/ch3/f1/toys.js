@@ -60,7 +60,7 @@
     else out.innerHTML='Payload at <b>'+res.vB.toFixed(2)+' m/s</b>. Target 3.0.'})});
    btn(r,'REFILL','',refill);body.appendChild(out)}
   if(i===2){const [cv,ctx]=canvas(body,W,H);const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});
-   body.insertBefore(el('p',{class:'lead'},'Payload 1 tonne. The tank weighs 10% of the fuel it holds. Exhaust leaves at 2.5 km/s. Hit 2.5 km/s, then 5.0, then try for 7.5. <span class="badge-bonus">BONUS, NOT IN THE BOOK</span> the rocket equation; Gamow gives only the rule.'),cv);
+   body.insertBefore(el('p',{class:'lead'},'Payload 1 tonne. The tank weighs 10% of the fuel it holds. Exhaust leaves at 2.5 km/s. Hit 2.5 km/s, then 5.0, then try for 7.5. <span class="badge-bonus">BONUS</span> the rocket equation; Gamow gives only the rule.'),cv);
    const goals=el('div',{class:'readout'});body.appendChild(goals);
    function plot(F){ctx.clearRect(0,0,W,H);const x0=470,y0=270,gw=400,gh=230;
     ctx.fillStyle='#8b95a5';ctx.fillRect(120,260-0,60,10);const share=F/(1+1.1*F);ctx.fillStyle='#c0c6d0';ctx.beginPath();ctx.moveTo(150,30);ctx.lineTo(185,80);ctx.lineTo(185,260);ctx.lineTo(115,260);ctx.lineTo(115,80);ctx.closePath();ctx.fill();

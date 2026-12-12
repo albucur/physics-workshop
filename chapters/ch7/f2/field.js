@@ -1,0 +1,4 @@
+/* VII.2 Field Test "Customs Lab" (v24). avg = 34.97 + 2.00·f; f = 0.242(1−x) + x (BONUS modern masses). Hook PW_FT72. */
+(function(){const S=[['Shipment',34,35.65,13],['Sample 1',24.2,35.45,0],['Sample 2',24.3,35.46,0],['Sample 3',41.5,35.80,23]];
+CH7.quiz('ft-root',{hook:'PW_FT72',missions:S.map(s=>({n:s[0],t:s[0]+': bars '+(100-s[1]).toFixed(1)+'% chlorine-35 (34.97) / '+s[1]+'% chlorine-37 (36.97). Natural chlorine averages 35.45. Type the average, then how much extra pure chlorine-37 was slipped in (0 if natural).',f:[{l:'Average',a:()=>s[2],tol:0.02},{l:'Extra heavy x',u:'%',a:()=>s[3],tol:3}],ok:s[3]?'Average '+s[2]+'. DOCTORED.':'Average '+s[2]+'. NATURAL.',v:'Weighted average. The bars are the weights. Natural already has 24% heavy: only the extra counts.'})),
+ win:{msg:'Audit filed: averages hide mixtures, and mixtures hide in averages.',vera:'Prout would have liked you. Everyone ignored him for a century.'}},true)})();

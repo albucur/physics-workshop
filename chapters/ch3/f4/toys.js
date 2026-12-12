@@ -2,7 +2,7 @@ const XL=(window.PW_EXPERT_LABEL||'EXPERT');
 /* III.4 toy "Garage Jack" (STRETCH). W = 2000 × 9.81 = 19,620 N. Lever L ∈ {2,4,6,8}, piston ratio N ∈ {5,10,16,20,40}.
    Hand force F = W/(N·L) ≤ 300 N; rise per stroke 0.40/(N·L) m; 1 stroke per second, 30 s.
    M1 Lift It: 15 cm in 30 s (valid: N·L = 80). M2 New Order: 30 cm in 30 s is impossible; THIS CAN'T WORK → request 50–55 s (5,886 J / 120 J per stroke).
-   M3 EXPERT Hold the Card (optional; BONUS, NOT IN THE BOOK; toy model ½ρv²·A ≥ m·g): gentlest holding blow, 3 tries per disc; ✦ A+B, ✦✦ all three, saved in ch[3].ex[4] (never gates progress).
+   M3 EXPERT Hold the Card (optional; BONUS; toy model ½ρv²·A ≥ m·g): gentlest holding blow, 3 tries per disc; ✦ A+B, ✦✦ all three, saved in ch[3].ex[4] (never gates progress).
    Side demo Blow Card (unscored). Stars: 1 + (M1 in ≤ 2 tries) + (M2 first request exactly 50 s). Hook: window.PW_JACK. */
 (function(){
  const {el,slider,btn,canvas,missions,win,stars}=CH3, root=document.getElementById('jack-root');
@@ -12,7 +12,7 @@ const XL=(window.PW_EXPERT_LABEL||'EXPERT');
  const vsay=(box,t)=>{let v=box.querySelector('.vsay');if(!v){v=el('div',{class:'vsay'});box.appendChild(v)}v.innerHTML='<b>VERA</b>'+t};
  const target=()=>m.cur()===1?.30:.15;
  const rd=el('div',{class:'readout'});root.appendChild(rd);
- function readout(){const F=WGT/(st.N*st.L);rd.textContent=m.cur()<2?'LEVER ×'+st.L+' · PISTONS ×'+st.N+' · HAND FORCE '+Math.round(F)+' N / 300 · RISE '+(st.rise*100).toFixed(1)+' cm / '+Math.round(target()*100)+' · '+st.t+' s':XL+' · HOLD THE CARD · BONUS, NOT IN THE BOOK'}
+ function readout(){const F=WGT/(st.N*st.L);rd.textContent=m.cur()<2?'LEVER ×'+st.L+' · PISTONS ×'+st.N+' · HAND FORCE '+Math.round(F)+' N / 300 · RISE '+(st.rise*100).toFixed(1)+' cm / '+Math.round(target()*100)+' · '+st.t+' s':XL+' · HOLD THE CARD · BONUS'}
  function draw(ctx){ctx.clearRect(0,0,W,H);const F=WGT/(st.N*st.L),r=st.rise;
   ctx.fillStyle='#1a2540';ctx.fillRect(0,400,W,60);
   // big cylinder + wreck
@@ -68,7 +68,7 @@ const XL=(window.PW_EXPERT_LABEL||'EXPERT');
     btn(fr,'REQUEST','primary',()=>{const ok=request(ts.get());out.innerHTML=ok?'<span class="ok">Correct: 5,886 J of lifting, 120 J per stroke. 50 strokes. You didn\u2019t need a bigger jack. You needed more time.</span>':'<span class="bad">The boss checks the joules: that doesn\u2019t add up.</span>';if(ok)vsay(body,'You argued with your boss using physics and won. Rare.')});
     body.appendChild(form)}
    body.appendChild(out);red()}
-  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">'+XL+' · OPTIONAL · BONUS, NOT IN THE BOOK</span> A disc hangs under a tube and sticks when the pressure drop times its face area beats its weight (toy model). Find the <b>gentlest</b> blow that holds each disc. 3 tries per disc.'));
+  else{body.appendChild(el('p',{class:'lead'},'<span class="badge-bonus">'+XL+' · OPTIONAL · BONUS</span> A disc hangs under a tube and sticks when the pressure drop times its face area beats its weight (toy model). Find the <b>gentlest</b> blow that holds each disc. 3 tries per disc.'));
    const [cv,ctx]=canvas(body,W,300);let disc='A';const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});const sc=el('p',{class:'readout'});
    ['A','B','C'].forEach(d=>{const D=DISCS[d];const b=btn(r,'DISC '+d+' · '+Math.round(D.m*1000)+' g · '+D.a+' cm²',d===disc?'on':'',()=>{disc=d;[...r.querySelectorAll('.btn')].forEach(x=>x.classList.toggle('on',x===b));paint()});b.dataset.d=d});
    const r2=el('div',{class:'row'});body.appendChild(r2);let vs=null;vs=slider(r2,'Blow speed',0,25,.1,0,v=>v.toFixed(1)+' m/s · ΔP '+(.5*RHO*v*v).toFixed(0)+' Pa',()=>{if(vs)paint()});vs.input.style.minWidth='300px';

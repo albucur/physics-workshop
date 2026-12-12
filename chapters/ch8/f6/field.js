@@ -1,0 +1,4 @@
+/* VIII.6 Field Test "Pick a Star" (v25). Ratio carbon:proton = 0.1·(T/15)^13; crossover ≈ 18 MK (BONUS real ≈ 17). Hook PW_FT86. */
+(function(){const R=['—','proton chain','carbon cycle'];CH8.quiz('ft-root',{hook:'PW_FT86',missions:[
+ {n:'Forecast',t:'Proton chain ∝ T⁴, carbon cycle ∝ T¹⁷. At 15 million K the carbon : proton ratio is 0.1, so ratio = 0.1 × (T/15)¹³. Which recipe powers each star? Where do they swap?',f:[{l:'12 MK',opts:R,ans:'proton chain'},{l:'15 MK',opts:R,ans:'proton chain'},{l:'25 MK',opts:R,ans:'carbon cycle'},{l:'Crossover',u:'MK',a:()=>18,chk:x=>x>=16&&x<=20}],ok:'The Sun runs mostly on the proton chain; bigger, hotter stars on carbon.',v:'Seventeen versus four. Small rises in temperature matter a lot more to one of them.'}],
+ win:{msg:'Stars forecast.',vera:'Bethe got a Nobel Prize for working this out.'}},true)})();

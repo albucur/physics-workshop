@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>File VI — Relativistic Revolution</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="ch6.css">
+<link rel="stylesheet" href="../../assets/css/vera-asks.css">
+<style>
+ .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+ @media(max-width:560px){.subs{grid-template-columns:1fr}}
+ .sub{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink)}
+ .sub .art-placeholder{aspect-ratio:4/3}
+ .sub h3{margin:10px 4px 2px;font:800 1.125rem var(--head);letter-spacing:.08em;text-transform:uppercase}
+ .sub .who{color:var(--dim);font-size:0.75rem;margin:0 4px 6px}
+ .sub .q{margin:0 4px 6px;font-size:0.875rem;line-height:1.4;color:#d6f6ff}.sub .q b{font:800 0.6875rem var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:4px}
+ .sub .go{margin:auto 4px 4px;align-self:flex-start}
+ .sub.play{border-color:var(--cyan);box-shadow:0 0 22px rgba(59,227,255,.3)}
+ .sub.done{border-color:var(--ok)}
+ .sub img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+ .sub .imgwrap{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
+  <h1 class="hd"><small>HOLO-FILE VI · RELATIVISTIC REVOLUTION</small>Pick a file</h1></div>
+ <p class="lead">Chapter VI: light has a speed, clocks disagree, speeds refuse to add, time becomes a direction and gravity turns out to be geometry. One system: <span class="chip">CLOCKS &amp; NAVIGATION</span>. Five files, any order (VI.4 is STRETCH). Each brings a part online: <b>VI.1</b> Light Ranger, <b>VI.2</b> Chrono-Sync, <b>VI.3</b> Mass-Energy Meter, <b>VI.4</b> Spacetime Map, <b>VI.5</b> Gravity-Aware Nav.</p>
+ <div class="subs" id="subs"></div>
+ <div id="va-tile-slot"></div>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/vera-tile.js"></script>
+<script>
+const SUBS=[
+ {n:1,t:'The Ether Wind',who:'Galileo · Fizeau · Foucault · Michelson · Morley',q:'Last chapter’s radio took a ten-millionth of a second to cross the hangar. Now: what is light moving through, and why can’t anyone feel the wind?',href:'f1/index.html',img:'../../assets/art/ch6/p6.jpg',state:'play'},
+ {n:2,t:'Clocks Disagree',who:'Einstein',q:'A 26-year-old patent clerk throws the ether out of the window. Two trains pass, both crews check their watches, and both are sure the other one is wrong.',href:'f2/index.html',img:'../../assets/art/ch6/p12.jpg',state:'play'},
+ {n:3,t:'Speed Limit and the Famous Equation',who:'Lorentz · Einstein · Lebedev',q:'Avram tries to stack thruster boosts past the speed of light. The universe adds them up its own way. Then a flashlight turns out to lose weight.',href:'f3/index.html',img:'../../assets/art/ch6/p22.jpg',state:'play'},
+ {n:4,t:'The World of Four Dimensions',who:'Minkowski',q:'Meet me on the fifteenth floor at eight: four numbers. A lunch on Mercury and a party on Pluto: which came first? Depends who you ask.',href:'f4/index.html',img:'../../assets/art/ch6/p32.jpg',state:'play',stretch:true},
+ {n:5,t:'Gravity Is Geometry',who:'Einstein · Riemann',q:'A falling capsule, bent starlight, an eclipse off Africa and a planet that finally behaves. Two cold cases come up for review. One closes.',href:'f5/index.html',img:'../../assets/art/ch6/p37.jpg',state:'play'}];
+const c2=PW_STORE.chapter(6),subs=c2.subs||{},toy=c2.toy||{},ftb=c2.ft||{};
+const g=document.getElementById('subs');
+const doneOf=s=>!!subs[s.n];
+const st=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';
+SUBS.forEach(s=>{
+ const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(doneOf(s)?' done':'');
+ a.innerHTML=(s.img?'<div class="imgwrap"><img src="'+s.img+'" alt=""></div>':'<div class="art-placeholder"></div>')+
+  '<h3>VI.'+s.n+' · '+s.t+(s.stretch?' <span class="chip stretch">STRETCH</span>':'')+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+'<div class="who">'+(toy[s.n]?'Toy '+st(toy[s.n]):'')+(ftb[s.n]?' · Field Test '+st(ftb[s.n]):'')+'</div>'+
+  '<span class="btn primary go">'+(doneOf(s)?'DONE ✓  REPLAY':'PLAY')+'</span>';
+ g.appendChild(a)});
+/* VERA ASKS tile (shared: assets/js/vera-tile.js) */
+PW_VERA_TILE(6,'VI',5,'va-tile-slot');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
+</script>
+</body></html>

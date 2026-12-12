@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VI.2 — Clocks Disagree</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch6.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VI</a>
+  <h1 class="hd"><small>HOLO-FILE VI.2 · RELATIVITY OF TIME</small>Clocks Disagree</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">There is no &quot;now&quot; that everyone agrees on</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Train Sync</h2>
+  <p class="lead">A 100 m car with a lantern at each end. Set the speed and choose whose clocks you trust. Make the train crew call two flashes simultaneous while the platform swears they weren&#x27;t, then flip it. Then slow a clock to half speed.</p>
+  <div id="train-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Two drummers on opposite sides of a huge stage both think they're on the beat; to the audience in the middle, one is late. "On the beat" depends on where you're listening from. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Prove It With a Satellite <span class="chip">FORECAST</span></h2>
+  <div class="ftscen">Gamow&#x27;s proposed test, our mission. A satellite carries an atomic clock; a matching one stays in the lab. Design the flight so the orbiting clock falls behind by exactly 1 microsecond (±10%) from speed alone. Then forecast what a navigation satellite&#x27;s clock loses per day.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VI.2 · Clocks Disagree</h2>
+<div class="patch">
+ <div class="pn"><h3>v6.3 — EINSTEIN: NO ETHER (1905)</h3><ul>
+  <li><span class="tag note">LORE</span>Born 1879, Ulm. Munich, Zurich, tutoring for money. Patent examiner in Bern. Three papers at 26: the jiggle (IV.4), light packets (Chapter VII), relativity.</li>
+  <li><span class="tag dep">DEPRECATED</span>The ether. Cut, like the Gordian knot.</li>
+  <li><span class="tag new">NEW FEATURE</span>Only relative motion exists. Galileo's cabin rule now covers light, magnets, everything.</li>
+  <li><span class="tag dep">DEPRECATED</span>Newton's absolute time.</li></ul></div>
+ <div class="pn"><h3>v6.4 — SIMULTANEITY IS LOCAL</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Clocks are synced by light signals (take the middle of the round trip). Clocks synced on one train disagree when seen from another.</li>
+  <li><span class="tag new">NEW FEATURE</span>Same place, different times for one observer → different places for another. And the reverse.</li></ul></div>
+ <div class="pn"><h3>v6.5 — TIME DILATION</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Moving clocks tick slow by 1/√(1 − v²/c²). Each side says the other is slow.</li>
+  <li><span class="tag note">TEST</span>Proposed: an atomic clock on a satellite. (Navigation satellites now correct for it daily: BONUS.)</li>
+  <li><span class="tag note">CASE</span>Galileo's cabin (II.3): CLOSED (partial). Extended to light.</li>
+  <li><span class="tag note">LEDGER</span>Avram 12 (someone must be "really" moving). Vera 1.</li>
+  <li><span class="tag new">INSTALLED</span>CHRONO-SYNC Mk I: radio-synced wrist chronometers. Win the toy to bring them online.</li>
+  <li><span class="tag note">NEXT</span>VI.3: a speed limit, and the most famous equation ever.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">CHRONO-SYNC Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f3/index.html" style="text-decoration:none">Next: file VI.3 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH6_K=2;window.CH6_CARD=["CHRONO-SYNC Mk I", "Chrono-Sync Mk I installed. Suit and lab clocks sync by radio, corrected for delay and speed.", "Make the crew and the platform disagree, both ways, and halve a clock's rate to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('clock')</script>
+<script src="../ch6lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH6.page()</script>
+</body>
+</html>

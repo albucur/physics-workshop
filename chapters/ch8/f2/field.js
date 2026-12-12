@@ -1,0 +1,4 @@
+/* VIII.2 Field Test "Match the Clock" (v25). Toy rule: +1 MeV ≈ 6 fewer powers of ten. Hook PW_FT82. */
+(function(){CH8.quiz('ft-root',{hook:'PW_FT82',missions:[
+ {n:'Audit',t:'Lab log: <b>A</b> 4.2 MeV, 10¹⁷ s · <b>B</b> 5.2 MeV, 10¹¹ s · <b>C</b> 6.2 MeV, 10⁵ s · <b>D</b> 7.2 MeV, 10⁹ s · <b>E</b> 7.7 MeV, 10⁻⁴ s. One row was copied wrong. Flag it and correct its half-life to a power of ten.',f:[{l:'Bad row',opts:['—','A','B','C','D','E'],ans:'D'},{l:'Corrected: 10^',u:'s',a:()=>-1,tol:1}],ok:'Audit closed: one typo, twenty powers of ten.',v:'Energy goes up, clock goes down. Fast. Plot them.'}],
+ win:{msg:'Audit filed.',vera:'Gamow would have hired you. Then made you do his calculations.'}},true)})();

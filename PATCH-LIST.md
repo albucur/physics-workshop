@@ -30,7 +30,7 @@ Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 | 8 | content | Avram's intro line was cut | "So I just aim where it isn't yet" was dropped by the owner. Slot a2 (about 19.6 to 22.3 s, shot 5) is free if a better line comes up. |
 | 10 | content | Chapter I Field Tests are designed but not built | SUIT-PLAN has one per file: I.1 "Cut the Chord", I.2 "Dock Contract", I.3 "The Counterfeit Shelf", I.4 "Coin in the Pool". Chapter I pages still have three tabs. |
 | 11 | polish | Hub tiles: icons now dominate | Done in build-ch3; check on a real iPad in both orientations that the icons read well, especially the locked (dim) ones. |
-| 12 | polish | Pulley toy (I.2) rebuilt as three jobs | Done in build-ch3. Needs a playtest: is Job 3 (one coil, two ships, only 4 + 8 strands works) hard but fair? Pulley friction stays off (BONUS, NOT IN THE BOOK). |
+| 12 | polish | Pulley toy (I.2) rebuilt as three jobs | Done in build-ch3. Needs a playtest: is Job 3 (one coil, two ships, only 4 + 8 strands works) hard but fair? Pulley friction stays off (BONUS). |
 | 13 | polish | Chapter II Field Test scoring repeats `ft()` on every attempt | Harmless (best score kept), but the tab stars can appear after a 0-point try. |
 | 16 | content | Chapter III art: minor flaws kept | p8 Avram's backwards slide reads only loosely · p40 Vera looks at Avram, not the rainbow · p41 Avram's eyes not crossed · p32 Vera's sideways look, not a full eye-roll · p48 Avram not copying the suit's pose · p5 Newton (28) greyish hair, should be brown · p12 two drumsticks · p13 split image inside its frame. Re-roll when image budget allows. |
 | 17 | content | Intro needs more work | Owner, 2026-12-11. Details to come from the owner. (Already fixed in v11: it plays only on a fresh load or refresh.) |
@@ -82,3 +82,12 @@ Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 - DONE: PW_SC_VERA unlock lines for 5.1–5.5; card titles "Charge induction…" / "Magnetic induction…" (ids unchanged); dead IN THE NEXT BUILD branch removed from chapters/ch5/index.html; stale build-ch5 comment fixed.
 - OPEN: 90-card PICK YOUR TOOLS deck: owner to judge scroll speed; fallback = subject jump buttons or a two-level picker.
 - OPEN: VERA ASKS Chapter V iPad check.
+
+## v22
+- DONE: PICK YOUR TOOLS chapter/topic tabs + cross-chapter TOOLBELT (closes the v21 OPEN 90-card deck item).
+- DONE: double scrollbar on PICK YOUR TOOLS (inner deck scroller removed).
+- DONE: Workshop line with 26 giants + "stand on their shoulders" pun; tile labels on top.
+- DONE: old outside-the-book wording removed everywhere; BONUS kept.
+- DONE: static intro gate (ENGAGE with sound on / JUMP TO WORKSHOP); SKIP during playback.
+- DONE: drag cues on all live math pop-ups; VECTOR chip label; ELLIPSE math tool on Kepler 1; LITE in-card DEEP CODE preview with return.
+- OPEN: v22 iPad check (gate audio on first tap, tab sizes, ellipse drag, DEEP preview button).

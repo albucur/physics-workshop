@@ -4,7 +4,7 @@ window.PW_EXPERT_LABEL='OVERDRIVE';
 window.PW_STORE=(function(){
   const KEY='pw.v1';
   /* required sub-files per chapter (chapter I uses the legacy built flag for I.1). STRETCH cut: 3:[1,2,3,5] */
-  const REQ={2:[1,2,3,4],3:[1,2,3,4,5,6],4:[1,2,3,4,5],5:[1,2,3,4,5]};
+  const REQ={2:[1,2,3,4],3:[1,2,3,4,5,6],4:[1,2,3,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5],7:[1,2,3,4,5,6,7],8:[1,2,3,4,5,6,7]};
   function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
   function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}}
   return {
@@ -23,6 +23,9 @@ window.PW_STORE=(function(){
       if(n===1)return !!c.built&&!!s[2]&&!!s[3]&&!!s[4];
       const r=REQ[n];if(!r)return !!c.built;
       return r.every(k=>!!s[k])},
+    /* v25: game.complete once every chapter I–VIII is done (old saves: false) */
+    gameComplete(){return !!(this.get().game||{}).complete},
+    markComplete(){for(let n=1;n<=8;n++)if(!this.chapterDone(n))return false;const s=this.get();s.game=Object.assign({},s.game||{},{complete:true});save(s);return true},
     backup(){try{localStorage.setItem(KEY+'.bak',JSON.stringify({t:Date.now(),p:load()}))}catch(e){}},
     restoreBackup(){try{const b=JSON.parse(localStorage.getItem(KEY+'.bak'));if(b&&b.p){save(b.p);return true}}catch(e){}return false},
     reset(){try{localStorage.removeItem(KEY)}catch(e){}}

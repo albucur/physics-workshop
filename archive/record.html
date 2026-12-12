@@ -30,13 +30,14 @@
  if(U){document.querySelector('#sealed div').innerHTML='<b style="font:800 0.6875rem var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> This record opens when file '+R2[U[0]]+'.'+U[1]+' is done.'}
  if(!open){document.getElementById('sealed').hidden=false;}
  else{
-  const WHO={n:'',a:'AVRAM',v:'VERA'},grid=document.getElementById('panels');
+  const WHO={n:'',a:'AVRAM',v:'VERA',g:'GEO (HOLO)'},grid=document.getElementById('panels');
   r.panels.forEach(p=>{
    const d=document.createElement('article');d.className='panel';
    const art=document.createElement('div');art.className='art-placeholder has-img';const im=new Image();im.src=p.img;im.alt=p.alt||'';art.appendChild(im);if(p.stamp){const s=document.createElement('span');s.className='stamp '+p.stamp;s.textContent=p.stamp;art.appendChild(s)}d.appendChild(art);
    const c=document.createElement('div');c.className='cap';
    c.innerHTML=p.lines.map(l=>'<p class="ln s-'+l[0]+'">'+(WHO[l[0]]?'<b>'+WHO[l[0]]+'</b> ':'')+l[1]+'</p>').join('');
    d.appendChild(c);grid.appendChild(d)});
+  if(r.links){const row=document.createElement('div');row.className='nextrow xlinks';r.links.forEach(L=>{const T=(window.ARCHIVE_UNLOCK||{})[L.id],ok=window.PW_ADMIN||(T?!!((PW_STORE.chapter(T[0]).subs||{})[T[1]]):true);const a=document.createElement(ok?'a':'span');a.className='btn xlink'+(ok?'':' sealed');a.dataset.to=L.id;a.style.textDecoration='none';a.textContent=ok?L.t:L.t.replace(/[›‹]/g,'').trim()+' · SEALED until '+R2[T[0]]+'.'+T[1];if(ok)a.href='record.html?id='+L.id;row.appendChild(a)});document.querySelector('.wrap').insertBefore(row,document.querySelector('.nextrow'))}
  }
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

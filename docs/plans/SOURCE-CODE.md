@@ -36,7 +36,7 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** The monochord’s open string plays 220 Hz. Slide the bridge so half the string rings: $L \to \tfrac12 L$, so $f = 2 \times 220 = 440$ Hz, one octave up.
 - **Who / when:** Pythagoras and his school, about 500 BC
 - **Limits / patched later:** Pythagoras had the ratios but not the reason. Why a string vibrates this way waited for the physics of waves, about 2,000 years later.
-- **Full-version note:** BONUS, NOT IN THE BOOK: the full formula with tension and string mass is modern physics.
+- **Full-version note:** BONUS: the full formula with tension and string mass is modern physics.
 ### 2. Simple ratios sound sweet  (LAW · Sound · id `intervals`)
 
 - **Plain:** Two notes blend best when their string lengths are in small whole-number ratios: octave 1 : 2, fifth 2 : 3, fourth 3 : 4.
@@ -87,7 +87,7 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** It matches the crate in the lab: stop pushing and it stops. That is friction at work, not a law of motion. On ice the crate keeps sliding.
 - **Who / when:** Aristotle, about 350 BC
 - **Patched by:** Galileo showed that motion carries on by itself unless something stops it (Chapter II), and Newton made it his first law (Chapter III). A push changes motion; it is not needed to keep it.
-- **BONUS, NOT IN THE BOOK:** Aristotle wrote no equations; the formula is his rule in modern symbols.
+- **BONUS:** Aristotle wrote no equations; the formula is his rule in modern symbols.
 
 ## I.3
 
@@ -138,8 +138,8 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** Ptolemy’s own row: 40° in air, 29° in water. $\sin 40^\circ / \sin 29^\circ = 0.643 / 0.485 \approx 1.33$. His 60° row (40.5° in water) gives 1.33 again. The ratio of the angles themselves does not stay fixed.
 - **Who / when:** Measured by Ptolemy; the sine rule found much later by Ibn Sahl, Snell and Descartes, about AD 150; the rule 984 to 1637
 - **Limits / patched later:** Ptolemy had the numbers and a table of sines, and never compared them. Why light bends at all waits for light as a wave (Chapter III).
-- **BONUS, NOT IN THE BOOK:** the sine rule and its names (Snell’s law) come after the book’s Chapter I; the toy lets you find it yourself.
-- **Full-version note:** BONUS, NOT IN THE BOOK: Snell’s law for any two materials.
+- **BONUS:** the sine rule and its names (Snell’s law) come after the book’s Chapter I; the toy lets you find it yourself.
+- **Full-version note:** BONUS: Snell’s law for any two materials.
 
 ## II.1
 
@@ -174,7 +174,7 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** In years and AU the constant is 1, so $T^2 = a^3$. Rock X at 2.8 AU: $T = 2.8^{1.5} \approx 4.69$ years. The Field Test does the same for moons: Moon A, 150,000 km, 2 days, sets the constant for that planet.
 - **Who / when:** Johannes Kepler, 1619
 - **Limits / patched later:** The constant depends on what is being orbited (the Sun, or Jupiter for its moons). Newton explains the number in Chapter III.
-- **Full-version note:** BONUS, NOT IN THE BOOK: Newton’s form with G and M.
+- **Full-version note:** BONUS: Newton’s form with G and M.
 
 ## II.2
 
@@ -191,7 +191,7 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** Cliff Rescue: a 60 kg sled on a slope that rises 2.6 m per 10 m. $\sin\theta = 2.6/10 = 0.26$, so the counterweight is $60 \times 0.26 = 15.6$ kg.
 - **Who / when:** Simon Stevinus (Stevin), with his loop of chain on a triangle, 1586
 - **Limits / patched later:** Assumes no friction. Stevinus proved it with a chain that cannot spin forever, since perpetual motion is impossible: an energy argument 250 years early.
-- **BONUS, NOT IN THE BOOK:** Stevinus used ratios of lengths; the sine notation is the modern way to write the same thing.
+- **BONUS:** Stevinus used ratios of lengths; the sine notation is the modern way to write the same thing.
 ### 15. The law of falling  (LAW · Motion · id `freefall`)
 
 - **Plain:** A falling body speeds up steadily. Its speed grows with time, and the distance it has fallen grows with the square of time: 1, 4, 9, 16…
@@ -218,7 +218,7 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** Galileo’s thought test: tie a light stone to a heavy one. The light one should slow the heavy one down, yet together they are heavier and should go faster. Both cannot be true, so the rule is broken.
 - **Who / when:** Aristotle, about 350 BC
 - **Patched by:** Patched by Galileo: all bodies fall alike (this chapter). A feather falls slowly only because of air.
-- **BONUS, NOT IN THE BOOK:** Aristotle wrote no equations; the formula is his rule in modern symbols.
+- **BONUS:** Aristotle wrote no equations; the formula is his rule in modern symbols.
 ### 18. The pendulum keeps time  (LAW · Motion · id `pendulum`)
 
 - **Plain:** A pendulum takes the same time per swing whether the swing is big or small, and whatever the weight. Only the string length changes it.
@@ -230,7 +230,7 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** The pulse timer: the swings die down, but each one still matches the same number of heartbeats. That is how Galileo could time a lamp in the cathedral with his own pulse.
 - **Who / when:** Galileo Galilei, about 1583 onward
 - **Limits / patched later:** True for small swings. Big swings are a little slower: the “almost” in the Archive’s swing-size cold case.
-- **Full-version note:** BONUS, NOT IN THE BOOK: the full formula. A 1 m pendulum: T = 2π√(1/9.81) ≈ 2.0 s.
+- **Full-version note:** BONUS: the full formula. A 1 m pendulum: T = 2π√(1/9.81) ≈ 2.0 s.
 
 ## II.3
 
@@ -262,7 +262,7 @@ Owner-approved 2026-12-11 [pt42u]. Built into Chapters I and II in `build-source
 - **Worked example:** Night Shift at the Eyepiece: four dots that swing from side to side of Jupiter, with periods of about 1.8, 3.6, 7.2 and 16.7 days. Moons, not stars.
 - **Who / when:** Galileo Galilei, January 1610
 - **Limits / patched later:** Evidence, not proof, that the Earth goes round the Sun. It did take away the old argument that the Moon would be left behind by a moving Earth.
-- **BONUS, NOT IN THE BOOK:** the moon periods are modern values. Kepler’s third law works for them too: $(26.4/5.9)^{1.5} \times 1.77 \approx 16.7$ days.
+- **BONUS:** the moon periods are modern values. Kepler’s third law works for them too: $(26.4/5.9)^{1.5} \times 1.77 \approx 16.7$ days.
 ### 22. Venus goes around the Sun  (PROPOSITION · Orbits · id `venus-phases`)
 
 - **Plain:** Venus shows a full set of phases, and looks small when nearly full and big as a crescent. That only works if Venus circles the Sun.

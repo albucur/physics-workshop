@@ -168,7 +168,7 @@ Part card: `THERMAL SENSORS Mk I` · online `Thermal Sensors Mk I installed. The
    ['v','1635: Duke Ferdinand of Tuscany seals alcohol in a tube so it can’t evaporate. Around 1640 an Italian academy uses mercury, with the air removed from the top. That’s basically the one in your medicine cabinet.'],
    ['a','So Galileo didn’t really invent the thermometer.'],
    ['v','He invented the question. Other people spent fifty years making the answer readable. Gamow says big inventions often take about that long.'],
-   ['n','FILED. SPELLING NOTE: OUR SOURCE NOTES SAY “RAY”; THE USUAL SPELLING IS REY. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','FILED. SPELLING NOTE: OUR SOURCE NOTES SAY “RAY”; THE USUAL SPELLING IS REY. BONUS.']]}]},
 ```
 `R` row: `[4,'HOLO-RECORD','Thermoscope to thermometer','A flask, a duke, an academy, fifty years.','thermoscope',1],`
 
@@ -305,7 +305,7 @@ Part card: `ENERGY LEDGER Mk I` · online `Energy Ledger Mk I installed. Fuel in
    ['a','So who wins?'],
    ['v','Gamow gives Mayer the idea and Joule the precise number. Mayer simply ran out of time: his patients came first.'],
    ['a','First to the idea, second to the leaderboard.'],
-   ['v','BONUS, NOT IN THE BOOK: Joule came from a brewing family, which is why the file title calls him the brewer’s son. Temperature control was the family business.']]}]},
+   ['v','BONUS: Joule came from a brewing family, which is why the file title calls him the brewer’s son. Temperature control was the family business.']]}]},
 ```
 `R` row: `[4,'RIVALRY FILE','The count, the doctor and the brewer’s son','Rumford’s career, and who really found the exchange rate.','rumford',2],`
 
@@ -463,7 +463,7 @@ Part card: `COOLING LOOP Mk I` · online `Cooling Loop Mk I installed. Waste hea
    ['a','So a duck could drink from the sea on a mountain.'],
    ['v','In a crude estimate, yes. Gamow says himself it’s rough, and admits he couldn’t even get one to work on a muggy Washington summer day.'],
    ['a','The duck has a weather setting.'],
-   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS, NOT IN THE BOOK: our version is a duck. His was a bird.']]}]},
+   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS: our version is a duck. His was a bird.']]}]},
 ```
 `R` rows: `[4,'HOLO-RECORD','Proof by impossible machine','A bell jar, a thin tube, and why it rains.','bellJar',3],` `[4,'OPEN CASE','The duck at the sea','Gamow’s rough guess: a bird pumping seawater 2 km up.','duckSea',3],`
 Image prompt **a2** (historical, sheet H5): 19th-century lab bench; a glass bell jar over a dish of water, a thin glass tube standing in it with the water risen inside; a vacuum-pump hose; through the window behind, tall rain clouds and a hint of rain.
@@ -610,7 +610,7 @@ Part card: `ACOUSTIC SENSORS Mk II + FLOW GOVERNOR` · online `Acoustic Sensors 
    ['v','A demon built from a few atoms would be shaken by the same molecules it’s trying to sort. Gamow’s picture: a car where the wheels randomly become the steering wheel and the radiator swaps places with the fuel tank.'],
    ['a','That car would crash every second.'],
    ['v','And the demon would make mistakes every second. Too few atoms, too much jitter. You felt it in the toy.'],
-   ['v','BONUS, NOT IN THE BOOK: later physicists added another bill. Even a perfect demon has to remember and then forget what it saw, and forgetting costs energy. The second law still wins.'],
+   ['v','BONUS: later physicists added another bill. Even a perfect demon has to remember and then forget what it saw, and forgetting costs energy. The second law still wins.'],
    ['n','FILED.']]}]},
  lootOdds:{type:'HOLO-RECORD',title:'Loot-drop odds',sub:'Chapter IV · why entropy uses a logarithm',panels:[
   {img:'../assets/art/ch4/a3.jpg',alt:'A cyan hologram loot table hovers in the lab: three glowing item slots, each with its own drop chance shown as a fraction-like bar; Avram, excited, taps the rarest slot; Vera stands back holding a tablet',lines:[
@@ -629,7 +629,7 @@ Part card: `ACOUSTIC SENSORS Mk II + FLOW GOVERNOR` · online `Acoustic Sensors 
    ['v','An explosion, or a plane or missile flying faster than sound, pushes faster than the molecules can pass it on. The air piles up in front of it in a thin, very high-pressure layer: a shock wave.'],
    ['a','That’s the sonic boom.'],
    ['v','From an explosion the shock spreads out and weakens. A supersonic plane drags a standing shock with it as long as it stays that fast. The suit doesn’t go supersonic. Yet.'],
-   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS, NOT IN THE BOOK.']]}]},
+   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS.']]}]},
 ```
 `R` rows: `[4,'HOLO-RECORD','Why can’t a robot demon work?','Why a small demon makes mistakes, and why we are so big.','robotDemon',4],` `[4,'HOLO-RECORD','Loot-drop odds','1 in 600, and why entropy uses a logarithm.','lootOdds',4],` `[4,'HOLO-RECORD','Shock waves','When the push outruns the crowd.','shock',4],`
 Image prompts: **a1** (lab): cyan hologram of a small car whose parts keep swapping places (wheels becoming the steering wheel, radiator sliding into the fuel tank's spot); Avram laughing; Vera watching flatly. **a3** (lab): cyan hologram loot table with three glowing item slots and drop-chance bars (no text); Avram tapping the rarest slot, excited; Vera standing back with a tablet. **a4** (lab, no characters needed; hologram only, lab background): split hologram, tuning fork with evenly spaced ripples through air dots vs a pointed projectile with air dots piled into a sharp cone ahead of it.
@@ -747,7 +747,7 @@ Toy `<h2>`: **Toy: Spectrum Doctor**. Lead: *Four mystery flames and a partial f
   <li><span class="tag new">NEW FEATURE</span>Resonance: atoms absorb exactly the colours they emit. Dark lines where bright ones would be.</li></ul></div>
  <div class="pn"><h3>v4.16 — FRAUNHOFER: THE SUN'S INGREDIENTS (early 1800s)</h3><ul>
   <li><span class="tag new">NEW FEATURE</span>Many fine dark lines in sunlight = gases in the Sun's thin outer layer. Chemistry at a distance.</li>
-  <li><span class="tag note">DATA</span>Line wavelengths in the toy are standard reference values: BONUS, NOT IN THE BOOK.</li>
+  <li><span class="tag note">DATA</span>Line wavelengths in the toy are standard reference values: BONUS.</li>
   <li><span class="tag note">LEDGER</span>Avram 9. Vera 0. Vera smiled (logged).</li>
   <li><span class="tag new">INSTALLED</span>SPECTRAL SCANNER Mk I: slim strip across the visor. Win the toy to bring it online.</li>
   <li><span class="tag new">ONLINE</span><b>HEAT MANAGEMENT + SPECTRAL SCANNER. CHAPTER IV COMPLETE.</b></li>
@@ -824,8 +824,8 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
 - **Corrections applied from SUIT-PLAN:** Rumford's heat-weight numbers are NOT printed (the notes' second figure doesn't check out; flagged inside the `rumford` record). The notes' "calorie = 1 lb by 1 °F" is not used as a definition; the story only says "that's where the word calorie comes from" and uses Joule's 772 ft-lb rate as given. Gamow's dunking-bird 2 km lift is shown only as "a crude estimate" (IV.3 FT footnote and `duckSea`). Boltzmann's life and death are not added (a tombstone line was drafted and removed).
 - **Spelling:** the notes write "Ray" for the 1631 thermometer; the usual spelling is Jean Rey. The archive uses "Rey" with a BONUS note. Verify against the book if possible.
 - **Gamow's random-walk numbers:** 10 m in about 20 days with steps of 0.00001 cm at 50,000 cm/s; our formula gives about 23 days, so the FT text says "Gamow rounds to about 20".
-- **Smell vs random walk:** the story's opening says the popcorn smell arrives fast because of air currents, not random walk. This is our framing (BONUS, NOT IN THE BOOK) to stop the obvious objection; physically correct.
-- **BONUS, NOT IN THE BOOK (labelled in the UI):** mercury, steel, bronze and oil heat capacities; ice's 80 cal/g; 1 cal = 4.186 J; horse ≈ 750 W; water 4186 J/kg·°C; sound 331 m/s at 273 K; the 0.7×Carnot engine; all spectral line wavelengths; lithium; the simulated stars; Joule as a brewer's son; "sonic boom"; the demon's memory cost; the duck (Gamow's was a bird).
+- **Smell vs random walk:** the story's opening says the popcorn smell arrives fast because of air currents, not random walk. This is our framing (BONUS) to stop the obvious objection; physically correct.
+- **BONUS (labelled in the UI):** mercury, steel, bronze and oil heat capacities; ice's 80 cal/g; 1 cal = 4.186 J; horse ≈ 750 W; water 4186 J/kg·°C; sound 331 m/s at 273 K; the 0.7×Carnot engine; all spectral line wavelengths; lithium; the simulated stars; Joule as a brewer's son; "sonic boom"; the demon's memory cost; the duck (Gamow's was a bird).
 - **Facts to double-check before build:** Brown's observations in the 1820s; Fraunhofer's lines early 1800s (c.1814); Bunsen and Kirchhoff in Heidelberg in the 1850s (their spectroscope work is c.1859–60, BONUS place/date). Our dates are standard history, not from the notes, except where the notes give them.
 - **Teen-safety:** the cave panel has no gore; the demon is a cartoon imp (Gamow's figure), friendly; no injuries in the foundry; the ice liner has no people in danger; the blind-date example is replaced by a loot table.
 - **Brand check:** no brands. The dunking toy is a generic "dunking duck" (no product name; Gamow's "Japanese dunking bird" label is not used in the UI). Popcorn has no brand. No hero-franchise words; the suit's chest stays plain.

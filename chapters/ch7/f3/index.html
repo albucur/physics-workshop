@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VII.3 — </title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch7.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VII</a>
+  <h1 class="hd"><small>HOLO-FILE VII.3 · THE NUCLEUS</small></h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Most went through. A few came back.</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Gold Foil Gallery</h2>
+  <p class="lead">Somewhere in the fog is a nucleus. Fire alphas from the left at any height. Each shot flashes where it lands on the ring screen. Sixty shots: find where it is and how big it is.</p>
+  <div id="foil-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Throw a tennis ball through a drum kit in the dark: mostly it sails through; when it bounces straight back, you've found the bass drum. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Probe the Vault <span class="chip">CASE FILE</span></h2>
+  <div class="ftscen">A sealed armour module arrives. Its maker won't say what's inside: solid all through, one dense core, or two. You have 30 probes and can fire from three sides. Decide which, and if there's a core, how big.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VII.3 · Shooting Gallery</h2>
+<div class="patch">
+ <div class="pn"><h3>v7.7 — RUTHERFORD: THE NUCLEUS</h3><ul>
+  <li><span class="tag note">LORE</span>Born 1871 near Nelson, New Zealand. Cambridge at 24, Montreal, Manchester; Cavendish director from 1919. Nickname: the Crocodile (field note from Gamow).</li>
+  <li><span class="tag new">NEW FEATURE</span>Alphas at gold foil: most pass, a few bounce back. All the positive charge and nearly all the mass in a tiny nucleus. Electrons far out. (Experiments: Geiger and Marsden. Formula: Fowler.)</li>
+  <li><span class="tag dep">DEPRECATED</span>Thomson's watermelon atom. (Bug from v7.2: closed.)</li>
+  <li><span class="tag new">NEW FEATURE</span>Electron count = nucleus charge = the element's place in Mendeleev's table.</li>
+  <li><span class="tag dep">KNOWN ISSUE</span>A circling electron should radiate and spiral in. Patch: Bohr, VII.5.</li>
+  <li><span class="tag note">CAMEO</span>The author, George Gamow (Geo to his friends), joins as a hologram for his firsthand stories. His entrance: a folding boat, a sea and no weather report (BONUS).</li>
+  <li><span class="tag new">INSTALLED</span>SCATTER RADAR Mk I: shoulder probe radar. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>VII.4: why a furnace doesn't fry you with X-rays.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">LIGHT RANGER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f4/index.html" style="text-decoration:none">Next: file VII.4 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH7_K=3;window.CH7_CARD=["SCATTER RADAR Mk I", "Scatter Radar Mk I installed. Fires probes into fog and maps what's inside. IMAGING SUITE ONLINE.", "Find the core, size it, and do it again on tougher foil to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('atom')||PW_ICON('radio')</script>
+<script src="../ch7lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH7.page()</script>
+</body>
+</html>

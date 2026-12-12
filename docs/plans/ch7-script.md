@@ -12,7 +12,7 @@ Written 2026-12-11. No images were made, the app was not touched, nothing was pu
 | STRETCH | VII.2 and VII.7 written in full and built by default. If cut: `REQ[7]=[1,3,4,5,6]`; their Archive records unlock with the next/previous CORE file (VII.2 → `subs[3]`, VII.7 → `subs[6]`); VII.6 takes the finale (part card wrap line `IMAGING SUITE + QUANTUM CHIPS ONLINE`, the half-smile moves to p48, hand-off line moves to VII.6). | |
 | Patch numbering | v7.0 to v7.20 | as SUIT-PLAN |
 | Field Test | optional stars 0–3 | |
-| **Geo (the Gamow hologram)** | **DECIDED (owner, 2026-12-11): he appears, in every firsthand scene and in the finale.** On screen and in speaker labels he is **Geo** (George Gamow’s real nickname among friends); the narrator and the Archive still say “George Gamow” for the real person, and Vera calls him “Professor” when she is being dry. Look: a lanky, rumpled giant (about 1.9 m), untidy fair hair, a crooked mischievous grin, a cartoonist’s pen behind one ear; a translucent cyan-sepia hologram whose projection **glitches when he tells a joke**; playful, not an academic in tweed. **First appearance: VII.3, opening with the kayak-escape entrance (panels k1–k5, BONUS, NOT IN THE BOOK; see `stretch`-style section below and `GEO.md`).** Firsthand scenes: the Crocodile tea party (VII.3), Bohr’s Westerns (VII.5), Solvay 1930 (VII.6), Dirac’s remarks (VII.7). Story speaker code `g` (name tag `GEO (HOLO)`, sepia-cyan). **No fallback is built or promised.** `window.PW_GAMOW_CAMEO` stays in `story.js` only as a developer toggle (default `true`). Model sheet: `tools/sheets/ch7-H0/geo-model.jpg` (prompt in `GEO.md`). | closed |
+| **Geo (the Gamow hologram)** | **DECIDED (owner, 2026-12-11): he appears, in every firsthand scene and in the finale.** On screen and in speaker labels he is **Geo** (George Gamow’s real nickname among friends); the narrator and the Archive still say “George Gamow” for the real person, and Vera calls him “Professor” when she is being dry. Look: a lanky, rumpled giant (about 1.9 m), untidy fair hair, a crooked mischievous grin, a cartoonist’s pen behind one ear; a translucent cyan-sepia hologram whose projection **glitches when he tells a joke**; playful, not an academic in tweed. **First appearance: VII.3, opening with the kayak-escape entrance (panels k1–k5, BONUS; see `stretch`-style section below and `GEO.md`).** Firsthand scenes: the Crocodile tea party (VII.3), Bohr’s Westerns (VII.5), Solvay 1930 (VII.6), Dirac’s remarks (VII.7). Story speaker code `g` (name tag `GEO (HOLO)`, sepia-cyan). **No fallback is built or promised.** `window.PW_GAMOW_CAMEO` stays in `story.js` only as a developer toggle (default `true`). Model sheet: `tools/sheets/ch7-H0/geo-model.jpg` (prompt in `GEO.md`). | closed |
 | Vera's smile | **1 of 7 files: VII.7 (finale, p55), a half-smile.** Running total: II.4, III.2, III.6, IV.5, V.5, VI.5, VII.7 = **7 smiles in 32 files** (about one in five). Her single **full** smile stays reserved for the last panel of Chapter VIII. Elsewhere, tells only (eyebrow, looks away, pushes the tablet over). | |
 | Vera's arc (SUIT-PLAN, VII) | Sceptic of quantum weirdness; the uncertainty gag (VII.6: she steps out, Avram writes her position after the door shuts). **"The Avram effect"** (equipment breaks near him, after the Pauli effect): she names it in VII.5 and starts a joke log. Bohr's slowness lets her be kind to Avram's (VII.5). | |
 | The Ledger | Enters at **Avram 13, Vera 1**. Avram +1 in VII.6 ("I'll just use gentle light AND sharp light": 14). Ends at **Avram 14, Vera 1**. The **Avram Effect log** is separate (fiction gag, not Ledger): opens at 1 in VII.5, 2 in VII.7. | |
@@ -219,11 +219,11 @@ Image prompts (sheets L2, L3, H1, H2; section 7):
 
 ### VII.2 TOY: "Crystal Shot" (`toys.js`, root `#crystal-root`)
 Toy `<h2>`: **Toy: Crystal Shot**. Lead: *An X-ray beam, a crystal on a turntable, a detector. You get six shots to find three bright angles. Then change the beam and watch the angles move. Then read a parabola screen.*
-**Physics.** Bragg condition `2d·sinθ = nλ` (BONUS, NOT IN THE BOOK as a formula; the book describes it in words). Toy crystal spacing **d = 0.282 nm** (rock salt, BONUS). Beam 1 **λ = 0.154 nm** → bright at **15.8°, 33.1°, 55.0°** (n = 1, 2, 3). Beam 2 (faster electrons, shorter waves) **λ = 0.100 nm** → **10.2°, 20.8°, 32.1°**. Each shot at angle θ returns brightness and a "path dial" showing the extra path in wavelengths, `2d·sinθ/λ` (e.g. 1.73 at 25°), so players can reason instead of sweeping.
+**Physics.** Bragg condition `2d·sinθ = nλ` (BONUS as a formula; the book describes it in words). Toy crystal spacing **d = 0.282 nm** (rock salt, BONUS). Beam 1 **λ = 0.154 nm** → bright at **15.8°, 33.1°, 55.0°** (n = 1, 2, 3). Beam 2 (faster electrons, shorter waves) **λ = 0.100 nm** → **10.2°, 20.8°, 32.1°**. Each shot at angle θ returns brightness and a "path dial" showing the extra path in wavelengths, `2d·sinθ/λ` (e.g. 1.73 at 25°), so players can reason instead of sweeping.
 - **M1 "Three Bright Angles".** Beam 1, 6 shots, find all three within ±1° (a hit marks the peak).
 - **M2 "Shorter Waves".** Beam 2: predict the first bright angle (type it; ±1°) before shooting; then find all three with 6 shots.
 - **M3 "Read the Screen".** A parabola screen shows two elements: count the isotopes of each (chlorine 2, cadmium 8) and drag mass tags 35 and 37 onto chlorine's two curves (heavier = less bent).
-- **M4 EXPERT "Unknown Crystal" (optional; BONUS, NOT IN THE BOOK).** Beam 1 (λ = 0.154 nm), spacing hidden. Two crystals, 5 shots each: find the first bright angle (±0.5°), type the spacing `d = λ/(2 sinθ)` (±5%), then **predict** the second bright angle (±1°) before shooting. Crystal X: d = **0.314 nm**, bright at **14.2°, 29.4°, 47.4°**. Crystal Y: d = **0.352 nm**, bright at **12.6°, 25.9°, 41.0°**. The path dial still shows wavelengths of extra path, so a careful player can read d instead of sweeping. Expert stars (`ch[7].ex[2]`): ✦ both spacings; ✦✦ both second-angle predictions right first time. Vera: "Read the dial. Whole numbers are bright. Then do the sum." Win line `Two crystals measured with light. Shorter rulers need shorter waves.` Store: optional `ch[7].ex[2]=true` (never gates `subs`, `chapterDone` or archive unlocks).
+- **M4 EXPERT "Unknown Crystal" (optional; BONUS).** Beam 1 (λ = 0.154 nm), spacing hidden. Two crystals, 5 shots each: find the first bright angle (±0.5°), type the spacing `d = λ/(2 sinθ)` (±5%), then **predict** the second bright angle (±1°) before shooting. Crystal X: d = **0.314 nm**, bright at **14.2°, 29.4°, 47.4°**. Crystal Y: d = **0.352 nm**, bright at **12.6°, 25.9°, 41.0°**. The path dial still shows wavelengths of extra path, so a careful player can read d instead of sweeping. Expert stars (`ch[7].ex[2]`): ✦ both spacings; ✦✦ both second-angle predictions right first time. Vera: "Read the dial. Whole numbers are bright. Then do the sum." Win line `Two crystals measured with light. Shorter rulers need shorter waves.` Store: optional `ch[7].ex[2]=true` (never gates `subs`, `chapterDone` or archive unlocks).
 **Win** (sets `subs[2]`): M1–M3. Stars: 1 + (M1 in ≤ 4 shots) + (M2 prediction right first time).
 **On-screen text.** Readout `ANGLE {a}° · BRIGHTNESS {b} · EXTRA PATH {p} waves`. Hit `Bright: the layers agree ({n} waves extra).`. Miss `Dim: {p} waves. Halfway between agreements.`. M3 pass `Chlorine: two weights, one element. Cadmium: eight.`. Win `X-RAY IMAGER Mk I ONLINE. A crystal is a ruler; the X-rays are what it measures.`
 **Vera lines.** Shot 3 with no hit: "Read the dial. Whole numbers are bright." · M2 predicts a bigger angle: "Shorter waves need less extra path. Smaller angle." · Win: "Six shots. Laue had to wait twelve years for his first."
@@ -275,7 +275,7 @@ Part card: `X-RAY IMAGER Mk I` · online `X-ray Imager Mk I installed. Visor ove
    ['v','Röntgen worked alone for weeks before telling anyone, checking everything. Then he photographed his wife’s hand: bones and her wedding ring.'],
    ['a','A love letter, in bones.'],
    ['v','That’s… actually a nice way to put it. Within months, doctors everywhere were using the rays.'],
-   ['v','BONUS, NOT IN THE BOOK: he was the first person ever given the Nobel Prize in Physics, in 1901, and he never patented the discovery.'],
+   ['v','BONUS: he was the first person ever given the Nobel Prize in Physics, in 1901, and he never patented the discovery.'],
    ['n','FILED.']]}]},
 ```
 `R` row: `[7,'HOLO-RECORD','The first X-ray picture','A hand with a ring.','firstXray',2],`
@@ -290,20 +290,20 @@ Part card: `X-RAY IMAGER Mk I` · online `X-ray Imager Mk I installed. Visor ove
 ---
 ## VII.3 "Shooting Gallery" (f3) · CORE · Part: SCATTER RADAR Mk I · patches v7.7
 Header small line: `HOLO-FILE VII.3 · THE NUCLEUS`. Story `<h2>`: **Most went through. A few came back.**. Picker hook: *A farm boy from New Zealand with a voice like thunder fires tiny bullets at gold foil and counts flashes in the dark. A few bounce straight back, and the watermelon atom dies. Plus: the author himself, a borrowed motorcycle, and a very loud lord.*
-Sources: notes "Rutherford's Atomic Model". Smile: no (tell: no eyebrows when she says the "took them seriously" line: she means it). Ledger unchanged. **Geo’s debut: the kayak entrance k1–k5 (BONUS, NOT IN THE BOOK), then p17, p18.**
+Sources: notes "Rutherford's Atomic Model". Smile: no (tell: no eyebrows when she says the "took them seriously" line: she means it). Ledger unchanged. **Geo’s debut: the kayak entrance k1–k5 (BONUS), then p17, p18.**
 
 ### VII.3 STORY (`chapters/ch7/f3/story.js`)
 ```js
-/* Holo-file VII.3 "Shooting Gallery": STORY. Facts: ch7 notes, Rutherford biography, the Crocodile, Gamow's tea-party story (his verse summarised, not quoted), alpha scattering, Geiger and Marsden, Fowler, the nuclear atom. Speaker g = Geo hologram (see section 0). Art: assets/art/ch7/p16..p23.jpg and k1..k5.jpg (Geo’s entrance, BONUS, NOT IN THE BOOK). */
+/* Holo-file VII.3 "Shooting Gallery": STORY. Facts: ch7 notes, Rutherford biography, the Crocodile, Gamow's tea-party story (his verse summarised, not quoted), alpha scattering, Geiger and Marsden, Fowler, the nuclear atom. Speaker g = Geo hologram (see section 0). Art: assets/art/ch7/p16..p23.jpg and k1..k5.jpg (Geo’s entrance, BONUS). */
 window.CH7_F3_STORY=[
  {img:'../../../assets/art/ch7/p16.jpg',alt:'Manchester around 1909: Ernest Rutherford, a big broad-shouldered man in his late thirties with a thick moustache and a booming laugh, stands in a laboratory full of brass apparatus and glass, gesturing at a small lead box; young assistants look on',lines:[
   ['n','MANCHESTER. ERNEST RUTHERFORD.'],
   ['v','Born 1871 near Nelson, New Zealand. At 24, to Cambridge under Thomson. Then Montreal, where he started on radioactivity. Then Manchester. In 1919 he got Thomson’s job at the Cavendish.'],
   ['a','So he replaced his own teacher.'],
   ['v','And then knocked down his teacher’s atom. Politely. With bullets.']]},
- /* ===== GEO'S ENTRANCE: THE KAYAK (BONUS, NOT IN THE BOOK). Facts: Gamow's own memoir and biographies (summer 1932, from near Alupka in Crimea toward Turkey, collapsible kayak, his wife Rho, the storm on the second day, blown back to a tiny beach, hospital for a couple of days, Solvay 1933). Checked against the memoir text; brandy and other grown-up details omitted. Anything uncertain is left vague. ===== */
+ /* ===== GEO'S ENTRANCE: THE KAYAK (BONUS). Facts: Gamow's own memoir and biographies (summer 1932, from near Alupka in Crimea toward Turkey, collapsible kayak, his wife Rho, the storm on the second day, blown back to a tiny beach, hospital for a couple of days, Solvay 1933). Checked against the memoir text; brandy and other grown-up details omitted. Anything uncertain is left vague. ===== */
  {img:'../../../assets/art/ch7/k1.jpg',alt:'The hangar: a translucent cyan-sepia hologram flickers in beside the hologram table, a very tall, lanky, rumpled man with untidy fair hair, a crooked mischievous grin and a cartoonist’s pen behind one ear, holding a folding paddle with holographic water dripping off his sleeves; Avram points at him, startled; Vera at the console raises one eyebrow',lines:[
-  ['n','BONUS, NOT IN THE BOOK. HOLO-PLAYBACK: INCOMING.'],
+  ['n','BONUS. HOLO-PLAYBACK: INCOMING.'],
   ['a','Who’s THAT? And why is he wet?'],
   ['g','Geo. Everyone called me Geo. George Gamow, the author, here to tell you the parts I saw with my own eyes. First, my best entrance. The time I tried to leave a country in a folding boat.'],
   ['v','Professor. It’s a lab, not a talk show.'],
@@ -323,7 +323,7 @@ window.CH7_F3_STORY=[
   ['g','The Black Sea.'],
   ['v','Of course you did.']]},
  {img:'../../../assets/art/ch7/k4.jpg',alt:'A cyan hologram replay of a rough sea: foam streams off the crests, the kayak tilts up a steep wave, the tall paddler digs in hard while the smaller figure crouches low; a glowing wind-arrow pushes the boat backwards; the hologram man mimes being pushed back, his grin turned to a comic grimace; Avram winces',lines:[
-  ['n','BONUS, NOT IN THE BOOK. LESS THAN 36 HOURS OUT: THE WEATHER TURNED.'],
+  ['n','BONUS. LESS THAN 36 HOURS OUT: THE WEATHER TURNED.'],
   ['g','By the second day the wind blew foam off the tops of the waves. Rho could no longer hold the paddle, so it was all me.'],
   ['g','The wind pressed so hard on my chest that the boat started moving backwards.'],
   ['a','Backwards. In a boat.'],
@@ -379,7 +379,7 @@ window.CH7_F3_STORY=[
 ```
 Image prompts (sheets L3, L4, H2, H3; section 7):
 - **p16** (historical): Manchester c. 1909; Ernest Rutherford, big, broad-shouldered, late thirties, thick moustache, booming laugh, in a lab of brass apparatus and glass, gesturing at a small lead box; young assistants.
-- **k1** (lab, Geo model ref; BONUS, NOT IN THE BOOK): hangar; beside the hologram table a translucent cyan-sepia hologram of Geo (George Gamow) (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, cyan-sepia with faint glitch lines), flickering in as if just arrived, holding a collapsible paddle, tiny holographic water dripping from his sleeves; Avram pointing, startled; Vera at the console, one eyebrow raised.
+- **k1** (lab, Geo model ref; BONUS): hangar; beside the hologram table a translucent cyan-sepia hologram of Geo (George Gamow) (very tall, lanky, rumpled, untidy fair hair, crooked mischievous grin, cartoonist’s pen behind one ear, cyan-sepia with faint glitch lines), flickering in as if just arrived, holding a collapsible paddle, tiny holographic water dripping from his sleeves; Avram pointing, startled; Vera at the console, one eyebrow raised.
 - **k2** (lab, Geo model ref): a cyan hologram replay above the table: a small collapsible kayak with two paddlers on a calm blue sea at dawn, a rocky coast behind with one tiny white observatory dome on a hill; Geo hologram beside it pointing; Avram leaning in, arms folded; Vera unimpressed. No flags, no text.
 - **k3** (lab, Geo model ref): cyan hologram replay of a calm night sea under a full moon, a school of porpoises around the little kayak, a basket of strawberries between two paddlers who have both fallen asleep leaning back; Avram laughing silently; Vera pinching the bridge of her nose.
 - **k4** (lab, Geo model ref): cyan hologram replay of a rough sea, foam streaming off wave crests, the kayak tilting up a steep wave, the tall paddler digging in while the smaller figure crouches low; a glowing wind-arrow pushing the boat backwards; Geo hologram miming being pushed back, grin turned comic-grim; Avram wincing.
@@ -426,7 +426,7 @@ Toy `<h2>`: **Toy: Gold Foil Gallery**. Lead: *Somewhere in the fog is a nucleus
   <li><span class="tag dep">DEPRECATED</span>Thomson's watermelon atom. (Bug from v7.2: closed.)</li>
   <li><span class="tag new">NEW FEATURE</span>Electron count = nucleus charge = the element's place in Mendeleev's table.</li>
   <li><span class="tag dep">KNOWN ISSUE</span>A circling electron should radiate and spiral in. Patch: Bohr, VII.5.</li>
-  <li><span class="tag note">CAMEO</span>The author, George Gamow (Geo to his friends), joins as a hologram for his firsthand stories. His entrance: a folding boat, a sea and no weather report (BONUS, NOT IN THE BOOK).</li>
+  <li><span class="tag note">CAMEO</span>The author, George Gamow (Geo to his friends), joins as a hologram for his firsthand stories. His entrance: a folding boat, a sea and no weather report (BONUS).</li>
   <li><span class="tag new">INSTALLED</span>SCATTER RADAR Mk I: shoulder probe radar. Win the toy to bring it online.</li>
   <li><span class="tag note">NEXT</span>VII.4: why a furnace doesn't fry you with X-rays.</li></ul></div>
 </div>
@@ -457,11 +457,11 @@ Part card: `SCATTER RADAR Mk I` · online `Scatter Radar Mk I installed. Fires p
    ['n','FILED.']]}]},
 ```
 `R` rows: `[7,'FIELD NOTE FROM GAMOW','The Crocodile','Rutherford’s nickname, a carving and a motorcycle.','crocodile',3],` `[7,'HOLO-RECORD','Counting flashes in the dark','By eye, through a microscope.','countingFlashes',3],`
- BONUS record, NOT IN THE BOOK (key `kayak`; grep-checked: no collision in Chapters I–VII):
+ BONUS record (key `kayak`; grep-checked: no collision in Chapters I–VII):
 ```js
- kayak:{type:'HOLO-RECORD',title:'Geo’s escape attempt',sub:'Chapter VII · BONUS, NOT IN THE BOOK · the Black Sea, 1932',panels:[
+ kayak:{type:'HOLO-RECORD',title:'Geo’s escape attempt',sub:'Chapter VII · BONUS · the Black Sea, 1932',panels:[
   {img:'../assets/art/ch7/k4.jpg',alt:'The kayak tilting up a steep wave in the storm',lines:[
-   ['n','HOLO-RECORD. BONUS, NOT IN THE BOOK. SOURCES: GAMOW’S OWN MEMOIR AND BIOGRAPHIES.'],
+   ['n','HOLO-RECORD. BONUS. SOURCES: GAMOW’S OWN MEMOIR AND BIOGRAPHIES.'],
    ['v','Summer 1932. Gamow and his wife, Lyubov Vokhmintseva (“Rho”, also a physicist), tried to paddle a collapsible kayak from Crimea toward Turkey, on the far side of the Black Sea. About a hundred and seventy miles by his own estimate.'],
    ['v','They carried no forecast. Weather forecasts were not for sharing, and asking could draw attention. On the second day the weather turned hostile and they were blown back to a small beach.'],
    ['a','What did they eat?'],
@@ -993,7 +993,7 @@ Toy `<h2>`: **Toy: Track Reader**. Lead: *Ten cloud-chamber photographs, three m
 ### VII.7 FIELD TEST: "Energy Budget" (BUDGET BUILD) · optional
 **Scenario.** *The lab wants to make electron-positron pairs from light. Pick a gamma source that can actually do it, and say where the leftover energy goes. Then the reverse: power a 10-watt lamp for one minute with annihilations. How many pairs?*
 **One level up.** The story said "enough energy". Here the player computes the threshold, rejects a source that can't reach it, accounts for every MeV, and runs E = mc² backwards to a count.
-**Physics.** Electron rest energy 0.511 MeV → pair threshold **1.022 MeV** (needs a nucleus nearby to balance momentum; noted, not computed). Sources (BONUS, NOT IN THE BOOK): A 0.662 MeV (**can't**), B 1.33 MeV (**yes, extra 0.31 MeV**, shared as the pair's motion), C 2.61 MeV (**yes, extra 1.59 MeV**). Lamp: 10 W × 60 s = 600 J; one annihilation = 1.022 MeV = 1.64×10⁻¹³ J → **≈ 3.7×10¹⁵ pairs**.
+**Physics.** Electron rest energy 0.511 MeV → pair threshold **1.022 MeV** (needs a nucleus nearby to balance momentum; noted, not computed). Sources (BONUS): A 0.662 MeV (**can't**), B 1.33 MeV (**yes, extra 0.31 MeV**, shared as the pair's motion), C 2.61 MeV (**yes, extra 1.59 MeV**). Lamp: 10 W × 60 s = 600 J; one annihilation = 1.022 MeV = 1.64×10⁻¹³ J → **≈ 3.7×10¹⁵ pairs**.
 **Inputs (v2, no multiple choice).** Source picker with `TEST`; then an **energy ledger of three numeric boxes**: `rest-mass cost` (MeV), `motion of the pair` (MeV) and `unaccounted` (MeV). A gauge reads `source − (rest + motion + unaccounted)` and shows BALANCED only when it is zero. Correct: rest **1.022**, motion = source − 1.022 (B 0.31, C 1.59), unaccounted **0.00**. Source A can never balance (the gauge shows −0.36 MeV: the player reads that deficit and rejects it). Then pairs (mantissa + exponent).
 **Stars.** ★ a valid source and A rejected after reading its deficit · ★ ledger balanced with motion ±0.02 MeV and unaccounted 0.00 · ★ pair count within 10%.
 **Text.** `Source {k}: {e} MeV. {verdict}` / `Lamp: {n} pairs per minute.`. Final `Budget balanced: mass to light, light to mass, nothing lost.`
@@ -1038,7 +1038,7 @@ Part card: `TRACK CAMERA Mk I` · online `Track Camera Mk I installed. IMAGING S
   {img:'../assets/art/ch7/p52.jpg',alt:'The Dirac-sea hologram with the bubble and the duck',lines:[
    ['v','Dirac filled the sea so nothing could fall in. Gamow’s deep-sea fish sees bubbles from a sunken ship rising, and decides they have negative weight. The bubble is the positron.'],
    ['a','And the duck?'],
-   ['v','Not in the book.'],
+   ['v','BONUS. Gamow never met the duck.'],
    ['n','FILED.']]}]},
  andromeda:{type:'OPEN CASE',title:'Is Andromeda made of antimatter?',sub:'Chapter VII · one kind, or two?',panels:[
   {img:'../assets/art/ch7/a7.jpg',alt:'A large cyan hologram of the Andromeda galaxy turning slowly above the hologram table, half tinted normal cyan and half a faint mirrored violet; Avram and Vera stand on either side looking up; a dim warning glow where the two halves meet',lines:[
@@ -1147,7 +1147,7 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
   - **Compton's arrest**: second-hand; stamped UNSURE.
   - **Pauli effect**: a legend; stamped UNSURE.
   - **G. P. Thomson's electron diffraction** was 1927, with Davisson and Germer separately (the notes run them together as "with"); the story keeps them separate.
-- **BONUS, NOT IN THE BOOK (labelled in the UI):** Bragg's formula and the rock-salt/copper numbers; modern chlorine masses and abundances; work functions (K 2.29, Na 2.36, Zn 4.3) and the fictional Alloy X; hc = 1240 eV·nm; the toy photon/current numbers; hydrogen's eV levels; the slit-spot formula; gamma source energies; Röntgen's first Nobel and no patent (`firstXray`); the drummer tie-ins.
+- **BONUS (labelled in the UI):** Bragg's formula and the rock-salt/copper numbers; modern chlorine masses and abundances; work functions (K 2.29, Na 2.36, Zn 4.3) and the fictional Alloy X; hc = 1240 eV·nm; the toy photon/current numbers; hydrogen's eV levels; the slit-spot formula; gamma source energies; Röntgen's first Nobel and no patent (`firstXray`); the drummer tie-ins.
 - **Callbacks checked:** Democritus (Ch I), Young's slits and Newton vs Huygens (Ch III), equipartition and statistics (Ch IV), Faraday's electrolysis charge (Ch V), E = mc², the 1905 paper and the box (Ch VI). The Chapter VI hand-off line ("Light, arriving in packets… Next chapter") is paid off at p1 and p28.
 - **Teen-safety:** p25 oven, p38 puff, p18 motorcycle and p34 toy pistols are comic and harmless; the "drops to widen pupils" stays vague (no drug named); the monastery story has no weapons drawn and is framed as a misunderstanding; Crookes' séances show no ghosts. Nothing romantic about Vera.
 - **Brand check:** no brands; film titles not named; no franchise words (grep-checked: Iron Man, Stark, Marvel, Pepper, Jarvis, arc reactor, repulsor). Plain chest in every lab prompt; parts on gauntlet, visor, shoulders, forearms, back pack, helmet side.
@@ -1155,7 +1155,7 @@ Each named panel uses that panel's per-panel prompt from its file section verbat
 - **Refrain:** "The first prototype only exploded a little." once (p38), with the book's single shown explosion (a comic puff).
 - **Duck:** once, p52 (on the Dirac sea). The `donkey` record reuses p52 and jokes that the duck isn't in the book.
 - **Vera's smile budget:** II.4, III.2, III.6, IV.5, V.5, VI.5, VII.7 (half-smile) → **7 smiles in 32 files** (about one in five). Her single full smile is still unused, reserved for the last panel of Chapter VIII. Tells used elsewhere: tablet pushed over (p7, p47), looks away (VII.4), no eyebrows (p21), two eyebrows (p38), one eyebrow (p1, p50).
-- **Geo:** decided (owner, 2026-12-11): appears from VII.3 on and in the finale; entrance scene k1–k5 is BONUS, NOT IN THE BOOK (facts: summer 1932, Crimea toward Turkey, collapsible kayak, wife Rho, about 36 hours, storm, turned back, later conference exit; sources listed in `GEO.md`).
+- **Geo:** decided (owner, 2026-12-11): appears from VII.3 on and in the finale; entrance scene k1–k5 is BONUS (facts: summer 1932, Crimea toward Turkey, collapsible kayak, wife Rho, about 36 hours, storm, turned back, later conference exit; sources listed in `GEO.md`).
 
 ## 9. OPEN QUESTIONS (defaults used)
 1. ~~Gamow cameo~~ **Resolved (owner, 2026-12-11):** yes, as Geo, including the finale; entrance is the kayak escape.

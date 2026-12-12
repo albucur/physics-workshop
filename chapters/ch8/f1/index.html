@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VIII.1 — Rays From Nowhere</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch8.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VIII</a>
+  <h1 class="hd"><small>HOLO-FILE VIII.1 · RADIOACTIVITY</small></h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">The drawer that glowed</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Half-Life Dice</h2>
+  <p class="lead">Two hundred atoms on a tray. Every tick, each one flips a weighted coin. You can't say which will go, but you can say how fast the crowd shrinks. Find the half-life from noisy counts, predict when a sample is safe, then walk uranium down to lead.</p>
+  <div id="dice-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A crowd clapping after a gig: you can't say which person stops next, but you can hear the applause halve every few seconds. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Hot Sample Handler <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">A mixed sample gives off alphas, betas and gammas. Build the thinnest, lightest shield that stops what can be stopped, then decide how long the sample must be stored before its gamma count drops under the lab limit.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VIII.1 · Rays From Nowhere</h2>
+<div class="patch">
+ <div class="pn"><h3>v8.0 — BECQUEREL: RADIOACTIVITY (1896)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Uranium crystals darken plates in a dark drawer. Nothing chemical or physical changes it: it comes from inside the atom. Discovered thanks to bad weather.</li></ul></div>
+ <div class="pn"><h3>v8.1 — THE CURIES: POLONIUM AND RADIUM</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Ore is ~5× too active → hidden elements. Polonium (for Poland), radium (~2 million × uranium). From a ton of "worthless" residue.</li>
+  <li><span class="tag note">NOTE</span>Her notebooks still show radioactive fingerprints.</li></ul></div>
+ <div class="pn"><h3>v8.2 — RUTHERFORD: THREE KINDS OF RAYS</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Alpha (paper stops it), beta (millimetres of aluminium), gamma (centimetres of lead).</li></ul></div>
+ <div class="pn"><h3>v8.3 — RUTHERFORD AND SODDY: TRANSMUTATION; THE SURVIVAL LAW</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Alpha: two places left, four lighter. Beta: one place right. U-238 → Pb-206 by 8 α and 6 β. Four families.</li>
+  <li><span class="tag new">NEW FEATURE</span>An atom never ages: a fixed share decays each day. Half-lives from 4.5 billion years (uranium) to ~10⁻⁴ s.</li>
+  <li><span class="tag note">CALLBACK</span>"We open it" (VII.7): opened.</li>
+  <li><span class="tag note">LEDGER</span>Avram 14. Vera 1. Avram Effect log: 2.</li>
+  <li><span class="tag new">INSTALLED</span>RADIATION COUNTER Mk I: spine, base. CORE 1/7.</li>
+  <li><span class="tag note">NEXT</span>VIII.2: how does anything get OUT of a nucleus? The author answers in person.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">RADIATION COUNTER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f2/index.html" style="text-decoration:none">Next: file VIII.2 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH8_K=1;window.CH8_CARD=["RADIATION COUNTER Mk I", "Radiation Counter Mk I installed at the base of the spine. CORE 1/7.", "Find a half-life, predict a safe date and walk uranium to lead to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('core')||PW_ICON('atom')</script>
+<script src="../ch8lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH8.page()</script>
+</body>
+</html>

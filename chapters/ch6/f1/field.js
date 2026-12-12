@@ -1,0 +1,4 @@
+/* VI.1 Field Test (v23 building block via CH6.quiz). */
+(function(){const g=slow=>()=>{const T=[10,15,20,25,30][Math.floor(Math.random()*5)],d=[0.5,0.75,1,1.5][Math.floor(Math.random()*4)];return {T,d,v:d/((slow?2.5:2)*T/60)}};
+CH6.quiz('ft-root',{hook:'PW_FT61',missions:[1,2,3].map(k=>({n:'Run '+k,gen:g(k===3),t:p=>'The duck falls off at the bridge (Gamow’s original: a bottle). The rower notices after <b>'+p.T+' min</b>, turns at once and rows back'+(k===3?' at only <b>2/3</b> of his outward water-speed':' at the same water-speed')+'. The duck is picked up <b>'+p.d+' mi</b> below the bridge. The boat’s own speed is not given. Forecast the river speed.',f:[{l:'River',u:'mph',a:p=>p.v,rel:0.05}],ok:'Spot on.',v:k===3?'The rower came back slower: in the raft view, how long was the return?':'Off. Try riding with the water.'})),
+ win:{msg:'Rescue drill filed.',vera:'Three ducks, three rivers. The raft view wins every time. I’m still annoyed.'}},true)})();

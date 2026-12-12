@@ -332,7 +332,7 @@ Toy `<h2>`: **Toy: Missing Energy**. Lead: *Every beta decay releases the same t
 - **M1 "What the Ghost Took".** Five decays shown with Eₑ (0.12, 0.40, 0.75, 0.28, 0.95): enter each neutrino share (0.88, 0.60, 0.25, 0.72, 0.05). Pass all ±0.01.
 - **M2 "Ellis's Heat".** 10¹⁰ decays heat the lead; predict the energy deposited if energy were NOT carried off (10¹⁰ MeV) vs the measured (3.3×10⁹ MeV). The player fills a two-box ledger for the energy that never reached the lead: `carried off by something unseen` and `destroyed`, in MeV per decay (average electron 0.33, so **0.67 missing**). Pass: the missing share is **0.67 (±0.02)** and the whole of it sits in the first box, with 0.00 in the second (the toy shows a red `ENERGY DOES NOT BALANCE` bar until the two boxes add to what is missing, so the model is chosen by the numbers, not a button).
 - **M3 "Two Flashes".** A tank logs 40 flashes over a minute (toy). Mark pairs where a second flash follows within 10 µs. Pass with the **3 real pairs** found and no false pair.
-- **M4 EXPERT "Close the Triangle" (optional; BONUS, NOT IN THE BOOK; toy units).** A nucleus at rest decays. The cloud-chamber board shows two visible tracks as momentum arrows. The player sets a third arrow (direction dial and magnitude slider) so the three sum to zero; a `CLOSED` light shows when the sum is under 0.05.
+- **M4 EXPERT "Close the Triangle" (optional; BONUS; toy units).** A nucleus at rest decays. The cloud-chamber board shows two visible tracks as momentum arrows. The player sets a third arrow (direction dial and magnitude slider) so the three sum to zero; a `CLOSED` light shows when the sum is under 0.05.
   | Event | Electron | Nucleus | Missing arrow |
   |---|---|---|---|
   | 1 | 3.0 at 0° | 2.0 at 90° | **3.61 at 213.7°** |
@@ -474,7 +474,7 @@ Toy `<h2>`: **Toy: Cyclotron Rhythm**. Lead: *Flip the voltage across the gap at
 - **M1 "Proton Beat".** B = 1.00 T. Tune the oscillator dial to 15.2 MHz (±0.2). Off-beat: the spiral stalls and drifts (visible).
 - **M2 "Alpha Beat".** Swap to an alpha (2× charge, ~4× mass): **7.6 MHz** (±0.15). Avram's hint line: "Double charge, four times mass. Half the beat."
 - **M3 "Size It".** Protons, 1 T, need 5.0 MeV for lithium with margin: choose the dee radius (**0.32 m**, ±0.01) and the number of laps at 50 kV per gap crossing (100 keV per lap → **50 laps**).
-- **M4 EXPERT "Mystery Beam" (optional; BONUS, NOT IN THE BOOK).** B = 1.00 T, 50 kV per gap crossing. An unknown beam is loaded. The player tunes the beat until it stops stalling, reads the kick per crossing from the energy meter, then types the particle's **charge q** (in proton charges) and **mass m** (in proton masses, whole numbers) using `f = 15.2 MHz × q/m` and `kick = q × 50 keV`.
+- **M4 EXPERT "Mystery Beam" (optional; BONUS).** B = 1.00 T, 50 kV per gap crossing. An unknown beam is loaded. The player tunes the beat until it stops stalling, reads the kick per crossing from the energy meter, then types the particle's **charge q** (in proton charges) and **mass m** (in proton masses, whole numbers) using `f = 15.2 MHz × q/m` and `kick = q × 50 keV`.
   | Beam | Tuned beat | Kick per crossing | Answer |
   |---|---|---|---|
   | 1 | 7.6 MHz | 50 keV | **q 1, m 2** (a heavy hydrogen nucleus; the same beat as an alpha, but half the kick) |
@@ -703,7 +703,7 @@ window.CH8_F6_STORY=[
   ['v','On Earth, the easiest fuel is heavy hydrogen: deuterium, about one water molecule in three thousand, and tritium, made in reactors. They need hundreds of millions of degrees, and no wall can touch that.'],
   ['v','So you hold the hot gas with magnets. Princeton built a twisted ring. Los Alamos named one of theirs the Perhapsatron.'],
   ['a','Perhaps-a-tron.'],
-  ['v','Gamow, writing in 1961, thought success might come soon. BONUS, NOT IN THE BOOK: in 2022 a laser experiment got more energy out than its lasers put in. A working power plant doesn’t exist yet.']]},
+  ['v','Gamow, writing in 1961, thought success might come soon. BONUS: in 2022 a laser experiment got more energy out than its lasers put in. A working power plant doesn’t exist yet.']]},
  {img:'../../../assets/art/ch8/p44.jpg',alt:'The suit from behind in a darkened hangar: the whole spine channel lights up from bottom to top in a steady vertical cyan glow as a final small bright module seats at the top; the chest, seen at an angle, stays plain red and silver; Avram turns his head to see the glow; Vera stands back with the tablet lowered',lines:[
   ['n','STAR CORE: INSTALLED. CORE: 6 OF 7. SPINE: ONLINE.'],
   ['v','A star, on your back. Small, contained, held by magnets.'],
@@ -756,7 +756,7 @@ Toy `<h2>`: **Toy: Magnetic Bottle**. Lead: *A gas at a hundred million degrees 
   <li><span class="tag note">NOTE</span>Gram for gram, you out-glow the Sun.</li></ul></div>
  <div class="pn"><h3>v8.20 — FUSION ON EARTH</h3><ul>
   <li><span class="tag new">NEW FEATURE</span>Deuterium (1 molecule in ~3,000) and tritium; magnetic bottles; the Stellarator; the Perhapsatron.</li>
-  <li><span class="tag note">BONUS, NOT IN THE BOOK</span>2022: first lab fusion to give out more than the lasers put in. No power plant yet.</li></ul></div>
+  <li><span class="tag note">BONUS</span>2022: first lab fusion to give out more than the lasers put in. No power plant yet.</li></ul></div>
  <div class="pn"><h3>v8.21 — SPINE ONLINE</h3><ul>
   <li><span class="tag new">INSTALLED</span>STAR CORE: top of the spine. CORE 6/7. The whole spine glows. Chest: plain, as designed.</li>
   <li><span class="tag note">NEXT</span>VIII.7: full-suit diagnostics. Everything, at once. The last file.</li></ul></div>
@@ -778,7 +778,7 @@ Part card: `STAR CORE` · online `Star Core installed at the top of the spine. C
   {img:'../assets/art/ch8/p43.jpg',alt:'The ring-shaped plasma chamber hologram',lines:[
    ['n','FIELD NOTE.'],
    ['v','Most machines get grand names. Los Alamos called one of its early fusion devices the Perhapsatron: perhaps it will work.'],
-   ['v','Gamow liked that. So do we. BONUS, NOT IN THE BOOK: it is still “perhaps”, sixty-odd years later, but closer.'],
+   ['v','Gamow liked that. So do we. BONUS: it is still “perhaps”, sixty-odd years later, but closer.'],
    ['n','FILED.']]}]},
  doughnut:{type:'BONUS',title:'Wheeler’s doughnut',sub:'Chapter VIII · a fun idea nobody built',panels:[
   {img:'../assets/art/ch8/a4.jpg',alt:'A cyan hologram of a gigantic battleship hanging from a cable as thin as a spider’s thread, made of linked glowing rings; Avram looks up at it open-mouthed; Vera checks a reading on her tablet',lines:[
@@ -842,7 +842,7 @@ window.CH8_F7_STORY=[
  {img:'../../../assets/art/ch8/p49.jpg',alt:'A cyan hologram of cobalt atoms frozen nearly to absolute zero inside a strong magnet, all their spins lined up, electrons streaming out mostly from one end; Avram stands in front of it explaining with both hands, as if teaching; Vera listens with her arms crossed, writing a mark on her tablet',lines:[
   ['a','No, wait. I get it. Freeze cobalt nearly to absolute zero, line up all the spins with a magnet. If the mirror’s fair, the electrons come out of both ends equally.'],
   ['a','They don’t. Mostly one end. And the mirror image of that comes out of the OTHER end, which never happens. So the mirror version is a different experiment.'],
-  ['v','Correct. Chien-Shiung Wu and colleagues did it, 1956 to 57. BONUS, NOT IN THE BOOK: Gamow doesn’t name her. We do.'],
+  ['v','Correct. Chien-Shiung Wu and colleagues did it, 1956 to 57. BONUS: Gamow doesn’t name her. We do.'],
   ['a','So I lost my bet. By explaining why I lost my bet.'],
   ['n','LEDGER: VERA, TWO.'],
   ['v','You explained it perfectly. I’ll take the point anyway.']]},
@@ -914,7 +914,7 @@ Toy `<h2>`: **Toy: Mirror Test**. Lead: *Three checks the finished suit runs on 
 **Physics.** From Gamow's Table 1 (mass in electron masses; lifetime): light group: electron 1 (stable), neutrino 0 (stable), muon 207 (2.2 µs); middle: pions ~270 (charged 2.6×10⁻⁸ s; neutral ~10⁻¹⁶ s), kaon ~966 (~10⁻⁸ s); heavy: proton 1,836 (stable), neutron 1,839 (~10³ s, free), lambda 2,182, sigma 2,330, xi 2,585 (~10⁻¹⁰ s); photon 0. **Fake: "a neutral particle of 500 electron masses that is stable and was seen to decay"** (stable and decays at once).
 **Inputs.** Drag cards into Light / Middle / Heavy / Light-itself (photon); a STABLE toggle per card; a FAKE stamp.
 **Stars.** ★ groups correct · ★ stable set exactly {electron, neutrino, proton, photon} (free neutron: not stable) · ★ fake caught with no genuine card stamped.
-**Text.** `{card}: {group}, {stable}. {verdict}`. Final `Zoo sorted. A pattern without a theory, in 1961. (BONUS, NOT IN THE BOOK: quarks came a few years later.)`
+**Text.** `{card}: {group}, {stable}. {verdict}`. Final `Zoo sorted. A pattern without a theory, in 1961. (BONUS: quarks came a few years later.)`
 **Vera.** Start: "Heavy, middle, light. Then who lives forever." · Neutron marked stable: "Inside a nucleus, mostly. Alone, it lasts about a quarter of an hour." · 3 stars: "Ranger. Badge withheld: plain chest policy."
 
 ### VIII.7 PATCH NOTES
@@ -963,7 +963,7 @@ Part card: `FULL-SUIT DIAGNOSTICS` · online `Full-Suit Diagnostics passed. 14/1
   {img:'../assets/art/ch8/p48.jpg',alt:'The spinning top beside the mirror',lines:[
    ['n','OPEN CASE.'],
    ['v','Gamow, after the mirror fell, asked where the “through-the-looking-glass” half of the particles had gone. His book has no answer.'],
-   ['v','BONUS, NOT IN THE BOOK: today’s version is the matter question. Every antiparticle Dirac predicted exists, yet the universe is almost all matter. Why the lopsidedness? Still not settled.'],
+   ['v','BONUS: today’s version is the matter question. Every antiparticle Dirac predicted exists, yet the universe is almost all matter. Why the lopsidedness? Still not settled.'],
    ['n','CASE OPEN.']]}]},
  integerMass:{type:'OPEN CASE',title:'Nearly whole numbers',sub:'Chapter VIII · how Gamow ends the book',panels:[
   {img:'../assets/art/ch8/p50.jpg',alt:'The abstract three-tally shape turning over the table',lines:[
@@ -985,7 +985,7 @@ Part card: `FULL-SUIT DIAGNOSTICS` · online `Full-Suit Diagnostics passed. 14/1
   {img:'../assets/art/ch8/a6.jpg',alt:'The case board hologram with one card glowing amber',lines:[
    ['n','COLD CASE. FINAL REVIEW.'],
    ['v','Faraday spent years trying to link gravity to electricity and found nothing. Einstein spent his last decades on a theory joining them. Gamow’s book closes with it unsolved.'],
-   ['v','BONUS, NOT IN THE BOOK: it’s still unsolved. Gravity has not been joined to the quantum world. Gravitational waves were detected in 2015; Einstein would like that.'],
+   ['v','BONUS: it’s still unsolved. Gravity has not been joined to the quantum world. Gravitational waves were detected in 2015; Einstein would like that.'],
    ['a','We’re leaving it open?'],
    ['v','Honestly open is better than falsely closed.'],
    ['n','CASE OPEN. HANDED ON.']]}]},
@@ -1073,7 +1073,7 @@ No new model sheet in this chapter: the Geo model sheet `ch7-H0` (prompt in `GEO
 16. **Checked ✓:** U-238 → Pb-206 by 8 α + 6 β; half-lives (uranium 4.5 Gyr, radium ~1,600 yr, RaC′ ~1.6×10⁻⁴ s); radium ~2 million × uranium; tunnelling 10⁻³⁸ × 10²¹/s → ~10¹⁷ s ≈ 3 Gyr; RaC′ odds 10⁻¹⁷; ball 1 in 10^(10²⁷); N-14 + α → O-17 + p energy cost ~1.2 MeV both ways; Blackett 1925; Li-7 + p → 2 He-4 ~17 MeV; cyclotron 15.2 MHz for protons at 1 T; 2.5 neutrons per fission; U-235 0.7%; deuterium ~1 molecule in 3,000; muon 2.2 µs; pion 1947; Rossi 1940, 1,624 m between stations; 1/137; the parody (Beck, Bethe, Riezler, January 1931): 2×137 − 1 = 273; Eddington's 136 = (256 − 16)/2 + 16; masses in units of 137 mₑ (μ 1.51, π 1.99, p 13.40, n 13.42, Λ 15.93, Σ 17.01, Ξ 18.87); Mayer and Jensen independently, Nobel shared.
 17. **Toy-only numbers** (marked BONUS in each toy): the Geiger–Nuttall fit in VIII.2, shield halving per cm and the 6-day source in FT81, detector costs in FT83, walls in FT84, 0.994 c and the 640/360 cobalt counts in VIII.7, the 10% carbon share at 15 MK in FT86. The real crossover (~17 MK) is close to the toy's 18.
 
-**BONUS, NOT IN THE BOOK (labelled in place):** Chien-Shiung Wu named (p49, v8.23); 2022 laser fusion result and no power plant yet (p43, v8.20, `perhapsatron`); the matter–antimatter question (`otherHalf`); gravity still not joined to quantum physics and gravitational waves 2015 (`gravityColdFinal`); the Mayer–Jensen birthday check; quarks "a few years later" (FT87); the relativistic cyclotron drift (VIII.4 harder mode); delayed neutrons (VIII.5 harder mode).
+**BONUS (labelled in place):** Chien-Shiung Wu named (p49, v8.23); 2022 laser fusion result and no power plant yet (p43, v8.20, `perhapsatron`); the matter–antimatter question (`otherHalf`); gravity still not joined to quantum physics and gravitational waves 2015 (`gravityColdFinal`); the Mayer–Jensen birthday check; quarks "a few years later" (FT87); the relativistic cyclotron drift (VIII.4 harder mode); delayed neutrons (VIII.5 harder mode).
 
 **Paraphrase and brands:** Fock's poem, the parody paper and the Atkinson–Houtermans title are summarised, never quoted. Fermi's car is "a very small car", never named (a3 prompt forbids logos and recognisable models). No airline, film titles or other brands. "Thieves of Baghdad" is Gamow's own phrase, used without any film reference. Banned franchise words: none (checked by grep).
 

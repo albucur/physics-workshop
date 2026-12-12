@@ -23,7 +23,8 @@
  function scMode(){try{return localStorage.getItem(MODEK)==='deep'?'deep':'lite'}catch(e){return 'lite'}}
  function setScMode(m){m=m==='deep'?'deep':'lite';try{localStorage.setItem(MODEK,m)}catch(e){}
   document.querySelectorAll('.sc-mode').forEach(syncSwitch);window.dispatchEvent(new CustomEvent('pw-scmode',{detail:m}))}
- function deepOn(){return scMode()==='deep'}
+ let FD=false; /* v22: one-card DEEP CODE preview from LITE (does not touch the switch) */
+ function deepOn(){return FD||scMode()==='deep'}
  function eqOf(c){return deepOn()&&c.eqFull?c.eqFull:c.eq}
  function syncSwitch(w){const m=scMode();w.dataset.mode=m;w.querySelectorAll('button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
  /* two-position LITE / DEEP CODE switch; shared state across vault + lesson tab */
@@ -76,6 +77,7 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
    '<circle class="hdl q" r="15"/><circle class="qd" r="6"/><circle class="hdl p" r="15"/><circle class="pt" r="6"/>'+
    '<text class="lbl-e" x="'+(gx(0.95)+6)+'" y="18">y = e\u02e3</text><text class="lbl-l" x="226" y="'+(gy(1.65)-8)+'">y = ln x</text><text class="lbl-m" x="240" y="'+(gy(2.9)+4)+'">y = x</text>'+
    '<text class="tk" x="'+(gx(1)-3)+'" y="'+(O[1]+14)+'">1</text><text class="tk" x="'+(O[0]-12)+'" y="'+(gy(1)+4)+'">1</text></svg>'+
+   '<p class="cue"><b>LIVE</b>Drag the orange dot along ln x (or the blue one on e\u02e3): its twin follows, mirrored across y = x.</p>'+
    '<div class="val" aria-live="polite"></div>'+
    '<label class="sl">x <input type="range" min="0" max="100" step="1" value="66" aria-label="x"></label>'+
    '<p class="int">'+esc(T.line)+'</p>'+
@@ -109,7 +111,7 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   draw()}
 
  /* VECTOR explainer (owner patch, M3): size + direction, components, tip-to-tail adding. Calculus-free. */
- TOOLS.vec={title:'vectors',chip:'\\overset{\\to}{v}',vec:true,def:'\\text{vector}=\\text{size}+\\text{direction}',
+ TOOLS.vec={title:'vectors',label:'VECTOR',chip:'\\overset{\\to}{v}',vec:true,def:'\\text{vector}=\\text{size}+\\text{direction}',
   line:'A vector is a number with a direction, drawn as an arrow: the length is its size (magnitude), the way it points is its direction. A plain number with no direction is a scalar. Temperature is a scalar (20 \u00b0C points nowhere); wind is a vector (20 km/h from the west). Force, velocity, momentum, gravity and the electric and magnetic fields are all vectors.',
   line2:'Notation: a vector letter is printed bold (F) or with an arrow on top. Its size alone is written |F| or just F in plain type. A hat means a unit vector: size exactly 1, direction only; r\u0302 is \u201cone step pointing away from the source\u201d. Every vector splits into an x part and a y part (the dimmed legs), like the sides of a right triangle.',
   line3:'Forces and fields add tip-to-tail: put the second arrow\u2019s tail on the first arrow\u2019s tip, and the total (the resultant) runs from the first tail to the last tip. Two 3 N pushes can make 6 N, 0 N, or anything between, depending on their directions.',
@@ -130,6 +132,7 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
    '<line class="vr" marker-end="url(#vh3)"/><line class="va" marker-end="url(#vh1)"/><line class="vb" marker-end="url(#vh2)"/>'+
    '<text class="ta">A</text><text class="tb">B</text><text class="tr">A + B</text><circle class="hdl ha" r="16"/><circle class="hdl hb" r="16"/></svg>'+
    '<div class="val v2v" aria-live="polite"></div></div></div>'+
+   '<p class="cue"><b>LIVE</b>Drag the white rings at the arrow tips. Left: one arrow splits into its x and y parts. Right: move A or B and the green A + B follows, tip to tail.</p>'+
    '<p class="int">'+esc(T.line)+'</p>'+
    '<div class="props"><div class="ph">NOTATION</div><div class="pr"></div></div>'+
    '<p class="int sm">'+esc(T.line2)+'</p><p class="int sm">'+esc(T.line3)+'</p>'+(deep?'<p class="int sm deepv">'+esc(T.deep)+'</p>':'')+
@@ -160,6 +163,44 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   d.querySelector('button').onclick=closeTool;d.addEventListener('click',e=>{if(e.target===d)closeTool()});
   d._set=(a,b,c)=>{if(a)P=a;if(b)A=b;if(c)B=c;draw1();draw2()};
   draw1();draw2()}
+
+ /* ELLIPSE explainer (v22): r1 + r2 = 2a live, with the Sun at one focus. Drag the planet or the empty focus. */
+ TOOLS.ellipse={title:'ellipse',label:'ELLIPSE',ell:true,def:'\\htmlClass{mt-opp}{r_1}+\\htmlClass{mt-hyp}{r_2}=2a,\\qquad e=\\dfrac{c}{a}',
+  line:'An ellipse is every point whose two distances to the focus points add up to the same total, 2a: the string-and-two-pins trick from Fit the Planet. The Sun sits at one focus; the other focus is empty.',
+  line2:'a is half the long width (the semi-major axis); c is how far each focus sits from the centre. The eccentricity e = c/a says how stretched the orbit is: 0 is a circle (both foci meet in the middle), close to 1 is a long thin cigar. Earth\u2019s orbit has e \u2248 0.017, practically a circle; Mercury\u2019s is 0.21; Halley\u2019s comet 0.97.'};
+ function ellTool(T,d){
+  const CX=160,CY=115,A=125;let e=0.5,t=1.1;
+  d.innerHTML='<div class="box"><div class="hd2">MATH TOOL: '+esc(T.title)+'</div><div class="eqd"></div>'+
+   '<svg viewBox="0 0 320 230" class="ellsv" aria-label="An ellipse with the Sun at one focus. Drag the planet around the orbit, or the empty focus to change the stretch.">'+
+   '<line class="ax" x1="10" y1="'+CY+'" x2="310" y2="'+CY+'"/><ellipse class="orb" cx="'+CX+'" cy="'+CY+'"/>'+
+   '<line class="r1"/><line class="r2"/><circle class="sun" r="9"/><circle class="f2" r="6"/><circle class="hdl hf" r="16"/>'+
+   '<circle class="pl" r="8"/><circle class="hdl hp" r="16"/><text class="t1"></text><text class="t2"></text><text class="tf1">Sun</text><text class="tf2">empty focus</text></svg>'+
+   '<p class="cue"><b>LIVE</b>Drag the yellow planet around its orbit: r\u2081 and r\u2082 trade length, but their sum never changes. Drag the hollow ring (the empty focus) or the slider to stretch the ellipse.</p>'+
+   '<div class="val" aria-live="polite"></div>'+
+   '<label class="sl">e <input type="range" min="0" max="90" step="1" value="50" aria-label="Eccentricity"></label>'+
+   '<p class="int">'+esc(T.line)+'</p><p class="int sm">'+esc(T.line2)+'</p><div class="row"><button class="btn" type="button">CLOSE</button></div></div>';
+  document.body.appendChild(d);tex(d.querySelector('.eqd'),T.def,true);
+  const svg=d.querySelector('svg'),inp=d.querySelector('input'),q=s=>svg.querySelector(s);
+  const at=(el,o)=>{for(const k in o)el.setAttribute(k,o[k])};
+  function draw(){const c=A*e,b=A*Math.sqrt(1-e*e),px=CX+A*Math.cos(t),py=CY-b*Math.sin(t),f1=CX+c,f2=CX-c;
+   at(q('.orb'),{rx:A,ry:b.toFixed(1)});at(q('.sun'),{cx:f1,cy:CY});at(q('.f2'),{cx:f2,cy:CY});at(q('.hf'),{cx:f2,cy:CY});
+   at(q('.pl'),{cx:px,cy:py});at(q('.hp'),{cx:px,cy:py});
+   at(q('.r1'),{x1:f1,y1:CY,x2:px,y2:py});at(q('.r2'),{x1:f2,y1:CY,x2:px,y2:py});
+   const r1=Math.hypot(px-f1,py-CY)/A,r2=Math.hypot(px-f2,py-CY)/A;
+   at(q('.t1'),{x:((f1+px)/2+6).toFixed(0),y:((CY+py)/2-6).toFixed(0)});q('.t1').textContent='r\u2081';
+   at(q('.t2'),{x:((f2+px)/2-22).toFixed(0),y:((CY+py)/2-6).toFixed(0)});q('.t2').textContent='r\u2082';
+   const ly=CY+(py>CY?-24:32);at(q('.tf1'),{x:f1-12,y:ly});at(q('.tf2'),{x:f2-38,y:ly+(e<0.12?(py>CY?-16:16):0)});
+   d.querySelector('.val').innerHTML='<span class="mt-opp">r\u2081 '+r1.toFixed(2)+'</span> + <span class="mt-hyp">r\u2082 '+r2.toFixed(2)+'</span> = <b>'+(r1+r2).toFixed(2)+'</b> = 2a \u00b7 e = '+e.toFixed(2)+(e<0.02?' (a circle)':'')+' <small>(a = 1)</small>';
+   inp.value=Math.round(e*100)}
+  let drag=null;
+  const P=ev=>{const r=svg.getBoundingClientRect();return [(ev.clientX-r.left)*320/r.width,(ev.clientY-r.top)*230/r.height]};
+  function mv(p){if(drag==='f')e=Math.max(0,Math.min(0.9,(CX-p[0])/A));else{const b=A*Math.sqrt(1-e*e);t=Math.atan2((CY-p[1])/Math.max(b,1),(p[0]-CX)/A)}draw()}
+  svg.addEventListener('pointerdown',ev=>{const p=P(ev),c=A*e,b=A*Math.sqrt(1-e*e),pp=[CX+A*Math.cos(t),CY-b*Math.sin(t)];
+   drag=Math.hypot(p[0]-(CX-c),p[1]-CY)<Math.hypot(p[0]-pp[0],p[1]-pp[1])?'f':'p';try{svg.setPointerCapture(ev.pointerId)}catch(_){}mv(p);ev.preventDefault()});
+  svg.addEventListener('pointermove',ev=>{if(drag)mv(P(ev))});['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>drag=null));
+  inp.addEventListener('input',()=>{e=+inp.value/100;draw()});
+  d.querySelector('button').onclick=closeTool;d.addEventListener('click',ev=>{if(ev.target===d)closeTool()});
+  d._set=(ee,tt)=>{if(ee!=null)e=ee;if(tt!=null)t=tt;draw()};d._get=()=>({e,t});draw()}
  const VECW=/\b(forces?|velocity|momentum|fields?|acceleration|torque|displacement|spin|pull)\b/i,CARDW=/\b(forces?|velocity|momentum|fields?|recoil|magnets?|gravitation|currents push)\b/i;
  function isVecSym(x){return !!x&&(/\\vec|\\hat/.test(x[1]||'')||VECW.test(x[2]||''))}
  /* which math tools a card needs: automatic, from the equation shown (LITE or DEEP) and its legend */
@@ -175,12 +216,14 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   const d=document.createElement('div');d.id='sc-tool';d.setAttribute('role','dialog');d.setAttribute('aria-label','Math tool: '+T.title);d.dataset.tool=name==='log'?'ln':name;
   if(T.log)return logTool(T,d);
   if(T.vec)return vecTool(T,d);
+  if(T.ell)return ellTool(T,d);
   const MAX=T.max||90;
   d.innerHTML='<div class="box"><div class="hd2">MATH TOOL: '+esc(T.title)+'</div>'+
    '<svg viewBox="0 0 320 210" class="tri" aria-label="Right triangle with angle theta">'+
    '<polygon class="fill" points=""/><line class="adj"/><line class="opp"/><line class="hyp"/><path class="arc"/><rect class="sq" width="12" height="12"/>'+
    '<text class="lt"></text><text class="lo">opposite</text><text class="lh">hypotenuse</text><text class="la">adjacent</text>'+
    '<circle class="hdl" r="16"/><circle class="hdl2" r="6"/></svg>'+
+   '<p class="cue"><b>LIVE</b>Drag the white dot at the ladder\u2019s tip (or slide the angle) to see '+esc(T.title)+' change for yourself.</p>'+
    '<div class="eqd"></div><div class="val" aria-live="polite"></div>'+
    '<label class="sl">angle <input type="range" min="0" max="'+MAX+'" step="1" value="30" aria-label="Angle in degrees"></label>'+
    '<p class="int">'+esc(T.line)+'</p><div class="row"><button class="btn" type="button">CLOSE</button></div></div>';
@@ -240,19 +283,22 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   if(m&&s)m.innerHTML=texHTML(s[1])+' <b>'+prose(s[2])+'</b>'+(s[3]?' <span class="u">unit: '+prose(s[3])+'</span>':'');
   if(m&&s&&isVecSym(s)){const b=document.createElement('button');b.type='button';b.className='chip tool vlink';b.dataset.tool='vec';b.innerHTML='a vector <small>size + direction ›</small>';b.onclick=()=>mathTool('vec');m.appendChild(document.createTextNode(' '));m.appendChild(b)}
  }
- function detail(c,box){
+ function detail(c,box,peek){box._peek=!!peek;FD=!!peek;try{return detail0(c,box)}finally{FD=false}}
+ function unpeek(box){if(box&&box._peek&&box._card){detail(box._card,box,false);const s=box.querySelector('.dbody');if(s)s.scrollTop=0;return true}return false}
+ function detail0(c,box){
   box._card=c;const deep=deepOn(),hasF=!!c.eqFull,E=eqOf(c),syms=symsOf(c),ops=opsOf(c),tl=toolsOf(c,E);box._syms=syms;
-  const bon=c.bonus?'<div class="bonus">BONUS, NOT IN THE BOOK: '+prose(c.bonus)+'</div>':'';
+  const bon=c.bonus?'<div class="bonus">BONUS: '+prose(c.bonus)+'</div>':'';
   let note='';
   if(c.eq&&deep&&hasF)note='<div class="deepnote"><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+'</b>'+(c.deepBonus?' <span class="dbon">BONUS</span>':'')+(c.fullNote?' '+prose(c.fullNote):'')+'<div class="litewas">LITE: <span class="lw"></span></div></div>';
   else if(c.eq&&deep)note='<div class="samenote">Same in LITE and '+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+': this law has no deeper notation.</div>';
-  else if(c.eq&&hasF)note='<div class="samenote">A '+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' form exists: flip the switch at the top to see it.</div>';
+  else if(c.eq&&hasF)note='<div class="samenote deepoffer"><button type="button" class="btn deepbtn">SEE THIS CARD IN '+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' \u203a</button><span>Only this card; your switch stays on LITE.</span></div>';
+  if(box._peek)note='<div class="peekbar"><span><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' PREVIEW</b> this card only; you are still in LITE</span><button type="button" class="btn peekback">\u25c0 BACK TO LITE CARD</button></div>'+note;
   box.innerHTML='<div class="dtop"><div class="dh"><span class="kind k-'+c.kind+'">'+KIND[c.kind]+'</span><span class="tp">'+esc(c.topic)+' \u00b7 '+R8[c.ch]+'.'+c.sub+'</span></div>'+
    '<h2>'+esc(c.title)+'</h2>'+(c.kind==='dep'?'<div class="stamp">DEPRECATED</div>':'')+'</div><div class="dbody">'+
    '<p class="plain">'+prose(c.plain)+'</p>'+
    (c.eq?'<div class="eq'+(deep&&hasF?' deep':'')+'" role="group" aria-label="Equation, tap a symbol"></div>':'')+note+
    (syms.length||tl.length||ops.length?'<div class="leg">'+syms.map(s=>'<button type="button" class="chip" data-k="'+esc(s[0])+'"></button>').join('')+
-     tl.map(t=>'<button type="button" class="chip tool" data-tool="'+t+'">'+texHTML(TOOLS[t].chip||'\\'+t)+' <small>what is it?</small></button>').join('')+'</div>'+
+     tl.map(t=>'<button type="button" class="chip tool" data-tool="'+t+'">'+(TOOLS[t].label?'<b class="tlab">'+esc(TOOLS[t].label)+'</b>':texHTML(TOOLS[t].chip||'\\'+t))+' <small>what is it?</small></button>').join('')+'</div>'+
      (ops.length?'<div class="leg opkey"><span class="opk">SYMBOL KEY</span>'+ops.map(o=>'<button type="button" class="chip op" data-op="'+o[1]+'">'+texHTML(o[2])+' <small>'+esc(o[3])+'</small></button>').join('')+'</div>':'')+
      '<div class="symmsg">Tap a symbol to see what it means.</div>':'')+
    '<h3>WORKED EXAMPLE</h3><p>'+prose(c.ex)+'</p>'+
@@ -262,7 +308,9 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   const lw=box.querySelector('.litewas .lw');if(lw)tex(lw,c.eq,false);
   box.querySelectorAll('.chip[data-k]').forEach(b=>{const s=syms.find(x=>x[0]===b.dataset.k);b.innerHTML=texHTML(s[1]);b.setAttribute('aria-label',s[2].replace(/\$/g,''));b.onclick=()=>hi(box,b.dataset.k)});
   box.querySelectorAll('.chip.op').forEach(b=>b.onclick=()=>hi(box,'op:'+b.dataset.op));
-  box.querySelectorAll('.chip.tool').forEach(b=>b.onclick=()=>mathTool(b.dataset.tool));
+  box.querySelectorAll('.chip.tool').forEach(b=>b.onclick=()=>{FD=!!box._peek;try{mathTool(b.dataset.tool)}finally{FD=false}});
+  const dbt=box.querySelector('.deepbtn');if(dbt)dbt.onclick=()=>{detail(c,box,true);const s=box.querySelector('.dbody');if(s)s.scrollTop=0;const pb=box.querySelector('.peekback');if(pb)pb.focus({preventScroll:true})};
+  const pbk=box.querySelector('.peekback');if(pbk)pbk.onclick=()=>unpeek(box);
   const eq=box.querySelector('.eq');
   if(eq)eq.addEventListener('click',e=>{const tv=e.target.closest('.t-vec');if(tv&&!tv.closest('[class*="s-"]')&&eq.contains(tv)){mathTool('vec');return}
    const t=e.target.closest('.t-sin,.t-cos,.t-tan,.t-ln');if(t){mathTool([...t.classList].find(x=>/^t-/.test(x)).slice(2));return}
@@ -303,6 +351,6 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
  function css(){if(document.getElementById('sc-css'))return;
   [['sc-katex','assets/vendor/katex/katex.min.css'],['sc-css','assets/css/sourcecode.css']].forEach(([id,h])=>{const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=ROOT+h;document.head.appendChild(l)})}
  css();
- window.PW_SCX={isVecSym,toolsOf,scMode,setScMode,eqOf,modeSwitch,fitEq,OPS,fitHint,tex,texHTML,prose,unlocked,lessonDone,detail,mathTool,closeTool,TOOLS,decrypted,scramble,KIND,R8,ROOT};
+ window.PW_SCX={unpeek,isVecSym,toolsOf,scMode,setScMode,eqOf,modeSwitch,fitEq,OPS,fitHint,tex,texHTML,prose,unlocked,lessonDone,detail,mathTool,closeTool,TOOLS,decrypted,scramble,KIND,R8,ROOT};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();

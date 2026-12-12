@@ -22,7 +22,7 @@
  const SHOTS=[
   {t0:0,t1:9.4,img:A+'lab.jpg',title:true},
   {t0:9.4,t1:14.4,panels:['assets/art/ch1/p4.jpg','assets/art/ch1/p15.jpg','assets/art/ch1/p21.jpg','assets/art/ch1/p31.jpg'],tag:['I | SENSOR SUITE','Chapter I · the ancients'],pills:['ACOUSTIC SENSORS: ONLINE','SERVO ARMS: ONLINE','BALLAST SYSTEM: ONLINE','OPTICS HUD: ONLINE']},
-  {t0:14.4,t1:19.4,hub:true,tag:['EIGHT SYSTEMS. EIGHT GIANTS.','']},
+  {t0:14.4,t1:19.4,hub:true,tag:['EIGHT SYSTEMS. 26 GIANTS.','']},
   {t0:19.4,t1:23.6,img:A+'galileo.jpg',tag:['II | TARGETING & TRAJECTORY','Galileo Galilei · 1564–1642']},
   {t0:23.6,t1:28.2,img:A+'newton.jpg',tag:['III | THRUST & FLIGHT','Isaac Newton · 1643–1727']},
   {t0:28.2,t1:33.4,img:A+'einstein.jpg',tag:['VI | CLOCKS & NAVIGATION','Albert Einstein · 1879–1955']},
@@ -62,9 +62,9 @@
   if(muted){if(music)music.pause();Object.values(clips).forEach(a=>a.pause())}else{if(ac&&ac.resume)ac.resume();startMusic()}});
  // first tap anywhere unlocks audio (iPad needs a gesture); sound plays unless muted
  ov.addEventListener('pointerdown',()=>unlock(),{once:false});
- let start=performance.now(), pausedAt=0, done=false, shotIx=-1, lineOn=new Set(), pillN=0;
- function now(){return pausedAt?pausedAt:(performance.now()-start)/1000}
- document.addEventListener('visibilitychange',()=>{if(document.hidden){pausedAt=now();if(music)music.pause()}else if(pausedAt){start=performance.now()-pausedAt*1000;pausedAt=0;if(!muted&&unlocked)startMusic()}});
+ let start=performance.now(), pausedAt=0, done=false, gated=true, shotIx=-1, lineOn=new Set(), pillN=0;
+ function now(){return gated?0:pausedAt?pausedAt:(performance.now()-start)/1000}
+ document.addEventListener('visibilitychange',()=>{if(gated)return;if(document.hidden){pausedAt=now();if(music)music.pause()}else if(pausedAt){start=performance.now()-pausedAt*1000;pausedAt=0;if(!muted&&unlocked)startMusic()}});
  const imgs=[];
  function showShot(i){const s=SHOTS[i];ov.classList.toggle('hubshot',!!s.hub);
   title.style.opacity=s.title||i===7?1:0;
@@ -99,6 +99,14 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape')finish('skip')});
  /* bfcache restore (Back into the hub while the intro was still on screen): no intro */
  window.addEventListener('pageshow',e=>{if(e.persisted){done=true;if(music)music.pause();Object.values(clips).forEach(a=>a.pause());ov.remove();window.PW_INTRO_DONE='bfcache'}});
- window.PW_INTRO={finish,now:()=>now(),jump(t){start=performance.now()-t*1000}};
- requestAnimationFrame(tick);
+ /* v22 static gate: the intro opens still, with two buttons. ENGAGE uses this tap (a real user gesture) to unlock Web Audio and
+    start the music with sound ON; JUMP goes straight to the Workshop. SKIP works as before once the intro plays. */
+ function engage(){if(!gated||done)return;gated=false;muted=false;setui({muted:false});soundLabel();unlock();
+  if(ac&&ac.resume)ac.resume();start=performance.now();startMusic();ov.classList.remove('gated');
+  const g=$('#igate');if(g)g.remove();showShot(0);shotIx=0;requestAnimationFrame(tick)}
+ const bE=$('#iengage'),bJ=$('#ijump');
+ if(bE)bE.addEventListener('click',e=>{e.stopPropagation();engage()});
+ if(bJ)bJ.addEventListener('click',e=>{e.stopPropagation();finish('jump')});
+ window.PW_INTRO={finish,engage,gated:()=>gated,now:()=>now(),jump(t){start=performance.now()-t*1000}};
+ if(!$('#igate')){gated=false;requestAnimationFrame(tick)}
 })();

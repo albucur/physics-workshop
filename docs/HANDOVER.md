@@ -34,7 +34,7 @@ Tech: plain HTML/CSS/JS, **no build step, no CDNs**, works offline (service work
 2. **Brands are a SOFT rule** (owner, 2026-12-11): avoid third-party brands and franchise names in UI, text and art (no Iron Man, Stark, Marvel, Pepper, Jarvis, "arc reactor"; no logos). The suit is an original red-and-silver armour with a **smooth, blank red chest plate: no badge, no circle**. A public release later would rename brands and Avram's name.
 3. **Vera is teen-appropriate, witty and dry, never romantic or flirty or sexualised.** She smiles RARELY (a rare half-smile at the end of a file; one full smile at the very end of the whole game) and uses her full expression range (eye-roll, stern, sceptic, facepalm, smug, tick-of-approval). She keeps Avram on task and delivers the facts.
 4. **Lab art always passes BOTH canonical Avram refs** (`refs/avram-arena-drums.png` and `refs/avram-bunk-stretch.png`) plus the swatch and model sheets. **Historical-only sheets never get the Avram refs** (his face leaks onto historical figures).
-5. **Anything outside the book is labelled `BONUS, NOT IN THE BOOK`** (or `BONUS DATA` on a SOURCE CODE card); keep it fact-checked.
+5. **Anything outside the book is labelled `BONUS`** (or `BONUS DATA` on a SOURCE CODE card); keep it fact-checked.
 6. **Keep `refs/`** in the repo (the owner decided the reference images stay, and the repo's privacy concern is waived for now).
 7. **No credentials in files.** No passwords, tokens, cookies, vault ids, personal emails. Only the SHA-256 hash of the Professor Mode password is in code; **never print or store the password itself** (it reaches the build only as an environment value, `PW_ADMIN_PASSWORD`, read in a fresh shell, never echoed).
 
@@ -82,7 +82,7 @@ assets/js/
   intro.js  save.js  savepanel.js   Intro overlay; PWS1 save code; SAVE / RESTORE panel
   admin.js  admin-console.js        Professor Mode (hash only); the console page logic
   icons.js                  PW_ICON(name): the SVG icon set (hub tiles, part cards)
-  sourcecode-data.js        window.PW_SC: every SOURCE CODE card (90 cards for Chapters I to V)
+  sourcecode-data.js        window.PW_SC: every SOURCE CODE card (104 cards for Chapters I to VI)
   sourcecode.js             PW_SCX: vault engine, KaTeX rendering, LITE/DEEP CODE, math tools, unlocked()
   sctab.js                  Injects the SOURCE CODE tab into every lesson page
   vera-config.js  vera-asks.js      VERA ASKS tuning object and engine (section 7)
@@ -187,7 +187,7 @@ A 40-second, 8-shot in-page overlay on the hub (not a video file): stills with C
 
 ## 11. Geo (Gamow's hologram; scripted for Chapters VII and VIII, not built)
 
-The owner decided (2026-12-11): George Gamow appears as a hologram called **Geo** (his real nickname among friends), in speaker label `g` and on screen; the narrator and Archive still say "George Gamow" for the real person; Vera dry-calls him "Professor". **He appears in the finale.** Look: lanky, rumpled, about 1.9 m, untidy fair hair, crooked mischievous grin, a cartoonist's pen behind one ear; a hologram that **glitches** when he tells a joke (about 300 ms, reduced-motion safe). His entrance is the **kayak escape** (his 1932 Black Sea attempt: five panels at the start of VII.3, marked BONUS, NOT IN THE BOOK, plus the archive record `kayak`). The bible, model-sheet prompt and facts are in `docs/plans/GEO.md`. **Chapters I to V contain no Geo panels, so nothing already built needs regenerating.** To do when building VII: Geo model sheet first, regenerate the 15 scripted Geo panels (ch7 p17, p18, p33, p34, p47, p50 and ch8 p10, p11, p13, p14, p24, p33, p34, p40, p52), the five kayak panels, and the glitch effect in `story.js`.
+The owner decided (2026-12-11): George Gamow appears as a hologram called **Geo** (his real nickname among friends), in speaker label `g` and on screen; the narrator and Archive still say "George Gamow" for the real person; Vera dry-calls him "Professor". **He appears in the finale.** Look: lanky, rumpled, about 1.9 m, untidy fair hair, crooked mischievous grin, a cartoonist's pen behind one ear; a hologram that **glitches** when he tells a joke (about 300 ms, reduced-motion safe). His entrance is the **kayak escape** (his 1932 Black Sea attempt: five panels at the start of VII.3, marked BONUS, plus the archive record `kayak`). The bible, model-sheet prompt and facts are in `docs/plans/GEO.md`. **Chapters I to V contain no Geo panels, so nothing already built needs regenerating.** To do when building VII: Geo model sheet first, regenerate the 15 scripted Geo panels (ch7 p17, p18, p33, p34, p47, p50 and ch8 p10, p11, p13, p14, p24, p33, p34, p40, p52), the five kayak panels, and the glitch effect in `story.js`.
 
 ## 12. How to build a chapter (the method)
 

@@ -35,7 +35,7 @@ const $=id=>document.getElementById(id);
    2026-12 FIX (owner: "far too trivial"; SUIT-PLAN change 12): three escalating jobs with a hand-force limit and a short rope coil.
    The rig (1-8 strands) is LOCKED once you start hauling. Needed pull = drag / n must be <= the man's limit; rope used = n x distance
    must fit the coil. Only one or two strand counts pass, and Job 3 shares one coil between two ships (only 4 + 8 works).
-   Stars from total attempts. Ideal pulleys, no friction (friction would be BONUS, NOT IN THE BOOK: off). */
+   Stars from total attempts. Ideal pulleys, no friction (friction would be BONUS: off). */
 (function(){
  const root=$('pulley-root'); if(!root)return;
  const NS='http://www.w3.org/2000/svg', W=900, H=430;

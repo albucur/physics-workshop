@@ -118,7 +118,7 @@ Guides: M = `authoring/MATH-POPUPS.md`, S = `authoring/SOURCE-CODE-CARDS.md`, C 
 |---|---|---|
 | Never print the admin password; only its SHA-256 hash is in code. | STANDING | U §5, H rule 7 |
 | Brand-free repo; suit chest is a "smooth, blank red chest plate". | STANDING | A §2 |
-| Anything outside the book is marked BONUS, NOT IN THE BOOK. | STANDING | C §1, S §2 |
+| Anything outside the book is marked BONUS. | STANDING | C §1, S §2 |
 | Keep PATCH-LIST and STATUS current after every step; owner-test and open-question sections on top. | STANDING | W §6 |
 | Calculus only in DEEP CODE; story, toys, Field Tests calculus-free. | STANDING | S §5, C §6 |
 | Cards encrypted until the lesson is done. | BUILT | S §4 |
@@ -185,3 +185,8 @@ Ids below are the owner's turn numbers in the 2026-12-11/12 night session (they 
 - **t25u** "Delete Standing Order at top of each Q, we show it on the checkride rules page, is enough, clutters the screen." Done: the per-question STANDING ORDER banner is gone from every question screen (engine renderRun); the Pilot's Checklist stays on the Pre-Flight Briefing and the intro stem stays on the checkride home page. Suites assert the banner is absent on questions and the checklist present on the briefing.
 - **t25u** Chapter V plan approved "go with your recos" (P = V·I and I²R as BONUS derivations, ratio-only T ∝ √(LC), C5R5 ~900,000× follow-up and C5J6 3×10¹⁰ kept). Jupiter anchors the difficulty spectrum.
 - **t25u** 90-card deck: dumped in as-is to evaluate scroll speed; if cumbersome, next step is per-subject jump buttons or a two-level (chapter → laws) picker. Not built yet; waiting on the owner's look.
+
+## v22 (2026-12-12 ET)
+- **Owner rule (12-12):** never write the old outside-the-book long label in UI or copy; "BONUS:" alone is the owner's internal cue for material outside Gamow's book. Done everywhere in v22.
+- **Owner rule (12-12):** in VERA ASKS plans and questions, don't lower target difficulty; flag any item needing heavier mid-high-school math (logs, quadratics, trig, multi-step algebra) and ask when in doubt.
+- **t30u-t33u** Overnight plan: patch rebuild first (v22), then chapter by chapter in milestones incl. each chapter's checkride; grade 9-10 checkrides for VI-VIII rebalance toward conceptual, with clean numericals. No publish at each step; progressive store backups kept.

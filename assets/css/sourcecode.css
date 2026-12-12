@@ -146,3 +146,19 @@ html.sc-lock,html.sc-lock body{overflow:hidden}
 #sc-detail .eq .katex .t-vec,#sc-detail .eq .katex .t-vec *{pointer-events:auto}
 #sc-detail .symmsg .vlink{margin-left:6px}
 #sc-tool .katex svg{height:inherit}
+
+/* v22: drag cues on live MATH TOOL diagrams, VECTOR/ELLIPSE word chips, ellipse tool, one-card DEEP CODE preview from LITE */
+#sc-tool .cue{margin:6px 0;padding:6px 10px;border-radius:10px;background:rgba(255,225,74,.10);border:1px dashed #ffe14a;color:#fff4c2;font-size:.875rem;line-height:1.4}
+#sc-tool .cue b{font:900 .625rem var(--head);letter-spacing:.16em;background:#ffe14a;color:#2b2200;padding:2px 6px;border-radius:5px;margin-right:6px}
+.chip.tool .tlab{font:800 .75rem var(--head);letter-spacing:.14em}
+#sc-tool .ellsv{max-width:320px;margin:0 auto;background:rgba(8,17,42,.6);border-radius:12px}
+#sc-tool .ellsv .ax{stroke:#5c6f98;stroke-width:1;stroke-dasharray:3 4}
+#sc-tool .ellsv .orb{fill:rgba(93,255,176,.06);stroke:#5dffb0;stroke-width:2.5}
+#sc-tool .ellsv .r1{stroke:#ffb84a;stroke-width:3}#sc-tool .ellsv .r2{stroke:#3be3ff;stroke-width:3}
+#sc-tool .ellsv .sun{fill:#ff9a3c;filter:drop-shadow(0 0 6px #ffb84a)}#sc-tool .ellsv .f2{fill:none;stroke:#fff;stroke-width:2}
+#sc-tool .ellsv .pl{fill:#ffe14a}#sc-tool .ellsv text{font:700 13px system-ui;fill:#e5ecf6}#sc-tool .ellsv .t1{fill:#ffb84a}#sc-tool .ellsv .t2{fill:#3be3ff}
+#sc-detail .deepoffer{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#sc-detail .deepbtn{min-height:44px;border-color:#ffb84a;color:#ffd79a;font:800 .75rem var(--head);letter-spacing:.12em}
+#sc-detail .peekbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:8px 0;padding:8px 10px;border:1.5px solid #ffb84a;border-radius:12px;background:rgba(255,184,74,.10);font-size:.8125rem;color:#ffe2b0}
+#sc-detail .peekbar b{font:800 .6875rem var(--head);letter-spacing:.14em;color:#ffb84a;margin-right:6px}
+#sc-detail .peekback{min-height:44px;font:800 .75rem var(--head);letter-spacing:.1em}

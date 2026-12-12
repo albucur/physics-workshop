@@ -7,7 +7,7 @@ window.PW_CHAPTERS=[
  {n:3,roman:'III',part:'Thrust & Flight',       people:'Newton · Pascal · Huygens · Young',  status:'open',  icon:'rocket',zone:'boots', subs:6},
  {n:4,roman:'IV', part:'Heat Management',       people:'Rumford · Joule · Carnot · Maxwell',  status:'open',  icon:'heat',  zone:'back',  subs:5},
  {n:5,roman:'V',  part:'Power, Coils & Radio', people:'Franklin · Volta · Ohm · Faraday · Maxwell', status:'open',  icon:'coil',  zone:'armR', subs:5},
- {n:6,roman:'VI', part:'Clocks & Navigation',   people:'Michelson · Einstein',               status:'locked',icon:'clock', zone:'wrist'},
- {n:7,roman:'VII',part:'Imaging & Quantum Chips',people:'Planck · Bohr · Heisenberg',         status:'locked',icon:'chip',  zone:'helmet'},
- {n:8,roman:'VIII',part:'Core',                 people:'Curie · Rutherford · Fermi',         status:'locked',icon:'core',  zone:'spine'}
+ {n:6,roman:'VI', part:'Clocks & Navigation',   people:'Michelson · Einstein · Minkowski', status:'open',  icon:'clock', zone:'wrist', subs:5},
+ {n:7,roman:'VII',part:'Imaging Suite · Quantum Chips',people:'Thomson · Rutherford · Planck · Bohr · Heisenberg · Dirac',status:'open',icon:'atom',zone:'helmet',subs:7},
+ {n:8,roman:'VIII',part:'Core',people:'Becquerel · Curie · Rutherford · Gamow · Fermi · Yukawa',status:'open',icon:'core',zone:'spine',subs:7}
 ];

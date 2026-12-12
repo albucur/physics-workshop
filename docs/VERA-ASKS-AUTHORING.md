@@ -108,7 +108,7 @@ Apply all of these to every item and every chapter:
 2. **[OWNER] Not school-like.** Comic-hero world, dry Vera, flight framing.
 3. **[OWNER] Own universe** with original names (Spaceport Ferrum; villains Mister Slick, Torque, The Glare). No comic-book superhero brands or character names (brands are a soft rule; keep them out).
 4. **[OWNER] Calculus-free**, like the story, toys and Field Tests. (Calculus belongs only in DEEP CODE.)
-5. **[OWNER] Paraphrase the book, never quote it.** Mark anything beyond the book **BONUS, NOT IN THE BOOK** (or BONUS DATA for values).
+5. **[OWNER] Paraphrase the book, never quote it.** Mark anything beyond the book **BONUS** (or BONUS DATA for values).
 6. **[OWNER] Multiple choice is rare**, and when used always has exactly the four traps (section 8).
 7. **[OWNER] Earth needs creativity**: a constructed quantity or trick that is not in the problem, and limits / hidden assumptions.
 8. **[OWNER] Harder tiers combine earlier chapters** with the current one.
@@ -579,4 +579,4 @@ This is a **[REC] template**, not approved content. Chapter IV is "Heat as Energ
 - No per-question STANDING ORDER banner (owner t25u): the stem shows only on the checkride home; the checklist lives in the Pre-Flight Briefing.
 - Chapter V data file uses plain string concatenation (no template literals); same item schema.
 - New sims: compass, race, coilmag, slosh. Sim callbacks clamp u to >= 0 (the first animation frame can carry a timestamp slightly before performance.now(), which made negative SVG radii).
-- Formulas not on a card (P = V·I, I²R, T ∝ √(LC)) are marked bonus:1 and derived in the BUILT STEP / steps as "BONUS, NOT IN THE BOOK".
+- Formulas not on a card (P = V·I, I²R, T ∝ √(LC)) are marked bonus:1 and derived in the BUILT STEP / steps as "BONUS".

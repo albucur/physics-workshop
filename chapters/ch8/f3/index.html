@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VIII.3 — The Ghost Particle</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch8.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VIII</a>
+  <h1 class="hd"><small>HOLO-FILE VIII.3 · NEUTRON AND NEUTRINO · STRETCH</small></h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Energy goes missing</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Missing Energy</h2>
+  <p class="lead">Every beta decay releases the same total energy, but the electron takes a different share each time. Find what the invisible partner took, measure the heat like Ellis, then catch a neutrino by its two-flash signature.</p>
+  <div id="ghost-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> A ghost note: the beat you feel in the groove even though nobody played it loud. Pauli heard the missing beat. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Detector Design <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">You have a budget for a neutrino detector by a reactor. Bigger tanks catch more, deeper underground cuts cosmic-ray noise, more detector tubes catch more pairs. Get at least 3 clean catches per hour within budget.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VIII.3 · The Ghost Particle</h2>
+<div class="patch">
+ <div class="pn"><h3>v8.6 — CHADWICK: THE NEUTRON (1932)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A neutral particle with the proton's mass. Nuclei are protons + neutrons. The perfect bullet: nothing repels it.</li></ul></div>
+ <div class="pn"><h3>v8.7 — THE MISSING ENERGY</h3><ul>
+  <li><span class="tag fix">BUG FOUND</span>Beta electrons come out with any energy; Ellis's heat measurement shows only the average arrives. Energy apparently lost.</li></ul></div>
+ <div class="pn"><h3>v8.8 — PAULI'S GHOST; FERMI'S NAME</h3><ul>
+  <li><span class="tag fix">BUG FIX</span>An unseen neutral particle carries it off (Pauli, 1930, in a letter). Fermi: "neutrino", the little neutral one, and the theory of beta decay.</li></ul></div>
+ <div class="pn"><h3>v8.9 — CAUGHT (1956)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Reines and Cowan, reactor + water tank + two-flash coincidence. Cross section ~10⁻⁴³ cm².</li>
+  <li><span class="tag new">INSTALLED</span>GHOST DETECTOR: spine. CORE 3/7.</li>
+  <li><span class="tag note">NEXT</span>VIII.4: break the nucleus on purpose. Gamow is in the room.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">GHOST DETECTOR · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f4/index.html" style="text-decoration:none">Next: file VIII.4 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH8_K=3;window.CH8_CARD=["GHOST DETECTOR", "Ghost Detector installed on the spine. CORE 3/7.", "Find the ghost's share, read Ellis's heat and catch three neutrinos to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('core')||PW_ICON('atom')</script>
+<script src="../ch8lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH8.page()</script>
+</body>
+</html>

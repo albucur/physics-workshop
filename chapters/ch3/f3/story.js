@@ -37,7 +37,7 @@ window.CH3_F3_STORY=[
   ['a','In spring?'],
   ['v','Twice a month. Nothing to do with the season. When they pull at right angles, at half moon, they fight: small tides. Neap tides.'],
   ['a','And the timing?'],
-  ['v','The book says the Earth’s spin gives a daily rhythm. A small correction: because the Moon moves along its orbit too, the full cycle is a bit under 25 hours, so high water comes about 50 minutes later each day. BONUS, NOT IN THE BOOK.']]},
+  ['v','The book says the Earth’s spin gives a daily rhythm. A small correction: because the Moon moves along its orbit too, the full cycle is a bit under 25 hours, so high water comes about 50 minutes later each day. BONUS.']]},
  {img:'../../../assets/art/ch3/p24.jpg',alt:'Vera brings a big holographic stamp down on the glowing case folder with real force; papers jump; Avram flinches back, then grins',lines:[
   ['a','So: Hipparchus saw the wobble. Newton explained it: the Sun pulling on a squashed, spinning Earth. Lapland proved the squash.'],
   ['v','Evidence complete.'],

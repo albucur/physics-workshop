@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>File VIII — The Atomic Nucleus and Elementary Particles</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch6/ch6.css">
+<link rel="stylesheet" href="../../assets/css/vera-asks.css">
+<style>
+ .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+ @media(max-width:560px){.subs{grid-template-columns:1fr}}
+ .sub{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink)}
+ .sub .art-placeholder{aspect-ratio:4/3}
+ .sub h3{margin:10px 4px 2px;font:800 1.125rem var(--head);letter-spacing:.08em;text-transform:uppercase}
+ .sub .who{color:var(--dim);font-size:0.75rem;margin:0 4px 6px}
+ .sub .q{margin:0 4px 6px;font-size:0.875rem;line-height:1.4;color:#d6f6ff}.sub .q b{font:800 0.6875rem var(--head);letter-spacing:.14em;background:var(--cyan);color:#021a22;padding:2px 6px;border-radius:5px;margin-right:4px}
+ .sub .go{margin:auto 4px 4px;align-self:flex-start}
+ .sub.play{border-color:var(--cyan);box-shadow:0 0 22px rgba(59,227,255,.3)}
+ .sub.done{border-color:var(--ok)}
+ .sub img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+ .sub .imgwrap{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
+  <h1 class="hd"><small>HOLO-FILE VIII · THE NUCLEUS</small>Pick a file</h1></div>
+ <p class="lead">Chapter VIII, the last file: atoms fall apart on their own, alphas walk through walls, a ghost particle steals energy, neutrons start chains, the Sun turns out to be a nuclear furnace, and the mirror is lopsided. One system: <span class="chip">CORE</span>, along the suit’s spine. Seven files, any order (VIII.3 and VIII.4 are STRETCH, VIII.7 is FINAL). Each brings a part online: <b>VIII.1</b> Radiation Counter, <b>VIII.2</b> Tunnel Gate, <b>VIII.3</b> Ghost Detector, <b>VIII.4</b> Particle Gun, <b>VIII.5</b> Rod Controller, <b>VIII.6</b> Star Core, <b>VIII.7</b> Full-Suit Diagnostics.</p>
+ <div class="subs" id="subs"></div>
+ <div id="va-tile-slot"></div>
+<p id="suit-complete" hidden><a class="btn primary" href="../finale/index.html" style="text-decoration:none">SUIT COMPLETE ▶</a></p>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/vera-tile.js"></script>
+<script>
+const SUBS=[
+ {n:1,t:"Rays From Nowhere",who:'Becquerel · Marie Curie · Rutherford · Soddy',q:"Two rainy days in Paris, a plate left in a drawer, and the discovery that some atoms are quietly falling apart. Then a chemist follows the trail through a ton of waste, and finds something two million times stronger.",href:'f1/index.html',img:'../../assets/art/ch8/p4.jpg',state:'play'},
+ {n:2,t:"Through the Wall",who:'Gamow · Gurney · Condon',q:"An alpha particle is trapped behind a wall it can't climb, and yet it gets out. The answer came from a young Russian on summer leave in Göttingen. He's the author of this book, and he explains it himself.",href:'f2/index.html',img:'../../assets/art/ch8/p10.jpg',state:'play'},
+ {n:3,t:"The Ghost Particle",who:'Chadwick · Ellis · Pauli · Fermi · Reines · Cowan',q:"A physicist in a prison camp teaches a captured officer nuclear physics. After the war, the two of them find that beta decay seems to destroy energy. Pauli's fix: a ghost particle nobody would catch for a quarter of a century.",href:'f3/index.html',img:'../../assets/art/ch8/p21.jpg',state:'play',stretch:true},
+ {n:4,t:"Smashing It on Purpose",who:'Rutherford · Gamow · Cockcroft · Walton · Lawrence',q:"Rutherford turns nitrogen into oxygen with nature's bullets. A young visitor tells him a million volts would do the rest. Two of his students build the first atom smasher, and an American curls the beam into a spiral.",href:'f4/index.html',img:'../../assets/art/ch8/p27.jpg',state:'play',stretch:true},
+ {n:5,t:"The Chain",who:'Fermi · Hahn · Meitner · Frisch · Bohr',q:"Fermi slows neutrons down with a block of wax. In Berlin a chemist finds barium where uranium should be; in exile, a physicist works out why. A conference in Washington goes quiet, and a reporter gets thrown out. Then a pile of graphite under a stadium goes critical.",href:'f5/index.html',img:'../../assets/art/ch8/p36.jpg',state:'play'},
+ {n:6,t:"The Sun's Recipe",who:'Atkinson · Houtermans · Bethe · Weizsäcker',q:"The Sun can't be a fire and it can't just be shrinking: neither lasts long enough. Two young scientists guess the answer on a walk and are not allowed to give their paper the title they wanted. The Sun turns out to be a nuclear furnace, and people have been trying to build a small one ever since.",href:'f6/index.html',img:'../../assets/art/ch8/p44.jpg',state:'play'},
+ {n:7,t:"Full-Suit Diagnostics",who:'Yukawa · Lee · Yang · Wu · Eddington',q:"Particles fall out of the sky and prove Einstein right. The mirror turns out to be lopsided. A number, 137, refuses to explain itself, and one famous joke about it backfires. Then the last diagnostic runs, the Ledger is read out, and the suit is finished.",href:'f7/index.html',img:'../../assets/art/ch8/p45.jpg',state:'play',final:true}];
+const c2=PW_STORE.chapter(8),subs=c2.subs||{},toy=c2.toy||{},ftb=c2.ft||{};
+const g=document.getElementById('subs');
+const doneOf=s=>!!subs[s.n];
+const st=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';
+SUBS.forEach(s=>{
+ const a=document.createElement('a');a.href=s.href;a.className='sub '+s.state+(doneOf(s)?' done':'');
+ a.innerHTML=(s.img?'<div class="imgwrap"><img src="'+s.img+'" alt=""></div>':'<div class="art-placeholder"></div>')+
+  '<h3>VIII.'+s.n+' · '+s.t+(s.stretch?' <span class="chip stretch">STRETCH</span>':'')+(s.final?' <span class="chip stretch">FINAL</span>':'')+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p>'+'<div class="who">'+(toy[s.n]?'Toy '+st(toy[s.n]):'')+(ftb[s.n]?' · Field Test '+st(ftb[s.n]):'')+'</div>'+
+  '<span class="btn primary go">'+(doneOf(s)?'DONE ✓  REPLAY':'PLAY')+'</span>';
+ g.appendChild(a)});
+/* VERA ASKS tile (shared: assets/js/vera-tile.js) */
+PW_VERA_TILE(8,'VIII',7,'va-tile-slot');
+document.getElementById('suit-complete').hidden=!(PW_STORE.gameComplete&&PW_STORE.gameComplete()||PW_STORE.chapterDone(8));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
+</script>
+</body></html>

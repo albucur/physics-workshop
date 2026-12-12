@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file VII.7 — </title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch7.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File VII</a>
+  <h1 class="hd"><small>HOLO-FILE VII.7 · STRETCH · ANTIMATTER</small> <span class="chip stretch">STRETCH</span></h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">The bubble in the sea</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Track Reader</h2>
+  <p class="lead">Ten cloud-chamber photographs, three minutes. Each track curls in the magnet. Calibration photo first: here's an electron. Then label every track, and find the moments where light turned into a pair.</p>
+  <div id="track-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Reading a drum chart: same notes, opposite stickings, and you can tell which hand played them by which way the accents lean. <span class="badge-bonus">BONUS</span></div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Energy Budget <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">The lab wants to make electron-positron pairs from light. Pick a gamma source that can actually do it, and say where the leftover energy goes. Then the reverse: power a 10-watt lamp for one minute with annihilations. How many pairs?</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · VII.7 · Holes in Nothing</h2>
+<div class="patch">
+ <div class="pn"><h3>v7.18 — DIRAC: THE RELATIVISTIC ELECTRON</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>An electron equation with relativity built in (electron spin comes out free).</li>
+  <li><span class="tag dep">KNOWN ISSUE</span>Negative-energy "donkey" electrons. Patch: empty space is a full sea of them; a hole = a positive particle.</li></ul></div>
+ <div class="pn"><h3>v7.19 — ANDERSON: THE POSITRON IS REAL</h3><ul>
+  <li><span class="tag new">CONFIRMED</span>Cloud chamber in a magnet: tracks curling both ways, same mass. Light → pair; pair → light (E = mc², VI.3).</li>
+  <li><span class="tag note">LATER PATCH</span>The infinite sea is no longer needed: positrons are simply holes in empty space.</li></ul></div>
+ <div class="pn"><h3>v7.20 — ANTIPROTON (1955) AND ANTINEUTRON (1956)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Berkeley's accelerator: antiprotons, about one every six minutes of beam. Then antineutrons.</li>
+  <li><span class="tag note">OPEN CASE</span>Is the universe all one kind? Is a far galaxy made of antimatter?</li>
+  <li><span class="tag note">LEDGER</span>Avram 14. Vera 1. Avram Effect log: 2.</li>
+  <li><span class="tag new">INSTALLED</span>TRACK CAMERA Mk I: helmet-side camera. Win the toy to bring it online.</li>
+  <li><span class="tag note">SYSTEMS</span><b>IMAGING SUITE + QUANTUM CHIPS ONLINE.</b></li>
+  <li><span class="tag note">NEXT</span>Chapter VIII: inside the nucleus. It starts with a drawer and a week of rain.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">LIGHT RANGER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="chapter-done" id="chapter-done" hidden><b class="hd">CHAPTER VII COMPLETE ✓</b><span>IMAGING SUITE + QUANTUM CHIPS ONLINE. Rutherford found the nucleus. Next chapter, we open it.</span><a class="btn primary" href="../../ch8/index.html" style="text-decoration:none">Open File VIII ▶</a> <a class="btn" href="../vera.html" style="text-decoration:none">VERA ASKS · Chapter VII ▶</a></div>
+  <div class="nextrow"><a class="btn primary" href="../index.html" style="text-decoration:none">Back to File VII ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH7_K=7;window.CH7_CARD=["TRACK CAMERA Mk I", "Track Camera Mk I installed. IMAGING SUITE + QUANTUM CHIPS ONLINE.", "Label the tracks, find the pairs and read the backwards one to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('atom')||PW_ICON('radio')</script>
+<script src="../ch7lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH7.page()</script>
+</body>
+</html>

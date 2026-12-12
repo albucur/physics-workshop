@@ -1,0 +1,5 @@
+/* VII.4 Field Test "Light-Lock Door" (v24). Violet 3.10, blue 2.76, red 1.77 eV; stock K 2.29, Alloy X 2.95, Zn 4.3 (BONUS). Mystery: W = 2.45 eV, λ₀ ≈ 506 nm. Hook PW_FT74. */
+(function(){CH7.quiz('ft-root',{hook:'PW_FT74',missions:[
+ {n:'Pick the Metal',t:'Packets: violet 3.10 eV, blue 2.76 eV, red 1.77 eV. Stock: potassium (exit fee 2.29 eV), Alloy X (2.95 eV), zinc (4.3 eV). The door must open for violet only.',f:[{l:'Sensor metal',opts:['—','potassium','Alloy X','zinc'],ans:'Alloy X'}],ok:'Spec met.',v:'You need a fee bigger than blue’s packet and smaller than violet’s.'},
+ {n:'Mystery Metal',t:'Readings: violet 400 nm (3.10 eV) → stopping 0.65 V; UV 300 nm (4.13 eV) → 1.68 V. Find its exit fee and edge colour (λ = 1240 ÷ E).',f:[{l:'Exit fee W',u:'eV',a:()=>2.45,tol:0.05},{l:'Edge λ₀',u:'nm',a:()=>506,tol:10}],ok:'Mystery metal: exit fee 2.45 eV, edge 506 nm.',v:'Packet minus kick is the fee. Both readings should agree.'}],
+ win:{msg:'Door certified.',vera:'Certified. I’m adding a violet key to your lanyard.'}},true)})();

@@ -1,5 +1,5 @@
 /* II.2 toy "Ramp & Water Clock" (compact build). L = 400 cm ramp, drip every 0.5 s, d(n) = 122.6·sinθ·f·n² cm, f ∈ [0.98,1.00].
-   (The rolling-ball 5/7 factor is left out to match Gamow's ideal ramp: BONUS, NOT IN THE BOOK, off.)
+   (The rolling-ball 5/7 factor is left out to match Gamow's ideal ramp: BONUS, off.)
    M1 place flags for drips 2..4 at 10° (±14 cm); M2 at 20°, which drip reaches the end (√(400/d1) ≈ 3.09, ±0.25);
    M3 vertical drip-1 distance 122.6 cm (±6%). 5 runs, REFILL resets. Side panel: pulse timer. Hook: window.PW_RAMP. */
 (function(){
