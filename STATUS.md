@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 6:10 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 8:30 PM ET.
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -11,7 +11,11 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`13dd9ce`** (**build v17** is live: Chapter V complete, V.1–V.5, Regen Charger and Radio Link online, LITE/DEEP CODE switch, math and vector pop-ups). **v15** was live at `7ef2f41` (site) / `5170412` (status tip, `backup/main-5170412`). **v16** was an unpublished milestone, not a live publish: branch `milestone/v16` at `4147a42` (Chapter V M1+M2, V.1–V.3).
+**https://albucur.github.io/physics-workshop/index.html**: **build-ch4b (v15)** is live (published 2026-12-11): **`main` `7ef2f41`**, STATUS follow-up `5170412`, backup branch `backup/main-94e9667`. **Chapter IV is complete** (IV.1–IV.5, 23 SOURCE CODE cards for the chapter, 7 archive records, hub `back` zone). Build archive: store `build-ch4b/site-final.tar.gz` (sha256 `fd070a68…f45f2`); v14 `build-ch4a/site-final.tar.gz` (`26579cd1…b3f5`). **In progress: build-ch5 (Chapter V “The Age of Electricity”)**, box `/workspace/build-ch5/site`, NOT pushed, version still v15. Milestone 1 done (2026-12-11, ~5:00 PM ET): the **LITE / DEEP CODE switch** in SOURCE CODE, the **hub button swap** (SOURCE CODE now above LAB ARCHIVE), **math tools on every card** (sin, plus new cos, tan and an ln / e explainer), and **all 49 Chapter V images** (`assets/art/ch5/`, contact sheet `tools/sheets/ch5-contact.jpg`, review `tools/sheets/ch5-ART-REVIEW.md`). Milestone 2 done (2026-12-11, ~5:40 PM ET): **lessons V.1–V.3** (Sparks & Fluids, Frog Legs & the Pile, The Compass Twitch), 14 SOURCE CODE cards, 7 archive records; internal version bumped to **v16 (unpublished milestone)** (cache `pw-v16`, label `build v16`). Next: M3 (V.4–V.5). Owner rule (5:10 PM ET): milestones are saved as numbered versions, **not published**.
+
+**v18 = VERA ASKS (Chapter III checkride), saved, NOT live, NOT pushed** (store `build-vera3/site-final.tar.gz`; cache `pw-v18`, label `build v18`; base = v17, which is live). Test: `tools/test_vera.py` plus the full regression (see CHANGES).
+
+**Live version (per the 7:00 PM ET publish): v17.** Older note:  **v17 = Chapter V complete, pending publish** (store `build-ch5b/site-final.tar.gz`; cache `pw-v17`, label `build v17`): V.1–V.5, the chapter wrap (CHAPTER V COMPLETE box, hub right arm lights), 24 Chapter V SOURCE CODE cards, 13 archive records, and the new **VECTOR** math tool. Headless tests (2026-12-11, ~6:15 PM ET): `test_v17` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Saved milestone versions: v16 = Chapter V M2 (V.1–V.3), not live** (store `build-ch5a/site-v16.tar.gz`, GitHub branch `milestone/v16`).
 
 | In the live site | GitHub |
 |---|---|
@@ -30,15 +34,9 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 |---|---|---|
 | `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
 | `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
-| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
-| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
-| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
-| `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
-| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
-| `backup/main-719cb1c` | `719cb1c` | Chapter III complete (build v13), before Chapter IV |
-| `backup/main-94e9667` | `94e9667` | Chapter IV.1–IV.3 (build v14), before IV.4–IV.5 |
-| `backup/main-5170412` | `5170412` | Chapter IV complete (build v15), before Chapter V |
-| `milestone/v16` | `4147a42` | unpublished milestone: Chapter V M1+M2 (V.1–V.3), not a live publish |
+| … | … | later backups, one per publish (listed in the repo's branch list) |
+| `backup/main-fb0a737` | `fb0a737` | the site just before v13 went live |
+| `backup/main-719cb1c` | `719cb1c` | latest backup: the site just before v14 went live (v13 + STATUS) |
 | `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
 
 ## ★ OWNER: PLEASE TEST ON iPAD
@@ -82,6 +80,13 @@ Nothing below has been tried on a real iPad yet; the bot tests headless only. Op
 | 33 | Finish V.5 → PATCH NOTES, then the hub | **CHAPTER V COMPLETE** box with “◀ Back to the suit”; on the hub the right arm of the suit lights. Archive: 13 Chapter V records open. | v17 |
 | 34 | SOURCE CODE → Newton’s 2nd law (or Coulomb, Oersted, Maxwell in DEEP CODE) | The new **VECTOR** chip (“what is it?”): drag the orange arrow tip (size, angle, x and y parts update; the dimmed legs follow); in the second picture drag A or B and watch the green A + B. In DEEP CODE, tap E or B in Maxwell’s equations: the symbol line offers “a vector ›”. | #33 |
 | 35 | V.2 → FIELD TEST Brown-Out Triage | Push a wire slider past the copper budget: it stops, the number beside it shows the real (capped) value and the header says BUDGET FULL. | #34 |
+| 36 | File III → bottom tile **VERA ASKS · CHECKRIDE** (finish all six III files first; locked before) | Tile opens the checkride; Moon open, Mars/Earth locked, a dashed “?” planet; gravity labels 0.17 g / 0.38 g / 1.00 g; the STANDING ORDER units line. | v18 |
+| 37 | Checkride → Moon, answer a few | Numeric answers: the iPad number keyboard, the unit and direction pickers; a wrong answer shakes the screen with a white flash and the suit dips on the ALT bar; HINT costs fuel and shows Vera's sarcasm. | v18 |
+| 38 | A PLAN THE FLIGHT question (M5, R1, R5) | Tap steps into the plan, then **drag the ⋮⋮ grip** with a finger to reorder: the page must not scroll while dragging; ✕ removes a step. | v18 |
+| 39 | A COMMIT, THEN SEE question (M3, R4) | Lock a prediction: the mini animation plays smoothly, then the numeric part appears. | v18 |
+| 40 | Clear Earth (Avram's real test: is Earth too hard?) | FLIGHT CERTIFIED stamp, Vera takes her glasses off and smiles (first time only); the hub's Thrust & Flight tile shows FLIGHT CERTIFIED. Tune difficulty in one place: `assets/js/vera-config.js`. | v18 |
+| 41 | Portrait, any checkride question | ALT bar turns horizontal on top; nothing overlaps; the card deck scrolls inside its box. | v18 |
+| 42 | Checkride → Earth, clear it perfectly | Jupiter appears as **CLOAKED** until a perfect Earth run, then shows 2.53 g; Jupiter pool now 4 (J1–J4), 3 drawn. Also: a wrong card pick (M1) collapses the card list to the chosen + correct cards, with Vera's line cleanly below it; in portrait the ALT bar no longer covers the question. | v18 |
 
 ## ★ OPEN QUESTIONS AND ITEMS FOR THE OWNER
 
@@ -103,6 +108,11 @@ Short list of what I need from you now, each with my recommendation. The full nu
 14. **IV.5 library cards (#25):** tap to overlay instead of drag-and-drop, same as #21. → Keep tap unless you prefer drag.
 
 15. **Chapter V script questions (script section 9): built with the script's defaults, my recommendation in each case is to keep them:** (a) new `coil` hub icon (done; V.4 and V.5 got new `regen` and `radio` part icons) → keep; (b) Vera's first personal line in V.4 (“Nobody gave him a lab. He washed bottles.” → “…You okay?” / “Fine.”), as scripted → keep (it's one beat, then she moves on); (c) V.4 two-thumb toy, landscape with a rotate hint in portrait → keep, simplify only if your iPad test (row 29) says it's awkward (the fallback would be an auto-flip “rectifier” upgrade); (d) Ampère's Napoleon joke → keep; (e) Moon Ping's BONUS cable-slowed pulse → keep (labelled BONUS, it teaches that the speed depends on the medium); (f) both Chapter VI setups (radio delay in the finale, gravity cold case assigned to Einstein) → keep. Also: the V.1 electroscope uses tap buttons, not free drag (PATCH-LIST #31).
+
+6. **VERA ASKS tuning (v18).** Pass rules sit in `assets/js/vera-config.js` (Moon 4/5, Mars 3/4, Earth 2/3, Jupiter 2/3, hint cap 0.5, hint 25 fuel). → Let Avram fly Earth 2–3 times before changing anything; if he fails it twice, lower Earth to 1.5/3 rather than cutting questions.
+7. **VERA ASKS deck size.** PICK YOUR TOOLS shows every Chapter I–III card plus any later card he has unlocked (up to ~90). → Keep: it's the honest test. If it feels like a haystack on the iPad, I can group by topic.
+8. ~~**Jupiter draw.**~~ **Done (owner, 8:14 PM ET):** the bubble-in-the-boosters question (J4, VERA ARGUES BACK) was added as a 4th Jupiter item; each Jupiter run still draws 3 of 4.
+9. **Vera's examiner portraits** (glasses low, bun, clipboard) and **Fen** (lab coat, goggles, sticky notes) are in `assets/art/vera/`. → Look at `tools/sheets/vera/`; say if Fen should look younger/older.
 
 ## 2. Built but not yet checked by the owner
 

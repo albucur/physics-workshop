@@ -110,11 +110,11 @@ try:
    ctx.close()
   br.close()
 finally:srv.terminate()
-sw=open('sw.js').read();ok("CACHE='pw-v17'" in sw and "chapters/ch5/f'+k" in sw and "assets/art/ch5/p'" in sw,'sw pw-v17 precaches Chapter V (f1–f3 + art)')
+sw=open('sw.js').read();ok("CACHE='pw-v18'" in sw and "chapters/ch5/f'+k" in sw and "assets/art/ch5/p'" in sw,'sw pw-v18 precaches Chapter V (f1–f3 + art)')
 for k in (1,2,3):
   for f in ('index.html','story.js','toys.js','field.js'):ok(os.path.exists(f'chapters/ch5/f{k}/{f}'),f'exists ch5/f{k}/{f}')
 ok(all(os.path.exists(f'assets/art/ch5/p{i}.jpg') for i in range(1,44)) and all(os.path.exists(f'assets/art/ch5/a{i}.jpg') for i in range(1,7)),'all precached ch5 art exists')
-ok("PW_BUILD='build v17'" in open('assets/js/admin.js').read(),'build label v17')
+ok("PW_BUILD='build v18'" in open('assets/js/admin.js').read(),'build label v17')
 R['errors']=errs;json.dump(R,open('tools/shots/ch5m2/results.json','w'),indent=1,ensure_ascii=False)
 print('PASS',len(R['pass']),'FAIL',len(R['fail']));[print('FAIL',f) for f in R['fail']]
 print('OVERFLOW',json.dumps(R['overflow'],ensure_ascii=False)[:2500]);print('ERR',errs[:10])

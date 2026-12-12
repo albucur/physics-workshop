@@ -1,6 +1,22 @@
-# CHANGES: build-ch5 (Chapter V complete: v17)
+# CHANGES: build-ch5 (Chapter V complete: v17) + VERA ASKS (v18)
 
 Box `/workspace/build-ch5/site`, NOT pushed. Live is v15 (`main` `7ef2f41`). Owner rule (5:10 PM ET): milestones are saved as numbered versions, not published. v16 (unpublished milestone) = M2. **v17 = Chapter V complete** (cache `pw-v17`, `PW_BUILD='build v17'`), to be published live by the bot after this save. Live is v15 until then.
+
+## v18 = VERA ASKS · Chapter III checkride (2026-12-11, ~8:15 PM ET), base v17, not pushed
+- **Engine** `assets/js/vera-asks.js` (reusable: a chapter adds `vera.html` + `vera-data.js`), **one tuning object** `assets/js/vera-config.js` (tiers, g, draw size, pass credit, fuel, hint cost/cap, tolerance, flash, the units stem), styles `assets/css/vera-asks.css`.
+- **Formats:** PICK YOUR TOOLS (whole I–III deck + unlocked later cards; then number + unit + direction, unit conversion where sensible), MULTIPLE CHOICE (shuffled; traps labelled after locking; assumption follow-up), COMMIT, THEN SEE (mini sims: glide, orbit, cable, filters), FIND THE BUG (Fen's lines → why), PLAN THE FLIGHT (tap in, drag ⋮⋮ to reorder, decoys), VERA ARGUES BACK (stance → her push-back → hold or switch).
+- **Game feel:** ALT bar vs the gravity line (vertical; horizontal in portrait), turbulence = shake + white flash + suit dip, run never ends early, hints cost 25 fuel and cap credit at ½, no timer, no scratch pad, seeded random numbers, pool draws (Moon 5/8, Mars 4/6, Earth 3/5, Jupiter 3/3).
+- **Unlocks/progress:** tile on File III locked until all six files are done; Moon → Mars → Earth; Jupiter cloaked until a perfect Earth run; Professor Mode opens all tiers. `PW_STORE` ch3 `.vera`. Earth clear stamps **FLIGHT CERTIFIED** on the results, the File III tile and the hub's Thrust & Flight tile; first time only Vera takes off her glasses and smiles.
+- **Content:** 22 questions from `content-scripts/VERA-ASKS-ch3-plan.md` (Moon M1–M8, Mars R1–R6, Earth E1–E5 each with a named BUILT STEP, Jupiter J1–J4), Chapters I–II pulled in on the harder tiers, BONUS marked.
+- **Art:** `assets/art/vera/` 12 images (480 px, ~40 KB each): Vera examiner stern / sceptical / facepalm / tick / glasses-off smile / argue, Fen eager / sheepish / confused / sorry, suit liftoff / turbulence (sheets in `tools/sheets/vera/`).
+- **Version:** cache `pw-v18`, `PW_BUILD='build v18'`; sw precaches the new files. Tests: new `tools/test_vera.py`; regression `test_v18` (= v17 suite, version strings bumped), `test_toggle`, `test_ch5m2`, `test_ch5m3` (version strings bumped).
+
+### v18 fixes before publish (2026-12-11, ~8:30 PM ET)
+- **Certification portrait redone:** Vera's glasses-off smile is now in the lab (cool lab-blue, cyan monitors and workbench); the first version had a bedroom background.
+- **PICK YOUR TOOLS deck:** bordered scroller with bottom padding and a fade while more cards are below; after the tools are locked, the deck collapses to the chosen + correct cards, so Vera's verdict sits cleanly below it.
+- **Portrait:** the ALT bar is no longer sticky, so it can't cover the question when the page scrolls.
+- **Jupiter label:** “hidden” → **CLOAKED** (tier select, code comment, docs).
+- **New J4 · The bubble in the boosters** (VERA ARGUES BACK, Ch I + III: pascal + pulley): the force ratio still holds once things are still, but the air squashes, so each stroke moves less; split verdict. Jupiter pool 4, draw 3.
 
 ## v17 = Chapter V complete (2026-12-11, ~6:10 PM ET): V.4, V.5, the chapter wrap, VECTOR tool
 - **V.4 The Bookbinder** (part REGEN CHARGER Mk I, new icon `regen`). Story, patch notes and records from the script (Vera's first personal line as scripted; Ledger Avram 11). TOY **Shake the Magnet**: two-thumb multi-touch (`pointerId` tracking): drag a bar magnet through a coil while holding FLIP on the out-strokes. Charge rate = 0.25·g·s·|v| (finger speed capped at 60 cm/s; s = +1 for IN without FLIP or OUT with FLIP); a still magnet gives nothing, shaking without FLIP nets ≈ 0 (NET arrow). M1: fill in 20 s (g = 1). M2 Faraday's Rewire: TEST one long coil (×0.35), eight joined at the ends (×1.5), one helix (×0.3), then fill in 12 s: only the parallel winding makes it (rates from a simple coil-and-load model, BONUS). Stars: 1 + M1 ≤ 15 s + M2 in ≤ 2 tests. Rotate hint in portrait; keyboard F = FLIP. FIELD TEST **Plating Shop** (one level up): use Faraday's two laws on unknown metals (X: 58.7 → 29.35 g ⇒ charge 2; Y: 52.0 → 17.3 g ⇒ 3), then set the timer for 2.0 g at 2 A (54.8 min, ±5 %); 26.8 A·h = 96,500 C is BONUS DATA; Vera's “two amps, not one” hint.

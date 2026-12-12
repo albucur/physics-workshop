@@ -8,6 +8,7 @@
 <title>Holo-file III — Thrust &amp; Flight</title>
 <link rel="stylesheet" href="../../assets/css/shared.css">
 <link rel="stylesheet" href="ch3.css">
+<link rel="stylesheet" href="../../assets/css/vera-asks.css">
 <style>
  .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
  @media(max-width:560px){.subs{grid-template-columns:1fr}}
@@ -30,6 +31,7 @@
   <h1 class="hd"><small>HOLO-FILE III · THRUST &amp; FLIGHT</small>Pick a file</h1></div>
  <p class="lead">Chapter III: Newton writes the rulebook, the Moon turns out to be falling, and light gets split, rebuilt and argued about. Six files, any order. Each one brings a part online: <b>III.1</b> Thrusters, <b>III.2</b> Orbital Guidance, <b>III.3</b> Gyro Stabilizer, <b>III.4</b> Boosters + Wings, <b>III.5</b> Prism Filters, <b>III.6</b> Anti-Glare Coat. Each file has an optional Field Test. III.4 and III.6 are STRETCH files.</p>
  <div class="subs" id="subs"></div>
+ <div id="va-tile-slot"></div>
 </div>
 <script src="../../assets/js/store.js"></script>
 <script src="../../assets/js/admin.js"></script>
@@ -52,6 +54,12 @@ SUBS.forEach(s=>{
   '<span class="btn '+(s.state==='play'?'primary':'')+' go">'+(s.state==='play'?(doneOf(s)?'DONE ✓  REPLAY':'PLAY'):'IN THE NEXT BUILD')+'</span>';
  if(s.state==='soon')a.removeAttribute('href');
  g.appendChild(a)});
+/* VERA ASKS tile: locked until every Chapter III file is done (Professor Mode: always open) */
+(function(){const ok=window.PW_ADMIN||PW_STORE.chapterDone(3),v=(PW_STORE.chapter(3).vera)||{},t=v.tiers||{};
+ const pl=k=>'<span class="'+((t[k]||{}).cleared?'clr':'')+'">'+({moon:'🌑',mars:'🔴',earth:'🌍'})[k]+'</span>';
+ const a=document.createElement(ok?'a':'div');a.className='va-tile'+(ok?'':' locked');if(ok)a.href='vera.html';a.id='va-tile';
+ a.innerHTML='<img src="../../assets/art/vera/'+(v.cert?'v-tick':'v-stern')+'.jpg" alt=""><div><h3>VERA ASKS · CHECKRIDE'+(v.cert?' · FLIGHT CERTIFIED ✓':'')+'</h3><p>'+(ok?'Vera tests whether you can fly the suit solo. Moon, then Mars, then Earth. No timer. Units, always.':'🔒 Vera: “Finish the files. Then we’ll see.” (unlocks after all six Chapter III files)')+'</p><div class="pls">'+pl('moon')+pl('mars')+pl('earth')+(t.earth&&t.earth.perfect?'<span class="clr">🪐</span>':'')+'</div>'+(ok?'<span class="btn primary">'+(v.cert?'FLY AGAIN':'START CHECKRIDE')+'</span>':'')+'</div>';
+ document.getElementById('va-tile-slot').appendChild(a)})();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script>
 </body></html>

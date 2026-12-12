@@ -61,6 +61,7 @@
  .bench{margin-top:16px;display:flex;gap:18px;align-items:center;background:linear-gradient(#1a1409,#0e0b06);border:2px solid #4a3515;
    border-radius:14px;padding:12px 18px}
  .suit{width:84px;flex:none}
+ .vcert{display:inline-block;margin-left:6px;font-size:.625rem;letter-spacing:.12em;color:var(--ok);border:2px solid var(--ok);border-radius:6px;padding:2px 6px;transform:rotate(-4deg)}
  .suit .z{fill:#0d1530;stroke:#2c3d66;stroke-width:1.5;transition:all .4s}
  .suit .base{fill:none;stroke:#26355a;stroke-width:1.5}
  .suit .z.un{stroke:var(--amber);fill:rgba(255,184,74,.12)}
@@ -169,7 +170,7 @@
    d.innerHTML=(open?'':'<span class="lk">'+PW_ICON('lock')+'</span>')+
      '<div class="rn hd" aria-label="Chapter '+c.roman+'">'+c.roman+'</div><div class="icw">'+PW_ICON(c.icon)+'</div>'+
      '<div><div class="nm">'+c.part+'</div><div class="pp">'+c.people+'</div>'+
-     (open?'<span class="go">'+(built?'ONLINE ✓':'OPEN FILE')+'</span>':'')+'</div>';
+     (open?'<span class="go">'+(built?'ONLINE ✓':'OPEN FILE')+'</span>':'')+((PW_STORE.chapter(c.n).vera||{}).cert?'<span class="vcert hd">FLIGHT CERTIFIED</span>':'')+'</div>';
    const go=()=>{ if(open) location.href='chapters/ch'+c.n+'/index.html'; else if(window.PW_ADMIN) toast('PROFESSOR MODE: '+c.part+' has no files yet (not built).'); else toast('Locked — '+c.part+' isn\u2019t built yet. Finish earlier files first.') };
    d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});
    grid.appendChild(d);

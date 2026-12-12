@@ -131,10 +131,10 @@ try:
    ctx.close()
   br.close()
 finally:srv.terminate()
-sw=open('sw.js').read();ok("CACHE='pw-v17'" in sw and "[1,2,3,4,5].flatMap" in sw,'sw pw-v17 precaches all five Chapter V files')
+sw=open('sw.js').read();ok("CACHE='pw-v18'" in sw and "[1,2,3,4,5].flatMap" in sw,'sw pw-v18 precaches all five Chapter V files')
 for k in (1,2,3,4,5):
   for f in ('index.html','story.js','toys.js','field.js'):ok(os.path.exists(f'chapters/ch5/f{k}/{f}'),f'exists ch5/f{k}/{f}')
-ok("PW_BUILD='build v17'" in open('assets/js/admin.js').read(),'build label v17')
+ok("PW_BUILD='build v18'" in open('assets/js/admin.js').read(),'build label v17')
 R['errors']=errs;json.dump(R,open('tools/shots/ch5m3/results.json','w'),indent=1,ensure_ascii=False)
 print('PASS',len(R['pass']),'FAIL',len(R['fail']));[print('FAIL',f) for f in R['fail']]
 print('OVERFLOW',json.dumps(R['overflow'],ensure_ascii=False)[:2500]);print('ERR',errs[:10])
