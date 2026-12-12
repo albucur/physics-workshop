@@ -13,7 +13,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html: v18 is LIVE** (owner-approved publish, 2026-12-11): the v18 site is **`09aaabf`**, the docs-only tip of `main` is **`cf8c1d1`**. Cache `pw-v18`, build label `build v18`. v18 = **Chapters I to V complete + VERA ASKS (Chapter III checkride)**. Build archive: store `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`. Last regression (2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024): `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Nothing has been tried on a real iPad yet.**
+**https://albucur.github.io/physics-workshop/index.html: v18 is LIVE** (owner-approved publish, 2026-12-11): the v18 site is **`09aaabf`**. The docs tip before this prune note was **`1c475cf`**. Cache `pw-v18`, build label `build v18`. v18 = **Chapters I to V complete + VERA ASKS (Chapter III checkride)**. Build archive: store `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`. Last regression (2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024): `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Nothing has been tried on a real iPad yet.**
 
 **Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). Published on `main` at `cf8c1d1`. Backup branch `backup/main-c73622c` exists and points at `c73622c` (the site just before this docs pass).
 
@@ -38,12 +38,12 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 | v13 | Chapter III complete | `build-ch3d` (sha `a21251ad…5aac81` for the earlier live build `build-ch3`) |
 | v14 | Chapter IV IV.1–IV.3 | `build-ch4a` (`26579cd1…b3f5`) |
 | v15 | Chapter IV complete | `build-ch4b` (`fd070a68…f45f2`) |
-| v16 | milestone: V.1–V.3 (branch `milestone/v16` `4147a42`) | `build-ch5a` |
+| v16 | milestone: V.1–V.3 (GitHub branch pruned; archive only) | `build-ch5a` |
 | v17 | Chapter V complete | `build-ch5b` |
 | **v18** | **VERA ASKS (LIVE)** | `build-vera3` (`4a2dac6d…95cf9`) |
 | handover-1 | v18 + docs only | `handover-1` |
 
-**Backup branches** (the owner keeps every build until he says to prune): `backup/main-50e9af5` (before Chapter II), `-7991869`, `-188b816`, `-88cfd10`, `-6e8d25b`, `-383701d`, `-fb0a737`, `-719cb1c`, `-94e9667`, `-5170412`, `-b23f8d5` (the site just before v18), `-c73622c` (v18 plus its STATUS note, before this docs pass), plus `milestone/v16` (`4147a42`). `book-notes` (tip `e41623f`) holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
+**Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/main-c73622c` (`c73622c`, the site just before the docs pass) and `backup/main-b23f8d5` (`b23f8d5`, the site just before v18). Older `backup/main-*` branches and `milestone/v16` were deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
 
 ## ★ OWNER: PLEASE TEST ON iPAD
 
