@@ -8,7 +8,7 @@
 const CFG=window.PW_VERA_CONFIG;let D={items:[]};
 const ART=(document.currentScript&&document.currentScript.src||'').replace(/js\/vera-asks\.js.*$/,'art/vera/');
 const FMT={tools:'PICK YOUR TOOLS',mc:'MULTIPLE CHOICE',commit:'COMMIT, THEN SEE',bug:'FIND THE BUG',plan:'PLAN THE FLIGHT',argue:'VERA ARGUES BACK'};
-const ROM=['','I','II','III','IV','V','VI','VII','VIII'];
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const prose=t=>(window.PW_SCX&&window.katex)?PW_SCX.prose(t):esc(t);

@@ -1,5 +1,5 @@
 /* Offline cache: stale-while-revalidate for same-origin GETs. Bump CACHE when you change the precache list. */
-const CACHE='pw-v26';
+const CACHE='pw-v27';
 const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','assets/js/store.js','assets/js/icons.js',
  'archive/index.html','archive/record.html','archive/records.js','chapters/ch1/index.html','chapters/ch1/preview.html','chapters/ch1/preview.js',
  'chapters/ch1/f1/index.html','chapters/ch1/f1/f1.css','chapters/ch1/f1/story.js','chapters/ch1/f1/toy.js','chapters/ch1/f1/f1.js',
@@ -42,6 +42,9 @@ const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','as
  ...Array.from({length:53},(_,i)=>'assets/art/ch8/p'+(i+1)+'.jpg'),
  ...Array.from({length:6},(_,i)=>'assets/art/ch8/a'+(i+1)+'.jpg'),
  'assets/js/vera-config.js','assets/js/vera-asks.js','assets/css/vera-asks.css','chapters/ch3/vera.html','chapters/ch3/vera-data.js','chapters/ch2/vera.html','chapters/ch2/vera-data.js','chapters/ch4/vera.html','chapters/ch4/vera-data.js','chapters/ch5/vera.html','chapters/ch5/vera-data.js','assets/js/vera-tile.js','chapters/ch6/vera.html','chapters/ch6/vera-data.js','chapters/ch7/vera.html','chapters/ch7/vera-data.js',
+ 'chapters/ch9/index.html','chapters/ch9/ch9.css','chapters/ch9/ch9lib.js','chapters/ch9/vera.html','chapters/ch9/vera-data.js',
+ 'chapters/ch9/f1/index.html','chapters/ch9/f1/flight.js','chapters/ch9/f1/toy.js','chapters/ch9/f2/index.html','chapters/ch9/f3/index.html','chapters/ch9/f3/system.js','chapters/ch9/f5/index.html','chapters/ch9/f5/closer.js',
+ ...['ch9-intro-card','ascent-hero','stage-1-liftoff','stage-2-staging','stage-3-maxq','stage-4-telemetry','stage-5-avionics','stage-6-orbit-seco','fail-no-recoil','fail-no-fma','fail-no-gravity','fail-thermal-oven','fail-energy-chaos','fail-quantum-blackout','fail-core-drop','referee-hero','censor-desk','split-map-lantern','split-airport-carriages','split-city-dark','split-clipper-abacus','workshop-scroll','workshop-ox-pulley','workshop-ac-dead','workshop-abacus-cpu','fen-pitch','all-stamped-candles','allup-briefing','blueprint-quantum-gravity','blueprint-dark-matter','blueprint-arrow-of-time','blueprint-cold-fusion','geo-zoom-ribbon','avram-closer'].map(n=>'assets/art/ch9/'+n+'.jpg'),
  ...['v-stern','v-sceptic','v-facepalm','v-tick','v-smile','v-argue','fen-eager','fen-sheepish','fen-confused','fen-sorry','s-liftoff','s-turbulence','u-torque','u-slick','u-glare','u-ferrum'].map(n=>'assets/art/vera/'+n+'.jpg')];
 /* Intro audio is not precached and not intercepted: iPad Safari needs real range (206) responses for media. */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});

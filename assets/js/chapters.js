@@ -11,3 +11,5 @@ window.PW_CHAPTERS=[
  {n:7,roman:'VII',part:'Imaging Suite · Quantum Chips',people:'Thomson · Rutherford · Planck · Bohr · Heisenberg · Dirac',status:'open',icon:'atom',zone:'helmet',subs:7},
  {n:8,roman:'VIII',part:'Core',people:'Becquerel · Curie · Rutherford · Gamow · Fermi · Yukawa',status:'open',icon:'core',zone:'spine',subs:7}
 ];
+/* v27: Chapter IX is the integration chapter (no new suit part): its own hub tile under the eight blueprints. */
+window.PW_CH9={n:9,roman:'IX',part:'Integration: The Whole Machine',people:'All eight systems · one flight · one ALL-UP TEST',img:'assets/art/ch9/ch9-intro-card.jpg'};

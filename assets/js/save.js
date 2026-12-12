@@ -1,7 +1,7 @@
 /* Save / restore: PWS1.<base64url JSON>.<CRC-32 first 6 hex>. Payload {"p":<pw.v1>,"t":<unix seconds>,"v":1}.
    Spec: content-scripts/INTRO-AND-SAVE.md section 2 (owner: include a timestamp; hub only). */
 window.PW_SAVE=(function(){
- const ROMAN=['','I','II','III','IV','V','VI','VII','VIII'];
+ const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX'];
  let T=null;function crcTable(){T=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}}
  function crc32(str){if(!T)crcTable();const b=new TextEncoder().encode(str);let c=0xFFFFFFFF;for(const x of b)c=T[(c^x)&255]^(c>>>8);return ((c^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0').slice(0,6)}
  function canon(v){if(Array.isArray(v))return v.map(canon);if(v&&typeof v==='object'){const o={};Object.keys(v).sort((a,b)=>{const na=/^\d+$/.test(a),nb=/^\d+$/.test(b);if(na&&nb)return a-b;return a<b?-1:a>b?1:0}).forEach(k=>o[k]=canon(v[k]));return o}return v}
@@ -10,7 +10,7 @@ window.PW_SAVE=(function(){
  function encode(p,t){p=p||PW_STORE.raw();t=t==null?Math.floor(Date.now()/1000):t;const body='PWS1.'+b64e(JSON.stringify(canon({v:1,t:t,p:p})));return body+'.'+crc32(body)}
  function clean(v,depth){if(typeof v==='boolean')return v;if(typeof v==='number')return isFinite(v)?v:undefined;
    if(v&&typeof v==='object'&&!Array.isArray(v)&&depth<6){const o={};for(const k in v){const c=clean(v[k],depth+1);if(c!==undefined)o[k]=c}return o}return undefined}
- function cleanP(p){const out={};if(p&&p.ch&&typeof p.ch==='object'){out.ch={};for(const k in p.ch){if(/^[1-8]$/.test(k)){const c=clean(p.ch[k],1);if(c)out.ch[k]=c}}}return out}
+ function cleanP(p){const out={};if(p&&p.ch&&typeof p.ch==='object'){out.ch={};for(const k in p.ch){if(/^[1-9]$/.test(k)){const c=clean(p.ch[k],1);if(c)out.ch[k]=c}}}return out}
  function decode(text){
   if(!text||!String(text).trim())return {ok:false,err:'empty'};
   let s=String(text).normalize('NFKC').replace(/[\s\u00a0\u200b-\u200d\u2060\ufeff]+/g,'').replace(/[\u2010-\u2015\u2212]/g,'-');

@@ -4,6 +4,11 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v27 (2026-12-12 ET)
+- **added** (t81u) Chapter IX · INTEGRATION: THE WHOLE MACHINE (IX.1-IX.5, Kill One Law, Kill One System, ALL-UP TEST, Unfinished Blueprints + Avram's card).
+- **open / test on iPad:** Kill One Law flip animation and overlays; Kill One System split-image wipe; ALL-UP TEST difficulty and the six HEAVIER MATH items; first-swing toys in portrait; Avram card title plate over the closer art for non-default picks.
+- **open:** Failure Log cards live in IX.1 (not yet filed as Lab Archive FIELD NOTE records); Avram's card is not yet shown as the Source Code vault's last tile.
+
 ## v26 (2026-12-12 ET)
 - **added** (t67u) Teaser video is the app intro: gate poster, WATCH THE TEASER / SKIP TO WORKSHOP, seen state, hub WATCH INTRO replay. Coded 40 s intro stays as offline fallback.
 - **open / test on iPad:** teaser starts with sound on the ENGAGE tap (Safari); landscape and portrait controls; full-screen button (iOS uses the native player); scrub bar; the video needs a connection (not cached offline).

@@ -82,6 +82,13 @@
  .arch{display:block;margin-top:14px;padding:12px 16px;border:1.5px dashed #46608f;border-radius:12px;color:#9db0d5;text-decoration:none;text-align:center}
  .arch .hd{color:var(--amber)}
  .arch.src{margin-top:14px;border-style:solid;border-color:rgba(59,227,255,.55);box-shadow:0 0 12px rgba(59,227,255,.15)} .arch.src .hd{color:var(--cyan)} .arch.src+.arch{margin-top:10px}
+ /* v27: Chapter IX integration tile spans the full grid row under the eight blueprints */
+ .slot.ix{grid-column:1/-1;aspect-ratio:auto!important;min-height:0!important;flex-direction:row;gap:14px;padding:10px;text-align:left;justify-content:flex-start;align-items:stretch}
+ .slot.ix .ixart{flex:0 0 42%;max-width:340px;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+ .slot.ix .ixart img{width:100%;height:100%;object-fit:cover;display:block}
+ .slot.ix .lab{padding:0;display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1;min-width:0}
+ .slot.ix .nm{font-size:1rem}
+ @media(max-width:560px){.slot.ix{flex-direction:column}.slot.ix .ixart{flex:none;max-width:none;width:100%}}
  .how{margin-top:14px;color:var(--dim);font-size:0.8125rem;text-align:center}
 </style>
 </head>
@@ -90,7 +97,7 @@
  <header>
   <div>
    <h1 class="hd">The <em>Workshop</em></h1>
-   <div class="sub">Eight systems. Twenty-six giants of physics. Stand on their shoulders to build the suit.</div>
+   <div class="sub">Eight systems. Twenty-six giants of physics. Stand on their shoulders to build the suit, then fly it as one machine.</div>
   </div>
   <div class="hbtns"><button id="watchintro" type="button" title="Play the Build the Suit teaser again">▶ WATCH INTRO</button><span class="sep">·</span><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
  </header>
@@ -182,6 +189,9 @@
    d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});
    grid.appendChild(d);
   });
+  if(window.PW_CH9){const x=PW_CH9,c9=PW_STORE.chapter(9),ixd=PW_STORE.chapterDone(9)&&(c9.subs||{})[5];const d=document.createElement('div');d.className='slot ix open'+(ixd?' built':'');d.setAttribute('role','button');d.tabIndex=0;d.id='tile-ix';
+   d.innerHTML='<div class="ixart"><img src="'+x.img+'" alt=""></div><div class="lab"><div><span class="rn hd" aria-label="Chapter IX">IX</span></div><div class="nm">'+x.part+'</div><div class="pp">'+x.people+'</div><div class="ft"><span class="go">'+(ixd?'INTEGRATED ✓':'OPEN FILE')+'</span>'+((c9.vera||{}).cert?'<span class="vcert hd">FLIGHT CERTIFIED</span>':'')+'</div></div>';
+   const g9=()=>{location.href='chapters/ch9/index.html'};d.addEventListener('click',g9);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')g9()});grid.appendChild(d)}
   document.querySelectorAll('#suit .z').forEach(z=>{z.setAttribute('class','z '+(zones[z.dataset.z]||''))});
   const segs=document.getElementById('segs');segs.innerHTML='';
   CH.forEach(c=>{const s=document.createElement('div');const open=c.status==='open';s.className='seg '+(open&&PW_STORE.chapterDone(c.n)?'bt':open?'un':'');segs.appendChild(s)});

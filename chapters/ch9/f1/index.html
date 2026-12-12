@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file IX.1 — 8 Minutes to Orbit</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch9.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File IX</a>
+  <h1 class="hd"><small>HOLO-FILE IX.1 · INTEGRATION</small>8 Minutes to Orbit</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="flight">1 · FLIGHT</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · KILL ONE LAW<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="patch">3 · PATCH NOTES</button>
+ </nav>
+ <section class="sec" id="s-flight">
+  <div class="hero"><img src="../../../assets/art/ch9/ascent-hero.jpg" alt="The red and silver suit climbing from Spaceport Ferrum on a curved arc, six glowing stage markers along the path"><div class="ttl"><small>T+0:00 → T+8:30</small>8 MINUTES TO ORBIT</div></div>
+  <div class="vsay"><b>VERA</b>Real rockets take about eight and a half minutes to reach orbit. We will take longer, because you will stop to poke everything.</div>
+  <div class="tl" id="tl"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: Kill One Law ▶</button></div>
+ </section>
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Kill One Law</h2>
+  <p class="lead">Nine laws hold this flight together. Pick one breaker, <b>predict</b> what the flight does without it, then flip it and watch the profile. A failure that teaches, never game over. (There is also a tenth breaker. It is deprecated.)</p>
+  <div class="vsay"><b>VERA</b>Pick a law. Pick a moment. Don’t tell me. Predict first; the flight will tell you if you were right.</div>
+  <div id="kol"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · IX.1 · 8 Minutes to Orbit</h2>
+  <div class="patch">
+   <div class="pn"><h3>v9.0 — ALL-UP: EIGHT SYSTEMS, ONE FLIGHT</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Six stages on one clock, T+0:00 to T+8:30. Lanes overlap on purpose: real physics runs all at once.</li>
+    <li><span class="tag note">NOTE</span>Max-Q (T+1:10) happens before staging (T+2:30). The lanes keep the stages in order; the clock keeps the truth.</li>
+    <li><span class="tag new">NEW FEATURE</span>KILL ONE LAW switchboard: nine load-bearing laws, one deprecated breaker (ARISTOTLE).</li>
+    <li><span class="tag dep">DEPRECATED</span>ARISTOTLE: switched off, nothing changed. It was never running.</li>
+    <li><span class="tag note">BONUS</span>Clock times are typical ascent figures. Real rockets use chemical engines; the Core is Avram’s suit power plant.</li>
+    <li><span class="tag new">INSTALLED</span>FLIGHT INTEGRATION BUS Mk I.</li>
+    <li><span class="tag note">NEXT</span>IX.2: who decides which law is real? Not the most famous person in the room.</li></ul></div>
+  </div>
+  <h3 class="hd" style="color:var(--bad);margin-top:16px">FAILURE LOG</h3>
+  <div class="flog" id="flog-patch"><p class="lead">No breakers flipped yet.</p></div>
+  <div class="pcard" id="part-card"><div class="pic" id="part-ic"></div><div><b class="hd">FLIGHT INTEGRATION BUS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div></div>
+  <div class="nextrow"><a class="btn primary" href="../f2/index.html" style="text-decoration:none">Next: file IX.2 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH9_K=1;window.CH9_CARD=["FLIGHT INTEGRATION BUS Mk I","Flight Integration Bus Mk I online: eight systems, one clock.","Flip all nine law breakers in Kill One Law to bring this part online."];(function(){var p=document.getElementById('part-ic');if(p)p.innerHTML=PW_ICON('rocket')})()</script>
+<script src="../ch9lib.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="flight.js"></script>
+<script src="toy.js"></script>
+<script>CH9.page()</script>
+</body>
+</html>

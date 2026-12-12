@@ -11,6 +11,9 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
+## 0. v27 milestone (LIVE on GitHub Pages) · Sat 2026-12-12, 5:26 PM ET
+**v27 = Chapter IX · INTEGRATION: THE WHOLE MACHINE.** Built on top of main v26 (48ed692). Overlay archive: store backups/v27-ch9/site-v27-ch9-overlay.tar.gz (+ .sha256, .manifest.txt). Cache pw-v27, PW_BUILD build v27. Details: CHANGES.md v27. Tests: test_ch9 331/331 (4 viewports), test_teaser 107/107, test_ch8 199/199.
+
 ## 0. v26 milestone (published) · Sat 2026-12-12, 4:11 PM ET
 **v26 = the Build the Suit teaser is the app intro** (owner t67u). Published on `main` at `7e22cf5ff477ab2aff024098b73dc22a549e9c7b` (`7e22cf5`). Backup branch `backup/main-f8bb111` points at `f8bb11168e35f1708322ede67af3bae8017fcf1c` (main just before this publish). Archive: store `backups/v26-teaser/site-v26-teaser-overlay.tar.gz` (+ `.sha256`), sha256 `4f90219535a77880502e465e3b497fdaac1b846684f0791cdd7d58addc7e0b74`. Cache `pw-v26`, `PW_BUILD='build v26'`.
 - Gate poster + WATCH THE TEASER / SKIP TO WORKSHOP, theater (assets/js/teaser.js) with play/pause, scrub, mute, full screen, Esc; seen state in pw.ui.v1.teaserSeen; hub WATCH INTRO replay; coded 40 s intro kept as the offline fallback; MP4 20.6 MB at 1920x1080 (not precached, the service worker passes /video/ through). Tests: tools/test_teaser.py (3 viewports + service worker + offline), results in CHANGES.md v26.
