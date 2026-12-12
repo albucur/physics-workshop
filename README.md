@@ -10,9 +10,10 @@ A static web game for an iPad (Safari) that turns George Gamow's *The Great Phys
 1. Read **[`docs/HANDOVER.md`](docs/HANDOVER.md)** first, all of it: what the project is, the standing rules, the architecture and file map, how to build a chapter, tests, the publish procedure, the roadmap.
 2. Then **[`STATUS.md`](STATUS.md)**: what is live right now, the owner's iPad test checklist, open questions and decisions.
 3. Then **[`PATCH-LIST.md`](PATCH-LIST.md)** (known issues) and **[`CHANGES.md`](CHANGES.md)** (per-version changes).
+4. To write a new VERA ASKS checkride, read **[`docs/VERA-ASKS-AUTHORING.md`](docs/VERA-ASKS-AUTHORING.md)** (the owner's authoring rules, tier by tier, with the Chapter III examples).
 4. Run it and look: `python3 -m http.server 8000` in this folder, open http://localhost:8000/. Run the tests: `pip install playwright`, Chrome at `/usr/bin/google-chrome`, then `python3 tools/test_vera.py` etc. (HANDOVER section 14).
 
-Hard rules in one line each (the full list is HANDOVER section 3): paraphrase the book only · brands are a soft rule (keep them out) · Vera is dry, teen-appropriate, never romantic · lab art passes both Avram refs in `refs/` · anything outside the book is marked BONUS · no credentials in any file (only the admin password HASH is in code) · calculus only in DEEP CODE · iPad Safari landscape-first · never push to `main` without the owner's OK · keep every backup branch.
+Hard rules in one line each (the full list is HANDOVER section 3): paraphrase the book only · brands are a soft rule (keep them out) · Vera is dry, teen-appropriate, never romantic · lab art passes both Avram refs in `refs/` · anything outside the book is marked BONUS · no credentials in any file (only the admin password HASH is in code) · calculus only in DEEP CODE · iPad Safari landscape-first · never push to `main` without the owner's OK · keep only the last one or two backup branches.
 
 ## Repository layout
 | Path | What |
@@ -26,6 +27,7 @@ Hard rules in one line each (the full list is HANDOVER section 3): paraphrase th
 | `refs/` | Reference images (the canonical Avram likenesses, style swatch). **Keep.** |
 | `art-sources/` | Original character and Chapter I source sheets |
 | `docs/HANDOVER.md` | **The onboarding doc.** Plus `CHAPTER-PLANS`, `SCRIPT-PIPELINE`, `STYLE-FINGERPRINT`, `SOURCE-OUTLINE` (method and history) |
+| `docs/VERA-ASKS-AUTHORING.md` | How to write a VERA ASKS checkride to the owner's taste (rules, tiers, traps, formats, schema, process) |
 | `docs/plans/` | All planning scripts: `ch2` to `ch8-script.md`, `SUIT-PLAN`, `SOURCE-CODE`, `GEO`, `ADMIN-MODE`, `INTRO-AND-SAVE`, `VERA-ASKS-ch3-*`, `stretch/` |
 | `docs/source-notes/`, `docs/style/` | Paraphrased book notes (Chapter I; II to VIII on `book-notes`); swatches and model sheets |
 | `tools/` | Tests (`test_*.py`), image prompts (`prompts-chN/`, `PROMPTS*.md`), art sheets (`sheets/`), `crop_sheet.py`, `overflow.js`, chapter generators (`gen/`) |

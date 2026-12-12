@@ -58,7 +58,7 @@ Tech: plain HTML/CSS/JS, **no build step, no CDNs**, works offline (service work
 20. **The owner said to feel free to improve his lines**: sharpen jokes and wording when you write.
 21. **Keep `PATCH-LIST.md` and `STATUS.md` current after every step**, including the sections **"★ OWNER: PLEASE TEST ON iPAD"** and **"★ OPEN QUESTIONS AND ITEMS FOR THE OWNER"** at the top of STATUS.
 22. **Milestones, saves, backups**: build one milestone at a time, save each as a numbered version (with a tarball and sha256), and publish live only when a chapter or feature is complete (section 15). Every publish keeps a backup branch.
-23. **Keep every backup branch until the owner says to prune.** Do not delete `backup/*` or `milestone/*`.
+23. **Backups (owner, 2026-12-11, later rule; replaces "keep every backup"):** before each publish create `backup/main-<sha>`, then **keep only the previous one or two backup branches and prune the older ones**.
 24. Report times to the owner in **America/New_York** (ET), with the zone label.
 
 ## 4. Architecture and file map
@@ -140,6 +140,8 @@ The full plan (14 suit systems, 43 sub-lessons, archive records, Vera's arc) is 
 - BONUS cards carry `bonus:'...'` text and the BONUS marking.
 
 ## 7. VERA ASKS (the checkride; built for Chapter III only, v18)
+
+> **WRITING NEW CHECKRIDES? Read [`docs/VERA-ASKS-AUTHORING.md`](VERA-ASKS-AUTHORING.md) first.** It holds the owner's authoring rules and nuances for VERA ASKS: purpose, tier definitions and design heuristics, the four multiple-choice traps, limits and hidden assumptions, the six formats, voice and art, the item schema, engine features, tuning knobs, the plan-approval process, a worked Chapter IV plan example, testing and pitfalls, and the checklist for adding a chapter. This section only describes how the built feature works.
 
 Purpose: an independent, no-scratch-pad **test of Chapters I to III** (and later, per chapter) run by Vera in an "examiner" look (glasses low on the nose, hair in a bun, clipboard, stern or sceptical). Passing it stamps the suit part **FLIGHT CERTIFIED** on the hub.
 

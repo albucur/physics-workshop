@@ -45,6 +45,8 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 **Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/main-c73622c` (`c73622c`, the site just before the docs pass) and `backup/main-b23f8d5` (`b23f8d5`, the site just before v18). Older `backup/main-*` branches and `milestone/v16` were deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
 
+**VERA ASKS authoring guide (2026-12-11, ~10:00 PM ET, `handover-2`):** new `docs/VERA-ASKS-AUTHORING.md` (docs only, no game file changed, still v18), linked from `docs/HANDOVER.md` section 7 and `README.md`. Tarball: store `handover-2/site-final.tar.gz` (sha256 in the `.sha256` file beside it). Not pushed by the bot that prepared it.
+
 ## ★ OWNER: PLEASE TEST ON iPAD
 
 Nothing below has been tried on a real iPad yet; the bot tests headless only. Open the live site from the **Home Screen icon** unless a line says otherwise. Tick what works and tell me what doesn't (a screenshot helps).
@@ -260,7 +262,7 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 - **Stretch lessons are required for chapter completion, as scripted** (owner, [t35u]: "Good as scripted").
 - **Planned: any lesson that proves too difficult in playtesting moves into an optional bonus section** ("Suit Boosters" is the working name; final name open, question 43).
 - Publish to GitHub Pages.
-- Keep every build as a backup branch.
+- Backups (owner, later rule): before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune older ones.
 - Dirac's year is dropped from VII p51.
 
 ## 6. Open patches
@@ -308,5 +310,5 @@ Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14
 - Lab art passes both canonical Avram refs.
 - `refs/` stays in the repo.
 - No credentials in files.
-- Keep every build as a backup branch (never prune until the owner says); no GitHub push to `main` without the owner's approval.
+- Backups (owner, later rule): before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune older ones; no GitHub push to `main` without the owner's approval.
 - Full list of standing rules: `docs/HANDOVER.md` section 3.
