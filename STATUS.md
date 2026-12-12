@@ -13,9 +13,9 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html: v18 is LIVE** (owner-approved publish, 2026-12-11): **`main` `09aaabf`** (the v18 site), STATUS follow-up **`c73622c`**. Cache `pw-v18`, build label `build v18`. v18 = **Chapters I to V complete + VERA ASKS (Chapter III checkride)**. Build archive: store `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`. Last regression (2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024): `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Nothing has been tried on a real iPad yet.**
+**https://albucur.github.io/physics-workshop/index.html: v18 is LIVE** (owner-approved publish, 2026-12-11): the v18 site is **`09aaabf`**, the docs-only tip of `main` is **`cf8c1d1`**. Cache `pw-v18`, build label `build v18`. v18 = **Chapters I to V complete + VERA ASKS (Chapter III checkride)**. Build archive: store `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`. Last regression (2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024): `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Nothing has been tried on a real iPad yet.**
 
-**Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). It is NOT pushed until the owner/parent publishes it (HANDOVER section 15): the next backup branch will be `backup/main-c73622c`.
+**Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). Published on `main` at `cf8c1d1`. Backup branch `backup/main-c73622c` exists and points at `c73622c` (the site just before this docs pass).
 
 | In the live site | GitHub |
 |---|---|
@@ -43,7 +43,7 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 | **v18** | **VERA ASKS (LIVE)** | `build-vera3` (`4a2dac6d…95cf9`) |
 | handover-1 | v18 + docs only | `handover-1` |
 
-**Backup branches** (the owner keeps every build until he says to prune): `backup/main-50e9af5` (before Chapter II), `-7991869`, `-188b816`, `-88cfd10`, `-6e8d25b`, `-383701d`, `-fb0a737`, `-719cb1c`, `-94e9667`, `-5170412`, `-b23f8d5` (the site just before v18), plus `milestone/v16` (`4147a42`). `book-notes` (tip `e41623f`) holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
+**Backup branches** (the owner keeps every build until he says to prune): `backup/main-50e9af5` (before Chapter II), `-7991869`, `-188b816`, `-88cfd10`, `-6e8d25b`, `-383701d`, `-fb0a737`, `-719cb1c`, `-94e9667`, `-5170412`, `-b23f8d5` (the site just before v18), `-c73622c` (v18 plus its STATUS note, before this docs pass), plus `milestone/v16` (`4147a42`). `book-notes` (tip `e41623f`) holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
 
 ## ★ OWNER: PLEASE TEST ON iPAD
 
