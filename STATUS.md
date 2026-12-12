@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Sat 2026-12-12, 1:34 AM ET (v20 published on main at `794f0769b609ee08cbf1aefa50c52986cd10c3e1`; backup `backup/main-cdd31b7`).
+Kept by the bot and updated after every step. Last updated: Sat 2026-12-12, 2:46 AM ET (v21 published on main at `ef49c8716f7e666ce0eef00edef55c4e53c30028`; backup `backup/main-e2da7b3`).
 Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/store-13b0c2c3-487f-4374-bcd2-26c007576d80/backups/` (short: **store:**). The previous bot's store root was `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/`; the older store folders named below (`build-vera3`, `handover-1`, `handover-2`, …) live there.
 
 | Where | Meaning |
@@ -10,6 +10,10 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 | box | working copy on the bot's computer (lost if the computer is updated) |
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
+
+## 0. v21 milestone (published) · Sat 2026-12-12, 2:46 AM ET
+**v21 = Chapter V VERA ASKS checkride, Standing Order removal, and Ch V cleanups.** Published on `main` at `ef49c8716f7e666ce0eef00edef55c4e53c30028` (`ef49c87`). Backup branch `backup/main-e2da7b3` points at `e2da7b37d27e65ffa237749fe10033525537e3b7` (main just before this publish). Archive: store `backups/v21-ch5-vera/site-v21-ch5-vera.tar.gz` (+ `.sha256`), sha256 `3d1076b679e51cd6a0426419f9628313b6beae59e4719c9bc19728bc12601e26`. Cache `pw-v21`, `PW_BUILD='build v21'`.
+- Chapter V VERA ASKS + t25u Standing Order removal. All 9 Playwright suites green; 200-seed numeric sanity green; secret grep clean.
 
 ## 0. v20 milestone (published) · Sat 2026-12-12, 1:34 AM ET
 **v20 = owner t17u–t23u patches (Milestone 1) + Chapter IV VERA ASKS checkride (Milestone 2).** Published on `main` at `794f0769b609ee08cbf1aefa50c52986cd10c3e1` (`794f076`). Backup branch `backup/main-cdd31b7` points at `cdd31b71cbc70ca3135f7ba8bbba7d5586bb42de` (main just before this publish). Archive: store `backups/v20-ch4-vera/site-v20-ch4-vera.tar.gz` (+ `.sha256`), sha256 `f8fae4d16b34a30991eb62e19581c3acd07e671ebfb3b03f3bcd477dccc8ce1a`. Cache `pw-v20`, `PW_BUILD='build v20'`.
@@ -27,7 +31,7 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html: v20 is LIVE** (owner-approved publish, Sat 2026-12-12, 1:34 AM ET): the v20 site is **`794f076`** (`794f0769b609ee08cbf1aefa50c52986cd10c3e1`). Backup `backup/main-cdd31b7`. Cache `pw-v20`, build label `build v20`. v20 = **Chapters I to V complete + VERA ASKS (Chapters II, III, and IV) + Spaceport Ferrum universe art and the t17u–t23u engine/UI patches**. Build archive: store `v20-ch4-vera/site-v20-ch4-vera.tar.gz`, sha256 `f8fae4d16b34a30991eb62e19581c3acd07e671ebfb3b03f3bcd477dccc8ce1a`. Previous live site was v19 at `1142788` (`11427889c0a049ab9ef6af58629b6f11606136fb`; backup `backup/main-c1495a3`; archive `v19-ch2-vera/site-v19-ch2-vera.tar.gz`, sha256 `df4fada3a65af717f3a2ce97a5063acd0a83b5fc307006650262c205ae64daef`). Before that, v18 at `09aaabf` (docs tip `17366a9`, `17366a9620738ac45c573ed307ed095dd1f07d02`; archive `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`; last v18 regression 2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024: `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors). **Nothing has been tried on a real iPad yet.**
+**https://albucur.github.io/physics-workshop/index.html: v21 is LIVE** (owner-approved publish, Sat 2026-12-12, 2:46 AM ET): the v21 site is **`ef49c87`** (`ef49c8716f7e666ce0eef00edef55c4e53c30028`). Backup `backup/main-e2da7b3`. Cache `pw-v21`, build label `build v21`. v21 = **Chapters I to V complete + VERA ASKS (Chapters II, III, IV, and V) + Standing Order removal and Chapter V cleanups**. Build archive: store `v21-ch5-vera/site-v21-ch5-vera.tar.gz`, sha256 `3d1076b679e51cd6a0426419f9628313b6beae59e4719c9bc19728bc12601e26`. Previous live site was v20 at `794f076` (`794f0769b609ee08cbf1aefa50c52986cd10c3e1`; backup `backup/main-cdd31b7`; archive `v20-ch4-vera/site-v20-ch4-vera.tar.gz`, sha256 `f8fae4d16b34a30991eb62e19581c3acd07e671ebfb3b03f3bcd477dccc8ce1a`). Before that, v19 at `1142788` (`11427889c0a049ab9ef6af58629b6f11606136fb`; backup `backup/main-c1495a3`; archive `v19-ch2-vera/site-v19-ch2-vera.tar.gz`, sha256 `df4fada3a65af717f3a2ce97a5063acd0a83b5fc307006650262c205ae64daef`). Before that, v18 at `09aaabf` (docs tip `17366a9`, `17366a9620738ac45c573ed307ed095dd1f07d02`; archive `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`; last v18 regression 2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024: `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors). **Nothing has been tried on a real iPad yet.**
 
 **Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). Published on `main` at `cf8c1d1`. Backup branch `backup/main-c73622c` pointed at `c73622c` (the site just before this docs pass); it was pruned on the v19 publish.
 
@@ -37,7 +41,7 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 | Chapter II (II.1–II.4) + **VERA ASKS** checkride | `main` `chapters/ch2/`, `chapters/ch2/vera.html` |
 | Chapter III (III.1–III.6, two STRETCH) + **VERA ASKS** checkride (23 questions, 4 tiers) | `main` `chapters/ch3/`, `assets/js/vera-*.js` |
 | Chapter IV (IV.1–IV.5) + **VERA ASKS** checkride, hub zone `back` | `main` `chapters/ch4/`, `chapters/ch4/vera.html` |
-| Chapter V (V.1–V.5), VECTOR tool, hub right arm | `main` `chapters/ch5/` |
+| Chapter V (V.1–V.5) + **VERA ASKS** checkride, VECTOR tool, hub right arm | `main` `chapters/ch5/`, `chapters/ch5/vera.html` |
 | SOURCE CODE vault: 90 cards, LITE / DEEP CODE, sin/cos/tan/ln/VECTOR tools | `main` `assets/js/sourcecode*.js`, `source/` |
 | Lab Archive (records for Chapters I–V) | `main` `archive/` |
 | Intro (plays on a fresh load or refresh), save/restore code, Professor Mode, hub tiles | `main` `assets/js/intro.js`, `save.js`, `admin.js`, `index.html` |
@@ -57,9 +61,10 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 | v18 | VERA ASKS (Chapter III) | `build-vera3` (`4a2dac6d…95cf9`) |
 | handover-1 | v18 + docs only | `handover-1` |
 | v19 | Chapter II VERA ASKS + t14u engine/UI patches | `v19-ch2-vera` (`df4fada3…4daef`) |
-| **v20** | **Chapter IV VERA ASKS + Spaceport Ferrum and t17u–t23u engine/UI patches (LIVE)** | `v20-ch4-vera` (`f8fae4d1…8ce1a`) |
+| v20 | Chapter IV VERA ASKS + Spaceport Ferrum and t17u–t23u engine/UI patches | `v20-ch4-vera` (`f8fae4d1…8ce1a`) |
+| **v21** | **Chapter V VERA ASKS checkride, Standing Order removal, and Ch V cleanups (LIVE)** | `v21-ch5-vera` (`3d1076b6…01e26`) |
 
-**Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/main-cdd31b7` (`cdd31b71cbc70ca3135f7ba8bbba7d5586bb42de`, main just before the v20 publish) and `backup/main-c1495a3` (`c1495a3c405830784847dd1f5ce98f55d00126ea`, main just before the v19 publish). Older `backup/main-*` branches were pruned (`backup/main-6dcac5c`, `backup/main-c73622c`, and `backup/main-79f3dff` deleted); `milestone/v16` was already deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
+**Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/main-e2da7b3` (`e2da7b37d27e65ffa237749fe10033525537e3b7`, main just before the v21 publish) and `backup/main-cdd31b7` (`cdd31b71cbc70ca3135f7ba8bbba7d5586bb42de`, main just before the v20 publish). Older `backup/main-*` branches were pruned (`backup/main-c1495a3`, `backup/main-6dcac5c`, `backup/main-c73622c`, and `backup/main-79f3dff` deleted); `milestone/v16` was already deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
 
 **VERA ASKS authoring guide (2026-12-12, `handover-2`):** new `docs/VERA-ASKS-AUTHORING.md` (docs only, no game file changed, still v18), linked from `docs/HANDOVER.md` section 7 and `README.md`. Published on `main` at `2deb916`. Tarball: store `handover-2/site-final.tar.gz`, sha256 `acbe4f3ea4b93b38eb96aa6ebcb0ae6bca2cf3f79d76999df2af4374e2e85aa1`.
 
@@ -342,6 +347,6 @@ Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14
 - Backups (owner, later rule): before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune older ones; no GitHub push to `main` without the owner's approval.
 - Full list of standing rules: `docs/HANDOVER.md` section 3.
 
-## v21 (built and verified locally 2026-12-12 ET; awaiting publish)
+## v21 (published) · Sat 2026-12-12, 2:46 AM ET
 - Chapter V VERA ASKS + t25u Standing Order removal. All 9 Playwright suites green; 200-seed numeric sanity green; secret grep clean.
-- Archive: backups/v21-ch5-vera/site-v21-ch5-vera.tar.gz (+ .sha256). Published main SHA: (Cloud Agent to stamp).
+- Archive: backups/v21-ch5-vera/site-v21-ch5-vera.tar.gz (+ .sha256), sha256 `3d1076b679e51cd6a0426419f9628313b6beae59e4719c9bc19728bc12601e26`. Published main SHA: `ef49c8716f7e666ce0eef00edef55c4e53c30028` (`ef49c87`).
