@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 10:22 PM ET (authoring-pack docs update published on main at `17366a9620738ac45c573ed307ed095dd1f07d02`; backup `backup/main-6dcac5c`; v18 live).
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 11:21 PM ET (v19 published on main at `11427889c0a049ab9ef6af58629b6f11606136fb`; backup `backup/main-c1495a3`).
 Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/store-13b0c2c3-487f-4374-bcd2-26c007576d80/backups/` (short: **store:**). The previous bot's store root was `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/`; the older store folders named below (`build-vera3`, `handover-1`, `handover-2`, …) live there.
 
 | Where | Meaning |
@@ -11,8 +11,8 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
-## 0. v19 milestone (LOCAL ONLY, not committed or pushed) · 2026-12-11, `11:15 PM ET
-**v19 = Chapter II VERA ASKS checkride + owner t14u engine/UI patches.** Built and tested in the box working copy `/workspace/physics-workshop`; archive in store `backups/v19-ch2-vera/site-v19-ch2-vera.tar.gz` (+ `.sha256`). Cache `pw-v19`, `PW_BUILD='build v19'`. Awaiting the owner's OK to publish (publish-only Cloud Agent flow, HANDOVER §15).
+## 0. v19 milestone (published) · Fri 2026-12-11, 11:21 PM ET
+**v19 = Chapter II VERA ASKS checkride + owner t14u engine/UI patches.** Published on `main` at `11427889c0a049ab9ef6af58629b6f11606136fb` (`1142788`). Backup branch `backup/main-c1495a3` points at `c1495a3c405830784847dd1f5ce98f55d00126ea` (main just before this publish). Built and tested in the box working copy `/workspace/physics-workshop`; archive in store `backups/v19-ch2-vera/site-v19-ch2-vera.tar.gz` (+ `.sha256`), sha256 `df4fada3a65af717f3a2ce97a5063acd0a83b5fc307006650262c205ae64daef`. Cache `pw-v19`, `PW_BUILD='build v19'`.
 - Chapter II checkride (tests Chapters I + II; suit part **Targeting & Trajectory**): `chapters/ch2/vera.html`, `chapters/ch2/vera-data.js` (23 items C2M1–C2M8, C2R1–C2R6, C2E1–C2E5, C2J1–C2J4; owner t12u swaps: C2E4 crown alloy, C2M8 bug-only), 3 new sims `drips`, `canshot`, `mirror`; tile on File II (locked until II.1–II.4 are done), hub stamp.
 - t14u patches: Professor Mode ribbon SKIP QUESTION; START CHECKRIDE no longer covers the planets (Ch II + III, shared `assets/js/vera-tile.js`); PRE-FLIGHT BRIEFING with Fen + altitude/pass rules + fuel/hints + certification; stem with good habits; tap-to-enlarge portraits.
 - Tests: new `tools/test_vera_ch2.py`; version strings bumped in `test_vera`, `test_v18`, `test_ch5m2`, `test_ch5m3`. Results: CHANGES.md v19.
@@ -20,14 +20,14 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html: v18 is LIVE** (owner-approved publish, 2026-12-11): the v18 site is **`09aaabf`**. The docs tip is **`17366a9`** (authoring-pack docs update, `17366a9620738ac45c573ed307ed095dd1f07d02`). Cache `pw-v18`, build label `build v18`. v18 = **Chapters I to V complete + VERA ASKS (Chapter III checkride)**. Build archive: store `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`. Last regression (2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024): `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Nothing has been tried on a real iPad yet.**
+**https://albucur.github.io/physics-workshop/index.html: v19 is LIVE** (owner-approved publish, Fri 2026-12-11, 11:21 PM ET): the v19 site is **`1142788`** (`11427889c0a049ab9ef6af58629b6f11606136fb`). Backup `backup/main-c1495a3`. Cache `pw-v19`, build label `build v19`. v19 = **Chapters I to V complete + VERA ASKS (Chapter III checkride) + Chapter II VERA ASKS checkride and the t14u engine/UI patches**. Build archive: store `v19-ch2-vera/site-v19-ch2-vera.tar.gz`, sha256 `df4fada3a65af717f3a2ce97a5063acd0a83b5fc307006650262c205ae64daef`. Previous live site was v18 at `09aaabf` (docs tip `17366a9`, `17366a9620738ac45c573ed307ed095dd1f07d02`; archive `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`; last v18 regression 2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024: `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors). **Nothing has been tried on a real iPad yet.**
 
-**Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). Published on `main` at `cf8c1d1`. Backup branch `backup/main-c73622c` exists and points at `c73622c` (the site just before this docs pass).
+**Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). Published on `main` at `cf8c1d1`. Backup branch `backup/main-c73622c` pointed at `c73622c` (the site just before this docs pass); it was pruned on the v19 publish.
 
 | In the live site | GitHub |
 |---|---|
 | Chapter I (I.1–I.4), pulley-ship toy with 3 jobs in I.2 | `main` `chapters/ch1/` |
-| Chapter II (II.1–II.4) | `main` `chapters/ch2/` |
+| Chapter II (II.1–II.4) + **VERA ASKS** checkride | `main` `chapters/ch2/`, `chapters/ch2/vera.html` |
 | Chapter III (III.1–III.6, two STRETCH) + **VERA ASKS** checkride (23 questions, 4 tiers) | `main` `chapters/ch3/`, `assets/js/vera-*.js` |
 | Chapter IV (IV.1–IV.5), hub zone `back` | `main` `chapters/ch4/` |
 | Chapter V (V.1–V.5), VECTOR tool, hub right arm | `main` `chapters/ch5/` |
@@ -47,10 +47,11 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 | v15 | Chapter IV complete | `build-ch4b` (`fd070a68…f45f2`) |
 | v16 | milestone: V.1–V.3 (GitHub branch pruned; archive only) | `build-ch5a` |
 | v17 | Chapter V complete | `build-ch5b` |
-| **v18** | **VERA ASKS (LIVE)** | `build-vera3` (`4a2dac6d…95cf9`) |
+| v18 | VERA ASKS (Chapter III) | `build-vera3` (`4a2dac6d…95cf9`) |
 | handover-1 | v18 + docs only | `handover-1` |
+| **v19** | **Chapter II VERA ASKS + t14u engine/UI patches (LIVE)** | `v19-ch2-vera` (`df4fada3…4daef`) |
 
-**Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/main-6dcac5c` (`6dcac5c`, main just before the authoring-pack docs update) and `backup/main-c73622c` (`c73622c`, the site just before the docs pass). Older `backup/main-*` branches were pruned (`backup/main-79f3dff` deleted); `milestone/v16` was already deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
+**Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/main-c1495a3` (`c1495a3c405830784847dd1f5ce98f55d00126ea`, main just before the v19 publish) and `backup/main-6dcac5c` (`6dcac5c`, main just before the authoring-pack docs update). Older `backup/main-*` branches were pruned (`backup/main-c73622c` and `backup/main-79f3dff` deleted); `milestone/v16` was already deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
 
 **VERA ASKS authoring guide (2026-12-12, `handover-2`):** new `docs/VERA-ASKS-AUTHORING.md` (docs only, no game file changed, still v18), linked from `docs/HANDOVER.md` section 7 and `README.md`. Published on `main` at `2deb916`. Tarball: store `handover-2/site-final.tar.gz`, sha256 `acbe4f3ea4b93b38eb96aa6ebcb0ae6bca2cf3f79d76999df2af4374e2e85aa1`.
 
