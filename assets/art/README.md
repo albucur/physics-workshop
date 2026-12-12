@@ -1,7 +1,5 @@
 # assets/art/
 
-Intentionally empty for now. All images in the pilot are **CSS placeholders** (`.art-placeholder` in `assets/css/shared.css`).
-Reason: the owner wants to approve a visual style swatch for the workshop before more art is generated.
+Painted art, per area: `ch1/` to `ch5/` (story panels `pN.jpg` and archive images `aN.jpg`, about 576 px wide JPEG q80), `intro/` (intro overlay stills), `vera/` (VERA ASKS examiner poses and Fen, 480 px). Chapters VI to VIII are not built yet.
 
-When art is approved: generate 2x2 sheets, crop with `tools/crop_sheet.py` into `assets/art/hub/` and `assets/art/ch1/` (480 to 720 px wide JPEG q80), then wire it in (see docs/HANDOVER.md, "Swapping placeholders for art").
-Draft, unapproved exploration sheets are in `tools/sheets/draft-unapproved/`.
+How art is made: 2x2 sheets from the prompts in `tools/prompts-chN/`, cropped with `tools/crop_sheet.py`; the source sheets are kept in `tools/sheets/`. Rules and references: `docs/HANDOVER.md` section 13 and `refs/README.md`. The hub wall and suit figure are still CSS drawings (`.art-placeholder` in `assets/css/shared.css`).

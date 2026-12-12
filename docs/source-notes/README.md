@@ -1,5 +1,5 @@
 # source-notes/
 
-Paraphrased reading notes taken from the actual book, one file per chapter, written by the bot that has Kindle access (the owner's account).
-**This repo is public: notes must stay paraphrased, never paste book text.** Use them to write story captions, patch notes and toy facts in our own words.
-Available: `ch1-gamow-notes.md` (Chapter I, complete). Chapters II to VIII: not read yet. For those, `docs/SOURCE-OUTLINE.md` (a secondary outline) is all we have.
+Paraphrased reading notes from the actual book (Kindle Cloud Reader, owner's account), one file per chapter. **This repo is public: notes stay paraphrased, never pasted book text.** Use them to write captions, patch notes and toy facts in our own words.
+
+On `main` here: `ch1-gamow-notes.md`. **Chapters II to VIII are on the `book-notes` branch** (`docs/source-notes/ch2..ch8-gamow-notes.md`; the plans for them are in `docs/plans/`). Method for writing notes: `docs/SCRIPT-PIPELINE.md` section A. No credentials ever.

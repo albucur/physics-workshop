@@ -1,8 +1,8 @@
 # CHANGES: build-ch5 (Chapter V complete: v17) + VERA ASKS (v18)
 
-Box `/workspace/build-ch5/site`, NOT pushed. Live is v15 (`main` `7ef2f41`). Owner rule (5:10 PM ET): milestones are saved as numbered versions, not published. v16 (unpublished milestone) = M2. **v17 = Chapter V complete** (cache `pw-v17`, `PW_BUILD='build v17'`), to be published live by the bot after this save. Live is v15 until then.
+Built on the box in `/workspace/build-ch5/site`; v17 and v18 are now LIVE (v18 = `main` `09aaabf`; v15 was `main` `7ef2f41`). Owner rule (5:10 PM ET): milestones are saved as numbered versions, not published. v16 (unpublished milestone) = M2. **v17 = Chapter V complete** (cache `pw-v17`, `PW_BUILD='build v17'`), to be published live by the bot after this save. Live is v15 until then.
 
-## v18 = VERA ASKS · Chapter III checkride (2026-12-11, ~8:15 PM ET), base v17, not pushed
+## v18 = VERA ASKS · Chapter III checkride (2026-12-11, ~8:15 PM ET), base v17; LIVE since the v18 publish (`main` `09aaabf`)
 - **Engine** `assets/js/vera-asks.js` (reusable: a chapter adds `vera.html` + `vera-data.js`), **one tuning object** `assets/js/vera-config.js` (tiers, g, draw size, pass credit, fuel, hint cost/cap, tolerance, flash, the units stem), styles `assets/css/vera-asks.css`.
 - **Formats:** PICK YOUR TOOLS (whole I–III deck + unlocked later cards; then number + unit + direction, unit conversion where sensible), MULTIPLE CHOICE (shuffled; traps labelled after locking; assumption follow-up), COMMIT, THEN SEE (mini sims: glide, orbit, cable, filters), FIND THE BUG (Fen's lines → why), PLAN THE FLIGHT (tap in, drag ⋮⋮ to reorder, decoys), VERA ARGUES BACK (stance → her push-back → hold or switch).
 - **Game feel:** ALT bar vs the gravity line (vertical; horizontal in portrait), turbulence = shake + white flash + suit dip, run never ends early, hints cost 25 fuel and cap credit at ½, no timer, no scratch pad, seeded random numbers, pool draws (Moon 5/8, Mars 4/6, Earth 3/5, Jupiter 3/3).

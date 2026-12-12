@@ -1,22 +1,45 @@
 # Physics Workshop: "Build the Suit"
 
-A small static web experience that turns George Gamow's *The Great Physicists from Galileo to Einstein* into an inventor's-workshop game for a teenager on an iPad. Each of the book's 8 chapters is a suit part; each part is a "holo-file" with a short comic, one toy, and gamer-style patch notes.
+A static web game for an iPad (Safari) that turns George Gamow's *The Great Physicists from Galileo to Einstein* into an inventor's-lab adventure. Avram (14) builds a red-and-silver suit; each of the book's 8 chapters unlocks a part. His lab assistant VERA keeps him honest. Every lesson has a comic **STORY**, a challenging **TOY**, the **SOURCE CODE** (the real laws, as a vault of cards), a **FIELD TEST**, and **PATCH NOTES**. Chapter III also has the **VERA ASKS** checkride.
 
-**Live:** https://albucur.github.io/physics-workshop/
-**Status:** hub, Chapter I (all four holo-files I.1 to I.4, each with a painted comic, one toy and patch notes) and two Chapter I Lab Archive records are playable. Chapters II to VIII are planned and need the next part of the book (Kindle sign-in by the owner). Cast: Avram + his lab assistant Vera.
+**Live:** https://albucur.github.io/physics-workshop/index.html (GitHub Pages, from `main`)
+**Repo:** https://github.com/albucur/physics-workshop (public)
+**State:** v18 live. Chapters **I to V** are complete; VI to VIII are scripted (`docs/plans/`) and not built. Not yet tested on a real iPad.
 
-## Read these first (in order)
-1. [`docs/HANDOVER.md`](docs/HANDOVER.md) (v2, 2026-12-10): everything a new bot needs, starting with a "first 30 minutes" quick start: concept, owner decisions, exact current state, data model, cast and voice guide, art pointers, file map, how to get the book text, deploy and account migration, next steps, lessons.
-1b. [`docs/SCRIPT-PIPELINE.md`](docs/SCRIPT-PIPELINE.md) (book to chapters method) and [`docs/STYLE-FINGERPRINT.md`](docs/STYLE-FINGERPRINT.md) (art style, refs, prompts).
-2. [`docs/CHAPTER-PLANS.md`](docs/CHAPTER-PLANS.md): story beats, the one toy, and patch-note drafts for all 8 chapters.
-3. [`docs/SOURCE-OUTLINE.md`](docs/SOURCE-OUTLINE.md): our own condensed outline of the book (not book text).
-4. [`tools/PROMPTS_V2.md`](tools/PROMPTS_V2.md) (I.1 and model sheets) and [`tools/PROMPTS_V3.md`](tools/PROMPTS_V3.md) (I.2 to I.4 and the archive): the image prompts.
+## New bot? Start here (zero context needed)
+1. Read **[`docs/HANDOVER.md`](docs/HANDOVER.md)** first, all of it: what the project is, the standing rules, the architecture and file map, how to build a chapter, tests, the publish procedure, the roadmap.
+2. Then **[`STATUS.md`](STATUS.md)**: what is live right now, the owner's iPad test checklist, open questions and decisions.
+3. Then **[`PATCH-LIST.md`](PATCH-LIST.md)** (known issues) and **[`CHANGES.md`](CHANGES.md)** (per-version changes).
+4. Run it and look: `python3 -m http.server 8000` in this folder, open http://localhost:8000/. Run the tests: `pip install playwright`, Chrome at `/usr/bin/google-chrome`, then `python3 tools/test_vera.py` etc. (HANDOVER section 14).
 
-## Run locally
-No build step. `python3 -m http.server 8000` in this folder, then open http://localhost:8000/.
-Tests + screenshots: `python3 tools/test_headless.py` (needs playwright + Chrome; see HANDOVER).
+Hard rules in one line each (the full list is HANDOVER section 3): paraphrase the book only · brands are a soft rule (keep them out) · Vera is dry, teen-appropriate, never romantic · lab art passes both Avram refs in `refs/` · anything outside the book is marked BONUS · no credentials in any file (only the admin password HASH is in code) · calculus only in DEEP CODE · iPad Safari landscape-first · never push to `main` without the owner's OK · keep every backup branch.
+
+## Repository layout
+| Path | What |
+|---|---|
+| `index.html`, `sw.js` | Hub (the suit wall, tiles, intro, save/restore) and the offline service worker (`pw-vNN`) |
+| `chapters/chN/` | Chapter pickers and lessons `fK/` (`story.js`, `toys.js`, `field.js`); `ch3/vera.html` + `vera-data.js` = VERA ASKS |
+| `assets/js`, `assets/css` | Engine, store (`PW_STORE`), SOURCE CODE vault and data, VERA ASKS engine and config, intro, save code, Professor Mode |
+| `assets/art`, `assets/audio`, `assets/vendor/katex` | Images (per chapter, `intro/`, `vera/`), intro audio, KaTeX |
+| `archive/` | Lab Archive (records, reader) |
+| `source/`, `admin/` | The SOURCE CODE vault page; the Professor Mode console |
+| `refs/` | Reference images (the canonical Avram likenesses, style swatch). **Keep.** |
+| `art-sources/` | Original character and Chapter I source sheets |
+| `docs/HANDOVER.md` | **The onboarding doc.** Plus `CHAPTER-PLANS`, `SCRIPT-PIPELINE`, `STYLE-FINGERPRINT`, `SOURCE-OUTLINE` (method and history) |
+| `docs/plans/` | All planning scripts: `ch2` to `ch8-script.md`, `SUIT-PLAN`, `SOURCE-CODE`, `GEO`, `ADMIN-MODE`, `INTRO-AND-SAVE`, `VERA-ASKS-ch3-*`, `stretch/` |
+| `docs/source-notes/`, `docs/style/` | Paraphrased book notes (Chapter I; II to VIII on `book-notes`); swatches and model sheets |
+| `tools/` | Tests (`test_*.py`), image prompts (`prompts-chN/`, `PROMPTS*.md`), art sheets (`sheets/`), `crop_sheet.py`, `overflow.js`, chapter generators (`gen/`) |
+| `STATUS.md`, `PATCH-LIST.md`, `CHANGES.md` | Live state and the test checklist; known issues; per-version changes |
+
+## Branch map
+| Branch | Meaning |
+|---|---|
+| `main` | The live site. Pages builds from here. Push only with the owner's OK, after a backup branch exists. |
+| `book-notes` | Paraphrased book notes (`docs/source-notes/ch1..ch8`) and script backups (`docs/content-scripts/`), plus a mirror of `docs/STATUS.md`. Not the site. |
+| `backup/main-<sha>` | The site as it was just before a publish (`-50e9af5`, `-7991869`, `-188b816`, `-88cfd10`, `-6e8d25b`, `-383701d`, `-fb0a737`, `-719cb1c`, `-94e9667`, `-5170412`, `-b23f8d5`). **Keep all until the owner says to prune.** |
+| `milestone/v16` | Saved milestone (Chapter V lessons 1 to 3), never live on its own. |
 
 ## Rules of the repo
-- Public repo. Anything derived from the book is **paraphrased in our own words**, never quoted at length.
-- No third-party brands, logos or trademarked names in the UI or art. The workshop look is original.
-- Plain HTML/CSS/JS, no CDNs, works offline after first load.
+- Public repo: everything derived from the book is paraphrased in our own words, never quoted at length.
+- No credentials, tokens, vault ids or personal emails in any file; the grep in HANDOVER 15.1 must stay clean.
+- Plain HTML/CSS/JS, no build step, no CDNs, works offline after the first load.

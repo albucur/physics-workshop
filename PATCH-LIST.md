@@ -2,7 +2,7 @@
 
 Running list of known bugs, polish and content gaps. This file ships in every build. Read it back to the owner when he asks.
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
-Last updated: 2026-12-11 (build-ch5 v17 = Chapter V complete, pending publish; live v15).
+Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
 ## Open
 
@@ -41,7 +41,7 @@ Last updated: 2026-12-11 (build-ch5 v17 = Chapter V complete, pending publish; l
 | 33 | polish | VECTOR explainer pop-up (owner patch, 2026-12-11) | Done in v17. Same style as the ln tool: a vector = size + direction (scalar vs vector: temperature vs wind); drag the arrow tip (live size, angle, x and y parts with dimmed legs, the triangle style); second picture adds two arrows tip-to-tail (drag A or B, green resultant); notation (bold or arrow-on-top letters, |F| for the size, r̂ = unit vector). In DEEP CODE it adds a note linking ∇· and ∇× to vector fields, and the ∇ symbol key mentions it. Attached automatically to every card with \vec/\hat in the shown equation or legend, a force / velocity / momentum / field / torque symbol, or a force/field/momentum title (21 cards); `\vec` and `\hat` are tappable in equations, and a vector symbol's line offers “a vector ›”. Scalar cards (voltage, resistance, entropy …) don't get it. iPad test 34. |
 | 34 | bug | V.2 Field Test: copper total looked wrong after a slider hit the budget | Fixed in v17: the capped slider now shows its real value, the header says BUDGET FULL, and the last test result dims until you TEST again. |
 | 35 | polish | V.4 / V.5 checks on a real iPad (v17) | iPad tests 29–33: two-thumb multi-touch in V.4, the circular dial drag in V.5, the Moon Ping gate drag, the chapter-done box and the hub right arm. |
-| 36 | feature | VERA ASKS checkride engine + Chapter III pool (owner t63u–t66u) | Done in v18: `assets/js/vera-asks.js` + `vera-config.js` (all tuning) + `chapters/ch3/vera-data.js` (22 questions). Other chapters: add `chapters/chN/vera.html` + `vera-data.js`. |
+| 36 | feature | VERA ASKS checkride engine + Chapter III pool (owner t63u–t66u) | Done in v18: `assets/js/vera-asks.js` + `vera-config.js` (all tuning) + `chapters/ch3/vera-data.js` (23 questions: Moon M1–M8, Mars R1–R6, Earth E1–E5, Jupiter J1–J4). Other chapters: add `chapters/chN/vera.html` + `vera-data.js`. |
 | 37 | polish | VERA ASKS on a real iPad (v18) | iPad tests 36–41: number keyboard, drag-to-order, flashes, portrait bar, Earth difficulty with Avram. |
 
 ## Done

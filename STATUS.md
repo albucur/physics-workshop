@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 8:30 PM ET.
+Kept by the bot and updated after every step. Last updated: Fri 2026-12-11, 9:30 PM ET (handover pass; v18 live).
 Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/` (short: **store:**).
 
 | Where | Meaning |
@@ -9,38 +9,41 @@ Repo: `albucur/physics-workshop`. Store root: `/cursor/stores/store-0832725b-2bd
 | store | copy in the persistent store (survives box updates) |
 | box | working copy on the bot's computer (lost if the computer is updated) |
 
+**New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
+
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html**, `main` = **`09aaabf`** (**build v18** is live: VERA ASKS checkride for Chapter III). **v17** was live at `13dd9ce` (site) / `b23f8d5` (status tip, `backup/main-b23f8d5`). **v16** stays an unpublished milestone: branch `milestone/v16` at `4147a42`.
+**https://albucur.github.io/physics-workshop/index.html: v18 is LIVE** (owner-approved publish, 2026-12-11): **`main` `09aaabf`** (the v18 site), STATUS follow-up **`c73622c`**. Cache `pw-v18`, build label `build v18`. v18 = **Chapters I to V complete + VERA ASKS (Chapter III checkride)**. Build archive: store `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`. Last regression (2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024): `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors. **Nothing has been tried on a real iPad yet.**
+
+**Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). It is NOT pushed until the owner/parent publishes it (HANDOVER section 15): the next backup branch will be `backup/main-c73622c`.
 
 | In the live site | GitHub |
 |---|---|
-| Chapter I (I.1–I.4), including the new pulley-ship toy in I.2 (3 escalating jobs) | `main` `chapters/ch1/` |
-| Chapter II (II.1–II.4), built in `7991869` | `main` `chapters/ch2/` |
-| Intro splash (plays on a fresh load or refresh since v11, Skip, sound on with mute) | `main` `assets/js/intro.js`, `assets/art/intro/` |
-| Save / restore code (PWS1, carries a timestamp) | `main` `assets/js/save.js`, `savepanel.js`, `store.js` |
-| Hub tiles (big system icon, small Roman numeral) | `main` `index.html` |
-| Professor Mode (admin, build v9) | `main` `assets/js/admin.js`, `admin/` |
-| PATCH-LIST.md (13 open items, 2 done) | `main` `PATCH-LIST.md` · store: `build-ch3/PATCH-LIST.md` · box: `/workspace/build-ch3/site/PATCH-LIST.md` |
-| Build archive of the live build | store: `build-ch3/site-final.tar.gz` (sha256 `a21251ad…5aac81`) · box: `/workspace/build-ch3/` |
+| Chapter I (I.1–I.4), pulley-ship toy with 3 jobs in I.2 | `main` `chapters/ch1/` |
+| Chapter II (II.1–II.4) | `main` `chapters/ch2/` |
+| Chapter III (III.1–III.6, two STRETCH) + **VERA ASKS** checkride (23 questions, 4 tiers) | `main` `chapters/ch3/`, `assets/js/vera-*.js` |
+| Chapter IV (IV.1–IV.5), hub zone `back` | `main` `chapters/ch4/` |
+| Chapter V (V.1–V.5), VECTOR tool, hub right arm | `main` `chapters/ch5/` |
+| SOURCE CODE vault: 90 cards, LITE / DEEP CODE, sin/cos/tan/ln/VECTOR tools | `main` `assets/js/sourcecode*.js`, `source/` |
+| Lab Archive (records for Chapters I–V) | `main` `archive/` |
+| Intro (plays on a fresh load or refresh), save/restore code, Professor Mode, hub tiles | `main` `assets/js/intro.js`, `save.js`, `admin.js`, `index.html` |
+| PATCH-LIST.md, CHANGES.md, this file | `main` (root) |
 
-**Backup branches** (the owner keeps every build until he says to prune):
+**Versions and archives** (store root `backups/`; each folder holds `site-final.tar.gz`):
 
-| Branch | Commit | What it is |
+| Version | What | Store folder |
 |---|---|---|
-| `backup/main-50e9af5` | `50e9af5` | the site before Chapter II |
-| `backup/main-7991869` | `7991869` | Chapter II, intro and save code, before the pulley fix |
-| `backup/main-188b816` | `188b816` | STATUS.md tracker, after the pulley fix and before Professor Mode |
-| `backup/main-88cfd10` | `88cfd10` | Professor Mode (build v9), before SOURCE CODE |
-| `backup/main-6e8d25b` | `6e8d25b` | SOURCE CODE vault (build v10), before Chapter III.1 |
-| `backup/main-383701d` | `383701d` | Chapter III.1 (build v11), before III.2–III.4 |
-| `backup/main-fb0a737` | `fb0a737` | Chapter III.2–III.4 (build v12), before III.5–III.6 |
-| `backup/main-719cb1c` | `719cb1c` | Chapter III complete (build v13), before Chapter IV |
-| `backup/main-94e9667` | `94e9667` | Chapter IV.1–IV.3 (build v14), before IV.4–IV.5 |
-| `backup/main-5170412` | `5170412` | Chapter IV complete (build v15), before Chapter V |
-| `backup/main-b23f8d5` | `b23f8d5` | Chapter V complete (build v17), before VERA ASKS |
-| `milestone/v16` | `4147a42` | unpublished milestone: Chapter V M1+M2 (V.1–V.3), not a live publish |
-| `book-notes` | `e782ee5` | notes and scripts (not the site); latest: stretch lesson audit |
+| v10–v11 | SOURCE CODE vault; fonts +14%, intro rule, SOURCE CODE tab, Chapter III art | `build-ch3b` |
+| v12 | III.2–III.4 | `build-ch3c` |
+| v13 | Chapter III complete | `build-ch3d` (sha `a21251ad…5aac81` for the earlier live build `build-ch3`) |
+| v14 | Chapter IV IV.1–IV.3 | `build-ch4a` (`26579cd1…b3f5`) |
+| v15 | Chapter IV complete | `build-ch4b` (`fd070a68…f45f2`) |
+| v16 | milestone: V.1–V.3 (branch `milestone/v16` `4147a42`) | `build-ch5a` |
+| v17 | Chapter V complete | `build-ch5b` |
+| **v18** | **VERA ASKS (LIVE)** | `build-vera3` (`4a2dac6d…95cf9`) |
+| handover-1 | v18 + docs only | `handover-1` |
+
+**Backup branches** (the owner keeps every build until he says to prune): `backup/main-50e9af5` (before Chapter II), `-7991869`, `-188b816`, `-88cfd10`, `-6e8d25b`, `-383701d`, `-fb0a737`, `-719cb1c`, `-94e9667`, `-5170412`, `-b23f8d5` (the site just before v18), plus `milestone/v16` (`4147a42`). `book-notes` (tip `e41623f`) holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
 
 ## ★ OWNER: PLEASE TEST ON iPAD
 
@@ -128,23 +131,23 @@ All of these are in the live site, tested only by the bot (headless and desktop)
 | Save and restore | COPY SAVE CODE, paste it on another browser, SHARE…; iPad Safari clipboard permission prompts; a code from an older build still loads; progress survives a reload. |
 | Pulley-ship jobs (I.2) | Is Job 3 (one coil, two ships, only 4 then 8 strands works) hard but fair? Strands lock once hauling starts; stars match the hauls used. |
 | **Professor Mode (admin)**, live in v9; password changed in v10 (patch #14) | Built and tested headless only. On the hub, press and hold the small build label (bottom) for 3 seconds, enter the password; check on the real iPad that the long-press does not select text or show a callout. Then: banner and Exit; locked tiles tap; sealed archive records open; the CONSOLE save-code viewer decodes a code from the SAVE / RESTORE panel and shows what Avram has done; WRITES stays OFF unless you turn it on. Sources: box `/workspace/build-admin/site`, store `build-admin/`. |
-| **SOURCE CODE vault (build-source, v10), not yet live** | Finish a lesson you haven't done: the LAW DECRYPTED hologram shows its laws with one Vera line, FILE IT flies them away. Hub: SOURCE CODE (under Lab Archive): 22 cards for Chapters I and II, locked ones ENCRYPTED; topic chips; tap a card, tap a symbol (or its chip) to see its meaning and unit; on the slope and refraction cards tap **sin** for the MATH TOOL triangle (drag the white handle). Works offline. Script: `content-scripts/SOURCE-CODE.md`. |
+| **SOURCE CODE vault (live since v10; now 90 cards, LITE/DEEP CODE, math tools)** | Finish a lesson you haven't done: the LAW DECRYPTED hologram shows its laws with one Vera line, FILE IT flies them away. Hub: SOURCE CODE (under Lab Archive): 22 cards for Chapters I and II, locked ones ENCRYPTED; topic chips; tap a card, tap a symbol (or its chip) to see its meaning and unit; on the slope and refraction cards tap **sin** for the MATH TOOL triangle (drag the white handle). Works offline. Script: `content-scripts/SOURCE-CODE.md`. |
 | Hub tiles | Icons read well in portrait and landscape, including the locked (dim) ones; tiles still tap easily. |
 
 ## 3. Prepared, not built
 
-Chapter scripts are on GitHub `book-notes` under `docs/content-scripts/` (commit `e782ee5` for ch3, ch6, ch7, ch8 after the stretch audit; `c2bb0f4` and earlier for the rest). Store copies are in `store: content-scripts/`. Box copies are in `/workspace/content-scripts/`.
+All chapter scripts are now ALSO in this repo under **`docs/plans/`** (copied in the handover pass, checked for private data). Older copies: GitHub `book-notes` under `docs/content-scripts/` (commit `e782ee5` for ch3, ch6, ch7, ch8 after the stretch audit; `c2bb0f4` and earlier for the rest), store `content-scripts/`, box `/workspace/content-scripts/`. **Chapters II to V are BUILT (live); VI to VIII are scripted only.** The table lists the script of each chapter; sha256s are of the store copies.
 
 | Chapter | Script | sha256 (store copy) | Images | Generation calls | Prompts extracted? |
 |---|---|---|---|---|---|
-| III Newton | `ch3-script.md` | `90e24fd2…03d683` | 51 (48 story + 3 archive) | 14 | **Yes**: `tools/prompts-ch3/` in build-ch3 (15 files: H0–H6, L1–L7, sheets.json); H0 Newton model sheet done (`tools/sheets/ch3-H0/`) |
-| IV Heat | `ch4-script.md` | `b6d58608…7e715c` | 47 (43 + 4) | 12 (+5 single rerolls) | **Chapter IV built: IV.1–IV.3 live in v14 (build-ch4a), IV.4–IV.5 in v15 (build-ch4b)**: `tools/prompts-ch4/`, `tools/sheets/ch4-*`, `assets/art/ch4/`, review `tools/sheets/ch4-ART-REVIEW.md` |
-| V Electricity | `ch5-script.md` | `a6817913…e95c34` | 49 (43 + 6) | 14 | No |
+| III Newton (BUILT, v11–v13) | `ch3-script.md` | `90e24fd2…03d683` | 51 (48 story + 3 archive) | 14 | **Yes**: `tools/prompts-ch3/` in build-ch3 (15 files: H0–H6, L1–L7, sheets.json); H0 Newton model sheet done (`tools/sheets/ch3-H0/`) |
+| IV Heat (BUILT, v14–v15) | `ch4-script.md` | `b6d58608…7e715c` | 47 (43 + 4) | 12 (+5 single rerolls) | **Chapter IV built: IV.1–IV.3 live in v14 (build-ch4a), IV.4–IV.5 in v15 (build-ch4b)**: `tools/prompts-ch4/`, `tools/sheets/ch4-*`, `assets/art/ch4/`, review `tools/sheets/ch4-ART-REVIEW.md` |
+| V Electricity (BUILT, v16–v17) | `ch5-script.md` | `a6817913…e95c34` | 49 (43 + 6) | 14 | Extracted with `tools/gen/gen45.py` + `apply45.py`; `tools/prompts-ch5/` |
 | VI Relativity | `ch6-script.md` | `c311449f…31fed08` | 49 (44 + 5) | 14 | No |
 | VII Quantum | `ch7-script.md` | `5816a7b3…9d7005` | 67 (60 + 7; includes Geo's 5 kayak panels) | 18 | No |
 | VIII Nucleus + finale | `ch8-script.md` | `5073705c…e37e89` | 59 (53 + 6) | 17 | No |
 
-Each chapter's full sha is in the store; the 12-character starts above are unique. Chapter III is blocked (section 4). Chapters IV–VIII wait for Chapter III and for prompt extraction.
+Each chapter's full sha is in the store; the 12-character starts above are unique. Nothing is blocked; the next chapter to build is **VI** (prompt extraction first).
 
 | Other prepared item | Where |
 |---|---|
@@ -162,7 +165,7 @@ Each chapter's full sha is in the store; the 12-character starts above are uniqu
 1. **Geo model sheet** (`tools/sheets/ch7-H0/geo-model.jpg`, prompt in `GEO.md`) and **regeneration of every Geo panel**: ch7 p17, p18, p33, p34, p47, p50 (6) and ch8 p10, p11, p13, p14, p24, p33, p34, p40, p52 (9), 15 existing prompts changed. **Chapters I and II contain no Geo panels, so no already-built chapter needs regenerating.**
 2. **Geo's kayak entrance** in VII.3: new panels k1 to k5 (5 images, sheet K1 + one slot in L10) and the archive record `kayak` (net +1 generation call for ch7, 18 in total).
 3. **The Geo glitch effect** in `story.js` (about 300 ms, reduced-motion safe) when chapters VII and VIII are built.
-4. **Chapters IV to VIII** (scripted; Chapter III is now built, so next is prompt extraction).
+4. **Chapters VI to VIII** (scripted; Chapters III to V are built, so next is Chapter VI prompt extraction, then VII with Geo, then VIII + finale).
 6. **Suit Boosters section**, only if a lesson proves too hard (question 43).
 
 Admin mode is already built (section 2); it is not on this list.
@@ -262,7 +265,7 @@ Each shows my recommendation. Sources: chapter scripts section 9 (Q numbers), SU
 
 ## 6. Open patches
 
-Mirrors `PATCH-LIST.md` (v13: store `build-ch3d/site-final.tar.gz` → `site/PATCH-LIST.md`; box: `/workspace/build-ch3b/site/PATCH-LIST.md`). Numbers are the patch-list numbers.
+Mirrors `PATCH-LIST.md` (the file in this repo is authoritative; this list was last synced at v18; items #15 to #37 are summarised in `docs/HANDOVER.md` section 16). Numbers are the patch-list numbers.
 
 **Bug**
 - #3 II.1 toy stars count every attempt; count only committed checks.
@@ -305,4 +308,5 @@ Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14
 - Lab art passes both canonical Avram refs.
 - `refs/` stays in the repo.
 - No credentials in files.
-- Keep every build as a backup branch; no GitHub push to `main` without the owner's approval.
+- Keep every build as a backup branch (never prune until the owner says); no GitHub push to `main` without the owner's approval.
+- Full list of standing rules: `docs/HANDOVER.md` section 3.

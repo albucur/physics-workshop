@@ -1,5 +1,7 @@
 # Style fingerprint: "Holo Lab" (APPROVED by the owner, 2026-12-10)
 
+> **Note (handover v3, 2026-12-11):** this file was written in the Chapter I era and is kept as method/history. Chapters II to V are now built and live; scripts for II to VIII are in `docs/plans/`. Where it disagrees with `docs/HANDOVER.md` or `STATUS.md`, trust those.
+
 Goal: any bot, in any account, can produce new art that matches what is already in `assets/art/` and `docs/style/`.
 
 ## 1. Reference files (use them every time)

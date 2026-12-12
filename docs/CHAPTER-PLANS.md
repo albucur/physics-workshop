@@ -1,5 +1,7 @@
 # Chapter plans (all 8)
 
+> **Note (handover v3, 2026-12-11):** this file was written in the Chapter I era and is kept as method/history. Chapters II to V are now built and live; scripts for II to VIII are in `docs/plans/`. Where it disagrees with `docs/HANDOVER.md` or `STATUS.md`, trust those.
+
 Format for every holo-file: **(1) Story** (6 to 10 painted panels, short captions in OUR words, Gamow's playful tone), **(2) ONE toy**, **(3) Patch notes** (gamer changelog), plus optional bonus cards.
 Sources: Chapter I is planned from the real reading notes (`source-notes/ch1-gamow-notes.md`). Chapters II to IV from `SOURCE-OUTLINE.md` (secondary). Chapters V to VIII are from the chapter titles and general physics history: **verify against the book before writing final text**.
 Content rule: public repo, paraphrase only, no long quotes, no brand names.

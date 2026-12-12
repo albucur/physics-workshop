@@ -1,5 +1,7 @@
 # Source outline (our own condensed summary, not book text)
 
+> **Note (handover v3, 2026-12-11):** this file was written in the Chapter I era and is kept as method/history. Chapters II to V are now built and live; scripts for II to VIII are in `docs/plans/`. Where it disagrees with `docs/HANDOVER.md` or `STATUS.md`, trust those.
+
 Book: George Gamow, *The Great Physicists from Galileo to Einstein* (Dover 1988; first published 1961 as *Biography of Physics*). 8 chapters, each built around one or two figures, mixing physics and biography, funnier and more personal as it nears the 20th century.
 
 **Reliability:** the chapter titles are confirmed. The detailed outline below came from a secondary summary (an AI-written outline that itself flagged some items "uncertain"). **Chapter I has since been checked against the real book** (see `source-notes/ch1-gamow-notes.md`, which wins wherever they differ; it is broader than this outline). Chapters II to VIII still need checking against the book when Kindle access is available.

@@ -1,5 +1,7 @@
 # SCRIPT PIPELINE: from the book to finished holo-files
 
+> **Note (handover v3, 2026-12-11):** this file was written in the Chapter I era and is kept as method/history. Chapters II to V are now built and live; scripts for II to VIII are in `docs/plans/`. Where it disagrees with `docs/HANDOVER.md` or `STATUS.md`, trust those.
+
 A repeatable method to turn one chapter of Gamow's *The Great Physicists* into playable sub-files. Worked example at the end: Chapter I (all four files + two archive records done). Updated for handover v2, 2026-12-10; read `HANDOVER.md` first. Follow it in order; each step names its output file so work is resumable by any bot.
 
 Goal restated: cover **ALL** the book's content (core physics ideas, history, biographies), in an **edgy, funny, teen-grabbing** voice that is not schoolish. Stay close to the book's facts and jokes, but paraphrase and sharpen. Stuff that doesn't map to a suit part goes to the **Lab Archive**. **Patch notes are a core recurring format** (the owner loves them).
