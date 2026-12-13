@@ -1,3 +1,6 @@
+/* v30 (owner t116u, Dec 13 2026): PREFLIGHT CHECK. The conceptual (no numeric answer) items that used to sit in the Jupiter pool now open the checkride as tier 'preflight'
+   (content, explanations and heavy/heavyNote flags untouched; ids keep their original J numbers so the review PDFs still match). Jupiter is LOCKED for now:
+   its numeric items stay banked below with tier 'jupiter' (vera-config.js tiers[jupiter].locked) so nothing is lost when it unlocks. */
 /* VERA ASKS · Chapter VI question pool (tests Chapters I–VI; owner-approved grade 9–10 rebalance, t32u–t33u). 30 items: 8 Moon / 8 Mars / 8 Earth / 6 Jupiter.
    Clean Pythagorean-triple speeds only (0.6c → γ 1.25, 0.8c → 5/3, 0.96c → 25/7), clean velocity-addition fractions, light-clock geometry, E = mc² ratios. No calculus.
    ⚠️ HEAVIER MATH: C6J3 (solve the velocity-addition rule backwards: multi-step algebra). Gravity tiers as always (vera-config.js): Moon 0.17 g, Mars 0.38 g, Earth 1.00 g, Jupiter 2.53 g; Ch VI items mostly don’t need g. Sims: lightclock (C6M2), veladd (C6R1), elevator (C6R6), emc2 (C6E4). */
@@ -190,7 +193,7 @@ T({id:'C6J3',tier:'jupiter',title:'Working the adding rule backwards',tags:'Ch V
  ask:{q:'Smuggler speed, patrol measure:',val:p=>(p.V-p.v)/(1-p.V*p.v),unit:'c',units:['c','m/s','km','ns'],dp:3},
  sol:p=>['Need u with ('+p.v+' + u) ÷ (1 + '+p.v+'u) = '+p.V+'.','Rearranged: u = (V − v) ÷ (1 − Vv) = '+F(p.V-p.v,2)+' ÷ '+F(1-p.V*p.v,2)+' = '+F((p.V-p.v)/(1-p.V*p.v),3)+'c.'],
  insight:'Subtracting speeds uses the same rule with signs flipped.',wrong:'It isn’t V − v: divide by 1 − Vv.',hint:'Write the adding rule with u unknown, then solve.',snark:'The smuggler is faster than you think. Relatively.'}),
-A({id:'C6J4',tier:'jupiter',title:'Stack enough boosts',tags:'Ch VI',
+A({id:'C6J4',tier:'preflight',title:'Stack enough boosts',tags:'Ch VI',
  text:p=>'Avram (Ledger entry 13, again): “Each stage adds 0.6c in its own frame. Stages are cheap. Fire a hundred and I MUST pass light.” Defend or concede?',
  vera:'You already lost this once. Lose it better.',
  opts:[{t:'Defend: a hundred stages is a hundred boosts.',push:'Each one buys less. Watch the decimals.'},
@@ -200,7 +203,7 @@ A({id:'C6J4',tier:'jupiter',title:'Stack enough boosts',tags:'Ch VI',
   {t:'Light speed is just a suggestion.',push:'Suggestions don’t come with infinite bills.'}],
  sol:p=>['Combine with V = (v₁+v₂)/(1+v₁v₂).','The sequence approaches 1 from below.','The energy per extra bit of speed blows up.'],
  insight:'You can always go faster. You can never go as fast as light.',wrong:'The adding rule keeps the total below c forever.',hint:'What is 0.9923 ⊕ 0.6?',snark:'Ledger: still Avram 13.',review:['veladd','massgrowth','emc2']}),
-A({id:'C6J5',tier:'jupiter',title:'Flip cause and effect',tags:'Ch VI',
+A({id:'C6J5',tier:'preflight',title:'Flip cause and effect',tags:'Ch VI',
  text:p=>'Vera: “Simultaneity is relative, and fast observers can see two events in the opposite order. So a fast enough observer could see Avram’s reply arrive before Mars sent the question.” Defend or concede?',
  vera:'The universe has one strict rule. Find it.',
  opts:[{t:'Defend: order is relative, so anything goes.',push:'Anything? Including answers before questions?'},

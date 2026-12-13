@@ -4,6 +4,10 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v30 (2026-12-13 ET)
+- **content** (t116u) Jupiter tier locked for now; its 14 numeric items are banked. A notched-up Jupiter batch is a future milestone.
+- **polish** Preflight items keep their original ids (C2J1 …) on screen; rename later if Gerry wants.
+
 ## v29 (2026-12-12 ET)
 - **fixed** (t91u) IX.1 law card closes back to IX.1; IX.2 ruling links return to IX.2; IX.3 Pick another breaker button; Amazon restored; undo-token UI reworked (Option A); Back from ALL TOYS / ALL CHECKRIDES returns there; FLY IT removed.
 - **fixed** Professor/Demo banner no longer covers sticky tab bars / overlays.

@@ -3,14 +3,20 @@
    tiers[].draw  = questions per run (drawn at random from that tier's pool)
    tiers[].pass  = credit needed to LIFT OFF (credit per question: 1 = clean, 0.5 = partly right or after a hint, 0 = wrong)
    tiers[].unlock = 'chapter' (all lessons of the chapter done) | '<tierKey>' (that tier cleared) | 'perfect:<tierKey>' (a perfect run of it)
-   tiers[].certifies = clearing this tier stamps the chapter's suit part FLIGHT CERTIFIED on the hub. */
+   tiers[].certifies = clearing this tier stamps the chapter's suit part FLIGHT CERTIFIED on the hub.
+   v30 (owner t116u): tiers[].ground = a concepts-only tier on the launch pad (no planet g shown); tiers[].passFrac = pass mark as a share of the pool drawn
+   (pools differ per chapter), rounded to the nearest half; tiers[].gTier = whose g the moved items are generated with (unchanged content);
+   tiers[].locked = CLASSIFIED: shown with a padlock, never playable (Professor/Demo Mode included), left out of every progress total. Its items stay banked. */
 window.PW_VERA_CONFIG={
  tiers:[
+  {key:'preflight',name:'Preflight Check',short:'PREFLIGHT',g:1.00, draw:4, passFrac:0.75, unlock:'chapter', ground:true, gTier:'jupiter'},
   {key:'moon',   name:'Moon',   g:0.17, draw:5, pass:4,   unlock:'chapter'},
   {key:'mars',   name:'Mars',   g:0.38, draw:4, pass:3,   unlock:'moon'},
   {key:'earth',  name:'Earth',  g:1.00, draw:3, pass:2,   unlock:'mars', certifies:true},
-  {key:'jupiter',name:'Jupiter',g:2.53, draw:3, pass:2,   unlock:'perfect:earth', hidden:true}
+  {key:'jupiter',name:'Jupiter',g:2.53, draw:3, pass:2,   unlock:'perfect:earth', locked:true, lockMsg:'JUPITER · CLASSIFIED — Coming in a future mission. Complete Preflight through Earth first.'}
  ],
+ /* v30: Preflight Check pool size per chapter (the conceptual items moved out of Jupiter). Used by the All Checkrides hub; tools/test_v30.py checks it against the data files. */
+ preflightCounts:{2:4,3:4,4:6,5:6,6:2,7:2,8:3,9:2},
  gEarth:9.81,          /* m/s2: every question computes planet gravity as tier g x this */
  fuelStart:100,        /* fuel at the start of a run */
  hintCost:25,          /* fuel per hint (one hint per question) */

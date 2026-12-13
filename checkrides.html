@@ -28,25 +28,38 @@
  .vcard{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
  .vcard .meta{color:var(--dim);font-size:0.8125rem;margin-top:3px}
  .cert{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:#0d3a24;color:var(--ok);border:1px solid var(--ok)}
+ .tbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+ .tp{font:800 0.625rem var(--head);letter-spacing:.12em;padding:4px 7px;border-radius:6px;border:1px solid #2d4f96;background:#0e1d40;color:#c9d8ff;white-space:nowrap}
+ .tp.pf{border-color:#5dffb0;color:#5dffb0}
+ .tp.clr{background:#0d3a24;border-color:var(--ok);color:var(--ok)}
+ .tp.lk{border-style:dashed;border-color:#4a5878;color:#8d99b5;background:#0b1428}
+ .prog{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:0.75rem;color:var(--dim)}
+ .prog .pb{flex:1 1 auto;max-width:220px;height:7px;border-radius:4px;background:#1a2a50;overflow:hidden}
+ .prog .pb i{display:block;height:100%;background:linear-gradient(90deg,#5dffb0,var(--cyan))}
  .pend{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:#1a2a50;color:#8fb2ff}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div class="top"><a class="back" href="index.html">◀ Workshop</a><h1 class="hd"><small>WORKSHOP SHORTCUT</small>All Checkrides</h1></div>
- <p class="lead">Every VERA ASKS checkride, one per chapter from Chapter II on (Chapter I is covered in II's). Moon, Mars, Earth and Jupiter tiers; pass Jupiter for FLIGHT CERTIFIED.</p>
+ <p class="lead">Every VERA ASKS checkride, one per chapter from Chapter II on (Chapter I is covered in II's). Start with the <b>Preflight Check</b> (concepts only), then Moon, Mars and Earth; clear Earth for FLIGHT CERTIFIED. Jupiter is classified for now.</p>
  <div class="lgrid" id="list" style="grid-template-columns:1fr"></div>
 </div>
 <script src="assets/js/chapters.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/admin.js"></script>
+<script src="assets/js/vera-config.js"></script>
 <script>
 (function(){
  const R=['','I','II','III','IV','V','VI','VII','VIII','IX'],L=document.getElementById('list');
+ /* v30: tiers from vera-config.js; progress counts only active tiers (Preflight, Moon, Mars, Earth); locked Jupiter is shown but never counted */
+ const CF=window.PW_VERA_CONFIG||{tiers:[]},TIERS=CF.tiers,PF=CF.preflightCounts||{};
  const T={2:'Kepler & Galileo checkride (covers I–II)',3:'Newton checkride',4:'Heat checkride',5:'Electricity & magnetism checkride',6:'Relativity checkride',7:'Quantum checkride',8:'Nuclear checkride',9:'ALL-UP TEST · multi-chapter checkride'};
  [2,3,4,5,6,7,8,9].forEach(n=>{const c=PW_STORE.chapter(n),v=c.vera||{},name=n===9?PW_CH9.part:PW_CHAPTERS.find(x=>x.n===n).part;
+  const vt=v.tiers||{},act=TIERS.filter(t=>!t.locked&&(t.key!=='preflight'||PF[n])),lk=TIERS.filter(t=>t.locked),done=act.filter(t=>(vt[t.key]||{}).cleared).length;
   const d=document.createElement('div');d.className='lcard vcard';
-  d.innerHTML='<div><h3><small>CHAPTER '+R[n]+' · '+name+'</small>VERA ASKS · '+T[n]+'</h3><div class="meta">Moon · Mars · Earth · Jupiter</div></div>'+
+  d.innerHTML='<div><h3><small>CHAPTER '+R[n]+' · '+name+'</small>VERA ASKS · '+T[n]+'</h3>'+'<div class="tbar">'+act.map(t=>'<span class="tp'+(t.key==='preflight'?' pf':'')+((vt[t.key]||{}).cleared?' clr':'')+'" data-t="'+t.key+'">'+(t.key==='preflight'?'PREFLIGHT · '+(PF[n]||0):t.name.toUpperCase())+((vt[t.key]||{}).cleared?' ✓':'')+'</span>').join('')+lk.map(t=>'<span class="tp lk" data-t="'+t.key+'" title="'+(t.lockMsg||'')+'">'+t.name.toUpperCase()+' 🔒 LOCKED</span>').join('')+'</div>'+
+   '<div class="prog"><span class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="'+act.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(100*done/act.length)+'%"></i></span><span class="pc">'+done+' / '+act.length+' active tiers cleared · '+Math.round(100*done/act.length)+'%</span></div></div>'+
    '<div class="lrow" style="flex:0 0 auto;align-items:center">'+(v.cert?'<span class="cert">FLIGHT CERTIFIED</span>':'<span class="pend">NOT CERTIFIED YET</span>')+
    '<a class="toy" style="flex:0 0 auto" href="chapters/ch'+n+'/vera.html?from=checkrides"><span>LAUNCH ›</span></a></div>';
   L.appendChild(d)});

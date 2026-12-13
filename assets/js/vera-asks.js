@@ -13,7 +13,7 @@ let gravTag=false,launching=false;
 function loadGrav(cb){if(window.PW_GRAV)return cb(true);let d=false;const fin=ok=>{if(d)return;d=true;cb(ok)};
  let sc=document.getElementById('pw-grav-js');if(!sc){sc=document.createElement('script');sc.id='pw-grav-js';sc.src=GSRC;document.head.appendChild(sc)}
  sc.addEventListener('load',()=>fin(!!window.PW_GRAV));sc.addEventListener('error',()=>fin(false));setTimeout(()=>fin(!!window.PW_GRAV),2500)}
-function launch(key){if(launching)return;const t=tierOf(key);if(!t)return;launching=true;const go=()=>{launching=false;start(key)};
+function launch(key){if(launching)return;const t=tierOf(key);if(!t)return;if(t.locked){lockMsg(t);return}launching=true;const go=()=>{launching=false;start(key)};
  loadGrav(ok=>{if(!ok||!window.PW_GRAV){go();return}try{PW_GRAV.play({key:t.key,name:t.name,g:t.g,gEarth:CFG.gEarth,onDone:go})}catch(e){go()}})}
 const FMT={tools:'PICK YOUR TOOLS',mc:'MULTIPLE CHOICE',commit:'COMMIT, THEN SEE',bug:'FIND THE BUG',plan:'PLAN THE FLIGHT',argue:'VERA ARGUES BACK'};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX'];
@@ -25,6 +25,16 @@ function rng(seed){let a=seed>>>0||1;const f=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Ma
  f.shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};return f}
 function fmt(x,dp){if(!isFinite(x))return String(x);dp=dp==null?(Math.abs(x)>=100?0:Math.abs(x)>=10?1:2):dp;return (+x.toFixed(dp)).toLocaleString('en-US',{maximumFractionDigits:dp})}
 const tierOf=k=>CFG.tiers.find(t=>t.key===k);
+/* v30: Preflight Check (concepts only, ground tier) + Jupiter LOCKED. Pools differ per chapter, so draw/pass are taken per chapter;
+   only the active (unlocked-by-design) tiers count toward progress. */
+const poolN=k=>D.items.filter(i=>i.tier===k).length;
+function eff(t){const n=poolN(t.key),draw=Math.min(t.draw,n);let pass=t.pass;if(t.passFrac!=null)pass=Math.max(0.5,Math.round(draw*t.passFrac*2)/2);return {draw,pass:Math.min(pass,draw),n}}
+const activeTiers=()=>CFG.tiers.filter(t=>!t.locked&&poolN(t.key)>0);
+const gTag=t=>t.ground?'GROUND · CONCEPTS':t.g.toFixed(2)+' g';
+function lockMsg(t){let m=document.getElementById('va-lockmsg');const host=root&&root.querySelector('.va-tiers');
+ if(!m){m=document.createElement('div');m.id='va-lockmsg';m.className='va-lockmsg';m.setAttribute('role','status');m.setAttribute('aria-live','polite')}
+ m.innerHTML='<span class="lk" aria-hidden="true">🔒</span><div><b class="hd">'+esc((t.lockMsg||'').split(' — ')[0])+'</b><span>'+esc((t.lockMsg||'').split(' — ').slice(1).join(' — '))+'</span></div>';
+ if(host&&m.previousElementSibling!==host)host.after(m);else if(!host&&root&&!m.parentNode)root.prepend(m);m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
 /* the heaviest planet: nothing heavier comes after it (owner t19u: Jupiter gets its own ending) */
 const topTier=t=>t.key==='jupiter'||t===CFG.tiers.reduce((a,b)=>b.g>a.g?b:a);
 const gOf=k=>tierOf(k).g*CFG.gEarth;
@@ -32,7 +42,7 @@ const gOf=k=>tierOf(k).g*CFG.gEarth;
 function prog(){const c=PW_STORE.chapter(D.ch)||{};const v=c.vera||{};v.tiers=v.tiers||{};return v}
 function saveProg(v){PW_STORE.set(D.ch,{vera:v})}
 function chapterReady(){return window.PW_ADMIN||PW_STORE.chapterDone(D.ch)}
-function tierOpen(t){if(window.PW_ADMIN)return true;const v=prog();
+function tierOpen(t){if(t.locked)return false;if(!poolN(t.key))return false;if(window.PW_ADMIN)return true;const v=prog();
  if(t.unlock==='chapter')return chapterReady();
  if(t.unlock.startsWith('perfect:'))return !!(v.tiers[t.unlock.slice(8)]||{}).perfect;
  return !!(v.tiers[t.unlock]||{}).cleared}
@@ -42,6 +52,8 @@ function planet(k,sz){sz=sz||64;const P={moon:['#c9ccd6','#8d93a3',''],mars:['#e
  jupiter:['#e8b37a','#a8693a','<path d="M6 24h52M4 32h56M6 41h52" stroke="#b97a4a" stroke-width="4" opacity=".7"/><ellipse cx="40" cy="40" rx="6" ry="3.5" fill="#c4553a"/>']}[k];
  const cr=k==='moon'?'<circle cx="22" cy="24" r="5" fill="#9aa0b0"/><circle cx="40" cy="38" r="7" fill="#9aa0b0"/><circle cx="26" cy="44" r="3" fill="#9aa0b0"/>':k==='mars'?'<circle cx="40" cy="24" r="4" fill="#b84d2c"/><path d="M14 38c10 2 22-2 36 2" stroke="#b84d2c" stroke-width="3" fill="none"/>':'';
  return '<svg class="va-planet" viewBox="0 0 64 64" width="'+sz+'" height="'+sz+'" aria-hidden="true"><defs><radialGradient id="pg'+k+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+P[0]+'"/><stop offset="1" stop-color="'+P[1]+'"/></radialGradient><clipPath id="pc'+k+'"><circle cx="32" cy="32" r="28"/></clipPath></defs><circle cx="32" cy="32" r="28" fill="url(#pg'+k+')"/><g clip-path="url(#pc'+k+')">'+cr+P[2]+'</g></svg>'}
+/* v30: Preflight Check icon: a suit on the launch pad under a gantry, no planet */
+function preflightIcon(sz){sz=sz||64;return '<svg class="va-planet va-pf" viewBox="0 0 64 64" width="'+sz+'" height="'+sz+'" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#0c1a36" stroke="#3be3ff" stroke-width="2"/><path d="M10 48h44" stroke="#7ff0ff" stroke-width="2.5"/><path d="M16 48V18h4v30M16 24h10M16 32h10M16 40h10" stroke="#8fb2ff" stroke-width="2" fill="none"/><path d="M38 46l-3-4v-14c0-5 3-9 5-10 2 1 5 5 5 10v14l-3 4z" fill="#ffb84a"/><circle cx="40" cy="27" r="2.6" fill="#0c1a36"/><path d="M24 14l3 3 6-6" stroke="#5dffb0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
 /* ---------- state ---------- */
 let S=null, root=null;
 const CAP={'v-stern':'Vera, examiner mode','v-sceptic':'Vera, unconvinced','v-facepalm':'Vera, after your answer','v-tick':'Vera, satisfied (briefly)','v-smile':'Vera, glasses off. Rare.','v-argue':'Vera, arguing back',
@@ -89,8 +101,8 @@ function showAnswer(){if(!S||!S.items[S.k])return;const fb=$('#va-fb');if(!fb)re
  if(pk.scrollIntoView)pk.scrollIntoView({behavior:'smooth',block:'start'})}
 function hideAnswer(){const pk=$('#va-peek');if(pk)pk.remove();const b=document.getElementById('pw-adm-ans');if(b){b.textContent='SHOW ANSWER';b.setAttribute('aria-pressed','false')}}
 function start(tierKey,seed,ids){const t=tierOf(tierKey);seed=seed==null?(Date.now()%2147483647):seed;const R=rng(seed);
- const pool=D.items.filter(i=>i.tier===tierKey);const pick=ids?ids.map(id=>D.items.find(i=>i.id===id)):R.shuffle(pool).slice(0,Math.min(t.draw,pool.length));
- S={tier:t,seed,R,items:pick.map(it=>({it,p:it.gen?it.gen(R,gOf(tierKey)):{},credit:0,hint:false,parts:[]})),k:0,fuel:CFG.fuelStart,alt:0,wrongs:0};
+ if(t.locked&&!ids)return;const pool=D.items.filter(i=>i.tier===tierKey);const pick=ids?ids.map(id=>D.items.find(i=>i.id===id)):R.shuffle(pool).slice(0,Math.min(t.draw,pool.length));
+ const E=eff(t);S={tier:t,draw:E.draw,pass:E.pass,seed,R,items:pick.map(it=>({it,p:it.gen?it.gen(R,gOf(t.gTier||tierKey)):{},credit:0,hint:false,parts:[]})),k:0,fuel:CFG.fuelStart,alt:0,wrongs:0};
  renderRun()}
 /* ---------- layout: tier select ---------- */
 /* ---------- pre-flight briefing (owner t14u): Fen, altitude/pass rules, fuel & hints, certification ---------- */
@@ -99,13 +111,13 @@ function briefing(v){const T=CFG.tiers,first=!T.some(t=>(v.tiers[t.key]||{}).run
  return '<details class="va-brief"'+(first?' open':'')+'><summary class="hd">PRE-FLIGHT BRIEFING <small>'+(first?'read it once, then fly':'tap to read it again')+'</small></summary><div class="va-bgrid">'+
   '<section class="va-bfen">'+portrait('fen-eager','sm')+'<div><h3 class="hd">MEET FEN · “THE INTERN”</h3><p>'+esc(fen)+'</p><p class="va-bv"><b>VERA</b>I call him the Intern. He has a name. I don’t use it.</p></div></section>'+
   '<section><h3 class="hd">ALTITUDE = LIFTOFF</h3><p>The bar beside each question is your altitude. A clean answer is <b class="ok">THRUST +1</b>; partly right, or right after a hint, is <b class="mid">+'+CFG.partCredit+'</b>; wrong is <b class="bad">TURBULENCE</b>. Climb past the dashed line before the questions run out and you lift off. Questions are drawn at random every flight. No timer.</p>'+
-   '<ul class="va-rules">'+T.map(t=>{const show=!t.hidden||tierOpen(t);return '<li><i class="dot '+(show?t.key:'cloak')+'"></i><b>'+(show?esc(t.name):'Cloaked planet')+'</b><span>'+(show?t.g.toFixed(2)+' g · ':'')+t.pass+' of '+t.draw+' to lift off</span></li>'}).join('')+'</ul></section>'+
+   '<ul class="va-rules">'+T.filter(t=>t.locked||poolN(t.key)).map(t=>{if(t.locked)return '<li class="lockd"><i class="dot '+t.key+'"></i><b>'+esc(t.name)+' 🔒</b><span>CLASSIFIED · coming in a future mission</span></li>';const show=!t.hidden||tierOpen(t),E=eff(t);return '<li><i class="dot '+(show?t.key:'cloak')+'"></i><b>'+(show?esc(t.name):'Cloaked planet')+'</b><span>'+(show?gTag(t)+' · ':'')+E.pass+' of '+E.draw+' to lift off</span></li>'}).join('')+'</ul></section>'+
   '<div class="va-bcol"><section><h3 class="hd">FUEL &amp; HINTS</h3><p>Every flight launches with <b>'+CFG.fuelStart+' fuel</b>. A hint costs <b>'+CFG.hintCost+'</b>, one per question, and that question can then earn at most <b>+'+CFG.hintCredit+'</b>. Run the tank dry and you fly the rest on your own. Units on every answer, always.</p></section>'+
-  '<section><h3 class="hd">CERTIFICATION</h3><p>Clear each planet to open the next. Clear <b>'+esc(cert?cert.name:'the last planet')+'</b> and the suit part <b>'+esc(D.part||'')+'</b> is stamped <b class="ok">FLIGHT CERTIFIED</b> on the Workshop hub.'+(hid?' A <b>perfect</b> '+esc(tierOf(hid.unlock.replace('perfect:','')).name)+' flight uncloaks one more planet. I won’t say which. It’s big.':'')+'</p></section></div>'+checklist()+crew()+
+  '<section><h3 class="hd">CERTIFICATION</h3><p><b>Preflight Check</b> comes first: concepts only, no numbers, no planet. It is the recommended opener, but Moon is open too. Then clear each planet to open the next. Clear <b>'+esc(cert?cert.name:'the last planet')+'</b> and the suit part <b>'+esc(D.part||'')+'</b> is stamped <b class="ok">FLIGHT CERTIFIED</b> on the Workshop hub.'+(hid&&!hid.locked?' A <b>perfect</b> '+esc(tierOf(hid.unlock.replace('perfect:','')).name)+' flight uncloaks one more planet. I won’t say which. It’s big.':'')+'</p></section></div>'+checklist()+crew()+
  '</div></details>'}
 /* gravity sets the difficulty, said as a rocketry pun at the top of Vera's intro (owner t19u, moved up top in t21u); cloaked planets stay unnamed */
-function punLine(){if(D.punLine)return esc(D.punLine);const vis=CFG.tiers.filter(tierVisible),lo=vis[0],hi=vis[vis.length-1],cl=CFG.tiers.some(t=>!tierVisible(t));
- return '<b class="hd">RULE ONE</b><strong>Difficulty here is a matter of gravity.</strong> Same as real rocketry: the deeper the well, the more thrust it takes to climb out. '+esc(lo.name)+' at '+lo.g.toFixed(2)+' g is a hop; '+esc(hi.name)+' at '+hi.g.toFixed(2)+' g is a real burn'+(cl?'. Heavier wells exist. You’ll have to earn the coordinates.':'. Nothing in this system pulls harder.')}
+function punLine(){if(D.punLine)return esc(D.punLine);const vis=CFG.tiers.filter(t=>tierVisible(t)&&!t.ground&&!t.locked),lo=vis[0],hi=vis[vis.length-1],cl=CFG.tiers.some(t=>!tierVisible(t)||t.locked);
+ return '<b class="hd">RULE ONE</b><strong>Difficulty here is a matter of gravity.</strong> Same as real rocketry: the deeper the well, the more thrust it takes to climb out. '+esc(lo.name)+' at '+lo.g.toFixed(2)+' g is a hop; '+esc(hi.name)+' at '+hi.g.toFixed(2)+' g is a real burn'+(cl?(CFG.tiers.some(t=>t.locked)?'. Heavier wells exist. They’re classified for now.':'. Heavier wells exist. You’ll have to earn the coordinates.'):'. Nothing in this system pulls harder.')}
 /* crew & Spaceport Ferrum strip in the briefing: small tappable thumbnails, one punchy line each (owner t18u/t19u: "visual seasoning") */
 const CREW=[['v-stern','Vera','The examiner. Glasses low, standards high. Smiles about once a chapter.'],
  ['fen-eager','Fenwick “Fen” Pell','The Intern. Gets one little part of every job. Always the wrong one.'],
@@ -119,20 +131,23 @@ function checklist(){return '<section class="va-bcheck"><h3 class="hd">PILOT’S
 function home(){S=null;skipBtn(false);ansBtn(false);closeZoom();const v=prog();
  let h='<div class="va-home">'+portrait('v-stern','big')+'<div class="va-intro"><div class="va-tag hd">VERA ASKS · CHECKRIDE</div><p class="va-say"><b>VERA</b>'+esc(D.homeLine||'I\u2019m the examiner. You\u2019re the pilot, allegedly. Pick a planet; heavier gravity, harder questions.')+'</p>'+
   '<p class="va-pun">'+punLine()+'</p><p class="va-stem">'+esc(CFG.stem)+'</p>'+(v.cert?'<div class="va-certline hd">'+esc(D.part)+' · FLIGHT CERTIFIED ✓</div>':'')+'</div></div><div class="va-tiers">';
- CFG.tiers.forEach(t=>{if(!tierVisible(t)){h+='<div class="va-tier hidden"><div class="pl">?</div><div class="nm hd">???</div><div class="gx">CLOAKED</div><div class="st">Some planets only show up for perfect pilots.</div></div>';return}
+ CFG.tiers.forEach(t=>{if(t.locked){h+='<button type="button" class="va-tier locked classified" data-t="'+t.key+'" aria-label="'+esc(t.name)+', locked. '+esc(t.lockMsg||'')+'" title="'+esc(t.lockMsg||'')+'">'+planet(t.key,72)+'<span class="va-lock" aria-hidden="true">🔒</span><div class="nm hd">'+esc(t.name)+'</div><div class="gx">LOCKED</div><div class="st">CLASSIFIED · coming in a future mission</div></button>';return}
+  if(!poolN(t.key))return;
+  if(t.ground){const open=tierOpen(t),r=v.tiers[t.key]||{},E=eff(t);h+='<button class="va-tier ground '+(open?'open':'locked')+(r.cleared?' cleared':'')+'" data-t="'+t.key+'" '+(open?'':'aria-disabled="true"')+'>'+preflightIcon(72)+'<span class="va-rec hd">START HERE</span><div class="nm hd">'+esc(t.short||t.name)+'</div><div class="gx">'+esc(t.name)+'</div><div class="st">'+(open?(r.cleared?'CLEARED ✓ · best '+fmt(r.best,1)+'/'+E.draw:(r.runs?'best '+fmt(r.best||0,1)+'/'+E.draw+' · need '+E.pass:'concepts only · '+E.draw+' questions · need '+E.pass)):'🔒 finish every file first')+'</div></button>';return}
+  if(!tierVisible(t)){h+='<div class="va-tier hidden"><div class="pl">?</div><div class="nm hd">???</div><div class="gx">CLOAKED</div><div class="st">Some planets only show up for perfect pilots.</div></div>';return}
   const open=tierOpen(t),r=v.tiers[t.key]||{};
   h+='<button class="va-tier '+(open?'open':'locked')+(r.cleared?' cleared':'')+'" data-t="'+t.key+'" '+(open?'':'aria-disabled="true"')+'>'+planet(t.key,72)+
    '<div class="nm hd">'+(t.hidden?'':'Liftoff on ')+esc(t.name)+'</div><div class="gx">'+t.g.toFixed(2)+' g</div><div class="st">'+
    (open?(r.cleared?'CLEARED ✓ · best '+fmt(r.best,1)+'/'+t.draw:(r.runs?'best '+fmt(r.best||0,1)+'/'+t.draw+' · need '+t.pass:t.draw+' questions · need '+t.pass+' to lift off')):'🔒 '+(t.unlock==='chapter'?'finish every file first':'clear '+tierOf(t.unlock.replace('perfect:','')).name+' first'))+'</div></button>'});
  h+='</div>'+briefing(v);root.innerHTML=h;
- $$('.va-tier.open',root).forEach(b=>b.onclick=()=>launch(b.dataset.t));loadGrav(()=>{})}
+ $$('.va-tier.open',root).forEach(b=>b.onclick=()=>launch(b.dataset.t));$$('.va-tier.classified',root).forEach(b=>b.onclick=()=>lockMsg(tierOf(b.dataset.t)));loadGrav(()=>{})}
 /* ---------- run screen ---------- */
-function bar(){const t=S.tier,alt=Math.max(0,Math.min(1,S.alt/t.draw)),gl=t.pass/t.draw;
- return '<div class="va-bar" style="--alt:'+(alt*100)+'%;--gl:'+(gl*100)+'%"><div class="lbl hd">ALT</div><div class="tube"><div class="fill"></div><div class="gline"><span>'+t.g.toFixed(2)+' g</span></div><div class="suit">▲</div></div>'+
+function bar(){const t=S.tier,alt=Math.max(0,Math.min(1,S.alt/S.draw)),gl=S.pass/S.draw;
+ return '<div class="va-bar" style="--alt:'+(alt*100)+'%;--gl:'+(gl*100)+'%"><div class="lbl hd">ALT</div><div class="tube"><div class="fill"></div><div class="gline"><span>'+(t.ground?'PASS':t.g.toFixed(2)+' g')+'</span></div><div class="suit">▲</div></div>'+
   '<div class="lbl hd">FUEL</div><div class="fuel"><div style="width:'+S.fuel+'%"></div></div><div class="cnt">'+(S.k+1>S.items.length?S.items.length:S.k+1)+' / '+S.items.length+'</div></div>'}
 function renderRun(){const cur=S.items[S.k];if(!cur){return results()}skipBtn(true);ansBtn(true);
  const it=cur.it;cur.stage=0;cur.parts=[];
- root.innerHTML='<div class="va-run"><div class="va-side">'+bar()+'</div><div class="va-main"><div class="va-head"><span class="va-tag hd">'+planet(S.tier.key,26)+' '+esc(S.tier.name)+' · '+S.tier.g.toFixed(2)+' g</span><span class="va-fmt hd">'+FMT[it.fmt]+'</span><span class="va-chs">'+esc(it.tags||'')+'</span></div>'+
+ root.innerHTML='<div class="va-run"><div class="va-side">'+bar()+'</div><div class="va-main"><div class="va-head"><span class="va-tag hd">'+(S.tier.ground?preflightIcon(26)+' '+esc(S.tier.short||S.tier.name)+' · '+esc(S.tier.name):planet(S.tier.key,26)+' '+esc(S.tier.name)+' · '+S.tier.g.toFixed(2)+' g')+'</span><span class="va-fmt hd">'+FMT[it.fmt]+'</span><span class="va-chs">'+esc(it.tags||'')+'</span></div>'+
   '<h2 class="va-title">'+esc(it.id)+' · '+esc(it.title)+(it.bonus?' <span class="chip va-bonus">BONUS</span>':'')+'</h2>'+
   '<div class="va-q">'+(it.fmt==='bug'?portrait('fen-eager','sm'):'')+'<p>'+prose(it.text(cur.p))+'</p></div>'+
   '<div class="va-vera">'+portrait(it.fmt==='argue'?'v-argue':'v-sceptic','sm')+'<p><b>VERA</b>'+prose(typeof it.vera==='function'?it.vera(cur.p):it.vera)+'</p></div>'+
@@ -164,16 +179,16 @@ function finish(){const cur=S.items[S.k],it=cur.it,ps=cur.parts;cur.done=true;co
   '<div class="va-ctl"><span class="sp"></span><button class="btn primary" id="va-next" type="button">'+(S.k+1<S.items.length?'NEXT QUESTION ▶':'SEE THE RESULT ▶')+'</button></div>';
  $('#va-hint').disabled=true;$('#va-next').onclick=()=>{S.k++;renderRun();window.scrollTo(0,0)};fb.scrollIntoView&&fb.scrollIntoView({block:'nearest'})}
 /* ---------- results + certification ---------- */
-function results(){skipBtn(false);ansBtn(false);const t=S.tier,sc=S.items.reduce((a,x)=>a+x.credit,0),pass=sc>=t.pass-1e-9,perfect=sc>=S.items.length-1e-9;
+function results(){skipBtn(false);ansBtn(false);const t=S.tier,sc=S.items.reduce((a,x)=>a+x.credit,0),pass=sc>=S.pass-1e-9,perfect=sc>=S.items.length-1e-9;
  const v=prog(),r=Object.assign({runs:0,best:0},v.tiers[t.key]);r.runs++;r.best=Math.max(r.best,sc);if(pass)r.cleared=true;if(perfect)r.perfect=true;v.tiers[t.key]=r;
  let cert=false,firstCert=false;if(pass&&t.certifies){cert=true;if(!v.cert){firstCert=true;v.cert=true}}
- const nowJup=perfect&&CFG.tiers.some(x=>x.unlock==='perfect:'+t.key)&&!(prog().tiers[t.key]||{}).perfect;
+ const nowJup=perfect&&CFG.tiers.some(x=>x.unlock==='perfect:'+t.key&&!x.locked)&&!(prog().tiers[t.key]||{}).perfect;
  saveProg(v);
  const review=[...new Set(S.items.filter(x=>x.credit<1).flatMap(x=>x.it.review||x.it.cards||[]))];
  const cards=(window.PW_SC||[]).filter(c=>review.includes(c.id));
  root.innerHTML='<div class="va-results '+(pass?'up':'down')+'">'+bar()+'<div class="va-rbody">'+(cert?'<div class="va-stamp hd">'+esc(D.part)+'<br>FLIGHT CERTIFIED</div>':'')+
-  '<img class="va-scene" src="'+ART+(pass?'s-liftoff':'s-turbulence')+'.jpg" alt="'+(pass?'Liftoff':'Turbulence')+'" data-zoom="'+(pass?'s-liftoff':'s-turbulence')+'" tabindex="0" role="button" title="Tap to enlarge">'+'<div class="va-big hd">'+(pass?'LIFTOFF':'NOT TODAY')+'</div><div class="va-score">'+fmt(sc,1)+' / '+S.items.length+' thrust · needed '+t.pass+' on '+esc(t.name)+' ('+t.g.toFixed(2)+' g)'+(S.items.some(x=>x.skipped)?' · '+S.items.filter(x=>x.skipped).length+' skipped in Professor Mode':'')+'</div>'+
-  '<div class="va-vera">'+portrait(cert&&firstCert?'v-smile':pass?'v-tick':'v-facepalm',cert&&firstCert?'cert':'sm')+'<p><b>VERA</b>'+esc(cert&&firstCert?(D.certLine||'Glasses off. That was flying. Don\u2019t let it go to your head; it\u2019s already big enough.'):pass?(t.certifies?'Certified. Again. Fine.':topTier(t)?(D.topLine||'Cleared '+t.name+'. There isn\u2019t a heavier planet in this system. Take the bow; just don\u2019t expect me to clap.'):'Cleared. Don\u2019t celebrate; the next planet is heavier.'):'You hit the ground with style. Review these and come back.')+'</p></div>'+
+  '<img class="va-scene" src="'+ART+(pass?'s-liftoff':'s-turbulence')+'.jpg" alt="'+(pass?'Liftoff':'Turbulence')+'" data-zoom="'+(pass?'s-liftoff':'s-turbulence')+'" tabindex="0" role="button" title="Tap to enlarge">'+'<div class="va-big hd">'+(pass?'LIFTOFF':'NOT TODAY')+'</div><div class="va-score">'+fmt(sc,1)+' / '+S.items.length+' thrust · needed '+S.pass+' on '+esc(t.name)+' ('+gTag(t)+')'+(S.items.some(x=>x.skipped)?' · '+S.items.filter(x=>x.skipped).length+' skipped in Professor Mode':'')+'</div>'+
+  '<div class="va-vera">'+portrait(cert&&firstCert?'v-smile':pass?'v-tick':'v-facepalm',cert&&firstCert?'cert':'sm')+'<p><b>VERA</b>'+esc(cert&&firstCert?(D.certLine||'Glasses off. That was flying. Don\u2019t let it go to your head; it\u2019s already big enough.'):pass?(t.certifies?'Certified. Again. Fine.':t.ground?'Grounded. Good. Now we light the engines: the Moon is waiting.':topTier(t)?(D.topLine||'Cleared '+t.name+'. There isn\u2019t a heavier planet in this system. Take the bow; just don\u2019t expect me to clap.'):'Cleared. Don\u2019t celebrate; the next planet is heavier.'):'You hit the ground with style. Review these and come back.')+'</p></div>'+
   (nowJup?'<p class="va-jup">'+planet('jupiter',40)+' Perfect run. Something big just showed up on the planet list.</p>':'')+
   (cards.length?'<div class="va-review"><div class="hd">REVIEW THESE CARDS</div>'+cards.map(c=>'<a class="chip" href="../../source/index.html?from=vera-ch'+D.ch+'#'+c.id+'">'+esc(c.title)+'</a>').join(' ')+'</div>':'')+
   '<div class="va-ctl"><button class="btn" id="va-home" type="button">◀ PLANETS</button><span class="sp"></span><button class="btn primary" id="va-again" type="button">FLY AGAIN</button></div></div></div>';
@@ -460,7 +475,7 @@ function autoPart(ok){const cur=S.items[S.k],it=cur.it,st=stages(it)[cur.stage],
  else if(st==='line'){$$('.va-opt',b)[ok?it.bad:(it.bad+1)%$$('.va-opt',b).length].classList.add('on')}
  else if(st==='order'){const n=it.steps(cur.p).length;cur.plan=ok?[...Array(n).keys()].map(i=>cur.pool.find(x=>x.i===i)):cur.pool.slice().reverse();cur.drawPlan()}
  $('#va-go').click()}
-window.PW_VERA={cfg:CFG,data:D,start,launch,home,skip,zoom,closeZoom,state:()=>S,stages,rng,fmt,gOf,prog,tierOpen,autoPart,SIMS,PARTS};
+window.PW_VERA={cfg:CFG,data:D,start,launch,home,skip,eff,activeTiers,lockMsg,zoom,closeZoom,state:()=>S,stages,rng,fmt,gOf,prog,tierOpen,autoPart,SIMS,PARTS};
 function boot(){D=window.PW_VERA_DATA||D;window.PW_VERA.data=D;root=document.getElementById('vera-root');if(!root)return;
  if(!chapterReady()){root.innerHTML='<div class="va-home">'+portrait('v-stern','big')+'<div class="va-intro"><div class="va-tag hd">VERA ASKS · CHECKRIDE · LOCKED</div><p class="va-say"><b>VERA</b>Finish the files. Then we\u2019ll see.</p></div></div>';return}
  home()}

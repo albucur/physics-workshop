@@ -1,3 +1,6 @@
+/* v30 (owner t116u, Dec 13 2026): PREFLIGHT CHECK. The conceptual (no numeric answer) items that used to sit in the Jupiter pool now open the checkride as tier 'preflight'
+   (content, explanations and heavy/heavyNote flags untouched; ids keep their original J numbers so the review PDFs still match). Jupiter is LOCKED for now:
+   its numeric items stay banked below with tier 'jupiter' (vera-config.js tiers[jupiter].locked) so nothing is lost when it unlocks. */
 /* VERA ASKS · Chapter V question pool (tests Chapters I + II + III + IV + V). Plan: docs/plans/VERA-ASKS-ch5-plan.md (owner-approved t25u, v21):
    all 30 items (8 Moon / 8 Mars / 8 Earth / 6 Jupiter); P = V·I and I²R derived as BONUS (C5R2, C5E3, C5E8); T ∝ √(LC) ratio-only BONUS (C5E5);
    C5R5 follow-up (~900,000×) and C5J6 (3×10¹⁰ read-only) kept as designed. Gravity is always tier g x 9.81 (vera-config.js). No calculus.
@@ -290,7 +293,7 @@ const items=[
  wrong:'Earth g, weight × drop each second, the efficiency on the power, then power ÷ volts.',
  hint:'How many joules does the falling water give up every second?',snark:'The river did the work. You just had to count it.',review:['density','newton2','firstlaw','volt']},
 /* =================== JUPITER 2.53 g · CLOAKED: Vera argues back =================== */
-{id:'C5J1',tier:'jupiter',fmt:'argue',title:'Could charges have held the planets?',tags:'Ch III + V',
+{id:'C5J1',tier:'preflight',fmt:'argue',title:'Could charges have held the planets?',tags:'Ch III + V',
  text:p=>'Vera: “Coulomb’s law is Newton’s gravity with charges instead of masses: the same product over distance squared. So Gilbert and Guericke were right after all: electricity or magnets could have held the planets in orbit just as well as gravity.” Defend or concede?',
  vera:'Same equation, same job. Prove me wrong.',
  opts:[
@@ -303,7 +306,7 @@ const items=[
  insight:'Same maths is not same behaviour: one kind of “charge” (mass) always adds; two kinds cancel.',
  wrong:'The equations match in shape; the cancelling of two kinds of charge is the difference.',
  hint:'Can mass be negative? Can charge?',snark:'Gilbert tried this in 1600. Gravity won.',review:['coulomb','gravity','twokinds','magplanets']},
-{id:'C5J2',tier:'jupiter',fmt:'argue',title:'Did Franklin get it backwards?',tags:'Ch I + V',
+{id:'C5J2',tier:'preflight',fmt:'argue',title:'Did Franklin get it backwards?',tags:'Ch I + V',
  text:p=>'Vera: “Franklin said current runs from plus to minus. But the bits that actually move inside a metal wire go from minus to plus. So Franklin got it backwards, and every circuit diagram in the world is wrong.” Defend or concede?',
  vera:'Wrong is a strong word. Are you going to let me use it?',
  opts:[
@@ -316,7 +319,7 @@ const items=[
  insight:'“Wrong” needs a test that fails. A consistent convention can’t fail one.',
  wrong:'The real carriers do run the other way in metals, but the arrow is a convention that predicts everything correctly.',
  hint:'Name one measurement that would come out different if you flipped every arrow.',snark:'Franklin had bigger problems. Lightning, mainly.',review:['twokinds','pile','ohm','atoms']},
-{id:'C5J3',tier:'jupiter',fmt:'argue',title:'Ohm’s law at 12 V',tags:'Ch IV + V',
+{id:'C5J3',tier:'preflight',fmt:'argue',title:'Ohm’s law at 12 V',tags:'Ch IV + V',
  text:p=>'Vera: “Ohm: double the voltage, double the current. A lamp on 6 V draws 1.0 A, so on 12 V it draws 2.0 A. Every time. It’s a law.” Defend or concede?',
  vera:'It’s written on a card. Cards don’t lie. Do they?',
  opts:[
@@ -329,7 +332,7 @@ const items=[
  insight:'A proportion holds only while what sits in between stays fixed. Here, resistance changes with temperature.',
  wrong:'Ohm is right for a steady wire; a hot filament changes its own resistance.',
  hint:'Does a glowing filament stay at the same temperature when you double the push?',snark:'Ohm was a schoolteacher. He would have marked that.',review:['ohm','resist','kinetic','wien']},
-{id:'C5J4',tier:'jupiter',fmt:'argue',title:'Are field lines real rubber bands?',tags:'Ch III + V',
+{id:'C5J4',tier:'preflight',fmt:'argue',title:'Are field lines real rubber bands?',tags:'Ch III + V',
  text:p=>'Vera: “Iron filings show Faraday’s lines of force, so the lines are real threads in space, like rubber bands: they stretch, they snap tight, and that is how magnets pull.” Defend or concede?',
  vera:'You’ve seen the filings. Believe your eyes?',
  opts:[
@@ -342,7 +345,7 @@ const items=[
  insight:'The field is real; the lines are its map.',
  wrong:'Keep both: a real field, and lines that are only a picture of it.',
  hint:'Put a compass between two drawn lines. Does it feel a push?',snark:'Faraday drew it with no maths at all. Maxwell needed twenty equations.',review:['fieldlines','field','maxwell','gravity']},
-{id:'C5J5',tier:'jupiter',fmt:'argue',title:'Coulomb in the tunnel',tags:'Ch II + V',bonus:1,
+{id:'C5J5',tier:'preflight',fmt:'argue',title:'Coulomb in the tunnel',tags:'Ch II + V',bonus:1,
  text:p=>'Vera: “Coulomb’s law is exact: two charges at distance r always push with q₁ × q₂ ÷ r², full stop. Fire two like charges side by side down a tunnel at high speed, and the push between them does not change.” Defend or concede?',
  vera:'A law is a law. Unless someone is watching?',
  opts:[
@@ -355,7 +358,7 @@ const items=[
  insight:'A static law applied to moving charges misses the magnetic part. Who is watching matters.',
  wrong:'Coulomb is exact for charges at rest; moving charges add a magnetic force.',
  hint:'Two charges moving side by side: what are they, to someone standing still?',snark:'Einstein started his 1905 paper with exactly this itch.',review:['coulomb','ampere','oersted','relativity']},
-{id:'C5J6',tier:'jupiter',fmt:'argue',title:'Maxwell’s number: only paperwork?',tags:'Ch IV + V',
+{id:'C5J6',tier:'preflight',fmt:'argue',title:'Maxwell’s number: only paperwork?',tags:'Ch IV + V',
  text:p=>'Vera: “Maxwell’s famous number, 3×10¹⁰ cm/s, came out of converting between two sets of electrical units. A conversion factor is a human choice, like inches to centimetres. So ‘light is an electromagnetic wave’ is just paperwork.” Defend or concede?',
  vera:'Numbers are cheap. Convince me this one isn’t.',
  opts:[

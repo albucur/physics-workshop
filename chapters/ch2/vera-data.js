@@ -1,3 +1,6 @@
+/* v30 (owner t116u, Dec 13 2026): PREFLIGHT CHECK. The conceptual (no numeric answer) items that used to sit in the Jupiter pool now open the checkride as tier 'preflight'
+   (content, explanations and heavy/heavyNote flags untouched; ids keep their original J numbers so the review PDFs still match). Jupiter is LOCKED for now:
+   its numeric items stay banked below with tier 'jupiter' (vera-config.js tiers[jupiter].locked) so nothing is lost when it unlocks. */
 /* VERA ASKS · Chapter II question pool (tests Chapters I + II). Plan: docs/plans/VERA-ASKS-ch2-plan.md (owner-approved 2026-12-11 10:29 PM ET, t12u:
    C2E4 = crown alloy, C2M8 = bug only, trig and ellipse arithmetic kept light). Gravity is always tier g x 9.81 (vera-config.js).
    No Chapter III+ laws: weights are given in newtons; only buoyancy builds a weight from a density. Paraphrased physics only. */
@@ -226,7 +229,7 @@ const items=[
  wrong:'Subtract the water’s push first, then take the ramp’s share.',
  hint:'Would a crate of pure water slide at all?',snark:'Archimedes and Stevinus, both on your fuel bill.'},
 /* =================== JUPITER 2.53 g (CLOAKED) =================== */
-{id:'C2J1',tier:'jupiter',fmt:'argue',title:'Venus closes the case',tags:'Ch I + II',bonus:1,
+{id:'C2J1',tier:'preflight',fmt:'argue',title:'Venus closes the case',tags:'Ch I + II',bonus:1,
  text:p=>'Vera, at the Star Scope: “Venus shows a full set of phases, crescent to full, just like the Moon. So Venus circles the Sun. So the Earth circles the Sun too. Case closed.” Defend or concede?',
  vera:'Two “so”s in one claim. Check both.',
  opts:[
@@ -239,7 +242,7 @@ const items=[
  insight:'Evidence proves exactly what it proves. Watch where an argument jumps.',
  wrong:'One step is proved, one is a jump. Pull them apart.',
  hint:'What else could circle what, and still give Venus its phases?',snark:'Galileo had a telescope. You have a hint.',review:['venus-phases','jupiter-moons']},
-{id:'C2J2',tier:'jupiter',fmt:'argue',title:'One number for the whole sky?',tags:'Ch II',bonus:1,
+{id:'C2J2',tier:'preflight',fmt:'argue',title:'One number for the whole sky?',tags:'Ch II',bonus:1,
  text:p=>'Vera: “Kepler’s third law: T² ÷ a³ is the same number for everything that orbits. Earth: 1 year at 1 AU. Io circles Jupiter about 0.0028 AU out, so by Earth’s number its lap is about 1.3 hours. The Star Scope says 1.77 days. The scope is broken.” Defend or concede?',
  vera:'Either the scope is broken, or the claim is. Pick.',
  opts:[
@@ -252,7 +255,7 @@ const items=[
  insight:'A law can be universal while its constant is local.',
  wrong:'The law holds; the number belongs to the centre body.',
  hint:'Do Jupiter’s moons and the planets circle the same thing?',snark:'Galileo found those moons. Name-dropping costs fuel.',review:['kepler3','jupiter-moons']},
-{id:'C2J3',tier:'jupiter',fmt:'argue',title:'Sailors in a storm',tags:'Ch I + II',
+{id:'C2J3',tier:'preflight',fmt:'argue',title:'Sailors in a storm',tags:'Ch I + II',
  text:p=>'Vera: “Galileo: no experiment inside a ship’s cabin can tell you the ship is moving. So sailors in a storm, ship lurching and turning, can’t tell either.” Defend or concede?',
  vera:'Galileo said it. Does he say THIS?',
  opts:[
@@ -265,7 +268,7 @@ const items=[
  insight:'Every law has its fine print: here it is “smooth, straight, steady”.',
  wrong:'Read the fine print: Galileo’s rule is for steady motion only.',
  hint:'What kind of motion was Galileo’s ship doing?',snark:'Fuel spent on a ship that isn’t moving. Interesting.',review:['relativity','aristotle-motion']},
-{id:'C2J4',tier:'jupiter',fmt:'argue',title:'Halve the pendulum',tags:'Ch I + II',bonus:1,
+{id:'C2J4',tier:'preflight',fmt:'argue',title:'Halve the pendulum',tags:'Ch I + II',bonus:1,
  text:p=>'Vera: “Pythagoras: halve a string and its note doubles. A pendulum is a string with a weight, so halve the pendulum and it ticks twice as fast.” Defend or concede?',
  vera:'Borrowing a law from one system for another. Allowed?',
  opts:[

@@ -1,3 +1,6 @@
+/* v30 (owner t116u, Dec 13 2026): PREFLIGHT CHECK. The conceptual (no numeric answer) items that used to sit in the Jupiter pool now open the checkride as tier 'preflight'
+   (content, explanations and heavy/heavyNote flags untouched; ids keep their original J numbers so the review PDFs still match). Jupiter is LOCKED for now:
+   its numeric items stay banked below with tier 'jupiter' (vera-config.js tiers[jupiter].locked) so nothing is lost when it unlocks. */
 /* VERA ASKS · Chapter IV question pool (tests Chapters I + II + III + IV). Plan: docs/plans/VERA-ASKS-ch4-plan.md (owner-approved t17u-t23u, v20):
    all 30 items kept (8 Moon / 8 Mars / 8 Earth / 6 Jupiter); powers of 2, 3, 4 kept; C4R5's root given in the stem; C4E1 "gases are fluids too".
    Gravity is always tier g x 9.81 (vera-config.js). gen(R,g) gets the seeded RNG and the planet's g in m/s2. No calculus. Paraphrased physics only. */
@@ -285,7 +288,7 @@ const items=[
  wrong:'Waste is fuel heat minus work, and the ceiling uses kelvins. Then it’s just mass from heat.',
  hint:'Where does the heat that doesn’t become work go?',snark:'Rivers have been cooling engines for two centuries. Without hints.',review:['carnot','secondlaw','firstlaw','density']},
 /* =================== JUPITER 2.53 g (cloaked until a perfect Earth run; Vera argues back) =================== */
-{id:'C4J1',tier:'jupiter',fmt:'argue',title:'Boyle at a thousand to one',tags:'Ch III + IV',
+{id:'C4J1',tier:'preflight',fmt:'argue',title:'Boyle at a thousand to one',tags:'Ch III + IV',
  text:p=>'Vera: “Boyle: pressure × volume never changes. So squeeze the Jupiter-dive gas cylinder to a thousandth of its volume and the pressure is exactly a thousand times higher. Same law as the hydraulic jack, really.” Defend or concede?',
  vera:'Defend the law, or find its fine print. Jupiter doesn’t forgive fine print.',
  opts:[
@@ -298,7 +301,7 @@ const items=[
  insight:'A law is a tool with a working range. Name the conditions before you push it a thousand-fold.',
  wrong:'The law is right in its range and wrong far outside it. Keep both halves.',
  hint:'At what temperature, and what pressures, did Boyle test his law?',snark:'Boyle used a J-shaped tube. Not a Jupiter dive.',review:['boyle','pascal','gaylussac']},
-{id:'C4J2',tier:'jupiter',fmt:'argue',title:'The demon’s free lunch',tags:'Ch IV',bonus:1,
+{id:'C4J2',tier:'preflight',fmt:'argue',title:'The demon’s free lunch',tags:'Ch IV',bonus:1,
  text:p=>'Vera: “In Shutter Duty you sorted fast molecules from slow ones with nothing but a little door. A free temperature gap, no work done. The second law is dead.” Defend or concede?',
  vera:'You played the demon. Did you win?',
  opts:[
@@ -311,7 +314,7 @@ const items=[
  insight:'“Unlikely” is not “impossible”, and “possible once” is not “free forever”.',
  wrong:'The law is about probabilities. A fluke gap is allowed; a free-power demon is not.',
  hint:'Is the second law a ban, or a statement about odds?',snark:'You lost Shutter Duty for a reason.',review:['demon','secondlaw','entropy']},
-{id:'C4J3',tier:'jupiter',fmt:'argue',title:'Joule in reverse',tags:'Ch I + II + IV',
+{id:'C4J3',tier:'preflight',fmt:'argue',title:'Joule in reverse',tags:'Ch I + II + IV',
  text:p=>'Vera: “Joule: a falling weight turns into heat at one fixed exchange rate. Exchange rates work both ways. So heat the water, run the paddle rig backwards, and the weight climbs back up at the same rate. Free power, forever.” Defend or concede?',
  vera:'A fixed rate. Two directions. Pick your side.',
  opts:[
@@ -324,7 +327,7 @@ const items=[
  insight:'An exchange rate says how much; the second law says which way. Both are needed.',
  wrong:'The rate is exact, the direction is not free. Keep both halves.',
  hint:'Can heat turn into work all by itself, with nothing colder around?',snark:'Stevinus’s chain didn’t spin forever either.',review:['joule-eq','secondlaw','perpetual']},
-{id:'C4J4',tier:'jupiter',fmt:'argue',title:'Double the odds, double the entropy?',tags:'Ch IV',
+{id:'C4J4',tier:'preflight',fmt:'argue',title:'Double the odds, double the entropy?',tags:'Ch IV',
  text:p=>'Vera: “Entropy is S = k log P. So double the probability and the entropy doubles. Easy.” Defend or concede?',
  vera:'It’s a logarithm. You either know what those do, or you’re about to find out.',
  opts:[
@@ -337,7 +340,7 @@ const items=[
  insight:'Probabilities multiply; entropies add. The logarithm is the bridge.',
  wrong:'Doubling P adds a fixed amount to S; it does not double it.',
  hint:'What does a logarithm do to a product?',snark:'The DEEP CODE tab has an ln tool. It was there the whole time.',review:['entropy']},
-{id:'C4J5',tier:'jupiter',fmt:'argue',title:'Red giant, white dwarf',tags:'Ch III + IV',bonus:1,
+{id:'C4J5',tier:'preflight',fmt:'argue',title:'Red giant, white dwarf',tags:'Ch III + IV',bonus:1,
  text:p=>'Vera: “A 6,000 K star shines 16× as brightly as a 3,000 K one: it’s on the Stefan card. So a red 3,000 K star can never outshine a white 6,000 K star.” Defend or concede?',
  vera:'The card is right. Is my conclusion?',
  opts:[
@@ -350,7 +353,7 @@ const items=[
  insight:'A per-area law quoted as a total-light law. Always check what a law is “per”.',
  wrong:'T⁴ is per square metre. Size matters too.',
  hint:'Brightness of what: the whole star, or each square metre of it?',snark:'Read the fine print. It’s small. Like a white dwarf.',review:['stefan','wien','dispersion']},
-{id:'C4J6',tier:'jupiter',fmt:'argue',title:'Why the Moon lost its air',tags:'Ch III + IV',bonus:1,
+{id:'C4J6',tier:'preflight',fmt:'argue',title:'Why the Moon lost its air',tags:'Ch III + IV',bonus:1,
  text:p=>'Vera: “Air molecules at room temperature move at a few hundred metres per second. The Moon’s (0.17 g) escape speed is about 2.4 km/s (BONUS DATA). Typical speed is far below escape, so the Moon can keep an atmosphere. Case closed.” Defend or concede?',
  vera:'I said “typical”. Do you trust that word?',
  opts:[

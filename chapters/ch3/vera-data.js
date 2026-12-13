@@ -1,3 +1,6 @@
+/* v30 (owner t116u, Dec 13 2026): PREFLIGHT CHECK. The conceptual (no numeric answer) items that used to sit in the Jupiter pool now open the checkride as tier 'preflight'
+   (content, explanations and heavy/heavyNote flags untouched; ids keep their original J numbers so the review PDFs still match). Jupiter is LOCKED for now:
+   its numeric items stay banked below with tier 'jupiter' (vera-config.js tiers[jupiter].locked) so nothing is lost when it unlocks. */
 /* VERA ASKS · Chapter III question pool. Plan: content-scripts/VERA-ASKS-ch3-plan.md (owner-approved 2026-12-11).
    Gravity is always tier g x 9.81 (see vera-config.js). gen(R,g) gets the seeded RNG and the planet's g in m/s2. Paraphrased physics only. */
 (function(){
@@ -225,7 +228,7 @@ const items=[
  wrong:'If the pull itself made tides, the Sun would drown us twice a day. I checked this morning. Dry.',
  hint:'Compare the pull on the side of Earth facing the Sun with the side facing away.',snark:'Both sides of the Earth. You\u2019ve been on at least one.',review:['tides','gravity'],limits:1},
 /* =================== JUPITER 2.53 g (cloaked until a perfect Earth run; Vera argues back) =================== */
-{id:'J1',tier:'jupiter',fmt:'argue',title:'F = ma, forever',tags:'Ch II + III',bonus:1,
+{id:'J1',tier:'preflight',fmt:'argue',title:'F = ma, forever',tags:'Ch II + III',bonus:1,
  gen:R=>({Fp:R.step(500,2000,100)}),
  text:p=>`Vera: \u201cF = ma. Your thrusters give the suit (100 kg) a steady ${N(p.Fp)} N in deep space. So a = ${F(p.Fp/100,0)} m/s², and after about ${N(3e8/(p.Fp/100)/86400)} days you\u2019re going faster than light. Pack a lunch.\u201d`,
  vera:'Defend your favourite law. Or admit it has a bedtime.',
@@ -238,7 +241,7 @@ const items=[
  insight:'A law is a tool with a working range. Knowing the range is part of knowing the law.',
  wrong:'Defended past the edge of the map. Every law has a range where it was tested.',
  hint:'What speeds did Newton ever test his laws on?',snark:'Hint: cannonballs, not starlight.',review:['newton2','relativity']},
-{id:'J2',tier:'jupiter',fmt:'argue',title:'The pendulum on Jupiter',tags:'Ch II + III',bonus:1,
+{id:'J2',tier:'preflight',fmt:'argue',title:'The pendulum on Jupiter',tags:'Ch II + III',bonus:1,
  gen:R=>({L:R.step(1,3,0.5)}),
  text:p=>`Vera, swinging a ${F(p.L,1)} m pendulum: \u201cGalileo: the time per swing doesn\u2019t depend on the weight or on how big the swing is. So it doesn\u2019t depend on anything. Take it to Jupiter (2.53 g), swing it flat out from horizontal, same timing as at home. Defend or concede?\u201d`,
  vera:'One of those claims is solid. One is stretched. One is invented. Sort them.',
@@ -251,7 +254,7 @@ const items=[
  insight:'One claim, three hidden assumptions. Keep the one that survives, drop the two that don\u2019t.',
  wrong:'Pull the claim apart: weight, gravity, swing size. They don\u2019t all go the same way.',
  hint:'Galileo tested his pendulums with small swings, on one planet. Which of those two changed?',snark:'Two words: one planet.',review:['pendulum','fall-alike','gravity']},
-{id:'J3',tier:'jupiter',fmt:'argue',title:'The tunnel to the centre',tags:'Ch II + III',bonus:1,
+{id:'J3',tier:'preflight',fmt:'argue',title:'The tunnel to the centre',tags:'Ch II + III',bonus:1,
  gen:R=>({}),
  text:p=>`Vera: \u201cInverse square. Go down a tunnel toward the Earth\u2019s centre and r gets smaller and smaller, so gravity gets bigger and bigger. At the centre r = 0: infinite gravity. The suit gets crushed into a dot. Defend the law or concede?\u201d`,
  vera:'Pick a side. The dot is waiting.',
@@ -265,7 +268,7 @@ const items=[
  wrong:'Never trust a fraction with zero at the bottom. The point-mass trick is for outside only.',
  hint:'Halfway down, is there more Earth below you or around you?',snark:'Think of a doughnut. No, not to eat.',review:['gravity','freefall']}
 
-,{id:'J4',tier:'jupiter',fmt:'argue',title:'The bubble in the boosters',tags:'Ch I + III',
+,{id:'J4',tier:'preflight',fmt:'argue',title:'The bubble in the boosters',tags:'Ch I + III',
  gen:R=>({b:R.step(10,50,5)}),
  text:p=>`Fen topped up the Hydraulic Boosters and left a big air bubble in the line: about ${p.b} % of the small cylinder. Vera: \u201cPascal\u2019s law says the pressure is the same everywhere in the fluid. Bubble or no bubble, the same force on the girder and the same number of pumps. Right?\u201d`,
  vera:'I\u2019m agreeing with the Intern. That should frighten you.',
