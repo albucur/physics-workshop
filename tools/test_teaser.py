@@ -1,4 +1,4 @@
-"""v26 teaser-intro test: gate poster, ENGAGE plays the 1920x1080 teaser with sound on a tap, end/skip enter the Workshop, seen state persists,
+"""v26 teaser-intro test: gate poster, ENGAGE plays the 1280x720 (v31, compressed) teaser with sound on a tap, end/skip enter the Workshop, seen state persists,
 hub WATCH INTRO replays, service worker leaves the MP4 alone, offline falls back. 3 viewports. Run from site root."""
 import subprocess,time,os,sys,json
 from playwright.sync_api import sync_playwright
@@ -34,7 +34,7 @@ try:
    pg.click('#iengage')
    ok(wait_for(pg,"document.querySelector('#tvid')&&document.querySelector('#tvid').readyState>=1"),f'{sz} video metadata loads (readyState>=1)')
    info=pg.evaluate("(()=>{const v=document.querySelector('#tvid');return {w:v.videoWidth,h:v.videoHeight,d:v.duration,rs:v.readyState}})()")
-   ok(info['w']==1920 and info['h']==1080,f'{sz} videoWidth/Height {info["w"]}x{info["h"]}')
+   ok(info['w']==1280 and info['h']==720,f'{sz} videoWidth/Height {info["w"]}x{info["h"]}')
    ok(178<info['d']<179.5,f'{sz} duration {info["d"]:.1f}s')
    ok(wait_for(pg,"document.querySelector('#tvid').currentTime>2&&!document.querySelector('#tvid').paused"),f'{sz} playback starts on tap and advances')
    st=pg.evaluate("(()=>{const v=document.querySelector('#tvid');return {m:v.muted,vol:v.volume,paused:v.paused,pi:v.getAttribute('playsinline')!==null,over:getComputedStyle(document.querySelector('#tover')).display}})()")
@@ -93,13 +93,13 @@ try:
   pg.evaluate("navigator.serviceWorker.ready");pg.wait_for_timeout(4000)
   pg.reload();pg.wait_for_timeout(1500)
   ok(pg.evaluate("!!navigator.serviceWorker.controller"),'sw controls the page')
-  keys=pg.evaluate("caches.keys()");ok('pw-v30' in keys,f'sw cache pw-v30 present {keys}')
-  ok(pg.evaluate("caches.open('pw-v30').then(c=>c.match('assets/js/teaser.js')).then(r=>!!r)"),'teaser.js precached')
-  ok(pg.evaluate("caches.open('pw-v30').then(c=>c.match('assets/video/teaser-poster.jpg')).then(r=>!!r)"),'poster precached')
-  ok(not pg.evaluate("caches.open('pw-v30').then(c=>c.match('assets/video/build-the-suit-teaser.mp4')).then(r=>!!r)"),'MP4 is NOT precached (install stays light)')
+  keys=pg.evaluate("caches.keys()");ok('pw-v31' in keys,f'sw cache pw-v31 present {keys}')
+  ok(pg.evaluate("caches.open('pw-v31').then(c=>c.match('assets/js/teaser.js')).then(r=>!!r)"),'teaser.js precached')
+  ok(pg.evaluate("caches.open('pw-v31').then(c=>c.match('assets/video/teaser-poster.jpg')).then(r=>!!r)"),'poster precached')
+  ok(not pg.evaluate("caches.open('pw-v31').then(c=>c.match('assets/video/build-the-suit-teaser.mp4')).then(r=>!!r)"),'MP4 is NOT precached (install stays light)')
   pg.click('#watchintro');pg.click('#tplay')
   ok(wait_for(pg,V+".currentTime>2&&!"+V+".paused"),'video plays under service-worker control (range requests pass through)')
-  ok(not pg.evaluate("caches.open('pw-v30').then(c=>c.match('assets/video/build-the-suit-teaser.mp4')).then(r=>!!r)"),'MP4 still not in cache after playback')
+  ok(not pg.evaluate("caches.open('pw-v31').then(c=>c.match('assets/video/build-the-suit-teaser.mp4')).then(r=>!!r)"),'MP4 still not in cache after playback')
   pg.click('#tskip2');pg.wait_for_timeout(900)
   # offline gate fallback
   pg.goto(B+'?intro=on');pg.wait_for_timeout(800);ctx.set_offline(True)

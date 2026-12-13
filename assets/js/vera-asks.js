@@ -31,10 +31,8 @@ const poolN=k=>D.items.filter(i=>i.tier===k).length;
 function eff(t){const n=poolN(t.key),draw=Math.min(t.draw,n);let pass=t.pass;if(t.passFrac!=null)pass=Math.max(0.5,Math.round(draw*t.passFrac*2)/2);return {draw,pass:Math.min(pass,draw),n}}
 const activeTiers=()=>CFG.tiers.filter(t=>!t.locked&&poolN(t.key)>0);
 const gTag=t=>t.ground?'GROUND · CONCEPTS':t.g.toFixed(2)+' g';
-function lockMsg(t){let m=document.getElementById('va-lockmsg');const host=root&&root.querySelector('.va-tiers');
- if(!m){m=document.createElement('div');m.id='va-lockmsg';m.className='va-lockmsg';m.setAttribute('role','status');m.setAttribute('aria-live','polite')}
- m.innerHTML='<span class="lk" aria-hidden="true">🔒</span><div><b class="hd">'+esc((t.lockMsg||'').split(' — ')[0])+'</b><span>'+esc((t.lockMsg||'').split(' — ').slice(1).join(' — '))+'</span></div>';
- if(host&&m.previousElementSibling!==host)host.after(m);else if(!host&&root&&!m.parentNode)root.prepend(m);m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
+/* v31: no big banner under the tier bar any more (owner t120u). The locked Jupiter tile already says LOCKED; tapping it does nothing. lockMsg stays as a no-op that clears any stale banner. */
+function lockMsg(t){const m=document.getElementById('va-lockmsg');if(m)m.remove()}
 /* the heaviest planet: nothing heavier comes after it (owner t19u: Jupiter gets its own ending) */
 const topTier=t=>t.key==='jupiter'||t===CFG.tiers.reduce((a,b)=>b.g>a.g?b:a);
 const gOf=k=>tierOf(k).g*CFG.gEarth;
@@ -131,7 +129,7 @@ function checklist(){return '<section class="va-bcheck"><h3 class="hd">PILOT’S
 function home(){S=null;skipBtn(false);ansBtn(false);closeZoom();const v=prog();
  let h='<div class="va-home">'+portrait('v-stern','big')+'<div class="va-intro"><div class="va-tag hd">VERA ASKS · CHECKRIDE</div><p class="va-say"><b>VERA</b>'+esc(D.homeLine||'I\u2019m the examiner. You\u2019re the pilot, allegedly. Pick a planet; heavier gravity, harder questions.')+'</p>'+
   '<p class="va-pun">'+punLine()+'</p><p class="va-stem">'+esc(CFG.stem)+'</p>'+(v.cert?'<div class="va-certline hd">'+esc(D.part)+' · FLIGHT CERTIFIED ✓</div>':'')+'</div></div><div class="va-tiers">';
- CFG.tiers.forEach(t=>{if(t.locked){h+='<button type="button" class="va-tier locked classified" data-t="'+t.key+'" aria-label="'+esc(t.name)+', locked. '+esc(t.lockMsg||'')+'" title="'+esc(t.lockMsg||'')+'">'+planet(t.key,72)+'<span class="va-lock" aria-hidden="true">🔒</span><div class="nm hd">'+esc(t.name)+'</div><div class="gx">LOCKED</div><div class="st">CLASSIFIED · coming in a future mission</div></button>';return}
+ CFG.tiers.forEach(t=>{if(t.locked){h+='<button type="button" class="va-tier locked classified" data-t="'+t.key+'" aria-disabled="true" aria-label="'+esc(t.name)+', locked. '+esc(t.lockMsg||'')+'" title="'+esc(t.lockMsg||'')+'">'+planet(t.key,72)+'<span class="va-lock" aria-hidden="true">🔒</span><div class="nm hd">'+esc(t.name)+'</div><div class="gx">LOCKED</div><div class="st">CLASSIFIED · coming in a future mission</div></button>';return}
   if(!poolN(t.key))return;
   if(t.ground){const open=tierOpen(t),r=v.tiers[t.key]||{},E=eff(t);h+='<button class="va-tier ground '+(open?'open':'locked')+(r.cleared?' cleared':'')+'" data-t="'+t.key+'" '+(open?'':'aria-disabled="true"')+'>'+preflightIcon(72)+'<span class="va-rec hd">START HERE</span><div class="nm hd">'+esc(t.short||t.name)+'</div><div class="gx">'+esc(t.name)+'</div><div class="st">'+(open?(r.cleared?'CLEARED ✓ · best '+fmt(r.best,1)+'/'+E.draw:(r.runs?'best '+fmt(r.best||0,1)+'/'+E.draw+' · need '+E.pass:'concepts only · '+E.draw+' questions · need '+E.pass)):'🔒 finish every file first')+'</div></button>';return}
   if(!tierVisible(t)){h+='<div class="va-tier hidden"><div class="pl">?</div><div class="nm hd">???</div><div class="gx">CLOAKED</div><div class="st">Some planets only show up for perfect pilots.</div></div>';return}
@@ -140,7 +138,7 @@ function home(){S=null;skipBtn(false);ansBtn(false);closeZoom();const v=prog();
    '<div class="nm hd">'+(t.hidden?'':'Liftoff on ')+esc(t.name)+'</div><div class="gx">'+t.g.toFixed(2)+' g</div><div class="st">'+
    (open?(r.cleared?'CLEARED ✓ · best '+fmt(r.best,1)+'/'+t.draw:(r.runs?'best '+fmt(r.best||0,1)+'/'+t.draw+' · need '+t.pass:t.draw+' questions · need '+t.pass+' to lift off')):'🔒 '+(t.unlock==='chapter'?'finish every file first':'clear '+tierOf(t.unlock.replace('perfect:','')).name+' first'))+'</div></button>'});
  h+='</div>'+briefing(v);root.innerHTML=h;
- $$('.va-tier.open',root).forEach(b=>b.onclick=()=>launch(b.dataset.t));$$('.va-tier.classified',root).forEach(b=>b.onclick=()=>lockMsg(tierOf(b.dataset.t)));loadGrav(()=>{})}
+ $$('.va-tier.open',root).forEach(b=>b.onclick=()=>launch(b.dataset.t));$$('.va-tier.classified',root).forEach(b=>b.onclick=e=>e.preventDefault());loadGrav(()=>{})}
 /* ---------- run screen ---------- */
 function bar(){const t=S.tier,alt=Math.max(0,Math.min(1,S.alt/S.draw)),gl=S.pass/S.draw;
  return '<div class="va-bar" style="--alt:'+(alt*100)+'%;--gl:'+(gl*100)+'%"><div class="lbl hd">ALT</div><div class="tube"><div class="fill"></div><div class="gline"><span>'+(t.ground?'PASS':t.g.toFixed(2)+' g')+'</span></div><div class="suit">▲</div></div>'+

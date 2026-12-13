@@ -1,6 +1,6 @@
 /* Teaser theater (v26): the 3-minute Build the Suit teaser, opened from the intro gate (ENGAGE → autoplays, the tap is the user gesture)
    or from the hub's "WATCH INTRO" button (opens armed on the poster with a big PLAY INTRO beside SKIP TO WORKSHOP).
-   Video: assets/video/build-the-suit-teaser.mp4 (1920x1080, H.264 + AAC, faststart). It is NOT precached and the service worker never
+   Video: assets/video/build-the-suit-teaser.mp4 (v31: 1280x720, H.264 Main + AAC, faststart, ~7.4 MB; was 1080p / 20.6 MB). It is NOT precached and the service worker never
    intercepts it (iPad Safari needs real Range responses); offline the gate falls back to the coded 40 s intro.
    Seen state: pw.ui.v1.teaserSeen (set on first play, skip, close or end). Test switches: ?intro=on forces the gate again. */
 (function(){

@@ -1,5 +1,5 @@
 /* Offline cache: stale-while-revalidate for same-origin GETs. Bump CACHE when you change the precache list. */
-const CACHE='pw-v30';
+const CACHE='pw-v31';
 const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','assets/js/store.js','assets/js/icons.js',
  'archive/index.html','archive/record.html','archive/records.js','chapters/ch1/index.html','chapters/ch1/preview.html','chapters/ch1/preview.js',
  'chapters/ch1/f1/index.html','chapters/ch1/f1/f1.css','chapters/ch1/f1/story.js','chapters/ch1/f1/toy.js','chapters/ch1/f1/f1.js',
@@ -46,11 +46,11 @@ const PRE=['./','index.html','assets/css/shared.css','assets/js/chapters.js','as
  'chapters/ch9/f1/index.html','chapters/ch9/f1/flight.js','chapters/ch9/f1/toy.js','chapters/ch9/f2/index.html','chapters/ch9/f3/index.html','chapters/ch9/f3/system.js','chapters/ch9/f5/index.html','chapters/ch9/f5/closer.js',
  ...['ch9-intro-card','ascent-hero','stage-1-liftoff','stage-2-staging','stage-3-maxq','stage-4-telemetry','stage-5-avionics','stage-6-orbit-seco','fail-no-recoil','fail-no-fma','fail-no-gravity','fail-thermal-oven','fail-energy-chaos','fail-quantum-blackout','fail-core-drop','referee-hero','censor-desk','split-map-lantern','split-airport-carriages','split-city-dark','split-clipper-abacus','workshop-scroll','workshop-ox-pulley','workshop-ac-dead','workshop-abacus-cpu','fen-pitch','all-stamped-candles','allup-briefing','blueprint-quantum-gravity','blueprint-dark-matter','blueprint-arrow-of-time','blueprint-cold-fusion','geo-zoom-ribbon','avram-closer'].map(n=>'assets/art/ch9/'+n+'.jpg'),
  ...['v-stern','v-sceptic','v-facepalm','v-tick','v-smile','v-argue','fen-eager','fen-sheepish','fen-confused','fen-sorry','s-liftoff','s-turbulence','u-torque','u-slick','u-glare','u-ferrum'].map(n=>'assets/art/vera/'+n+'.jpg')];
-/* Intro audio is not precached and not intercepted: iPad Safari needs real range (206) responses for media. */
+/* Intro audio/video (the 720p teaser MP4) is never precached and never intercepted (no .mp4 URL, no Range request): iPad Safari needs real range (206) responses for media. v31. */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
-  const r=e.request; if(r.method!=='GET'||new URL(r.url).origin!==location.origin||r.headers.has('range')||/\/(audio|video)\//.test(r.url))return;
+  const r=e.request; if(r.method!=='GET'||new URL(r.url).origin!==location.origin||r.headers.has('range')||/\.(mp4|m4v|mov|mp3|m4a|webm)(\?|$)/i.test(new URL(r.url).pathname)||/\/(audio|video)\//.test(r.url))return;
   e.respondWith(caches.open(CACHE).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>{
     const net=fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>hit);
     return hit||net;})));

@@ -4,6 +4,11 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v31 (2026-12-13 ET) (built locally, awaiting owner sign-off)
+- **fixed** (t119u/t120u) Intro teaser compressed to 720p / 7.4 MB with faststart; service worker never touches media or Range requests; MP4 never precached.
+- **fixed** (t120u) Removed the big horizontal Jupiter "CLASSIFIED" box on the Checkride landing; the locked Jupiter tile on the tier bar is enough.
+- **open / test on iPad:** teaser start-up time and scrubbing on real Safari over a slow connection; the 1080p master is in the store if 720p looks soft on the iPad Pro.
+
 ## v30 (2026-12-13 ET)
 - **content** (t116u) Jupiter tier locked for now; its 14 numeric items are banked. A notched-up Jupiter batch is a future milestone.
 - **polish** Preflight items keep their original ids (C2J1 …) on screen; rename later if Gerry wants.

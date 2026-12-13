@@ -1,5 +1,5 @@
 """v30 verification: PREFLIGHT CHECK tier (29 conceptual items moved out of Jupiter), Preflight splash, Jupiter LOCKED (14 numeric items banked),
-active-tier totals, All Checkrides hub, Professor/Demo Mode, build v30 / pw-v30. 4 viewports. Run from site root: /workspace/pw-venv/bin/python tools/test_v30.py"""
+active-tier totals, All Checkrides hub, Professor/Demo Mode, build v31 / pw-v31 (v31: Jupiter banner removed). 4 viewports. Run from site root: /workspace/pw-venv/bin/python tools/test_v30.py"""
 import subprocess, time, os, sys, json, re, glob
 from playwright.sync_api import sync_playwright
 PORT = 8830; B = 'http://localhost:%d/' % PORT
@@ -36,7 +36,7 @@ for f in glob.glob('**/*', recursive=True):
         txt += open(f, encoding='utf-8', errors='ignore').read()
 chk(re.search('not in the ' + 'bo' + 'ok', txt, re.I) is None, 'banned phrase appears 0 times')
 chk(re.search(r"(password|passcode)\s*[:=]\s*['\"](?!\s*['\"])[^'\"]{3,}['\"]", txt, re.I) is None and ("'" + PASS + "'") not in open('assets/js/admin.js').read(), 'no plaintext passwords/passcodes')
-chk("CACHE='pw-v30'" in open('sw.js').read(), 'sw.js CACHE pw-v30'); chk("PW_BUILD='build v30'" in open('assets/js/admin.js').read(), 'admin.js build v30')
+chk("CACHE='pw-v31'" in open('sw.js').read(), 'sw.js CACHE pw-v31'); chk("PW_BUILD='build v31'" in open('assets/js/admin.js').read(), 'admin.js build v31')
 DONE8 = "if(!localStorage.getItem('pw.v1'))localStorage.setItem('pw.v1',JSON.stringify({ch:{1:{built:true,subs:{2:true,3:true,4:true}},2:{subs:{1:1,2:1,3:1,4:1}},3:{subs:{1:1,2:1,3:1,4:1,5:1,6:1}},4:{subs:{1:1,2:1,3:1,4:1,5:1}},5:{subs:{1:1,2:1,3:1,4:1,5:1}},6:{subs:{1:1,2:1,3:1,4:1,5:1}},7:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},8:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},9:{subs:{1:1,2:1,3:1,4:1,5:1}}}}));localStorage.setItem('pw.ui.v1',JSON.stringify({teaserSeen:true,teaserVer:1,introSeen:true,introVer:1}));sessionStorage.setItem('pw.intro.seen','1')"
 OVF = "(()=>{const W=innerWidth;return document.documentElement.scrollWidth-W})()"
 VPS = {'desktop-1440x900': (1440, 900), 'ipad-land-1024x768': (1024, 768), 'ipad-port-768x1024': (768, 1024), 'mobile-390x844': (390, 844)}
@@ -78,12 +78,16 @@ try:
         chk(p.locator('.va-tier.classified[data-t=jupiter] .va-lock').count() == 1 and 'LOCKED' in p.inner_text('.va-tier[data-t=jupiter]'), name + ' Jupiter padlock + LOCKED')
         chk('PREFLIGHT' in p.inner_text('.va-tier[data-t=preflight]') and 'Preflight Check' in p.inner_text('.va-tier[data-t=preflight]'), name + ' PREFLIGHT pill + Preflight Check title')
         chk(p.evaluate(OVF) <= 1, name + ' ch2 home no overflow')
-        p.click('.va-tier[data-t=jupiter]'); p.wait_for_timeout(500)
-        lm = p.inner_text('#va-lockmsg') if p.locator('#va-lockmsg').count() else ''
-        chk('JUPITER · CLASSIFIED' in lm and 'Complete Preflight through Earth first' in lm, name + ' tapping Jupiter shows the CLASSIFIED banner')
+        # v31 (owner t120u): the big horizontal Jupiter banner is gone; the locked tile alone says LOCKED and cannot launch a run
+        chk(p.locator('#va-lockmsg').count() == 0 and p.locator('.va-lockmsg').count() == 0, name + ' no Jupiter banner before tapping')
+        jt = p.locator('.va-tier[data-t=jupiter]'); chk(jt.get_attribute('aria-disabled') == 'true' and 'locked' in (jt.get_attribute('aria-label') or '').lower(), name + ' Jupiter tile aria-disabled + aria-label says locked')
+        p.click('.va-tier[data-t=jupiter]', force=True); p.wait_for_timeout(500)
+        chk(p.locator('#va-lockmsg').count() == 0 and p.locator('.va-lockmsg').count() == 0 and p.locator('[role=status]:has-text("future mission")').count() == 0, name + ' tapping Jupiter shows NO big horizontal box')
+        chk(p.locator('.va-tier.classified[data-t=jupiter] .va-lock').count() == 1 and 'LOCKED' in p.inner_text('.va-tier[data-t=jupiter]'), name + ' Jupiter tile still shows padlock + LOCKED')
         chk(p.locator('#pw-grav').count() == 0 and p.evaluate('PW_VERA.state()') is None, name + ' Jupiter is non-playable (no splash, no run)')
         p.evaluate("PW_VERA.start('jupiter')"); chk(p.evaluate('PW_VERA.state()') is None, name + ' PW_VERA.start(jupiter) refuses')
-        p.locator('#va-lockmsg').scroll_into_view_if_needed(); p.wait_for_timeout(700); shot('04-jupiter-locked')
+        p.evaluate("PW_VERA.launch('jupiter')"); p.wait_for_timeout(300); chk(p.evaluate('PW_VERA.state()') is None and p.locator('#pw-grav').count() == 0 and p.locator('#va-lockmsg').count() == 0, name + ' PW_VERA.launch(jupiter) refuses, no banner')
+        p.evaluate('window.scrollTo(0,0)'); p.wait_for_timeout(500); shot('checkride-landing')
         p.evaluate('window.scrollTo(0,0)'); p.wait_for_timeout(100); shot('02a-tier-bar')
         # --- preflight splash
         p.click('.va-tier[data-t=preflight]'); p.wait_for_timeout(1700)

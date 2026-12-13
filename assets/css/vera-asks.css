@@ -205,13 +205,9 @@ img[data-zoom]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .va-tier.ground.cleared{border-color:var(--ok)}
 .va-tier.ground .nm{letter-spacing:.16em;color:#5dffb0}.va-tier.ground .gx{font-size:1rem;color:#e8f6ff}
 .va-rec{position:absolute;top:8px;left:8px;font-size:.5625rem;letter-spacing:.14em;padding:3px 6px;border-radius:5px;background:#5dffb0;color:#04220f}
-.va-tier.classified{opacity:1;cursor:pointer;border-style:dashed;border-color:#4a5878;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 10px,transparent 10px 20px),#0b1428;filter:saturate(.35)}
+.va-tier.classified{opacity:1;cursor:default;border-style:dashed;border-color:#4a5878;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 10px,transparent 10px 20px),#0b1428;filter:saturate(.35)}
 .va-tier.classified .va-planet{opacity:.45}.va-tier.classified .gx{color:#9fb0cc;letter-spacing:.16em;font-size:1.05rem}
 .va-lock{position:absolute;top:8px;right:8px;font-size:1.25rem;line-height:1;background:#1a2440;border:1.5px solid #6b7ba0;border-radius:8px;padding:4px 6px}
-.va-lockmsg{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:12px;border:1.5px solid #ffb84a;background:#1f1708;color:var(--ink)}
-.va-lockmsg .lk{font-size:1.6rem}.va-lockmsg b{display:block;color:#ffb84a;letter-spacing:.14em;font-size:.875rem;margin-bottom:2px}.va-lockmsg span{font-size:.9375rem}
-.va-lockmsg.flash{animation:vaLk .6s ease}@keyframes vaLk{0%{transform:translateY(-4px);opacity:.3}100%{transform:none;opacity:1}}
 .va-rules li.lockd{opacity:.6}
 .va-rules .dot.preflight{background:#5dffb0}
-@media(prefers-reduced-motion:reduce){.va-lockmsg.flash{animation:none}}
 .va-tile .pls .pl.lockd{border-style:dashed;opacity:.6}

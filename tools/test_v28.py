@@ -272,7 +272,7 @@ for f in glob.glob('**/*', recursive=True):
     if os.path.isfile(f) and f.endswith(('.js', '.html', '.md', '.css')) and not f.startswith(('tools/',)):
         txt += open(f, encoding='utf-8', errors='ignore').read()
 chk(re.search('not in the ' + 'bo' + 'ok', txt, re.I) is None, 'banned phrase appears 0 times')
-sw = open('sw.js').read(); chk("CACHE='pw-v30'" in sw and all(x in sw for x in ['toys.html', 'checkrides.html', 'assets/js/prof-answers.js']), 'sw.js pw-v30 + new files')
-adm = open('assets/js/admin.js').read(); chk("PW_BUILD='build v30'" in adm and 'a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a' in adm and "'" + PASS + "'" not in adm, 'admin.js build v30, admin hash intact, no plaintext passcode')
+sw = open('sw.js').read(); chk("CACHE='pw-v31'" in sw and all(x in sw for x in ['toys.html', 'checkrides.html', 'assets/js/prof-answers.js']), 'sw.js pw-v31 + new files')
+adm = open('assets/js/admin.js').read(); chk("PW_BUILD='build v31'" in adm and 'a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a' in adm and "'" + PASS + "'" not in adm, 'admin.js build v31, admin hash intact, no plaintext passcode')
 print('PASS %d / FAIL %d' % (ok, len(bad)))
 sys.exit(1 if bad else 0)
