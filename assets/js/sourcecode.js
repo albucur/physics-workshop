@@ -201,14 +201,16 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   inp.addEventListener('input',()=>{e=+inp.value/100;draw()});
   d.querySelector('button').onclick=closeTool;d.addEventListener('click',ev=>{if(ev.target===d)closeTool()});
   d._set=(ee,tt)=>{if(ee!=null)e=ee;if(tt!=null)t=tt;draw()};d._get=()=>({e,t});draw()}
- const VECW=/\b(forces?|velocity|momentum|fields?|acceleration|torque|displacement|spin|pull)\b/i,CARDW=/\b(forces?|velocity|momentum|fields?|recoil|magnets?|gravitation|currents push)\b/i;
- function isVecSym(x){return !!x&&(/\\vec|\\hat/.test(x[1]||'')||VECW.test(x[2]||''))}
+ /* v29 (owner t-Fix9; newton2 kept in LITE too, owner t99u: swinging a ball changes only the direction of the velocity): the VECTOR explainer shows only where the card really uses vectors: arrow/hat notation in the equation or legend, a legend that says
+    direction/arrow/pointing/vector, or (equation-free cards) prose that does. It no longer fires on bare words like force, velocity, field, pull or acceleration (e.g. the II.3 parabola card). */
+ const VCUE=/\b(directions?|arrows?|pointing|points|vectors?)\b/i;
+ function isVecSym(x){return !!x&&(/\\vec|\\hat/.test(x[1]||'')||VCUE.test(x[2]||''))}
  /* which math tools a card needs: automatic, from the equation shown (LITE or DEEP) and its legend */
  function toolsOf(c,src){const t=[src||'',...(c.sym||[]).map(x=>x[1]),...(deepOn()&&c.eqFull?(c.symFull||[]).map(x=>x[1]):[])].join(' ');
   const out=(c.tools||[]).slice();
   if(/\\Sin|\\sin(?![a-z])/.test(t))out.push('sin');if(/\\cos(?![a-z])/.test(t))out.push('cos');if(/\\tan(?![a-z])/.test(t))out.push('tan');
   if(/\\ln(?![a-z])|\\log(?![a-z])|\\exp(?![a-z])|(^|[^a-zA-Z\\])e\^|\\mathrm\{e\}\^/.test(t))out.push('ln');
-  if(/\\vec|\\hat|\\mathbf|\\Ddiv|\\Dcurl|\\Dn(?![a-z])/.test(t)||CARDW.test(c.title||'')||[...(c.sym||[]),...(deepOn()&&c.eqFull?(c.symFull||[]):[])].some(isVecSym))out.push('vec');
+  if(/\\vec|\\hat|\\mathbf|\\Ddiv|\\Dcurl|\\Dn(?![a-z])/.test(t)||(!c.eq&&VCUE.test([c.plain,c.line,c.line2,c.deep].join(' ')))||[...(c.sym||[]),...(deepOn()&&c.eqFull?(c.symFull||[]):[])].some(isVecSym)||c.id==='newton2')out.push('vec');
   return out.filter((x,i)=>out.indexOf(x)===i&&TOOLS[x])}
  function mathTool(name){
   const T=TOOLS[name];if(!T)return;

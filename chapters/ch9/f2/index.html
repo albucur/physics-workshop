@@ -50,15 +50,19 @@ window.CH9_RUL=[{"v":"9.1","t":"FALLING","see":"II.2","href":"../../ch2/f2/index
 CH9.story('panels',[{img:'referee-hero.jpg',alt:'A vast figure of starlight holding a balance over an experiment bench, beside a podium heaped with crowns and titles',lines:[['n','THE REFEREE’S BOOTH.'],['v','You already met all of these people. This file does not retell anything. It asks one question each time: what did everyone assume without checking?'],['a','And who wins?'],['v','Whoever the measurement agrees with. Fame does not get a vote.']]}]);
 (function(){const {el,btn,lines}=CH9;const R=window.CH9_RUL,root=document.getElementById('rulings'),st={called:{},right:0,won:false};
 function order(r){return [r.a].concat(r.d).map((t,i)=>({t,ok:i===0,k:(i*5+r.v.length)%3})).sort((a,b)=>a.k-b.k)}
-R.forEach((r,i)=>{const d=el('div',{class:'pn ruling',id:'r'+i});d.innerHTML='<a class="thumb" href="'+r.href+'"><img src="'+r.th+'" alt="" loading="lazy"><small>◀ SEE '+r.see+'</small></a><h3>v'+r.v+' · '+r.t+'</h3><p class="lead" style="margin:0">Call it: what did everyone assume?</p>';
+R.forEach((r,i)=>{const d=el('div',{class:'pn ruling',id:'r'+i});d.innerHTML='<a class="thumb" href="'+r.href+'?from=ch9f2" data-i="'+i+'"><img src="'+r.th+'" alt="" loading="lazy"><small>◀ SEE '+r.see+'</small></a><h3>v'+r.v+' · '+r.t+'</h3><p class="lead" style="margin:0">Call it: what did everyone assume?</p>';
  const ops=el('div',{class:'opts pred'});order(r).forEach(o=>{const b=el('button',{class:'opt',type:'button'},o.t);b.onclick=()=>call(i,o.ok,b);ops.appendChild(b)});d.appendChild(ops);
+ d.querySelector('.thumb').addEventListener('click',()=>{try{sessionStorage.setItem('pw.ret.ch9f2',String(i))}catch(e){}});
  const rv=el('ul',{class:'reveal'});rv.hidden=true;rv.innerHTML='<li><span class="tag dep">HIDDEN ASSUMPTION</span>'+r.a+'</li>'+(r.scope?'<li><span class="tag note">SCOPE LIMIT</span>'+r.scope+'</li>':'')+'<li><span class="tag new">RULING</span>'+r.r+'</li>';d.appendChild(rv);
  if(r.extra){const c=el('div',{class:'cap reveal'});c.hidden=true;c.innerHTML=lines(r.extra);d.appendChild(c)}root.appendChild(d)});
-function call(i,ok,b){if(st.called[i]!=null)return;st.called[i]=ok;if(ok)st.right++;const d=document.getElementById('r'+i);d.classList.add('done');
+function call(i,ok,b){if(st.called[i]!=null)return;st.called[i]=ok;try{sessionStorage.setItem('pw.ch9f2.called',JSON.stringify(st.called))}catch(e){}if(ok)st.right++;const d=document.getElementById('r'+i);d.classList.add('done');
  d.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(b)b.classList.add(ok?'right':'wrong');if(!ok)[...d.querySelectorAll('.opt')].find(x=>x.textContent===R[i].a).classList.add('right');
  d.querySelectorAll('.reveal').forEach(x=>x.hidden=false);CH9.glitch(d);
  if(Object.keys(st.called).length===R.length&&!st.won){st.won=true;const s=st.right>=7?3:st.right>=5?2:1;CH9.win(s);document.getElementById('rwin').innerHTML='<div class="box"><p class="ok"><b>FULL-STACK DIAGNOSTICS Mk I ONLINE.</b> '+CH9.stars(s)+' ('+st.right+'/8 called)</p><div class="vsay"><b>VERA</b>Referees do not take sides. They take measurements. Next: what happens when the referee is not allowed on the pitch.</div></div>'}}
+/* v29: coming back from an original file keeps your calls and scrolls to the ruling you left */
+try{const sv=JSON.parse(sessionStorage.getItem('pw.ch9f2.called')||'null'),li=sessionStorage.getItem('pw.ret.ch9f2');if(sv&&li!==null){Object.keys(sv).forEach(k=>{const ix=+k;if(R[ix])call(ix,!!sv[k],null)});
+ sessionStorage.removeItem('pw.ret.ch9f2');window.__ch9f2Scroll=+li}}catch(e){}
 window.PW_REF={call:(i,ok)=>call(i,ok!==false,null),state:()=>({called:Object.keys(st.called).length,right:st.right,won:st.won}),solveAll:()=>{R.forEach((r,i)=>call(i,true,null));return st.won}};})();
-CH9.page()</script>
+CH9.page();if(window.__ch9f2Scroll!=null){const t=document.getElementById('r'+window.__ch9f2Scroll);if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),60)}</script>
 </body>
 </html>

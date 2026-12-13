@@ -5,7 +5,7 @@
    a Toy or Field Test load assets/js/prof-answers.js (SHOW ANSWERS + PLUG THEM IN); student mode never loads it. */
 window.PW_DEMO_BTN = true;   /* flip to false to hide the Workshop's DEMO MODE button (the magic link and the long-press keep working) */
 (function(){
- const PW_BUILD='build v28';
+ const PW_BUILD='build v29';
  const PW_ADMIN_HASH='a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a';  /* personal Professor Mode password */
  const PW_DEMO_HASH='04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00';   /* parent demo passcode (v28) */
  const SK='pw.admin', SW='pw.admin.w', SD='pw.admin.demo';
@@ -49,13 +49,20 @@ window.PW_DEMO_BTN = true;   /* flip to false to hide the Workshop's DEMO MODE b
  function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
 
  function banner(){
-  css();document.documentElement.classList.add('pw-adm');if(demo)document.documentElement.classList.add('pw-demo');
+  css();document.documentElement.classList.add('pw-adm','pw-has-banner');if(demo)document.documentElement.classList.add('pw-demo');
+  document.documentElement.style.setProperty('--pw-banner-h','38px'); /* provisional (matches admin.css) until the real height is measured below */
   const b=document.createElement('div');b.id='pw-adm-bar';b.setAttribute('role','region');b.setAttribute('aria-label',demo?'Demo mode':'Professor mode');
   b.innerHTML='<b class="t">'+(demo?'DEMO MODE':'PROFESSOR / DEMO MODE')+'</b><span class="s">'+(demo?'all unlocked':(wr?'writes ON':'read-only'))+'</span><span class="sp"></span>'+
    (demo?'':'<a class="bt" href="'+root()+'admin/index.html">CONSOLE</a>'+
    '<button class="bt'+(wr?' hot':'')+'" id="pw-adm-w" type="button">WRITES: '+(wr?'ON':'OFF')+'</button>')+
    '<button class="bt" id="pw-adm-x" type="button">EXIT</button>';
   document.body.appendChild(b);
+  /* v29: publish the banner's real rendered height as --pw-banner-h (re-measured on stylesheet load, resize, wrapping and font changes) */
+  const setH=()=>{if(getComputedStyle(b).position!=='fixed')return;const h=Math.ceil(b.getBoundingClientRect().height);if(h>0)document.documentElement.style.setProperty('--pw-banner-h',h+'px')};
+  setH();const cl=document.getElementById('pw-adm-css');if(cl)cl.addEventListener('load',setH);
+  window.addEventListener('resize',setH);window.addEventListener('orientationchange',()=>setTimeout(setH,150));
+  if('ResizeObserver' in window)new ResizeObserver(setH).observe(b);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);
   document.getElementById('pw-adm-x').onclick=exit;
   const wb=document.getElementById('pw-adm-w');
   if(wb)wb.onclick=function(){
@@ -92,7 +99,16 @@ window.PW_DEMO_BTN = true;   /* flip to false to hide the Workshop's DEMO MODE b
  function hasToy(){return !!document.querySelector('#s-toy,#s-field,#toy-root,#ft-root,[data-pa-toy]')}
  function loadAnswers(){if(window.PW_PA||document.getElementById('pw-pa-js')||!hasToy())return;const s=document.createElement('script');s.id='pw-pa-js';s.src=base+'prof-answers.js';document.body.appendChild(s)}
 
+ /* v29 (owner t91u): ?from=toys | checkrides | ch9f2 rewrites the page's top Back link to return to where you came from (student, Professor and Demo mode alike).
+    root() is computed from this script's own URL, so it works at any depth (chapters/chN/fK/ is 3 deep, chapters/chN/vera.html is 2). */
+ function returnLink(){
+  let f='';try{f=new URLSearchParams(location.search).get('from')||''}catch(e){}
+  const M={toys:['toys.html','\u25c0 All Toys & Field Tests'],checkrides:['checkrides.html','\u25c0 All Checkrides'],ch9f2:['chapters/ch9/f2/index.html#toy','\u25c0 Back to IX.2']};
+  const m=Object.prototype.hasOwnProperty.call(M,f)?M[f]:null,a=m&&document.querySelector('a.back');
+  if(!a)return;a.href=root()+m[0];a.textContent=m[1];a.dataset.ret=f}
  ready(function(){
+  document.documentElement.style.setProperty('--pw-banner-h','0px'); /* no banner unless Professor/Demo Mode is on (banner() below raises it) */
+  returnLink();
   const v=document.getElementById('ver');
   if(v){v.textContent=PW_BUILD;css();longpress(v)}
   const db=document.getElementById('demobtn');

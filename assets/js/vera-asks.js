@@ -7,6 +7,14 @@
 (function(){
 const CFG=window.PW_VERA_CONFIG;let D={items:[]};
 const ART=(document.currentScript&&document.currentScript.src||'').replace(/js\/vera-asks\.js.*$/,'art/vera/');
+const GSRC=(document.currentScript&&document.currentScript.src||'').replace(/vera-asks\.js.*$/,'grav-splash.js');
+/* v29: tapping a planet on the home screen plays a short, skippable gravity-well splash (grav-splash.js, loaded lazily), then starts Question 1. PW_VERA.start() itself never shows it. */
+let gravTag=false,launching=false;
+function loadGrav(cb){if(window.PW_GRAV)return cb(true);let d=false;const fin=ok=>{if(d)return;d=true;cb(ok)};
+ let sc=document.getElementById('pw-grav-js');if(!sc){sc=document.createElement('script');sc.id='pw-grav-js';sc.src=GSRC;document.head.appendChild(sc)}
+ sc.addEventListener('load',()=>fin(!!window.PW_GRAV));sc.addEventListener('error',()=>fin(false));setTimeout(()=>fin(!!window.PW_GRAV),2500)}
+function launch(key){if(launching)return;const t=tierOf(key);if(!t)return;launching=true;const go=()=>{launching=false;start(key)};
+ loadGrav(ok=>{if(!ok||!window.PW_GRAV){go();return}try{PW_GRAV.play({key:t.key,name:t.name,g:t.g,gEarth:CFG.gEarth,onDone:go})}catch(e){go()}})}
 const FMT={tools:'PICK YOUR TOOLS',mc:'MULTIPLE CHOICE',commit:'COMMIT, THEN SEE',bug:'FIND THE BUG',plan:'PLAN THE FLIGHT',argue:'VERA ARGUES BACK'};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -117,7 +125,7 @@ function home(){S=null;skipBtn(false);ansBtn(false);closeZoom();const v=prog();
    '<div class="nm hd">'+(t.hidden?'':'Liftoff on ')+esc(t.name)+'</div><div class="gx">'+t.g.toFixed(2)+' g</div><div class="st">'+
    (open?(r.cleared?'CLEARED ✓ · best '+fmt(r.best,1)+'/'+t.draw:(r.runs?'best '+fmt(r.best||0,1)+'/'+t.draw+' · need '+t.pass:t.draw+' questions · need '+t.pass+' to lift off')):'🔒 '+(t.unlock==='chapter'?'finish every file first':'clear '+tierOf(t.unlock.replace('perfect:','')).name+' first'))+'</div></button>'});
  h+='</div>'+briefing(v);root.innerHTML=h;
- $$('.va-tier.open',root).forEach(b=>b.onclick=()=>start(b.dataset.t))}
+ $$('.va-tier.open',root).forEach(b=>b.onclick=()=>launch(b.dataset.t));loadGrav(()=>{})}
 /* ---------- run screen ---------- */
 function bar(){const t=S.tier,alt=Math.max(0,Math.min(1,S.alt/t.draw)),gl=t.pass/t.draw;
  return '<div class="va-bar" style="--alt:'+(alt*100)+'%;--gl:'+(gl*100)+'%"><div class="lbl hd">ALT</div><div class="tube"><div class="fill"></div><div class="gline"><span>'+t.g.toFixed(2)+' g</span></div><div class="suit">▲</div></div>'+
@@ -452,7 +460,7 @@ function autoPart(ok){const cur=S.items[S.k],it=cur.it,st=stages(it)[cur.stage],
  else if(st==='line'){$$('.va-opt',b)[ok?it.bad:(it.bad+1)%$$('.va-opt',b).length].classList.add('on')}
  else if(st==='order'){const n=it.steps(cur.p).length;cur.plan=ok?[...Array(n).keys()].map(i=>cur.pool.find(x=>x.i===i)):cur.pool.slice().reverse();cur.drawPlan()}
  $('#va-go').click()}
-window.PW_VERA={cfg:CFG,data:D,start,home,skip,zoom,closeZoom,state:()=>S,stages,rng,fmt,gOf,prog,tierOpen,autoPart,SIMS,PARTS};
+window.PW_VERA={cfg:CFG,data:D,start,launch,home,skip,zoom,closeZoom,state:()=>S,stages,rng,fmt,gOf,prog,tierOpen,autoPart,SIMS,PARTS};
 function boot(){D=window.PW_VERA_DATA||D;window.PW_VERA.data=D;root=document.getElementById('vera-root');if(!root)return;
  if(!chapterReady()){root.innerHTML='<div class="va-home">'+portrait('v-stern','big')+'<div class="va-intro"><div class="va-tag hd">VERA ASKS · CHECKRIDE · LOCKED</div><p class="va-say"><b>VERA</b>Finish the files. Then we\u2019ll see.</p></div></div>';return}
  home()}

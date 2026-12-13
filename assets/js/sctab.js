@@ -48,3 +48,29 @@
  if('ResizeObserver' in window)new ResizeObserver(fitAll).observe(document.getElementById('code-cards'));else window.addEventListener('resize',fitAll);
  window.PW_SCTAB={render,show,hide,cards:()=>cards.length,fit:()=>document.querySelectorAll('#code-cards .ce').forEach(X.fitEq)};
 })();
+
+/* v29 (owner, Fix 10): MATH HELPERS in Toys & Field Tests. The same sin / cos / tan / ln-e explainer pop-ups the Source Code cards use (PW_SCX.mathTool),
+   attached as a small tappable "ƒ" button right after sin, cos, tan, ln, log, exp or e^ wherever one appears in a Toy or Field Test (static text, readouts, results).
+   The button has no text of its own (the glyph is CSS), so nothing that reads the page text changes. */
+(function(){
+ const X=window.PW_SCX;if(!X||!X.mathTool)return;
+ const secs=['s-toy','s-field'].map(id=>document.getElementById(id)).filter(Boolean);if(!secs.length)return;
+ const RX=/(?<![A-Za-z\\])\b(sin|cos|tan)\b(?=\s*(?:[(\u03b8-\u03c9\u00f7\u00d7\/0-9)]|$))|(?<![A-Za-z\\])\b(ln|log|exp)(?=\s*\()|(?<![A-Za-z\\])(e)\^/g;
+ const SKIP=/^(SCRIPT|STYLE|BUTTON|INPUT|TEXTAREA|SELECT|OPTION|CANVAS|SVG|TEXT|TSPAN)$/i;
+ function toolOf(m){const w=m[1]||m[2]||'ln';return w==='sin'||w==='cos'||w==='tan'?w:'ln'}
+ function scan(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||SKIP.test(p.tagName)||p.closest('svg,.mh,[data-nomh]'))return NodeFilter.FILTER_REJECT;RX.lastIndex=0;return RX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const list=[];let n;while((n=w.nextNode()))list.push(n);
+  list.forEach(n=>{const t=n.nodeValue;let last=0,m;const frag=document.createDocumentFragment();RX.lastIndex=0;
+   while((m=RX.exec(t))){const end=m.index+m[0].length;frag.appendChild(document.createTextNode(t.slice(last,end)));
+    const b=document.createElement('button');b.type='button';b.className='mh';b.dataset.tool=toolOf(m);b.setAttribute('aria-label','What is '+(m[0].replace('^','')==='e'?'e':m[0])+'? Open the math explainer');
+    b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();X.mathTool(b.dataset.tool)});frag.appendChild(b);last=end}
+   frag.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(frag,n)})}
+ let q=new Set(),tm=0;
+ function flush(){tm=0;const roots=[...q];q=new Set();roots.forEach(r=>{if(r.isConnected)scan(r)})}
+ const mo=new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData'){const p=m.target.parentElement;if(p&&!p.closest('.mh'))q.add(p)}else m.addedNodes.forEach(a=>{if(a.nodeType===1&&!a.classList.contains('mh'))q.add(a);else if(a.nodeType===3&&a.parentElement)q.add(a.parentElement)})});
+  if(q.size&&!tm)tm=setTimeout(flush,120)});
+ secs.forEach(s=>{scan(s);mo.observe(s,{childList:true,subtree:true,characterData:true})});
+ window.PW_MATHHELP={scan:()=>secs.forEach(scan),count:()=>document.querySelectorAll('#s-toy .mh,#s-field .mh').length};
+})();
+

@@ -18,11 +18,12 @@ const box=el('div',{class:'stagebox'});root.appendChild(box);
 const fmt=t=>'T+'+Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
 function render(){clk.textContent=fmt(st.t)+' · STAGE '+(st.cur+1)+' OF 6';L.forEach((b,i)=>{b.classList.toggle('on',i===st.cur);b.classList.toggle('seen',st.seen.has(i));b.querySelector('.cur').style.left=(st.t/T*100)+'%'});
  const s=S[st.cur];box.innerHTML='';const a=el('div',{class:'art-placeholder has-img'});a.innerHTML='<img src="'+CH9.ART+s.img+'" alt="'+s.alt+'">';box.appendChild(a);
- const c=el('div',{class:'cap'});c.innerHTML='<p class="ln s-n">'+s.t+'</p>'+lines(s.L)+'<div class="readout">SYSTEM CHECK</div><div class="scchips">'+s.sc.map(id=>'<a href="../../../source/index.html?from=ch9#'+id+'">'+(SCN[id]||id)+'</a>').join('')+'</div>';box.appendChild(c);CH9.glitch(c)}
+ const c=el('div',{class:'cap'});c.innerHTML='<p class="ln s-n">'+s.t+'</p>'+lines(s.L)+'<div class="readout">SYSTEM CHECK</div><div class="scchips">'+s.sc.map(id=>'<a href="../../../source/index.html?from=ch9f1#'+id+'" data-sc="'+id+'">'+(SCN[id]||id)+'</a>').join('')+'</div>';box.appendChild(c);c.querySelectorAll('.scchips a').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('pw.ret.ch9f1',String(st.cur))}catch(e){}}));CH9.glitch(c)}
 function pick(t){let best=st.cur,bs=-1;S.forEach((s,i)=>{if(t>=s.w[0]&&t<=s.w[1]&&s.w[0]>=bs){bs=s.w[0];best=i}});return best}
 function scrub(t){st.t=Math.max(0,Math.min(T,t));rng.value=st.t;st.cur=pick(st.t);st.seen.add(st.cur);render()}
 function stage(i){st.cur=i;st.t=S[i].key;rng.value=st.t;st.seen.add(i);render()}
 rng.addEventListener('input',()=>scrub(+rng.value));
-let fly=null;btn(row,'▶ FLY IT (guided)','primary',()=>{let i=0;stage(0);clearInterval(fly);fly=setInterval(()=>{i++;if(i>5){clearInterval(fly);return}stage(i)},6000)});
-btn(row,'◀ PREV','',()=>{clearInterval(fly);stage(Math.max(0,st.cur-1))});btn(row,'NEXT ▶','',()=>{clearInterval(fly);stage(Math.min(5,st.cur+1))});
+btn(row,'◀ PREV STAGE','',()=>stage(Math.max(0,st.cur-1)));btn(row,'NEXT STAGE ▶','',()=>stage(Math.min(5,st.cur+1)));
+/* v29: returning from a Source Code card opened on this page restores the stage you were on */
+try{const r=sessionStorage.getItem('pw.ret.ch9f1');if(r!==null){sessionStorage.removeItem('pw.ret.ch9f1');const i=+r;if(i>=0&&i<6){st.cur=i;st.t=S[i].key;rng.value=st.t;st.seen.add(i)}}}catch(e){}
 render();window.PW_FLIGHT={scrub,stage,state:()=>({t:st.t,cur:st.cur,seen:[...st.seen]}),stages:S};})();

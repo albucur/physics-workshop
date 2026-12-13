@@ -162,3 +162,9 @@ html.sc-lock,html.sc-lock body{overflow:hidden}
 #sc-detail .peekbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:8px 0;padding:8px 10px;border:1.5px solid #ffb84a;border-radius:12px;background:rgba(255,184,74,.10);font-size:.8125rem;color:#ffe2b0}
 #sc-detail .peekbar b{font:800 .6875rem var(--head);letter-spacing:.14em;color:#ffb84a;margin-right:6px}
 #sc-detail .peekback{min-height:44px;font:800 .75rem var(--head);letter-spacing:.1em}
+
+/* v29 Fix 10: math-function helper button inside Toys & Field Tests */
+.mh{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:28px;height:28px;margin:0 3px;padding:0;border-radius:50%;border:1.5px solid var(--cyan,#3be3ff);background:#0b1f3f;color:var(--cyan,#3be3ff);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mh::before{content:"\0192";font:italic 800 .875rem/1 serif}
+.mh::after{content:"";position:absolute;inset:-8px}
+.mh:active{transform:scale(.94);filter:brightness(1.25)}

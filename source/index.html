@@ -34,8 +34,11 @@
  /* ?from=vera-chN (owner t18u): a card opened from VERA ASKS "REVIEW THESE CARDS" closes straight back to that checkride; direct browsing is unchanged */
  const fv=(new URLSearchParams(location.search).get('from')||'').match(/^vera-ch(\d)$/),veraURL=fv?'../chapters/ch'+fv[1]+'/vera.html':null;
  if(fv){const bk=document.getElementById('vault-back');bk.href=veraURL;bk.textContent='◀ VERA ASKS';document.getElementById('sc-x').setAttribute('aria-label','Close and return to VERA ASKS')}
+ /* v29 (owner t91u): ?from=ch9fK (law chips in IX.1) closes straight back to that Chapter IX file, same as VERA ASKS */
+ const f9=(new URLSearchParams(location.search).get('from')||'').match(/^ch9f([1-5])$/),retURL=veraURL||(f9?'../chapters/ch9/f'+f9[1]+'/index.html':null);
+ if(f9){const bk=document.getElementById('vault-back');bk.href=retURL;bk.textContent='◀ IX.'+f9[1];document.getElementById('sc-x').setAttribute('aria-label','Close and return to IX.'+f9[1])}
  let fromVera=false;
- function backToVera(){const u=new URL(veraURL,location.href);let ref=null;try{ref=document.referrer?new URL(document.referrer):null}catch(e){}
+ function backToVera(){const u=new URL(retURL,location.href);let ref=null;try{ref=document.referrer?new URL(document.referrer):null}catch(e){}
   if(ref&&ref.pathname===u.pathname&&history.length>1)history.back();else location.href=u.href}
  const X=PW_SCX, p=PW_STORE.get(), el=document.getElementById('cards'), fl=document.getElementById('filters');
  let topic='All';
@@ -64,7 +67,7 @@
  render();
  window.addEventListener('pw-scmode',()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)});
  let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>el.querySelectorAll('.ce').forEach(X.fitEq),120)});
- const h=location.hash.slice(1),c=PW_SC.find(x=>x.id===h);if(c&&X.unlocked(c,p)){show(c);if(veraURL)fromVera=true}
+ const h=location.hash.slice(1),c=PW_SC.find(x=>x.id===h);if(c&&X.unlocked(c,p)){show(c);if(retURL)fromVera=true}
  window.PW_VAULT={render,show,hide};
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

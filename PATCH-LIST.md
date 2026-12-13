@@ -4,6 +4,14 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v29 (2026-12-12 ET)
+- **fixed** (t91u) IX.1 law card closes back to IX.1; IX.2 ruling links return to IX.2; IX.3 Pick another breaker button; Amazon restored; undo-token UI reworked (Option A); Back from ALL TOYS / ALL CHECKRIDES returns there; FLY IT removed.
+- **fixed** Professor/Demo banner no longer covers sticky tab bars / overlays.
+- **fixed** spurious Vector explainer removed from scalar cards. LITE and DEEP: pitch(DEEP), lever, pulley, buoyancy, kepler2(DEEP), slope, freefall, projectile (II.3 parabola), moontest, pascal, earthmagnet, magplanets, ampere, tinycurrents, fieldlines, field, emc2(DEEP), curvedspace(DEEP), electron, debroglie, uncertainty, cyclotron, strongforce, gyroradius, parity. LITE only (DEEP keeps it, vectors shown): recoil, gravity, precession, coulomb, oersted, faradaylaw, maxwell. Kept: newton1, newton2 (owner t99u: kept in LITE too, since swinging a ball changes only the direction of the velocity), newton3, motor, volt, ohm, massgrowth (+ DEEP of the LITE-only list).
+- **added** math explainer button (f) in Toys & Field Tests; VERA ASKS gravity-well splash (Jupiter now a real banded planet with the Great Red Spot).
+- **open:** square roots (sqrt) in IV.4 and V.5 toys have no explainer pop-up (none exists yet); say if you want one.
+- **open / test on iPad:** the gravity-well splash frame rate and the SKIP tap on real Safari; the Option A lever cards in portrait.
+
 ## v28 (2026-12-12 ET)
 - **added** (t83u) Professor/Demo Mode SHOW ANSWERS + PLUG THEM IN on every Toy and Field Test (I-IX).
 - **added** (t85u-t87u) Demo Mode: hub DEMO MODE button (PW_DEMO_BTN), parent passcode, ?demo= magic link.

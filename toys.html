@@ -53,8 +53,8 @@
   const base='chapters/ch'+t.ch+'/f'+t.k+'/index.html',noHash=(t.ch===9&&(t.k===2||t.k===5));
   const d=document.createElement('div');d.className='lcard';
   d.innerHTML='<h3><small>'+R[t.ch]+'.'+t.k+(t.title?' · '+esc(t.title):'')+'</small></h3><div class="lrow">'+
-   '<a class="toy'+(ok?'':' lock')+'" href="'+base+(noHash?'':'#toy')+'"><span>'+esc(t.toy||'Toy')+'</span><span class="st">'+(ts?'★'.repeat(Math.min(3,ts)):'')+'</span><span class="k">TOY</span></a>'+
-   (t.hasFt?'<a class="ft'+(ok?'':' lock')+'" href="'+base+'#field"><span>'+esc(t.ft||'Field Test')+'</span><span class="st">'+(fs?'★'.repeat(fs):'')+'</span><span class="k">FIELD TEST</span></a>':'')+'</div>';
+   '<a class="toy'+(ok?'':' lock')+'" href="'+base+'?from=toys'+(noHash?'':'#toy')+'"><span>'+esc(t.toy||'Toy')+'</span><span class="st">'+(ts?'★'.repeat(Math.min(3,ts)):'')+'</span><span class="k">TOY</span></a>'+
+   (t.hasFt?'<a class="ft'+(ok?'':' lock')+'" href="'+base+'?from=toys#field"><span>'+esc(t.ft||'Field Test')+'</span><span class="st">'+(fs?'★'.repeat(fs):'')+'</span><span class="k">FIELD TEST</span></a>':'')+'</div>';
   grid.appendChild(d)});
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

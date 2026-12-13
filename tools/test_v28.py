@@ -1,4 +1,4 @@
-"""v28 verification: Demo Mode + magic link, hub shortcuts, toys/checkrides launchers, chapter Lab Archive thumbs,
+"""v28 + v29 verification (v29: return links, banner docking, vector/math helpers, gravity splash): Demo Mode + magic link, hub shortcuts, toys/checkrides launchers, chapter Lab Archive thumbs,
 heavy-math UI strip, Professor SHOW ANSWERS + PLUG THEM IN on every Toy and Field Test. Run: python tools/test_v28.py [port]"""
 import sys, json, re, glob, os
 from playwright.sync_api import sync_playwright
@@ -45,10 +45,10 @@ with sync_playwright() as pw:
     # 2. hub links
     p.goto(BASE + 'index.html'); p.click('#q-toys'); p.wait_for_load_state(); chk(p.url.endswith('toys.html'), 'toys link')
     n = p.locator('.lrow a').count(); chk(n >= 80, 'toys.html links %d' % n)
-    p.click('a[href="chapters/ch3/f2/index.html#field"]'); p.wait_for_timeout(500)
+    p.click('a[href="chapters/ch3/f2/index.html?from=toys#field"]'); p.wait_for_timeout(500)
     chk(p.evaluate("!document.getElementById('s-field').hidden"), 'toys link lands on Field Test tab')
     p.goto(BASE + 'index.html'); p.click('#q-checks'); p.wait_for_load_state(); chk(p.url.endswith('checkrides.html'), 'checkrides link')
-    chk(p.locator('a[href$="vera.html"]').count() == 8, 'checkrides 8 launch links')
+    chk(p.locator('a[href*="vera.html"]').count() == 8, 'checkrides 8 launch links')
     # 3. demo mode: wrong password, right password, exit
     p.goto(BASE + 'index.html'); p.click('#demobtn'); p.fill('#pw-adm-in', 'nope'); p.click('#pw-adm-dlg button[type=submit]'); p.wait_for_timeout(500)
     chk(p.text_content('#pw-adm-msg') == 'Nope.' and not p.is_visible('#pw-adm-bar'), 'wrong password rejected')
@@ -128,6 +128,143 @@ with sync_playwright() as pw:
     # 8. student mode never loads prof-answers.js
     p.click('#pw-adm-x'); p.wait_for_load_state(); p.goto(BASE + 'chapters/ch2/f1/index.html#toy'); p.wait_for_timeout(300)
     chk(not p.evaluate('!!window.PW_PA') and not p.is_visible('#pw-adm-bar'), 'student mode: no answers, no ribbon')
+
+    # ===== v29 additions =====
+    DONE8 = "localStorage.setItem('pw.v1',JSON.stringify({ch:{9:{subs:{1:1,2:1,3:1}},1:{built:true,subs:{2:true,3:true,4:true}},2:{subs:{1:1,2:1,3:1,4:1},vera:{tiers:{moon:{runs:1,best:5,cleared:true,perfect:true},mars:{runs:1,best:4,cleared:true,perfect:true},earth:{runs:1,best:3,cleared:true,perfect:true}},cert:true}},3:{subs:{1:1,2:1,3:1,4:1,5:1,6:1}},4:{subs:{1:1,2:1,3:1,4:1,5:1}},5:{subs:{1:1,2:1,3:1,4:1,5:1}},6:{subs:{1:1,2:1,3:1,4:1,5:1}},7:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},8:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}}}}));localStorage.setItem('pw.ui.v1',JSON.stringify({teaserSeen:true,teaserVer:1,introSeen:true,introVer:1}))"
+    SHOTS = '/workspace/v29-shots/'
+    os.makedirs(SHOTS, exist_ok=True)
+    for (w, h) in VPS:
+        ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=True, service_workers='block'); ctx.add_init_script(DONE8)
+        errs = []; p = page(ctx, errs); tag = '%dx%d' % (w, h)
+        # --- Fix 6/2: return links
+        hrefs = None; p.goto(BASE + 'toys.html'); p.wait_for_timeout(300)
+        hrefs = p.evaluate("[...document.querySelectorAll('.lrow a')].map(a=>a.getAttribute('href'))")
+        chk(len(hrefs) >= 80 and all('from=toys' in x for x in hrefs), tag + ' toys.html links all carry ?from=toys (%d)' % len(hrefs))
+        if (w, h) == (1180, 820):
+            badb = []
+            for x in hrefs:
+                p.goto(BASE + x); p.wait_for_timeout(100); t = p.inner_text('a.back').strip(); tg = p.evaluate("document.querySelector('a.back').href")
+                if t != '\u25c0 All Toys & Field Tests' or not tg.endswith('/toys.html'): badb.append((x, t, tg))
+            chk(not badb, 'all Toy/Field links: Back says All Toys & Field Tests %s' % badb[:3])
+            p.goto(BASE + 'chapters/ch2/f1/index.html?from=toys#toy'); p.wait_for_timeout(400); p.screenshot(path=SHOTS + '04-lesson-from-toys.png')
+            p.click('a.back'); p.wait_for_load_state(); chk(p.url.endswith('/toys.html'), 'click Back returns to toys.html')
+        p.goto(BASE + 'checkrides.html'); p.wait_for_timeout(300)
+        hrefs = p.evaluate("[...document.querySelectorAll('.lrow a.toy')].map(a=>a.getAttribute('href'))")
+        chk(len(hrefs) == 8 and all('from=checkrides' in x for x in hrefs), tag + ' checkrides links carry ?from=checkrides')
+        for x in hrefs:
+            p.goto(BASE + x); p.wait_for_timeout(200); t = p.inner_text('a.back').strip(); tg = p.evaluate("document.querySelector('a.back').href")
+            chk(t == '\u25c0 All Checkrides' and tg.endswith('/checkrides.html'), tag + ' checkride Back %s: %s %s' % (x, t, tg))
+        p.goto(BASE + 'chapters/ch2/f1/index.html'); p.wait_for_timeout(200); chk('File II' in p.inner_text('a.back'), tag + ' default Back unchanged')
+        p.goto(BASE + 'chapters/ch2/f1/index.html?from=bogus'); p.wait_for_timeout(200); chk('File II' in p.inner_text('a.back'), tag + ' unknown ?from= ignored')
+        p.goto(BASE + 'chapters/ch9/f2/index.html#toy'); p.wait_for_timeout(300)
+        chk(p.locator('#r2 .thumb').get_attribute('href').endswith('?from=ch9f2'), tag + ' IX.2 ruling links carry ?from=ch9f2')
+        p.locator('#r2 .thumb').click(); p.wait_for_timeout(400); chk(p.inner_text('a.back').strip() == '\u25c0 Back to IX.2', tag + ' ruling lesson Back says Back to IX.2')
+        p.click('a.back'); p.wait_for_timeout(500); chk('/chapters/ch9/f2/index.html' in p.url, tag + ' Back lands on IX.2')
+        # --- Fix 1: law chip close returns to IX.1
+        p.goto(BASE + 'chapters/ch9/f1/index.html'); p.wait_for_timeout(400); p.locator('.lane').nth(4).click(); p.locator('.scchips a').first.click(); p.wait_for_timeout(600)
+        p.click('#sc-x'); p.wait_for_timeout(800); chk('/chapters/ch9/f1/index.html' in p.url and p.evaluate('PW_FLIGHT.state().cur') == 4, tag + ' IX.1 law card closes back to IX.1 on the same stage')
+        chk(not errs, tag + ' v29 return-link errors %s' % errs[:3]); ctx.close()
+        # --- Fix 8: banner docking, Demo + Professor mode
+        for mode, flags in (('demo', "sessionStorage.setItem('pw.admin','1');sessionStorage.setItem('pw.admin.demo','1')"), ('prof', "sessionStorage.setItem('pw.admin','1')")):
+            ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=True, service_workers='block'); ctx.add_init_script(DONE8); ctx.add_init_script(flags)
+            errs = []; p = page(ctx, errs); tag2 = '%s %s' % (mode, tag)
+            JS = """(()=>{const bar=document.getElementById('pw-adm-bar');if(!bar)return {nobar:true};const b=bar.getBoundingClientRect(),bad=[];let n=0;
+              document.querySelectorAll('body *').forEach(e=>{if(e===bar||bar.contains(e))return;const cs=getComputedStyle(e);if(cs.position!=='sticky'&&cs.position!=='fixed')return;const r=e.getBoundingClientRect();
+               if(!r.width||!r.height||cs.display==='none'||cs.visibility==='hidden')return;if(cs.position==='fixed'&&r.height>=innerHeight-2)return;n++;if(r.top<b.bottom-1&&r.bottom>0)bad.push((e.id||e.className||e.tagName)+' top='+Math.round(r.top)+' bar='+Math.round(b.bottom))});
+              return {bad,n,h:Math.round(b.height),v:getComputedStyle(document.documentElement).getPropertyValue('--pw-banner-h').trim(),bodyTop:Math.round(document.querySelector('.wrap,.top,body>*:not(script):not(#pw-adm-bar)').getBoundingClientRect().top),barBottom:Math.round(b.bottom)}})()"""
+            for u, need in (('chapters/ch2/f1/index.html#story', True), ('chapters/ch9/f1/index.html', True), ('chapters/ch9/f3/index.html', True), ('chapters/ch2/index.html', False), ('toys.html', False), ('checkrides.html', False), ('index.html', False)):
+                p.goto(BASE + u); p.wait_for_timeout(500); p.evaluate('window.scrollTo(0,900)'); p.wait_for_timeout(250); r = p.evaluate(JS)
+                chk(not r.get('nobar') and not r['bad'], tag2 + ' ' + u + ' sticky bars dock below banner %s' % r)
+                if need: chk(r['n'] >= 1, tag2 + ' ' + u + ' has a sticky bar to check')
+                chk(r['v'] == str(r['h']) + 'px', tag2 + ' ' + u + ' --pw-banner-h = banner height %s' % r)
+                p.evaluate('window.scrollTo(0,0)'); p.wait_for_timeout(150)
+                top = p.evaluate("(()=>{const bar=document.getElementById('pw-adm-bar').getBoundingClientRect();const e=document.querySelector('.wrap > .top, .top, h1, .hero, header');return e?e.getBoundingClientRect().top-bar.bottom:0})()")
+                chk(top >= -1, tag2 + ' ' + u + ' page top not covered by banner (%s)' % top)
+            if (w, h) == (1180, 820):
+                p.goto(BASE + 'chapters/ch2/vera.html'); p.wait_for_timeout(500); p.evaluate("PW_VERA.start('moon',5)"); p.wait_for_timeout(300); p.evaluate('window.scrollTo(0,500)'); p.wait_for_timeout(200)
+                r = p.evaluate(JS); chk(not r['bad'], tag2 + ' VERA ASKS run screen: side bar docks below banner %s' % r)
+                p.goto(BASE + 'source/index.html#newton1'); p.wait_for_timeout(500)
+                chk(p.evaluate("document.getElementById('sc-detail').getBoundingClientRect().top")>=p.evaluate("document.getElementById('pw-adm-bar').getBoundingClientRect().bottom-1"), tag2 + ' Source Code card overlay starts below banner')
+                p.goto(BASE + 'chapters/ch2/f1/index.html#story'); p.evaluate('window.scrollTo(0,900)'); p.wait_for_timeout(300); p.screenshot(path=SHOTS + '05-banner-%s-sticky.png' % mode)
+            chk(not errs, tag2 + ' banner errors %s' % errs[:3]); ctx.close()
+        # --- student mode: var is 0px
+        ctx = b.new_context(viewport={'width': w, 'height': h}, service_workers='block'); ctx.add_init_script(DONE8); errs = []; p = page(ctx, errs)
+        p.goto(BASE + 'chapters/ch2/f1/index.html'); p.wait_for_timeout(300)
+        chk(p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--pw-banner-h').trim()") == '0px' and p.evaluate("getComputedStyle(document.querySelector('.tabs')).top") == '0px', tag + ' student mode: --pw-banner-h 0px and tabs top 0'); ctx.close()
+        # --- Fix 9: vector explainer only where vectors are used
+        ctx = b.new_context(viewport={'width': w, 'height': h}, service_workers='block'); ctx.add_init_script(DONE8); ctx.add_init_script("sessionStorage.setItem('pw.admin','1');sessionStorage.setItem('pw.admin.demo','1')"); errs = []; p = page(ctx, errs)
+        def vec_ui(cid, mode):
+            p.goto(BASE + 'toys.html'); p.evaluate("localStorage.setItem('pw.scmode','%s')" % mode); p.goto(BASE + 'source/index.html#' + cid); p.wait_for_timeout(500)
+            if not p.evaluate("document.getElementById('sc-detail').classList.contains('on')"): return -1
+            n = p.evaluate("document.querySelectorAll('#sc-detail [data-tool=vec]').length")
+            for sym in p.evaluate("[...document.querySelectorAll('#sc-detail .sym,#sc-detail [data-k]')].slice(0,12).map(e=>e.dataset.k||'')"):
+                if sym:
+                    try: p.evaluate("(k)=>{const e=document.querySelector('#sc-detail [data-k=\"'+k+'\"]');e&&e.click()}", sym)
+                    except Exception: pass
+                    n += p.evaluate("document.querySelectorAll('#sc-detail .vlink').length")
+            return n
+        for cid in ('projectile', 'freefall', 'lever', 'pascal', 'moontest', 'fieldlines', 'emc2'):
+            chk(vec_ui(cid, 'lite') == 0, tag + ' %s card (LITE) has no Vector explainer' % cid)
+        chk(vec_ui('projectile', 'deep') == 0, tag + ' II.3 parabola (DEEP) has no Vector explainer')
+        chk(vec_ui('newton3', 'lite') > 0 and vec_ui('newton1', 'lite') > 0 and vec_ui('newton2', 'deep') > 0 and vec_ui('newton2', 'lite') > 0 and vec_ui('maxwell', 'deep') > 0, tag + ' real vector cards keep the Vector explainer')
+        p.goto(BASE + 'toys.html'); p.evaluate("localStorage.setItem('pw.scmode','lite')")
+        if (w, h) == (1180, 820):
+            p.goto(BASE + 'source/index.html#projectile'); p.wait_for_timeout(400); p.screenshot(path=SHOTS + '06-ii3-parabola-card.png')
+        chk(not errs, tag + ' vector audit errors %s' % errs[:3]); ctx.close()
+        # --- Fix 10: math helper buttons in Toys / Field Tests
+        ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=True, service_workers='block'); ctx.add_init_script(DONE8); ctx.add_init_script("sessionStorage.setItem('pw.admin','1');sessionStorage.setItem('pw.admin.demo','1')"); errs = []; p = page(ctx, errs)
+        for u, tab, tool, ttl in (('chapters/ch1/f4/index.html', 'toy', 'sin', 'sine'), ('chapters/ch6/f5/index.html', 'field', 'sin', 'sine'), ('chapters/ch8/f7/index.html', 'toy', 'ln', 'logarithm')):
+            p.goto(BASE + u + '#' + tab); p.wait_for_timeout(600)
+            n = p.locator('#s-%s .mh[data-tool=%s]' % (tab, tool)).count()
+            if tab == 'field' and n == 0:
+                for mi in range(p.evaluate("document.querySelectorAll('#s-field .mtabs button').length") or 1):
+                    if mi: p.locator('#s-field .mtabs button').nth(mi).click(); p.wait_for_timeout(200)
+                    n = p.locator('#s-%s .mh[data-tool=%s]' % (tab, tool)).count()
+                    if n: break
+            chk(n >= 1, tag + ' %s %s has a %s() explainer button (%d)' % (u, tab, tool, n))
+            if n:
+                btn = p.locator('#s-%s .mh[data-tool=%s]' % (tab, tool)).first; btn.scroll_into_view_if_needed(); bb = btn.bounding_box()
+                chk(bb['width'] >= 26 and bb['height'] >= 26, tag + ' %s button is touch-sized %s' % (u, bb))
+                btn.click(); p.wait_for_timeout(300)
+                chk(p.locator('#sc-tool').count() == 1 and ttl in (p.inner_text('#sc-tool .hd2') or '').lower(), tag + ' %s tap opens the %s pop-up' % (u, ttl))
+                if (w, h) == (1180, 820) and u.endswith('ch1/f4/index.html'): p.screenshot(path=SHOTS + '07-math-helper-popup.png')
+                p.click('#sc-tool button.btn'); p.wait_for_timeout(200); chk(p.locator('#sc-tool').count() == 0, tag + ' %s pop-up closes' % u)
+        p.goto(BASE + 'chapters/ch1/f4/index.html#toy'); p.wait_for_timeout(400)
+        chk(p.evaluate("[...document.querySelectorAll('.mh')].every(e=>e.textContent==='')") and p.evaluate("document.querySelectorAll('.mh').length")>0, tag + ' helper buttons carry no text (CSS glyph only)')
+        chk(not errs, tag + ' math helper errors %s' % errs[:3]); ctx.close()
+        # --- Feature 11: gravity-well splash
+        for ch in (2, 9):
+            for key in ('moon', 'mars', 'earth', 'jupiter'):
+                ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=True, service_workers='block'); ctx.add_init_script(DONE8); errs = []; p = page(ctx, errs)
+                p.goto(BASE + 'chapters/ch%d/vera.html' % ch); p.wait_for_timeout(500)
+                if ch == 9 and key != 'moon': ctx.close(); continue
+                if key == 'jupiter' and p.locator('.va-tier[data-t=jupiter]').count() == 0: ctx.close(); continue
+                p.click('.va-tier[data-t=%s]' % key); p.wait_for_timeout(450)
+                chk(p.locator('#pw-grav').count() == 1 and key.upper() in p.get_attribute('#pw-grav', 'aria-label').upper() and p.evaluate('PW_VERA.state()') is None, tag + ' ch%d %s splash opens before Question 1' % (ch, key))
+                if (w, h) == (1180, 820) and ch == 2: p.wait_for_timeout(700); p.screenshot(path=SHOTS + '08-splash-%s.png' % key)
+                if key == 'earth':
+                    p.click('#pw-grav-skip'); p.wait_for_timeout(250)
+                    chk(p.locator('#pw-grav').count() == 0 and p.evaluate("!!PW_VERA.state()") and not p.evaluate('PW_GRAV.isActive()'), tag + ' ch%d SKIP -> Question 1 at once, overlay gone' % ch)
+                elif key == 'mars':
+                    p.mouse.click(w // 2, h // 2); p.wait_for_timeout(250); chk(p.locator('#pw-grav').count() == 0 and p.evaluate("!!PW_VERA.state()"), tag + ' ch%d tap anywhere skips' % ch)
+                elif key == 'moon' and ch == 9:
+                    p.click('#pw-grav-skip'); p.wait_for_timeout(250); chk(p.locator('#pw-grav').count() == 0 and p.evaluate("!!PW_VERA.state()"), tag + ' IX.4 ALL-UP TEST: SKIP -> Question 1')
+                elif key == 'moon':
+                    p.keyboard.press('Escape'); p.wait_for_timeout(250); chk(p.locator('#pw-grav').count() == 0 and p.evaluate("!!PW_VERA.state()"), tag + ' ch%d Escape skips' % ch)
+                else:
+                    p.keyboard.press('Space'); p.wait_for_timeout(250); chk(p.locator('#pw-grav').count() == 0 and p.evaluate("!!PW_VERA.state()"), tag + ' ch%d Space skips' % ch)
+                if (w, h) == (1180, 820) and ch == 2 and key == 'jupiter':
+                    pass
+                chk(not errs, tag + ' ch%d %s splash errors %s' % (ch, key, errs[:3])); ctx.close()
+        ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=True, service_workers='block'); ctx.add_init_script(DONE8); errs = []; p = page(ctx, errs)
+        p.goto(BASE + 'chapters/ch3/vera.html'); p.wait_for_timeout(500); p.click('.va-tier[data-t=moon]'); p.wait_for_timeout(400); p.evaluate("PW_VERA.launch('mars')")
+        p.wait_for_timeout(4800); chk(p.locator('#pw-grav').count() == 0 and True, tag + ' letting it finish auto-advances (no double start)')
+        chk(p.evaluate("!!PW_VERA.state()") and not p.evaluate('PW_GRAV.isActive()'), tag + ' finished: started once, no active splash leak')
+        chk(not errs, tag + ' auto-advance errors %s' % errs[:3]); ctx.close()
+    ctx = b.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block', reduced_motion='reduce'); ctx.add_init_script(DONE8); errs = []; p = page(ctx, errs)
+    p.goto(BASE + 'chapters/ch2/vera.html'); p.wait_for_timeout(500); p.click('.va-tier[data-t=earth]'); p.wait_for_timeout(300)
+    chk(p.locator('#pw-grav').count() == 1, 'reduced motion: still splash shows'); p.wait_for_timeout(1200)
+    chk(p.locator('#pw-grav').count() == 0 and p.evaluate("!!PW_VERA.state()"), 'reduced motion: auto-advances after ~1 s'); chk(not errs, 'reduced motion errors %s' % errs[:3]); ctx.close()
     b.close()
 # 9. static checks
 txt = ''
@@ -135,7 +272,7 @@ for f in glob.glob('**/*', recursive=True):
     if os.path.isfile(f) and f.endswith(('.js', '.html', '.md', '.css')) and not f.startswith(('tools/',)):
         txt += open(f, encoding='utf-8', errors='ignore').read()
 chk(re.search('not in the ' + 'bo' + 'ok', txt, re.I) is None, 'banned phrase appears 0 times')
-sw = open('sw.js').read(); chk("CACHE='pw-v28'" in sw and all(x in sw for x in ['toys.html', 'checkrides.html', 'assets/js/prof-answers.js']), 'sw.js pw-v28 + new files')
-adm = open('assets/js/admin.js').read(); chk("PW_BUILD='build v28'" in adm and 'a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a' in adm and "'" + PASS + "'" not in adm, 'admin.js build v28, admin hash intact, no plaintext passcode')
+sw = open('sw.js').read(); chk("CACHE='pw-v29'" in sw and all(x in sw for x in ['toys.html', 'checkrides.html', 'assets/js/prof-answers.js']), 'sw.js pw-v29 + new files')
+adm = open('assets/js/admin.js').read(); chk("PW_BUILD='build v29'" in adm and 'a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a' in adm and "'" + PASS + "'" not in adm, 'admin.js build v29, admin hash intact, no plaintext passcode')
 print('PASS %d / FAIL %d' % (ok, len(bad)))
 sys.exit(1 if bad else 0)

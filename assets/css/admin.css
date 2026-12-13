@@ -1,6 +1,6 @@
 /* Professor Mode: version label, banner, password prompt */
 #ver{display:block;text-align:center;margin:18px auto 10px;padding:12px 24px;width:max-content;font:700 0.6875rem var(--head,system-ui);letter-spacing:.16em;color:#4a5f8c;opacity:.7;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-transform:uppercase}
-html.pw-adm body{padding-top:38px}
+html.pw-adm body{padding-top:var(--pw-banner-h,38px)}
 #pw-adm-bar{position:fixed;top:0;left:0;right:0;height:38px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:0 10px;background:#2a1a00;border-bottom:2px solid #ffb84a;color:#ffd58a;font:800 0.75rem var(--head,system-ui);letter-spacing:.14em;box-sizing:border-box}
 #pw-adm-bar .t{color:#ffb84a}#pw-adm-bar .s{opacity:.75;font-weight:700;letter-spacing:.08em;text-transform:uppercase}#pw-adm-bar .sp{flex:1}
 #pw-adm-bar .bt{min-height:30px;padding:0 10px;display:inline-flex;align-items:center;border-radius:8px;border:1.5px solid #ffb84a;background:#3d2600;color:#ffe3b0;font:800 0.6875rem var(--head,system-ui);letter-spacing:.12em;text-decoration:none;cursor:pointer}
@@ -20,3 +20,12 @@ html.pw-adm body{padding-top:38px}
 
 /* ribbon page tools (VERA ASKS skip, v19) */
 #pw-adm-bar .bt.tool{background:#06323d;border-color:#3be3ff;color:#c9f7ff}#pw-adm-bar .bt[hidden]{display:none}
+
+/* v29 (owner): the banner never covers a page's own top controls. admin.js measures the banner and sets --pw-banner-h (0px with no banner); every sticky top bar docks below it,
+   and every full-screen overlay that is not itself above the banner starts below it. Banner z-index (2147483000) > sticky bars (10, 5) > page content. */
+html.pw-has-banner{scroll-padding-top:calc(var(--pw-banner-h,0px) + 60px)}
+html.pw-has-banner .tabs{top:var(--pw-banner-h,0px)}
+html.pw-has-banner .va-side{top:calc(10px + var(--pw-banner-h,0px))}
+@media(max-width:820px) and (orientation:portrait){html.pw-has-banner .va-side{top:var(--pw-banner-h,0px)}}
+html.pw-has-banner #sc-detail,html.pw-has-banner #sc-holo,html.pw-has-banner #sc-tool,html.pw-has-banner #suitlog{top:var(--pw-banner-h,0px)}
+

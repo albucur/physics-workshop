@@ -48,7 +48,7 @@
   const d=document.createElement('div');d.className='lcard vcard';
   d.innerHTML='<div><h3><small>CHAPTER '+R[n]+' · '+name+'</small>VERA ASKS · '+T[n]+'</h3><div class="meta">Moon · Mars · Earth · Jupiter</div></div>'+
    '<div class="lrow" style="flex:0 0 auto;align-items:center">'+(v.cert?'<span class="cert">FLIGHT CERTIFIED</span>':'<span class="pend">NOT CERTIFIED YET</span>')+
-   '<a class="toy" style="flex:0 0 auto" href="chapters/ch'+n+'/vera.html"><span>LAUNCH ›</span></a></div>';
+   '<a class="toy" style="flex:0 0 auto" href="chapters/ch'+n+'/vera.html?from=checkrides"><span>LAUNCH ›</span></a></div>';
   L.appendChild(d)});
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
