@@ -1,5 +1,5 @@
 """v30 verification: PREFLIGHT CHECK tier (29 conceptual items moved out of Jupiter), Preflight splash, Jupiter LOCKED (14 numeric items banked),
-active-tier totals, All Checkrides hub, Professor/Demo Mode, build v31 / pw-v31 (v31: Jupiter banner removed). 4 viewports. Run from site root: /workspace/pw-venv/bin/python tools/test_v30.py"""
+active-tier totals, All Checkrides hub, Professor/Demo Mode, build v32 / pw-v32 (v31: Jupiter banner removed). 4 viewports. Run from site root: /workspace/pw-venv/bin/python tools/test_v30.py"""
 import subprocess, time, os, sys, json, re, glob
 from playwright.sync_api import sync_playwright
 PORT = 8830; B = 'http://localhost:%d/' % PORT
@@ -36,7 +36,7 @@ for f in glob.glob('**/*', recursive=True):
         txt += open(f, encoding='utf-8', errors='ignore').read()
 chk(re.search('not in the ' + 'bo' + 'ok', txt, re.I) is None, 'banned phrase appears 0 times')
 chk(re.search(r"(password|passcode)\s*[:=]\s*['\"](?!\s*['\"])[^'\"]{3,}['\"]", txt, re.I) is None and ("'" + PASS + "'") not in open('assets/js/admin.js').read(), 'no plaintext passwords/passcodes')
-chk("CACHE='pw-v31'" in open('sw.js').read(), 'sw.js CACHE pw-v31'); chk("PW_BUILD='build v31'" in open('assets/js/admin.js').read(), 'admin.js build v31')
+chk("CACHE='pw-v32'" in open('sw.js').read(), 'sw.js CACHE pw-v32'); chk("PW_BUILD='build v32'" in open('assets/js/admin.js').read(), 'admin.js build v32')
 DONE8 = "if(!localStorage.getItem('pw.v1'))localStorage.setItem('pw.v1',JSON.stringify({ch:{1:{built:true,subs:{2:true,3:true,4:true}},2:{subs:{1:1,2:1,3:1,4:1}},3:{subs:{1:1,2:1,3:1,4:1,5:1,6:1}},4:{subs:{1:1,2:1,3:1,4:1,5:1}},5:{subs:{1:1,2:1,3:1,4:1,5:1}},6:{subs:{1:1,2:1,3:1,4:1,5:1}},7:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},8:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},9:{subs:{1:1,2:1,3:1,4:1,5:1}}}}));localStorage.setItem('pw.ui.v1',JSON.stringify({teaserSeen:true,teaserVer:1,introSeen:true,introVer:1}));sessionStorage.setItem('pw.intro.seen','1')"
 OVF = "(()=>{const W=innerWidth;return document.documentElement.scrollWidth-W})()"
 VPS = {'desktop-1440x900': (1440, 900), 'ipad-land-1024x768': (1024, 768), 'ipad-port-768x1024': (768, 1024), 'mobile-390x844': (390, 844)}

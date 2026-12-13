@@ -1,8 +1,9 @@
 /* Teaser theater (v26). Spaceport Ferrum look: dark glass, cyan rim, the same pill buttons as the intro gate. */
 #teaser{position:fixed;inset:0;z-index:120;background:radial-gradient(120% 90% at 50% 30%,#07142b 0%,#02060f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .6s}
 #teaser.fade{opacity:0;pointer-events:none}
-#teaser .tframe{position:relative;width:min(100vw,calc((100vh - 86px)*16/9));width:min(100vw,calc((100dvh - 86px)*16/9));aspect-ratio:16/9;background:#000;border:1px solid rgba(59,227,255,.4);box-shadow:0 0 36px rgba(59,227,255,.22);border-radius:6px;overflow:hidden}
-#teaser video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+/* v32: window capped at the native 1280x720 (never upscaled), still fits the viewport height and shrinks on iPad/phone. */
+#teaser .tframe{position:relative;width:min(100vw,calc((100vh - 86px)*16/9),1280px);width:min(100vw,calc((100dvh - 86px)*16/9),1280px);max-width:min(100%,1280px);max-height:720px;margin:0 auto;aspect-ratio:16/9;background:#000;border:1px solid rgba(59,227,255,.4);box-shadow:0 0 36px rgba(59,227,255,.22);border-radius:6px;overflow:hidden}
+#teaser video{display:block;width:100%;height:100%;max-width:1280px;max-height:720px;object-fit:contain;background:#000}
 #teaser .tover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 5%;background:linear-gradient(180deg,rgba(2,6,15,0) 45%,rgba(2,6,15,.82) 100%)}
 #teaser .tcta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #teaser .tmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center;background:rgba(4,12,28,.85);border:1px solid var(--cyan);border-radius:10px;padding:10px 16px;color:#dff;font-size:.9375rem;line-height:1.35}
@@ -12,7 +13,7 @@
 #teaser .tcta .tb{min-height:56px;padding:12px 22px;font-size:.9375rem}
 #teaser .tb small{display:block;font:600 .6875rem var(--font,system-ui);letter-spacing:.08em;opacity:.8;margin-top:2px}
 #teaser .tb.sm{padding:8px 12px;letter-spacing:0;font-size:1rem}
-#teaser .tbar{display:flex;align-items:center;gap:10px;width:min(100vw,calc((100vh - 86px)*16/9));width:min(100vw,calc((100dvh - 86px)*16/9));padding:0 6px;box-sizing:border-box}
+#teaser .tbar{display:flex;align-items:center;gap:10px;width:min(100vw,calc((100vh - 86px)*16/9),1280px);width:min(100vw,calc((100dvh - 86px)*16/9),1280px);max-width:min(100%,1280px);margin:0 auto;padding:0 6px;box-sizing:border-box}
 #teaser .tt{font:700 .75rem var(--head);letter-spacing:.06em;color:#9fb4dc;min-width:34px;text-align:center}
 #teaser input[type=range]{flex:1;min-width:60px;accent-color:#3be3ff;height:30px}
 #teaser .tb:focus-visible,#teaser input:focus-visible{outline:2px solid #fff;outline-offset:2px}

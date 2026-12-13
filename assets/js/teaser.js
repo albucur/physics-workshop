@@ -1,6 +1,8 @@
 /* Teaser theater (v26): the 3-minute Build the Suit teaser, opened from the intro gate (ENGAGE → autoplays, the tap is the user gesture)
    or from the hub's "WATCH INTRO" button (opens armed on the poster with a big PLAY INTRO beside SKIP TO WORKSHOP).
-   Video: assets/video/build-the-suit-teaser.mp4 (v31: 1280x720, H.264 Main + AAC, faststart, ~7.4 MB; was 1080p / 20.6 MB). It is NOT precached and the service worker never
+   Video: assets/video/build-the-suit-teaser.mp4 (v32: higher-bitrate 1280x720, H.264 Main + AAC 96 kb/s, faststart, ~16.0 MB; v31 was ~7.4 MB, the original 1080p / 20.6 MB).
+   v32 window: the theater frame is capped at the video's native 1280x720 (never upscaled on large monitors, scales down on iPad/phone) and the
+   full-screen button is gone, so the picture stays crisp instead of stretching. It is NOT precached and the service worker never
    intercepts it (iPad Safari needs real Range responses); offline the gate falls back to the coded 40 s intro.
    Seen state: pw.ui.v1.teaserSeen (set on first play, skip, close or end). Test switches: ?intro=on forces the gate again. */
 (function(){
@@ -14,14 +16,13 @@
  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
  function build(){
   el=document.createElement('div');el.id='teaser';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Build the Suit teaser');
-  el.innerHTML='<div class="tframe"><video id="tvid" playsinline webkit-playsinline preload="metadata" poster="'+POSTER+'"></video>'+
+  el.innerHTML='<div class="tframe"><video id="tvid" playsinline webkit-playsinline preload="metadata" controlslist="nofullscreen" disablepictureinpicture poster="'+POSTER+'"></video>'+
    '<div class="tover" id="tover"><div class="tcta"><button class="tb pri" id="tplay" type="button">▶ PLAY INTRO <small>3 min · full sound</small></button>'+
    '<button class="tb" id="tskip" type="button">SKIP TO WORKSHOP ›</button></div></div>'+
    '<div class="tmsg" id="tmsg" role="status" hidden></div></div>'+
    '<div class="tbar"><button class="tb sm" id="tpp" type="button" aria-label="Play or pause">▶</button><span class="tt" id="tcur">0:00</span>'+
    '<input id="tseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek"><span class="tt" id="tdur">2:58</span>'+
    '<button class="tb sm" id="tmute" type="button" aria-label="Mute" aria-pressed="false">♪</button>'+
-   '<button class="tb sm" id="tfs" type="button" aria-label="Full screen">⛶</button>'+
    '<button class="tb" id="tskip2" type="button">SKIP TO WORKSHOP ›</button></div>';
   document.body.appendChild(el);vid=el.querySelector('#tvid');
   const root=el,v=vid,$=x=>root.querySelector(x);
@@ -33,7 +34,6 @@
   v.addEventListener('click',toggle);
   $('#tskip').addEventListener('click',()=>close('skip'));$('#tskip2').addEventListener('click',()=>close('skip'));
   $('#tmute').addEventListener('click',()=>{v.muted=!v.muted;$('#tmute').setAttribute('aria-pressed',String(v.muted));$('#tmute').textContent=v.muted?'✕':'♪'});
-  $('#tfs').addEventListener('click',()=>{try{if(v.webkitEnterFullscreen&&!el.requestFullscreen)v.webkitEnterFullscreen();else if(document.fullscreenElement)document.exitFullscreen();else (el.requestFullscreen||v.webkitEnterFullscreen).call(el.requestFullscreen?el:v)}catch(e){}});
   seek.addEventListener('input',()=>{if(v.duration)v.currentTime=seek.value/1000*v.duration});
   v.addEventListener('loadedmetadata',()=>{$('#tdur').textContent=fmt(v.duration);msg.hidden=true});
   v.addEventListener('timeupdate',()=>{$('#tcur').textContent=fmt(v.currentTime);if(v.duration&&document.activeElement!==seek)seek.value=Math.round(v.currentTime/v.duration*1000)});

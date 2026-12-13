@@ -4,6 +4,10 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v32 (2026-12-13 ET) (built locally, awaiting owner sign-off)
+- **fixed** (t122u-t124u) Intro teaser swapped to the approved higher-bitrate 720p encode (15,968,160 bytes, ~609 kb/s) and shown in a centered window capped at its native 1280x720, so it never stretches above native resolution on big screens; the full-screen button is removed.
+- **open / test on iPad:** confirm the 16 MB teaser starts quickly on real Safari over the iPad's connection.
+
 ## v31 (2026-12-13 ET) (built locally, awaiting owner sign-off)
 - **fixed** (t119u/t120u) Intro teaser compressed to 720p / 7.4 MB with faststart; service worker never touches media or Range requests; MP4 never precached.
 - **fixed** (t120u) Removed the big horizontal Jupiter "CLASSIFIED" box on the Checkride landing; the locked Jupiter tile on the tier bar is enough.
