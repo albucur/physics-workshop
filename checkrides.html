@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>All Checkrides — Build the Suit</title>
+<link rel="stylesheet" href="assets/css/shared.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+ body{background:radial-gradient(70% 45% at 50% -5%,rgba(255,184,74,.22),transparent 65%),var(--bg)}
+ .wrap{max-width:1040px;margin:0 auto;padding:18px 18px 40px}
+ .top h1 small{display:block}
+ .chs{margin:18px 0 6px;font:800 0.8125rem var(--head);letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+ .lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ @media(max-width:700px){.lgrid{grid-template-columns:1fr}}
+ .lcard{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+ .lcard h3{margin:0;font:800 0.9375rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+ .lcard h3 small{display:block;color:var(--dim);font-size:0.6875rem;letter-spacing:.14em;margin-bottom:2px}
+ .lrow{display:flex;flex-wrap:wrap;gap:8px}
+ .lrow a{flex:1 1 180px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);border:1.5px solid #2d4f96;background:#0e1d40;font-weight:700;font-size:0.875rem;min-width:0}
+ .lrow a .k{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:var(--cyan);color:#021a22;white-space:nowrap}
+ .lrow a.ft .k{background:var(--amber);color:#2a1a00}
+ .lrow a .st{color:var(--ok);font-size:0.75rem;white-space:nowrap}
+ .lrow a.lock{opacity:.5;pointer-events:none;border-style:dashed}
+ .vcard{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .vcard .meta{color:var(--dim);font-size:0.8125rem;margin-top:3px}
+ .cert{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:#0d3a24;color:var(--ok);border:1px solid var(--ok)}
+ .pend{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:#1a2a50;color:#8fb2ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="index.html">◀ Workshop</a><h1 class="hd"><small>WORKSHOP SHORTCUT</small>All Checkrides</h1></div>
+ <p class="lead">Every VERA ASKS checkride, one per chapter from Chapter II on (Chapter I is covered in II's). Moon, Mars, Earth and Jupiter tiers; pass Jupiter for FLIGHT CERTIFIED.</p>
+ <div class="lgrid" id="list" style="grid-template-columns:1fr"></div>
+</div>
+<script src="assets/js/chapters.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin.js"></script>
+<script>
+(function(){
+ const R=['','I','II','III','IV','V','VI','VII','VIII','IX'],L=document.getElementById('list');
+ const T={2:'Kepler & Galileo checkride (covers I–II)',3:'Newton checkride',4:'Heat checkride',5:'Electricity & magnetism checkride',6:'Relativity checkride',7:'Quantum checkride',8:'Nuclear checkride',9:'ALL-UP TEST · multi-chapter checkride'};
+ [2,3,4,5,6,7,8,9].forEach(n=>{const c=PW_STORE.chapter(n),v=c.vera||{},name=n===9?PW_CH9.part:PW_CHAPTERS.find(x=>x.n===n).part;
+  const d=document.createElement('div');d.className='lcard vcard';
+  d.innerHTML='<div><h3><small>CHAPTER '+R[n]+' · '+name+'</small>VERA ASKS · '+T[n]+'</h3><div class="meta">Moon · Mars · Earth · Jupiter</div></div>'+
+   '<div class="lrow" style="flex:0 0 auto;align-items:center">'+(v.cert?'<span class="cert">FLIGHT CERTIFIED</span>':'<span class="pend">NOT CERTIFIED YET</span>')+
+   '<a class="toy" style="flex:0 0 auto" href="chapters/ch'+n+'/vera.html"><span>LAUNCH ›</span></a></div>';
+  L.appendChild(d)});
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body></html>

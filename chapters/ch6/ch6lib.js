@@ -47,7 +47,7 @@ window.CH6=(function(){
    const row=el('div',{class:'row'});box.appendChild(row);const ins=m.f.map(f=>{if(f.sim)return null;const L=el('label');L.innerHTML=f.l+' ';let x;if(f.opts){x=el('select');f.opts.forEach(o=>x.appendChild(el('option',{value:o},o)))}else{x=el('input',{type:'text',inputmode:'decimal',size:'8'})}L.appendChild(x);if(f.u)L.appendChild(el('span',{class:'val'},f.u));row.appendChild(L);return x});
    box.appendChild(el('div',{class:'out'}));btn(box,isFT?'FILE IT':'CHECK','primary',()=>{const r=check(i,m.f.map((f,j)=>f.sim?(sm&&sm.get?sm.get(j):''):ins[j].value));say(box,r.pass?m.ok:(m.v||'Not yet.'),r.pass?'ok':'bad');if(r.pass&&i<spec.missions.length-1)setTimeout(()=>{},0)});
    if(st.pass[i])say(box,'Done ✓ '+m.ok,'ok')});
-  mt.go(0);st.pass.forEach((x,i)=>{});
+  mt.go(0);(window.PW_QZ=window.PW_QZ||{})[rootId]={rootId,spec,st,cur,mt,isFT:!!isFT};/* v28: Professor/Demo SHOW ANSWERS */st.pass.forEach((x,i)=>{});
   window[spec.hook]={mission:()=>mt.cur(),go:i=>mt.go(i),params:i=>st.p[i],answer:(i,vals)=>check(i,vals),solve:i=>{const m=spec.missions[i],p=st.p[i];return check(i,m.f.map(f=>f.opts?f.ans:String(f.a(p))))},state:()=>st,sim:()=>cur.sim};
  }
 

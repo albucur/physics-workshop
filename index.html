@@ -89,6 +89,11 @@
  .slot.ix .lab{padding:0;display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1;min-width:0}
  .slot.ix .nm{font-size:1rem}
  @media(max-width:560px){.slot.ix{flex-direction:column}.slot.ix .ixart{flex:none;max-width:none;width:100%}}
+ .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}@media(max-width:560px){.quick{grid-template-columns:1fr}}
+ .qbtn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:52px;padding:10px 14px;border-radius:14px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#14306a,#0d2150);border:2px solid var(--cyan);box-shadow:0 0 16px rgba(59,227,255,.2)}
+ .qbtn .hd{font-size:0.875rem;letter-spacing:.12em;color:#fff}.qbtn small{color:var(--dim);font-size:0.75rem;flex:1;min-width:120px}.qbtn b{color:var(--cyan);font-size:1.25rem}
+ #demobtn{color:#2a1a00;background:#ffb84a;border-radius:8px;font-weight:800;letter-spacing:.1em}#demobtn[hidden],#demobtn[hidden]+.demosep{display:none}
+ @media(max-width:900px){header{flex-wrap:wrap;align-items:flex-start}header .hbtns{flex-wrap:wrap}}
  .how{margin-top:14px;color:var(--dim);font-size:0.8125rem;text-align:center}
 </style>
 </head>
@@ -99,7 +104,7 @@
    <h1 class="hd">The <em>Workshop</em></h1>
    <div class="sub">Eight systems. Twenty-six giants of physics. Stand on their shoulders to build the suit, then fly it as one machine.</div>
   </div>
-  <div class="hbtns"><button id="watchintro" type="button" title="Play the Build the Suit teaser again">▶ WATCH INTRO</button><span class="sep">·</span><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
+  <div class="hbtns"><button id="demobtn" type="button" hidden title="Parent demo: unlock every chapter and Show Answers">DEMO MODE</button><span class="sep demosep">·</span><button id="watchintro" type="button" title="Play the Build the Suit teaser again">▶ WATCH INTRO</button><span class="sep">·</span><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
  </header>
 
  <section class="wall" aria-label="Blueprint wall">
@@ -126,6 +131,7 @@
    <p id="ptxt"></p>
   </div>
  </section>
+ <div class="quick" id="quick"><a class="qbtn" id="q-toys" href="toys.html"><span class="hd">ALL TOYS &amp; FIELD TESTS</span><small>every toy and Field Test, by chapter</small><b>›</b></a><a class="qbtn" id="q-checks" href="checkrides.html"><span class="hd">ALL CHECKRIDES</span><small>every VERA ASKS checkride</small><b>›</b></a></div>
  <a class="arch src" href="source/index.html"><span class="hd">SOURCE CODE</span> · the laws the universe runs on, decrypted <b>›</b></a>
  <a class="arch" href="archive/index.html"><span class="hd">LAB ARCHIVE</span> · rivalry files, deleted scenes, holo-records <b>›</b></a>
  <div class="how">Tap a glowing blueprint to open its holo-file. Finish the toy to bring that part online.</div>

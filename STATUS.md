@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Sat 2026-12-12, 4:11 PM ET (v26 published on main at `7e22cf5ff477ab2aff024098b73dc22a549e9c7b`; backup `backup/main-f8bb111`).
+Kept by the bot and updated after every step. Last updated: Sat 2026-12-12, 7:07 PM ET (v28 published on GitHub Pages; backup `backup/v27-pre-v28-20261212` at `77df0077f1ca641a3161abb0fc30915074cf179c`).
 Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/store-13b0c2c3-487f-4374-bcd2-26c007576d80/backups/` (short: **store:**). The previous bot's store root was `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/`; the older store folders named below (`build-vera3`, `handover-1`, `handover-2`, …) live there.
 
 | Where | Meaning |
@@ -11,7 +11,10 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
-## 0. v27 milestone (LIVE on GitHub Pages) · Sat 2026-12-12, 5:26 PM ET
+## 0. v28 milestone (LIVE on GitHub Pages) · Sat 2026-12-12, 7:07 PM ET
+**v28 = Professor/Demo SHOW ANSWERS + PLUG THEM IN, Demo Mode (button + magic link), Workshop shortcuts (toys.html, checkrides.html), chapter Lab Archive cards, heavy-math UI strip.** Published on GitHub Pages. Built on main v27 (`77df007`). Backup branch `backup/v27-pre-v28-20261212` points at `77df0077f1ca641a3161abb0fc30915074cf179c` (main just before this publish). Overlay archive: store `backups/v28-demo-prof/site-v28-overlay.tar.gz` (+ `.sha256`, `.manifest.txt`), sha256 `a64540fa03432a6b1aa62beed90a8597d15f8f5aaac16a75fdc32f273df8fc79`. Cache `pw-v28`, `PW_BUILD='build v28'`. Details: CHANGES.md v28. Tests: test_v28 1096/1096 (4 viewports, 192 answer pop-ups, 173 plugs), test_ch9 331/331, test_teaser 107/107.
+
+## 0. v27 milestone (published) · Sat 2026-12-12, 5:26 PM ET
 **v27 = Chapter IX · INTEGRATION: THE WHOLE MACHINE.** Built on top of main v26 (48ed692). Overlay archive: store backups/v27-ch9/site-v27-ch9-overlay.tar.gz (+ .sha256, .manifest.txt). Cache pw-v27, PW_BUILD build v27. Details: CHANGES.md v27. Tests: test_ch9 331/331 (4 viewports), test_teaser 107/107, test_ch8 199/199.
 
 ## 0. v26 milestone (published) · Sat 2026-12-12, 4:11 PM ET
@@ -52,7 +55,7 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 ## 1. Live now
 
-**https://albucur.github.io/physics-workshop/index.html: v26 is LIVE** (owner-approved publish, Sat 2026-12-12, 4:11 PM ET): the v26 site is **`7e22cf5`** (`7e22cf5ff477ab2aff024098b73dc22a549e9c7b`). Backup `backup/main-f8bb111`. Cache `pw-v26`, build label `build v26`. v26 = **the teaser video is the app intro (gate, theater, hub replay)**. Build archive: store `v26-teaser/site-v26-teaser-overlay.tar.gz`, sha256 `4f90219535a77880502e465e3b497fdaac1b846684f0791cdd7d58addc7e0b74`. Previous live site was v25 at `3ca0b68` (`3ca0b680e853b17d6e0563f0b5e41e27f24a9001`; backup `backup/main-2f19548`; archive `v25-ch8/site-v25-ch8.tar.gz`, sha256 `3432c3b4847368830eb3a1106c3eb10718edd36a6db0ac674e9bd88f53f57f92`). Before that, v21 at `ef49c87` (`ef49c8716f7e666ce0eef00edef55c4e53c30028`; backup `backup/main-e2da7b3`; archive `v21-ch5-vera/site-v21-ch5-vera.tar.gz`, sha256 `3d1076b679e51cd6a0426419f9628313b6beae59e4719c9bc19728bc12601e26`). Before that, v20 at `794f076` (`794f0769b609ee08cbf1aefa50c52986cd10c3e1`; backup `backup/main-cdd31b7`; archive `v20-ch4-vera/site-v20-ch4-vera.tar.gz`, sha256 `f8fae4d16b34a30991eb62e19581c3acd07e671ebfb3b03f3bcd477dccc8ce1a`). Before that, v19 at `1142788` (`11427889c0a049ab9ef6af58629b6f11606136fb`; backup `backup/main-c1495a3`; archive `v19-ch2-vera/site-v19-ch2-vera.tar.gz`, sha256 `df4fada3a65af717f3a2ce97a5063acd0a83b5fc307006650262c205ae64daef`). Before that, v18 at `09aaabf` (docs tip `17366a9`, `17366a9620738ac45c573ed307ed095dd1f07d02`; archive `build-vera3/site-final.tar.gz`, sha256 `4a2dac6d3307bf6e723bd4d2fa8ff77730982f341e679d2a6322f9ea7bc95cf9`; last v18 regression 2026-12-11, ~8:30 PM ET, headless at 1366×1024, 1024×768, 768×1024: `test_vera` 346/346, `test_v18` 727/727, `test_toggle` 183/183, `test_ch5m2` 202/202, `test_ch5m3` 217/217, no overflow, no page errors). **Nothing has been tried on a real iPad yet.**
+**https://albucur.github.io/physics-workshop/index.html: v28 is LIVE** (published Sat 2026-12-12, 7:07 PM ET: Professor Mode Show Answers + Plug Them In, Demo Mode + magic link, Workshop hub Toys/Checkrides launchers, Chapter Lab Archive thumbs, heavy-math UI strip; cache `pw-v28`, build label `build v28`). Backup `backup/v27-pre-v28-20261212` at `77df007`. Archive: store `v28-demo-prof/site-v28-overlay.tar.gz`, sha256 `a64540fa03432a6b1aa62beed90a8597d15f8f5aaac16a75fdc32f273df8fc79`. Earlier: v27 (Chapter IX · INTEGRATION: THE WHOLE MACHINE) published Sat 2026-12-12, 5:26 PM ET at `77df007`. Before that, v26 (teaser intro) at `7e22cf5`.
 
 **Handover pass (2026-12-11 evening, `handover-1`):** docs and tools only, **no game file changed, no version bump** (still v18). New: rewritten `docs/HANDOVER.md` (v3) and `README.md`; all planning scripts copied into `docs/plans/`; chapter generators in `tools/gen/`; this STATUS refreshed. Tarball: store `handover-1/site-final.tar.gz` (its sha256 is in `handover-1/site-final.tar.gz.sha256` beside it and in the hand-off report, since a file cannot contain its own hash). Published on `main` at `cf8c1d1`. Backup branch `backup/main-c73622c` pointed at `c73622c` (the site just before this docs pass); it was pruned on the v19 publish.
 
@@ -91,9 +94,11 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 | v23 | Chapter VI + Chapter VI VERA ASKS (shipped in v25) | `v23-ch6` |
 | v24 | Chapter VII + Geo + Chapter VII VERA ASKS (shipped in v25) | `v24-ch7` |
 | v25 | 10 v22 patches + Chapters VI–VIII + Geo + Suit Finale + all VERA ASKS checkrides | `v25-ch8` (`3432c3b4…57f92`) |
-| **v26** | **teaser video is the app intro (gate, theater, hub replay) (LIVE)** | `v26-teaser` (`4f902195…e0b74`) |
+| v26 | teaser video is the app intro (gate, theater, hub replay) | `v26-teaser` (`4f902195…e0b74`) |
+| v27 | Chapter IX · INTEGRATION: THE WHOLE MACHINE | `v27-ch9` |
+| **v28** | **Professor Mode Show Answers + Plug Them In, Demo Mode + magic link, Workshop hub Toys/Checkrides launchers, Chapter Lab Archive thumbs, heavy-math UI strip (LIVE)** | `v28-demo-prof` (`a64540fa…8fc79`) |
 
-**Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/main-f8bb111` (`f8bb11168e35f1708322ede67af3bae8017fcf1c`, main just before the v26 publish) and `backup/main-2f19548` (`2f195480e87224fb5b1cf065a3d769ee75c309cb`, main just before the v25 publish). Older `backup/main-*` branches were pruned (`backup/main-e2da7b3`, `backup/main-cdd31b7`, `backup/main-c1495a3`, `backup/main-6dcac5c`, `backup/main-c73622c`, and `backup/main-79f3dff` deleted); `milestone/v16` was already deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
+**Backup branches** (retention, owner 2026-12-12: before each publish create `backup/main-<sha>`, then keep only the previous one or two backup branches and prune the older ones): `backup/v27-pre-v28-20261212` (`77df0077f1ca641a3161abb0fc30915074cf179c`, main just before the v28 publish; left on origin untouched), `backup/main-f8bb111` (`f8bb11168e35f1708322ede67af3bae8017fcf1c`, main just before the v26 publish) and `backup/main-2f19548` (`2f195480e87224fb5b1cf065a3d769ee75c309cb`, main just before the v25 publish). Older `backup/main-*` branches were pruned (`backup/main-e2da7b3`, `backup/main-cdd31b7`, `backup/main-c1495a3`, `backup/main-6dcac5c`, `backup/main-c73622c`, and `backup/main-79f3dff` deleted); `milestone/v16` was already deleted. `book-notes` holds the paraphrased book notes (`docs/source-notes/`), script backups (`docs/content-scripts/`) and a mirror of this file; it is not the site.
 
 **VERA ASKS authoring guide (2026-12-12, `handover-2`):** new `docs/VERA-ASKS-AUTHORING.md` (docs only, no game file changed, still v18), linked from `docs/HANDOVER.md` section 7 and `README.md`. Published on `main` at `2deb916`. Tarball: store `handover-2/site-final.tar.gz`, sha256 `acbe4f3ea4b93b38eb96aa6ebcb0ae6bca2cf3f79d76999df2af4374e2e85aa1`.
 
@@ -387,3 +392,7 @@ Done: pulley-ship toy rebuilt; hub tiles with large icons; Professor Mode; **#14
 ## v26 (published) · Sat 2026-12-12, 4:11 PM ET
 - Teaser video is the app intro (gate, theater, hub replay).
 - Archive: backups/v26-teaser/site-v26-teaser-overlay.tar.gz (+ .sha256), sha256 `4f90219535a77880502e465e3b497fdaac1b846684f0791cdd7d58addc7e0b74`. Published main SHA: `7e22cf5ff477ab2aff024098b73dc22a549e9c7b` (`7e22cf5`). Backup `backup/main-f8bb111`.
+
+## v28 (LIVE on GitHub Pages) · Sat 2026-12-12, 7:07 PM ET
+- Professor Mode Show Answers + Plug Them In, Demo Mode + magic link, Workshop hub Toys/Checkrides launchers, Chapter Lab Archive thumbs, heavy-math UI strip.
+- Archive: backups/v28-demo-prof/site-v28-overlay.tar.gz (+ .sha256), sha256 `a64540fa03432a6b1aa62beed90a8597d15f8f5aaac16a75fdc32f273df8fc79`. Backup `backup/v27-pre-v28-20261212` at `77df0077f1ca641a3161abb0fc30915074cf179c`.

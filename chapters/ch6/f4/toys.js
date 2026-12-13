@@ -29,7 +29,7 @@ function sorter(box){const S=stage(box),c=S.ctx,rd=el('p',{class:'readout'});box
 function flipper(box,o){const S=stage(box),c=S.ctx,rd=el('p',{class:'readout'});box.appendChild(rd);const row=el('div',{class:'row'});box.appendChild(row);
  const P=o.pairs,st={b:0,j:0};const sl=slider(row,'Observer speed',0,0.99,0.005,0,x=>x.toFixed(3)+'c',x=>{st.b=x;txt()});sl.input.style.minWidth='280px';
  if(P.length>1)P.forEach((p,j)=>btn(row,'PAIR '+p[0],'',()=>{st.j=j;txt()}));
- const dtp=()=>{const p=P[st.j],g=1/Math.sqrt(1-st.b*st.b);return g*(p[1]-st.b*p[2])};
+ function dtp(){const p=P[st.j],g=1/Math.sqrt(1-st.b*st.b);return g*(p[1]-st.b*p[2])};
  function txt(){const p=P[st.j],d=dtp();rd.textContent=(P.length>1?'PAIR '+p[0]+': Δt '+p[1]+' h, Δx '+p[2]+' light-h · ':'LUNCH→PARTY ')+'OBSERVER '+st.b.toFixed(3)+'c · Δt′ '+d.toFixed(2)+' h · '+(Math.abs(d)<0.02?'same moment':d>0?(P.length>1?'order kept':'lunch first'):(P.length>1?'ORDER FLIPPED':'party first'))}
  S.loop(()=>{c.clearRect(0,0,900,420);axes(c,st.b);const p=P[st.j],x2=PX(Math.min(8,p[2])),y2=PY(Math.min(6.5,p[1]*(p[2]>8?8/p[2]:1)));
   c.fillStyle='#ff9a5a';c.beginPath();c.arc(OX,OY,8,0,7);c.fill();c.beginPath();c.arc(x2,y2,8,0,7);c.fill();c.strokeStyle='rgba(255,154,90,.6)';c.setLineDash([4,4]);c.beginPath();c.moveTo(OX,OY);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);

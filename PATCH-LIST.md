@@ -4,6 +4,14 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v28 (2026-12-12 ET)
+- **added** (t83u) Professor/Demo Mode SHOW ANSWERS + PLUG THEM IN on every Toy and Field Test (I-IX).
+- **added** (t85u-t87u) Demo Mode: hub DEMO MODE button (PW_DEMO_BTN), parent passcode, ?demo= magic link.
+- **added** (t84u) Hub buttons ALL TOYS & FIELD TESTS / ALL CHECKRIDES; chapter-picker LAB ARCHIVES half-size cards; heavy-math cautions removed from the UI (kept in source).
+- **fixed** VI.3 / VI.4 toy ReferenceError on mission open (pre-existing since v23).
+- **open / test on iPad:** PLUG THEM IN on real-time toys: Motor Rhythm (V.3) and Shake the Magnet M1 (V.4) are rhythm/drag skills, so the pop-up explains the timing but has nothing to plug; Shutter Duty (IV.4) M1/M2 plug completes the run; III.4 expert card, III.6 rounds, IV.1 M1 line, IV.2 M2/M3, IV.5 toy and V.1 M3 show the answer text only (no plug). Some hook-based plugs (II.2 M1 flags, II.4, III.3 M3, V.4 FT etc.) set internal state without moving every on-screen control; press the toy's own CHECK/FIRE after plugging.
+- **open:** Gerry's master PDF of all checkride questions, toys and Field Tests (heavy-math flags preserved in vera-data.js as heavy:1 + heavyNote).
+
 ## v27 (2026-12-12 ET)
 - **added** (t81u) Chapter IX · INTEGRATION: THE WHOLE MACHINE (IX.1-IX.5, Kill One Law, Kill One System, ALL-UP TEST, Unfinished Blueprints + Avram's card).
 - **open / test on iPad:** Kill One Law flip animation and overlays; Kill One System split-image wipe; ALL-UP TEST difficulty and the six HEAVIER MATH items; first-swing toys in portrait; Avram card title plate over the closer art for non-default picks.

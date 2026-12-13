@@ -12,7 +12,7 @@ DONE8="localStorage.setItem('pw.v1',JSON.stringify({ch:{1:{built:true,subs:{2:tr
 OVF="(()=>{const W=innerWidth;const o=[];if(document.documentElement.scrollWidth>W+1)o.push('page '+document.documentElement.scrollWidth+'>'+W);document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.right>W+2&&getComputedStyle(e).position!=='fixed'&&!e.closest('.tabs')&&!e.closest('[hidden]'))o.push(e.tagName+'.'+(e.className||'')+' r='+Math.round(r.right))});return o.slice(0,5)})()"
 IMG="(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');await new Promise(r=>setTimeout(r,700));return [...document.querySelectorAll('img')].filter(i=>i.offsetParent!==null||i.closest('.sec:not([hidden])')).filter(i=>!(i.complete&&i.naturalWidth>0)).map(i=>i.src)})()"
 ok(subprocess.run("grep -rIil 'not in the boo[k]' --exclude-dir=.git chapters/ch9 assets index.html sw.js",shell=True,capture_output=True,text=True).stdout.strip()=='','no forbidden outside-the-book label')
-sw=open('sw.js').read();ok("CACHE='pw-v27'" in sw and 'chapters/ch9/f1/toy.js' in sw,'sw pw-v27 precaches Ch IX');ok("build v27" in open('assets/js/admin.js').read(),'admin build v27')
+sw=open('sw.js').read();ok("CACHE='pw-v28'" in sw and 'chapters/ch9/f1/toy.js' in sw,'sw pw-v28 precaches Ch IX');ok("build v28" in open('assets/js/admin.js').read(),'admin build v28')
 import re
 arts=re.findall(r"'([a-z0-9-]+)'\]\.map\(n=>'assets/art/ch9/'",sw)
 names=re.search(r"\.\.\.\[([^\]]*)\]\.map\(n=>'assets/art/ch9/'",sw).group(1)

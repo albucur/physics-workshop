@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>All Toys &amp; Field Tests — Build the Suit</title>
+<link rel="stylesheet" href="assets/css/shared.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+ body{background:radial-gradient(70% 45% at 50% -5%,rgba(255,184,74,.22),transparent 65%),var(--bg)}
+ .wrap{max-width:1040px;margin:0 auto;padding:18px 18px 40px}
+ .top h1 small{display:block}
+ .chs{margin:18px 0 6px;font:800 0.8125rem var(--head);letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+ .lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ @media(max-width:700px){.lgrid{grid-template-columns:1fr}}
+ .lcard{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+ .lcard h3{margin:0;font:800 0.9375rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+ .lcard h3 small{display:block;color:var(--dim);font-size:0.6875rem;letter-spacing:.14em;margin-bottom:2px}
+ .lrow{display:flex;flex-wrap:wrap;gap:8px}
+ .lrow a{flex:1 1 180px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);border:1.5px solid #2d4f96;background:#0e1d40;font-weight:700;font-size:0.875rem;min-width:0}
+ .lrow a .k{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:var(--cyan);color:#021a22;white-space:nowrap}
+ .lrow a.ft .k{background:var(--amber);color:#2a1a00}
+ .lrow a .st{color:var(--ok);font-size:0.75rem;white-space:nowrap}
+ .lrow a.lock{opacity:.5;pointer-events:none;border-style:dashed}
+ .vcard{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .vcard .meta{color:var(--dim);font-size:0.8125rem;margin-top:3px}
+ .cert{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:#0d3a24;color:var(--ok);border:1px solid var(--ok)}
+ .pend{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:#1a2a50;color:#8fb2ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="index.html">◀ Workshop</a><h1 class="hd"><small>WORKSHOP SHORTCUT</small>All Toys &amp; Field Tests</h1></div>
+ <p class="lead">Every toy and Field Test in the suit, by chapter. Tap one to jump straight onto its tab.</p>
+ <div id="list"></div>
+</div>
+<script src="assets/js/chapters.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/toys-index.js"></script>
+<script>
+(function(){
+ const R=['','I','II','III','IV','V','VI','VII','VIII','IX'],L=document.getElementById('list');let last=0,grid=null;
+ const chName=n=>n===9?PW_CH9.part:(PW_CHAPTERS.find(c=>c.n===n)||{}).part;
+ const open=n=>window.PW_ADMIN||n===9||((PW_CHAPTERS.find(c=>c.n===n)||{}).status==='open');
+ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ PW_TOYS.forEach(t=>{
+  if(t.ch!==last){last=t.ch;const h=document.createElement('h2');h.className='chs';h.textContent='Chapter '+R[t.ch]+' · '+chName(t.ch);L.appendChild(h);grid=document.createElement('div');grid.className='lgrid';L.appendChild(grid)}
+  const c=PW_STORE.chapter(t.ch),ts=(c.toy||{})[t.k]||((c.subs||{})[t.k]?1:0),fs=(c.ft||{})[t.k]||0,ok=open(t.ch);
+  const base='chapters/ch'+t.ch+'/f'+t.k+'/index.html',noHash=(t.ch===9&&(t.k===2||t.k===5));
+  const d=document.createElement('div');d.className='lcard';
+  d.innerHTML='<h3><small>'+R[t.ch]+'.'+t.k+(t.title?' · '+esc(t.title):'')+'</small></h3><div class="lrow">'+
+   '<a class="toy'+(ok?'':' lock')+'" href="'+base+(noHash?'':'#toy')+'"><span>'+esc(t.toy||'Toy')+'</span><span class="st">'+(ts?'★'.repeat(Math.min(3,ts)):'')+'</span><span class="k">TOY</span></a>'+
+   (t.hasFt?'<a class="ft'+(ok?'':' lock')+'" href="'+base+'#field"><span>'+esc(t.ft||'Field Test')+'</span><span class="st">'+(fs?'★'.repeat(fs):'')+'</span><span class="k">FIELD TEST</span></a>':'')+'</div>';
+  grid.appendChild(d)});
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body></html>

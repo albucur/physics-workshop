@@ -7,7 +7,7 @@ function adder(box,o){const S=stage(box),c=S.ctx,rd=el('p',{class:'readout'});bo
  if(o.mode==='mass')sl=slider(row,'Suit speed',0,0.995,0.005,0,x=>x.toFixed(3)+'c',x=>{st.b=x;txt()});
  function stage1(){st.n++;st.naive=+(st.naive+0.6).toFixed(1);st.real=add(st.real,0.6);st.flash=1;txt();return st.real}
  function reset(){st.n=0;st.naive=0;st.real=0;st.show=0;txt()}
- const gam=b=>1/Math.sqrt(1-b*b);function sp(){return o.mode==='mass'?st.b:st.real}
+ function gam(b){return 1/Math.sqrt(1-b*b)}function sp(){return o.mode==='mass'?st.b:st.real}
  function txt(){const b=sp();rd.textContent=o.mode==='ships'?'EACH SHIP 0.75c (station view) · NAIVE CLOSING 1.50c · PILOT MEASURES '+add(.75,.75).toFixed(2)+'c':'STAGES '+st.n+' · NAIVE '+st.naive.toFixed(1)+'c · REAL '+(o.mode==='mass'?st.b.toFixed(3):st.real.toFixed(4))+'c · SUIT '+Math.round(M0*gam(b))+' kg'}
  const X=b=>60+b*640;
  S.loop(dt=>{st.t+=dt;st.show+=(sp()-st.show)*Math.min(1,dt*4);st.flash=Math.max(0,st.flash-dt*2);c.clearRect(0,0,900,420);c.font='14px sans-serif';c.textAlign='center';
