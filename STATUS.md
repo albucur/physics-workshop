@@ -1,6 +1,6 @@
 # STATUS: Build the Suit (Physics Workshop)
 
-Kept by the bot and updated after every step. Last updated: Sun 2026-12-13, 3:00 AM ET (v32 is LIVE on GitHub Pages).
+Kept by the bot and updated after every step. Last updated: Sun 2026-12-20, ~4 PM ET (v32 zero-start handover committed on GitHub `main`; v32 is LIVE on GitHub Pages, app unchanged).
 Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/store-13b0c2c3-487f-4374-bcd2-26c007576d80/backups/` (short: **store:**). The previous bot's store root was `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/`; the older store folders named below (`build-vera3`, `handover-1`, `handover-2`, …) live there.
 
 | Where | Meaning |
@@ -10,6 +10,14 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 | box | working copy on the bot's computer (lost if the computer is updated) |
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
+
+## ★ HANDOVER v32 AND PENDING ITEMS · Sun 2026-12-20 (ET)
+- **Live: v32** (published Sun 2026-12-13, 3:00 AM ET). Nothing has been built or published since. The zero-start handover (README, `docs/HANDOVER.md` v4, `docs/HANDOVER-MAP.md`, this file, `handover/`) was approved by Gerry and committed on `main` on Dec 20 (docs and `handover/` only; no app file changed). Start at `README.md`. The same package is in one zip, `build-the-suit-handover-v32.zip`, on the GitHub release handover-v32: https://github.com/albucur/physics-workshop/releases/tag/handover-v32
+- **Pending (logged Tue 2026-12-15, 12:33 PM ET; no rebuild yet):** bug: V.4 Field Test scenario text in `chapters/ch5/f4/index.html` has stray markdown asterisks in the HTML (`*Scenario.** *The suit...`); they likely show on screen. Still present in v32. Fix in the next patch.
+- **Pending (logged Tue 2026-12-15, 7:55 PM ET; scheduled for the next rebuild):** feature: make the learner's name a setting instead of hard-wired "Avram". About 460 hard-coded mentions in roughly 110 files (story dialogue, speaker labels, image alt text, VERA ASKS questions, Lab Archive records). Plan: one name placeholder and a single name setting that stays Avram by default (no name prompt for now; a generic-user onboarding may come in a future build); test with an unusual name to catch misses. The learner stays a boy and the art does not change. The recorded teaser and intro narration say "Avram", so a generic user would need a name-free narration version (same locked voices).
+- **Future build, not scheduled (Dec 16 plan; Dec 20 work plan v4):** chapters "3.5" (after III, Applied Newton, suit system Gyros & Suspension) and "5.5" (after V, Wires, Waves and Lenses, suit system Comms & Optics). Plan: `handover/plans/future/build-the-suit-interlude-chapters-work-plan-v4.pdf` (+ .docx). Summary and open decisions: `docs/HANDOVER.md` section 19.
+- **Backup branches on GitHub:** after the handover commit, the two newest backups are kept: `backup/main-f1ea7f5` (main just before the handover commit) and `backup/v31-pre-v32-20261213`. On Dec 20, with Gerry's OK, the seven older backup branches were pruned (`backup/v30-pre-v31-20261213` and six older ones); every state remains in `main`'s git history. See README branch map.
+- Source of the Dec 15 entries: the previous bot's local `/workspace/v32-build/STATUS.md` and store `backups/status/STATUS-20261215.md` (identical), copied to `handover/status-history/`.
 
 ## 0. v32 milestone (LIVE on GitHub Pages) · Sun 2026-12-13, 3:00 AM ET
 **v32 = higher-bitrate 720p intro teaser (15,968,160 bytes, 1280x720 Main L3.1, ~609 kb/s video, 96 kb/s AAC, faststart) shown in a centered window capped at its native 1280x720 (scales down on iPad/phone, never upscales), with the full-screen button removed.** Published on GitHub Pages. Built on main v31 (`1e9f8de`). Backup branch `backup/v31-pre-v32-20261213` points at `1e9f8dede6607e0f9111f9e23ba3aac66971e50b` (main just before this publish). Overlay archive: store `backups/v32-teaser-hq/site-v32-overlay.tar.gz` (+ `.sha256`, `.manifest.txt`), sha256 `a118510f77a0c217f8bfbde69851306c661122a150e3fe35e6327a47073a7094`. Cache `pw-v32`, `PW_BUILD='build v32'`. Details: CHANGES.md v32.

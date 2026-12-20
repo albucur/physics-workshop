@@ -1,0 +1,11 @@
+v19-ch2-vera/site-v19-ch2-vera.tar.gz.sha256: df4fada3a65af717f3a2ce97a5063acd0a83b5fc307006650262c205ae64daef  site-v19-ch2-vera.tar.gz
+v20-ch4-vera/site-v20-ch4-vera.tar.gz.sha256: f8fae4d16b34a30991eb62e19581c3acd07e671ebfb3b03f3bcd477dccc8ce1a  site-v20-ch4-vera.tar.gz
+v21-ch5-vera/site-v21-ch5-vera.tar.gz.sha256: 3d1076b679e51cd6a0426419f9628313b6beae59e4719c9bc19728bc12601e26  site-v21-ch5-vera.tar.gz
+v22-patches/site-v22-patches.tar.gz.sha256: dec5a61aefc2a7519c06e82ab1d3c7c51175b3916004f0fde4d06d2c8a0d4eb6  site-v22-patches.tar.gz
+v23-ch6/site-v23-ch6.tar.gz.sha256: 10f5584733e56862e33e0bb2e00608b390cd2e7519499543a321067b1358501e  site-v23-ch6.tar.gz
+v24-ch7/site-v24-ch7.tar.gz.sha256: 64440333bd39248acc3c90efaff9ad19c5891e7c4cc243899af5f24d507ad5af  site-v24-ch7.tar.gz
+v25-ch8/site-v25-ch8.tar.gz.sha256: 3432c3b4847368830eb3a1106c3eb10718edd36a6db0ac674e9bd88f53f57f92  site-v25-ch8.tar.gz
+v26-teaser/site-v26-teaser-overlay.tar.gz.sha256: 4f90219535a77880502e465e3b497fdaac1b846684f0791cdd7d58addc7e0b74  site-v26-teaser-overlay.tar.gz
+v27-ch9/site-v27-ch9-overlay.tar.gz.sha256: 4d3de27aeb6065c1c7638a618df77fdf979135988dc236579bc14e13233c9b51  site-v27-ch9-overlay.tar.gz
+v28-demo-prof/site-v28-overlay.tar.gz.sha256: a64540fa03432a6b1aa62beed90a8597d15f8f5aaac16a75fdc32f273df8fc79  site-v28-overlay.tar.gz
+v29-ch9-fixes/site-v29-overlay.tar.gz.sha256: a7618a7cadb427b65acbf3088a600f4b28aec91f1b83005be91e4df48013c037  site-v29-overlay.tar.gz

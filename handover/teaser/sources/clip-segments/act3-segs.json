@@ -1,0 +1,30 @@
+[
+ {
+  "name": "billiard",
+  "video": "/workspace/teaser-build/clips/raw/page@48d395a7196735a64e8742b0d162758d.webm",
+  "start": 1.9514844417572021,
+  "end": 8.794931173324585,
+  "errs": []
+ },
+ {
+  "name": "stairs",
+  "video": "/workspace/teaser-build/clips/raw/page@c2da142014aafd000e5a4b2df535c1fe.webm",
+  "start": 2.0819590091705322,
+  "end": 14.94864273071289,
+  "errs": []
+ },
+ {
+  "name": "bottle",
+  "video": "/workspace/teaser-build/clips/raw/page@95b4ea761a65a370c4327cfbdc152c4f.webm",
+  "start": 2.199903726577759,
+  "end": 12.236526727676392,
+  "errs": []
+ },
+ {
+  "name": "field",
+  "video": "/workspace/teaser-build/clips/raw/page@10a5772fe14365dc6dffc1ccb454a104.webm",
+  "start": 2.1032581329345703,
+  "end": 10.698744297027588,
+  "errs": []
+ }
+]

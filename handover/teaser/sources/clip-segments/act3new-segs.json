@@ -1,0 +1,23 @@
+[
+ {
+  "name": "cannon",
+  "video": "/workspace/teaser-build/clips/raw/page@8d2fdba22598160e9d42ce0792f747f8.webm",
+  "start": 2.494612455368042,
+  "end": 18.407870531082153,
+  "errs": []
+ },
+ {
+  "name": "demon",
+  "video": "/workspace/teaser-build/clips/raw/page@55e9950094cbcca20788648ee74a219c.webm",
+  "start": 1.9357717037200928,
+  "end": 11.252596139907837,
+  "errs": []
+ },
+ {
+  "name": "dice",
+  "video": "/workspace/teaser-build/clips/raw/page@70d94b4b85b197efe8f0e6fc499d39fb.webm",
+  "start": 1.9789862632751465,
+  "end": 8.667779922485352,
+  "errs": []
+ }
+]

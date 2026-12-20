@@ -1,0 +1,16 @@
+[
+ {
+  "name": "ellipse",
+  "video": "/workspace/teaser-build/clips/raw/page@af4efbe7e97fc60f96ca2fa6eb9a5a9e.webm",
+  "start": 1.8808743953704834,
+  "end": 20.828444004058838,
+  "errs": []
+ },
+ {
+  "name": "ln",
+  "video": "/workspace/teaser-build/clips/raw/page@153b61161f0892fbaaea88cf21da9263.webm",
+  "start": 2.0461528301239014,
+  "end": 19.523635387420654,
+  "errs": []
+ }
+]

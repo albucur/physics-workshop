@@ -4,6 +4,11 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## Handover note · Sun 2026-12-20 (ET)
+- v31 and v32 are **live** (v32 published Sun 2026-12-13, 3:00 AM ET). The headings below that say "built locally, awaiting owner sign-off" are stale wording from before the publish.
+- **open / bug** (logged Tue 2026-12-15, 12:33 PM ET) V.4 Field Test scenario text in `chapters/ch5/f4/index.html` has stray markdown asterisks (`*Scenario.** *The suit...`); still present in v32. Fix in the next patch.
+- **planned feature** (logged Tue 2026-12-15, 7:55 PM ET; next rebuild) Learner name as one setting, default Avram, no prompt for now. See STATUS.
+
 ## v32 (2026-12-13 ET) (built locally, awaiting owner sign-off)
 - **fixed** (t122u-t124u) Intro teaser swapped to the approved higher-bitrate 720p encode (15,968,160 bytes, ~609 kb/s) and shown in a centered window capped at its native 1280x720, so it never stretches above native resolution on big screens; the full-screen button is removed.
 - **open / test on iPad:** confirm the 16 MB teaser starts quickly on real Safari over the iPad's connection.
@@ -11,7 +16,7 @@ Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 ## v31 (2026-12-13 ET) (built locally, awaiting owner sign-off)
 - **fixed** (t119u/t120u) Intro teaser compressed to 720p / 7.4 MB with faststart; service worker never touches media or Range requests; MP4 never precached.
 - **fixed** (t120u) Removed the big horizontal Jupiter "CLASSIFIED" box on the Checkride landing; the locked Jupiter tile on the tier bar is enough.
-- **open / test on iPad:** teaser start-up time and scrubbing on real Safari over a slow connection; the 1080p master is in the store if 720p looks soft on the iPad Pro.
+- **open / test on iPad:** teaser start-up time and scrubbing on real Safari over a slow connection; the 1080p master is on `main` at `handover/teaser/video/build-the-suit-teaser-1080p-master.mp4` if 720p looks soft on the iPad Pro.
 
 ## v30 (2026-12-13 ET)
 - **content** (t116u) Jupiter tier locked for now; its 14 numeric items are banked. A notched-up Jupiter batch is a future milestone.

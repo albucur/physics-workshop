@@ -1,0 +1,11 @@
+Kids character kit (Avram ~14, drums, blue hair; Yohan 9, guitar, dark curls)
+
+1. Import SKILL.md as the skill "kids-character-kit".
+2. Copy the refs/ folder to /workspace/shared-refs/character-kit/ on the bot's computer
+   (the skill points at that path).
+
+Face locks (the renderings we settled on):
+- Yohan: refs/yohan/canonical/yohan-ski-fav.png
+- Avram: refs/avram/variations/avram-bunk-relaxed.png and avram-kit-practice.png
+  (canonical: refs/avram/canonical/avram-arena-drums.png, avram-bunk-stretch.png)
+- Both together: refs/both/avram-yohan-canonical-bunkbed.jpg
