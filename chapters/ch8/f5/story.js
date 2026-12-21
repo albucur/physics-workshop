@@ -5,7 +5,7 @@ window.CH8_F5_STORY=[
   ['v','Fermi took Chadwick’s neutrons and fired them at everything in the periodic table, element by element. Lots of things became radioactive.'],
   ['v','Then a surprise: put a block of wax in the way and the effect got much STRONGER.'],
   ['a','Slower is better?']]},
- {img:'../../../assets/art/ch8/p31.jpg',alt:'A cyan hologram of a fast neutron bouncing off many light hydrogen nuclei like a billiard ball off equal balls, slowing with each hit; beside it a slow neutron lingering near a large nucleus and being swallowed; Avram racks invisible billiard balls',lines:[
+ {img:'../../../assets/art/ch8/p31.jpg',alt:'A cyan hologram of a fast neutron bouncing off many light hydrogen nuclei like a billiard ball off equal balls, slowing with each hit; beside it a slow neutron lingering near a large nucleus and being swallowed; Avi racks invisible billiard balls',lines:[
   ['v','Wax is full of hydrogen: balls the same mass as a neutron. Each bump knocks a lot of its speed off, like billiards.'],
   ['v','A slow neutron hangs around a nucleus longer and is much more likely to be swallowed.'],
   ['a','So you want to slow them down. With something light.'],
@@ -26,7 +26,7 @@ window.CH8_F5_STORY=[
   ['g','It did not work very well. Bits leaked and got printed.'],
   ['g','Next morning, the telephone: Oppenheimer, calling long-distance from California. “What is going on?”'],
   ['v','Everyone understood the same thing at once. Each fission gives off more neutrons.']]},
- {img:'../../../assets/art/ch8/p35.jpg',alt:'A cyan hologram of a chain: one neutron splits one nucleus, which releases two or three neutrons, which split two or three more, branching into a glowing tree; a second version beside it where most branches are caught by grey rods and the tree stays the same width; Vera stands still, not scrolling; Avram watches the branching tree grow',lines:[
+ {img:'../../../assets/art/ch8/p35.jpg',alt:'A cyan hologram of a chain: one neutron splits one nucleus, which releases two or three neutrons, which split two or three more, branching into a glowing tree; a second version beside it where most branches are caught by grey rods and the tree stays the same width; Vera stands still, not scrolling; Avi watches the branching tree grow',lines:[
   ['v','About two and a half neutrons per fission. If more than one of them, on average, causes another fission, the numbers multiply every step. In a fraction of a second.'],
   ['v','Let it run away and you get a bomb. That was built, and it was used. It’s serious, and it stays serious.'],
   ['a','And if exactly one goes on each time?'],
@@ -37,7 +37,7 @@ window.CH8_F5_STORY=[
   ['v','He pulled the control rods out bit by bit, doing sums on a slide rule. Mid-afternoon, the count stopped levelling off. It held itself going. The first chain reaction anyone ever controlled.'],
   ['a','Someone had an axe?'],
   ['v','To cut a rope and drop a safety rod if needed. Low-tech backup. Good engineering.']]},
- {img:'../../../assets/art/ch8/p37.jpg',alt:'The suit from behind: a row of slim silver control rods slides into a sleeve on the spine channel, a steady, even cyan glow between them; Avram watches a level bar hold perfectly flat; Vera nods once',lines:[
+ {img:'../../../assets/art/ch8/p37.jpg',alt:'The suit from behind: a row of slim silver control rods slides into a sleeve on the spine channel, a steady, even cyan glow between them; Avi watches a level bar hold perfectly flat; Vera nods once',lines:[
   ['n','ROD CONTROLLER: READY TO INSTALL. CORE: 5 OF 7.'],
   ['v','Your spine now carries a reactor’s brain: the bit that keeps it at exactly one.'],
   ['a','Exactly one. Not more.'],

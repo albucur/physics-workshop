@@ -29,7 +29,7 @@ for c in ex:
 heavy = sorted((c, i['id'], i['hn']) for c in ex for i in ex[c] if i['heavy'])
 chk(len(heavy) == 12, 'heavy/heavyNote flags intact in source: %d' % len(heavy))
 cfg = open('assets/js/vera-config.js').read()
-chk("preflightCounts:{2:4,3:4,4:6,5:6,6:2,7:2,8:3,9:2}" in cfg, 'vera-config preflightCounts matches the data files')
+chk("preflightCounts:{2:4,3:4,10:4,4:6,5:6,6:2,7:2,8:3,9:2}" in cfg, 'vera-config preflightCounts matches the data files')
 txt = ''
 for f in glob.glob('**/*', recursive=True):
     if os.path.isfile(f) and f.endswith(('.js', '.html', '.md', '.css', '.json')) and not f.startswith(('tools/', 'preview/')):

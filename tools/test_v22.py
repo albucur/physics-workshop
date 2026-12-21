@@ -13,7 +13,7 @@ DONE="localStorage.setItem('pw.v1',JSON.stringify({ch:{1:{built:true,subs:{2:tru
 # static: no old outside-the-book label anywhere outside .git
 hits=subprocess.run("grep -rIil 'not in the boo[k]' --exclude-dir=.git .",shell=True,capture_output=True,text=True).stdout.split()
 ok(not hits,f'no old outside-the-book label anywhere ({hits})')
-ok('BONUS' in open('assets/js/sourcecode.js').read(),'BONUS label kept')
+ok('BONUS' not in open('assets/js/sourcecode.js').read(),'BONUS label stripped (v33)')
 try:
  with sync_playwright() as p:
   br=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])

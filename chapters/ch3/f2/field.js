@@ -1,5 +1,5 @@
 /* III.2 Field Test "Ghost Mass" (CASE FILE). Map scale 1 px = 10 km. Hidden mass X; P1 1,000 km away reads 2.0 mm/s², P2 2,000 km away reads 0.50 mm/s².
-   GM = a·r² = 0.002 m/s² × (10⁶ m)² = 2×10⁹ m³/s² → M = GM/G = 3.0×10¹⁹ kg (G = 6.67×10⁻¹¹, BONUS DATA). P3 is 1,500 km from X: 2.0 × (1000/1500)² = 0.89 mm/s².
+   GM = a·r² = 0.002 m/s² × (10⁶ m)² = 2×10⁹ m³/s² → M = GM/G = 3.0×10¹⁹ kg (G = 6.67×10⁻¹¹, given data). P3 is 1,500 km from X: 2.0 × (1000/1500)² = 0.89 mm/s².
    Stars: X within 50 km · mass within ±10% · reading 3 within ±8%. Hook: window.PW_FT32={place(xKm,yKm),mass(kg),predict(a),check(),stars,truth}. */
 (function(){
  const {el,slider,btn,canvas,ft,stars}=CH3, root=document.getElementById('ft-root');
@@ -33,7 +33,7 @@
  const ms=slider(r,'Mass',18,21,.01,st.logm,v=>{const e=Math.floor(v),m=Math.pow(10,v-e);return m.toFixed(2)+'×10'+SUP(e)+' kg'},v=>st.logm=v);
  ms.input.style.minWidth='240px';
  const ps=slider(r,'Probe 3 reading',.1,3,.01,st.a3,v=>v.toFixed(2)+' mm/s²',v=>st.a3=v);
- const hint=el('p',{class:'small'});hint.innerHTML='Mass from one reading: <i>GM = a·r²</i>, then <i>M = GM / G</i> with G = 6.67×10⁻¹¹ <span class="badge-bonus">BONUS DATA</span>';box.appendChild(hint);
+ const hint=el('p',{class:'small'});hint.innerHTML='Mass from one reading: <i>GM = a·r²</i>, then <i>M = GM / G</i> with G = 6.67×10⁻¹¹ <span class="badge-bonus">given data</span>';box.appendChild(hint);
  const out=el('div',{class:'out'}),say=el('div',{class:'vsay'}),sc=el('p',{class:'readout'});
  const r2=el('div',{class:'row'});box.appendChild(r2);btn(r2,'CHECK','primary',()=>check());box.appendChild(out);box.appendChild(say);root.appendChild(sc);
  say.innerHTML='<b>VERA</b>Two arrows, one crossing. Then the size of the pull tells you the weight.';

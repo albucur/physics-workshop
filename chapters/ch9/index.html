@@ -32,7 +32,7 @@
  <div class="cap">
   <p class="ln s-n">Spaceport Ferrum. Dusk. Eight rings light up around the suit, one by one.</p>
   <p class="ln s-v"><b>VERA</b> Eight systems online. Every one passed its own test. Do you know what that proves?</p>
-  <p class="ln s-a"><b>AVRAM</b> That I’m a genius.</p>
+  <p class="ln s-a"><b>AVI</b> That I’m a genius.</p>
   <p class="ln s-v"><b>VERA</b> That each part works alone. Parts that pass alone fail together all the time. Today we test the whole machine.</p>
   <p class="ln s-f"><b>FEN</b> (from behind a crate) I labelled the main switch. It says “main”. Is that the main one?</p>
   <p class="ln s-v"><b>VERA</b> Intern. Step away from the switch.</p>
@@ -49,7 +49,7 @@ const SUBS=[
  {n:2,t:'Nature Is the Ultimate Referee',who:'Referee Rulings v9.1–v9.8',q:'Eight showdowns you already played. No retelling: each time, find the assumption everyone made without checking.',href:'f2/index.html',img:'../../assets/art/ch9/referee-hero.jpg'},
  {n:3,t:'Kill One System',who:'The Censor’s Desk · Fen’s vibe pitch',q:'The biggest law of all. Four breakers on my desk: printing, rival patrons, societies and letters, the freedom to leave. Pick one. I stamp it. Watch the dominoes.',href:'f3/index.html',img:'../../assets/art/ch9/censor-desk.jpg'},
  {n:4,t:'ALL-UP TEST',who:'VERA ASKS · Preflight · Moon · Mars · Earth · Jupiter 🔒',q:'Every system flies together for the first time. No partial credit for parts that worked alone.',href:'vera.html',img:'../../assets/art/ch9/allup-briefing.jpg',vera:1},
- {n:5,t:'The Unfinished Blueprints',who:'Future Lab Archive · Geo · Avram',q:'Four problems nobody has finished. Geo zooms out over two thousand years. Then you pick one and stamp your own card.',href:'f5/index.html',img:'../../assets/art/ch9/geo-zoom-ribbon.jpg',final:1}];
+ {n:5,t:'The Unfinished Blueprints',who:'Future Lab Archive · Geo · Avi',q:'Four problems nobody has finished. Geo zooms out over two thousand years. Then you pick one and stamp your own card.',href:'f5/index.html',img:'../../assets/art/ch9/geo-zoom-ribbon.jpg',final:1}];
 const c9=PW_STORE.chapter(9),subs=c9.subs||{},toy=c9.toy||{},v=c9.vera||{},g=document.getElementById('subs');
 const st=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';const ready=window.PW_ADMIN||PW_STORE.chapterDone(9);
 SUBS.forEach(s=>{const done=s.vera?!!v.cert:!!subs[s.n];const lock=s.vera&&!ready;const a=document.createElement('a');a.href=s.href;a.className='sub play'+(done?' done':'')+(lock?' lockd':'');

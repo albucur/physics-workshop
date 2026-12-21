@@ -1,5 +1,5 @@
 /* IV.2 Field Test "Brake Heat" (FORECAST). E = m·g·h = 120 × 9.81 × 20 = 23,544 J per landing, three landings 70,632 J; ΔT = E/(m_r·c).
-   Water c 4186, oil c 2000 J/kg·°C (BONUS DATA). Start 30 °C, seals fail above 90 °C. Lightest safe: water 0.5 kg (63.7 °C), oil 0.75 kg (77.1 °C).
+   Water c 4186, oil c 2000 J/kg·°C. Start 30 °C, seals fail above 90 °C. Lightest safe: water 0.5 kg (63.7 °C), oil 0.75 kg (77.1 °C).
    Stars: forecast (first try) within ±2 °C of 63.7 · first water choice 0.5 kg · first oil choice 0.75 kg. Hook: window.PW_FT42. */
 (function(){
  const {el,btn,ft,stars}=CH4, root=document.getElementById('ft-root');
@@ -7,7 +7,7 @@
  const st={step:1,fcTries:0,got:[false,false,false],best:0,first:{water:null,oil:null},pick:null};
  const box=el('div',{class:'box'});root.appendChild(box);const hd=el('p',{class:'readout'});box.appendChild(hd);const body=el('div');box.appendChild(body);
  const out=el('div',{class:'out'});box.appendChild(out);const say=el('div',{class:'vsay'});say.innerHTML='<b>VERA</b>Height times weight times gravity. Then pay it in degrees.';box.appendChild(say);
- box.appendChild(el('p',{class:'small'},'Water 4186, oil 2000 J per kg per °C <span class="badge-bonus">BONUS DATA</span>. g = 9.81 m/s².'));
+ box.appendChild(el('p',{class:'small'},'Water 4186, oil 2000 J per kg per °C <span class="badge-bonus">given data</span>. g = 9.81 m/s².'));
  const sc=el('p',{class:'readout'});root.appendChild(sc);
  const fin=(fl,kg)=>30+E/(kg*C[fl]);
  function score(){const s=st.got.filter(Boolean).length;if(s>st.best){st.best=s;ft(s)}if(st.best===3)say.innerHTML='<b>VERA</b>Three landings, no cooked boots. I\u2019ll allow it.';sc.textContent='Field score: '+stars(st.best)}

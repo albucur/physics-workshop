@@ -1,10 +1,10 @@
 /* Holo-file I.2 "The Old Rulebook & the Lever": STORY panels.
-   lines: [speaker, text] where speaker is 'n' narrator/lab console, 'a' Avram, 'v' Vera.
+   lines: [speaker, text] where speaker is 'n' narrator/lab console, 'a' Avi, 'v' Vera.
    Voice rules: docs/HANDOVER.md "Cast and voice guide". Facts: docs/source-notes/ch1-gamow-notes.md items 4-5 (paraphrased; no quotes).
    Art: assets/art/ch1/p10..p17.jpg (576 px wide, from tools/sheets/ch1-I2/). */
 window.CH1_I2_STORY=[
- {img:'../../../assets/art/ch1/p10.jpg',alt:'Avram strains to lift a huge crate; the suit stands with limp arms; Vera is unimpressed',lines:[
-  ['n','LAB STATUS: ARMS: WEAK. AVRAM: STRAINING.'],
+ {img:'../../../assets/art/ch1/p10.jpg',alt:'Avi strains to lift a huge crate; the suit stands with limp arms; Vera is unimpressed',lines:[
+  ['n','LAB STATUS: ARMS: WEAK. AVI: STRAINING.'],
   ['a','Okay, maybe the suit needs to be able to lift things too.'],
   ['v','Maybe. You have been fighting that crate for four minutes. It is winning.'],
   ['a','It\u2019s a heavy crate.'],
@@ -24,7 +24,7 @@ window.CH1_I2_STORY=[
   ['v','He loved geometry so much he asked for a sphere inside a cylinder to be carved on his tomb. In the Sand Reckoner he invented a way to write huge numbers, and counted the grains of sand that would fill a sphere as big as the Earth.'],
   ['a','He was flexing with numbers.'],
   ['v','He was. And his math was pure geometry. No algebra: that came much later, through the Arabs.']]},
- {img:'../../../assets/art/ch1/p14.jpg',alt:'A glowing holographic lever with a big box on the short end and a small box on the long end; Avram holds up two fingers',lines:[
+ {img:'../../../assets/art/ch1/p14.jpg',alt:'A glowing holographic lever with a big box on the short end and a small box on the long end; Avi holds up two fingers',lines:[
   ['n','On the Equilibrium of Planes: postulates first, then propositions.'],
   ['v','He lays down postulates, and the book treats them as so obvious it almost shrugs. Gamow jokes: \u201Cain\u2019t it clear?\u201D'],
   ['a','It\u2019s clear to me.'],
@@ -43,7 +43,7 @@ window.CH1_I2_STORY=[
   ['a','So I can lift the piano with a third of the effort, and just\u2026 move further?'],
   ['v','Gamow\u2019s version: carrying one piano up three floors is the same work as carrying three pianos up one floor.'],
   ['a','I would still rather play drums.']]},
- {img:'../../../assets/art/ch1/p17.jpg',alt:'The red-and-silver suit now has glowing forearm servo cuffs; Avram grins smugly; Vera has a rare small smile',lines:[
+ {img:'../../../assets/art/ch1/p17.jpg',alt:'The red-and-silver suit now has glowing forearm servo cuffs; Avi grins smugly; Vera has a rare small smile',lines:[
   ['n','SERVO STATUS: ONLINE. THE SUIT CAN LIFT HEAVY THINGS WITH LESS PUSH.'],
   ['a','Arms. Called it.'],
   ['v','You called nothing. A man on a beach called it, about 2,300 years ago.'],

@@ -1,7 +1,7 @@
 /* V.4 toy "Shake the Magnet". Drag a bar magnet in and out of a coil; hold FLIP (other thumb) to reverse the coupling on out-strokes.
    Induced push ∝ magnet speed. Charge rate dQ/dt = 0.25·g·s·|v| units/s (v in cm/s, capped at 60), s = +1 for IN with FLIP released or OUT with FLIP held, −1 otherwise.
    Still magnet → 0. Battery 0–100 units. M1 "Twenty Seconds": g = 1, full within 20 s. M2 "Faraday's Rewire": windings one long coil (g 0.35), eight joined at the ends (g 1.5),
-   one helix (g 0.3); 5 s test runs, then full within 12 s (only the parallel winding makes it). Rates from a coil-into-low-resistance-load model (BONUS simplification); the order matches Faraday's notes.
+   one helix (g 0.3); 5 s test runs, then full within 12 s (only the parallel winding makes it). Rates from a coil-into-low-resistance-load model (Simplification); the order matches Faraday's notes.
    Win: M1 + M2. Stars: 1 + (M1 ≤ 15 s) + (M2 picked with ≤ 2 tests). Time-based sim; two-thumb multi-touch via pointerId. Hook: window.PW_INDUCT. */
 (function(){
  const {el,btn,canvas,missions,win,stars}=CH5, root=document.getElementById('induct-root');
@@ -85,7 +85,7 @@
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   if(i===1){const wr=el('div',{class:'row'});b.appendChild(wr);
    Object.keys(WIND).forEach(k=>{const bb=btn(wr,WIND[k].n,'',()=>{wind(k);wr.querySelectorAll('button').forEach(x=>x.classList.remove('primary'));bb.classList.add('primary')});if(k===st.wind)bb.classList.add('primary')});
-   b.appendChild(el('p',{class:'small'},'Same 220 ft of wire every time (Faraday\u2019s October 1831 notes). TEST a winding for 5 s, then RUN: full in 12 s. Rates come from a simple coil-and-load model <span class="badge-bonus">BONUS</span>; the order is Faraday\u2019s own finding.'))}
+   b.appendChild(el('p',{class:'small'},'Same 220 ft of wire every time (Faraday\u2019s October 1831 notes). TEST a winding for 5 s, then RUN: full in 12 s. Rates come from a simple coil-and-load model; the order is Faraday\u2019s own finding.'))}
   const r=el('div',{class:'row'});b.appendChild(r);
   if(i===1)btn(r,'TEST 5 s','',()=>test());
   btn(r,i===0?'START (20 s)':'RUN (12 s)','primary',()=>start());

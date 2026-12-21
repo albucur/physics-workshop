@@ -43,7 +43,7 @@
 <script src="assets/js/toys-index.js"></script>
 <script>
 (function(){
- const R=['','I','II','III','IV','V','VI','VII','VIII','IX'],L=document.getElementById('list');let last=0,grid=null;
+ const R=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'],L=document.getElementById('list');let last=0,grid=null;
  const chName=n=>n===9?PW_CH9.part:(PW_CHAPTERS.find(c=>c.n===n)||{}).part;
  const open=n=>window.PW_ADMIN||n===9||((PW_CHAPTERS.find(c=>c.n===n)||{}).status==='open');
  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));

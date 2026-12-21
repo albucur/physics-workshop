@@ -1,6 +1,6 @@
 /* Holo-file V.4 "The Bookbinder": STORY. Facts: ch5 notes, Faraday (paraphrased; letters and Diary entries summarised). Art: assets/art/ch5/p27..p35.jpg */
 window.CH5_F4_STORY=[
- {img:'../../../assets/art/ch5/p27.jpg',alt:'Avram slumps at his cluttered bench surrounded by cheap parts, a cracked multimeter and a battered soldering iron, scrolling a tablet full of expensive lab equipment; Vera stands behind him holding an old, worn leather-bound book',lines:[
+ {img:'../../../assets/art/ch5/p27.jpg',alt:'Avi slumps at his cluttered bench surrounded by cheap parts, a cracked multimeter and a battered soldering iron, scrolling a tablet full of expensive lab equipment; Vera stands behind him holding an old, worn leather-bound book',lines:[
   ['n','LAB STATUS: POWER CELL DRAINS IN 40 MINUTES.'],
   ['a','The battery runs out too fast. If I had a real lab, with real gear, I could fix it.'],
   ['v','Your lab has a suit in it.'],
@@ -39,10 +39,10 @@ window.CH5_F4_STORY=[
   ['v','Faraday winds two coils on an iron ring, one on each side. Battery on coil A, a needle on coil B. He connects the battery: the needle jumps, wobbles and settles back. He disconnects: it jumps again.'],
   ['a','Only when he switches it.'],
   ['v','Only when the current is CHANGING. Not while it’s steady. That’s the secret everyone missed.']]},
- {img:'../../../assets/art/ch5/p33.jpg',alt:'Avram holds a bar magnet perfectly still inside a coil of copper wire wired to a needle meter, which reads zero; he stares at it; a second inset moment shows him yanking the magnet out and the needle swinging hard; Vera watches with arms folded',lines:[
+ {img:'../../../assets/art/ch5/p33.jpg',alt:'Avi holds a bar magnet perfectly still inside a coil of copper wire wired to a needle meter, which reads zero; he stares at it; a second inset moment shows him yanking the magnet out and the needle swinging hard; Vera watches with arms folded',lines:[
   ['a','So I put a magnet in a coil and leave it there, and the coil fills with electricity.'],
   ['n','THE NEEDLE READS ZERO.'],
-  ['v','LEDGER: AVRAM, ELEVEN. A magnet sitting still makes nothing. Pull it out.'],
+  ['v','LEDGER: AVI, ELEVEN. A magnet sitting still makes nothing. Pull it out.'],
   ['n','HE PULLS. THE NEEDLE SWINGS.'],
   ['v','October 1831, Faraday does exactly that: a bar magnet thrust into a paper tube of coils. In, the needle swings one way. Out, the other way. Every motion, a pulse. Still, nothing.'],
   ['v','He even found eight separate coils joined at the ends worked much better than the same wire as one long coil.'],
@@ -54,7 +54,7 @@ window.CH5_F4_STORY=[
   ['a','Magnets bend light?'],
   ['v','They twist it. Proof that light and magnetism are connected. He predicted it would be fertile. He was right: it’s the next file.'],
   ['v','And all of this with very little maths. He thought in pictures: lines of force. Hold that thought too.']]},
- {img:'../../../assets/art/ch5/p35.jpg',alt:'The suit walks across the lab with small cyan coil rings glowing around its knees and ankles, a charge bar climbing on a holographic readout beside it; Avram inside, helmet open, takes exaggerated big steps; Vera holds a tablet with the readout',lines:[
+ {img:'../../../assets/art/ch5/p35.jpg',alt:'The suit walks across the lab with small cyan coil rings glowing around its knees and ankles, a charge bar climbing on a holographic readout beside it; Avi inside, helmet open, takes exaggerated big steps; Vera holds a tablet with the readout',lines:[
   ['n','REGEN CHARGER Mk I: READY TO INSTALL.'],
   ['v','Magnets in the moving joints, coils around them. Every step pushes a magnet through a coil. Every step tops up the battery.'],
   ['a','The suit charges by walking. That’s so much better.'],

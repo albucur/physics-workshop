@@ -5,7 +5,7 @@
    plug() sets the real controls (range/number/select + input/change events) or calls the page's own test hook, so the UI updates live. */
 (function(){
  if(!window.PW_ADMIN||window.PW_PA)return;
- const m=location.pathname.match(/chapters\/ch(\d)\/f(\d)\//);if(!m)return;
+ const m=location.pathname.match(/chapters\/ch(\d+)\/f(\d)\//);if(!m)return;
  const CH=+m[1],K=+m[2],KEY=CH+'.'+K;
  const $=s=>document.querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
  const fx=(x,d)=>(+x).toFixed(d==null?2:d);
@@ -132,7 +132,7 @@
  A['9.1']={toy:{t:()=>'<p>Kill One Law: for each breaker predict the zone that fails first (its own system). PLUG flips all 9 breakers with the right prediction ('+hook('PW_KOL').breakers.length+' total).</p>',plug:()=>hook('PW_KOL').solveAll()}};
  A['9.2']={toy:{t:'<p>Referee Rulings v9.1–v9.8: every ruling is <b>“nature wins”</b>: pick the hidden assumption that broke. PLUG calls all eight correctly.</p>',plug:()=>hook('PW_REF').solveAll()}};
  A['9.3']={toy:{t:'<p>Kill One System: predict the zone that goes dark for each of the 4 institutional breakers, then follow the domino chain. PLUG solves all four.</p>',plug:()=>hook('PW_KOS').solveAll()}};
- A['9.5']={toy:{t:'<p>Open all four BONUS frontier blueprints, then pick one for Avram’s UNDECRYPTED closer card and stamp it. No wrong answer: any pick passes.</p>',plug:()=>{const P=hook('PW_BLUE');P.names.forEach((n,i)=>{try{P.open(i)}catch(e){}});try{P.pick(0)}catch(e){}}}};
+ A['9.5']={toy:{t:'<p>Open all four frontier blueprints, then pick one for Avi’s UNDECRYPTED closer card and stamp it. No wrong answer: any pick passes.</p>',plug:()=>{const P=hook('PW_BLUE');P.names.forEach((n,i)=>{try{P.open(i)}catch(e){}});try{P.pick(0)}catch(e){}}}};
 
  /* ---------- UI ---------- */
  const css=document.createElement('style');css.textContent='#pa-dlg{position:fixed;inset:0;z-index:2147483002;display:flex;align-items:center;justify-content:center;background:rgba(2,6,15,.78);padding:16px}'+
@@ -147,7 +147,7 @@
  function open(){close();const c=specNow();if(!c)return;const d=document.createElement('div');d.id='pa-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Answers');
   let body='';try{body=typeof c.s.t==='function'?c.s.t():c.s.t}catch(e){body='<p>Answer unavailable: '+e.message+'</p>'}
   const sec=activeSec(),mi=$$('.mtabs button',sec).length?' · M'+(mission(sec)+1):'';
-  d.innerHTML='<div class="pa-box"><h2>ANSWERS · '+(c.w==='toy'?'TOY':'FIELD TEST')+mi+'</h2><div class="pa-sub">'+['','I','II','III','IV','V','VI','VII','VIII','IX'][CH]+'.'+K+' · Professor/Demo Mode only</div><div class="pa-body">'+body+'</div><div class="pa-err" role="status"></div><div class="pa-row">'+
+  d.innerHTML='<div class="pa-box"><h2>ANSWERS · '+(c.w==='toy'?'TOY':'FIELD TEST')+mi+'</h2><div class="pa-sub">'+['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'][CH]+'.'+K+' · Professor/Demo Mode only</div><div class="pa-body">'+body+'</div><div class="pa-err" role="status"></div><div class="pa-row">'+
    '<button type="button" id="pa-close">CLOSE</button>'+(c.s.plug?'<button type="button" class="pri" id="pa-plug">PLUG THEM IN</button>':'')+'</div></div>';
   document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)close()});$('#pa-close').onclick=close;
   const pb=$('#pa-plug');if(pb)pb.onclick=()=>{try{c.s.plug();window.PW_PA_LAST={ok:true,key:KEY,w:c.w};close()}catch(e){window.PW_PA_LAST={ok:false,err:e.message};d.querySelector('.pa-err').textContent='Could not plug in: '+e.message}}}

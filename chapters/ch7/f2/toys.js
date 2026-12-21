@@ -1,4 +1,4 @@
-/* VII.2 toy "Crystal Shot" (v24 canvas sim). Bragg 2d·sinθ = nλ (BONUS formula). d = 0.282 nm; λ1 = 0.154 nm (15.8°, 33.1°, 55.0°); λ2 = 0.100 nm (10.2°, 20.8°, 32.1°). Hook PW_CRYSTAL. */
+/* VII.2 toy "Crystal Shot" (v24 canvas sim). Bragg 2d·sinθ = nλ (Formula). d = 0.282 nm; λ1 = 0.154 nm (15.8°, 33.1°, 55.0°); λ2 = 0.100 nm (10.2°, 20.8°, 32.1°). Hook PW_CRYSTAL. */
 (function(){const {el,btn,slider,stage}=CH7,D=0.282,R=Math.PI/180;
 const peaks=l=>[1,2,3].map(n=>Math.asin(n*l/2/D)/R);
 function table(box,lam,shots){const S=stage(box,900,380),c=S.ctx,rd=el('p',{class:'readout'});box.appendChild(rd);const row=el('div',{class:'row'});box.appendChild(row);

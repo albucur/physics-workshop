@@ -1,6 +1,6 @@
 /* III.5 toy "Rebuild the Rainbow". Toy colour model (band weights are ours): linear RGB per band, all six sum to white.
    Mix = sum of unmasked bands, normalised by its brightest channel; match if every channel is within 0.06 of the target. Display: sRGB hex (gamma 2.2).
-   M1 Three Cards (≤ 3 masks; no lens → no mix). M2 Bow over the Tower: tower 100 m; primary red 42°, violet 40°; secondary red 50°, violet 53° (BONUS DATA).
+   M1 Three Cards (≤ 3 masks; no lens → no mix). M2 Bow over the Tower: tower 100 m; primary red 42°, violet 40°; secondary red 50°, violet 53°.
    Goal A D = 100/tan 42° = 111 m (±4), goal B D = 100/tan 50° = 84 m (±4).
    Stars: 1 + (every card matched within 2 checks) + (M2 both on the first try). Hook: window.PW_PRISM. */
 (function(){
@@ -48,7 +48,7 @@
   [[40,'#8e44ff'],[42,'#ff3b30'],[50,'#ff3b30'],[53,'#8e44ff']].forEach(([a,c],j)=>{const r=a*Math.PI/180;ctx.strokeStyle=c;ctx.globalAlpha=j<2?.9:.5;ctx.lineWidth=j<2?3:2;ctx.beginPath();ctx.moveTo(x0,g);ctx.lineTo(x0+800*Math.cos(r),g-800*Math.sin(r)*.9);ctx.stroke()});ctx.globalAlpha=1;ctx.lineWidth=1;
   ctx.fillStyle='#e5ecf6';ctx.fillRect(x0-12,g-10,24,10);ctx.fillText('DRONE',x0-20,g+34);
   ctx.fillStyle='#e5ecf6';ctx.textAlign='center';ctx.fillText('TOWER 100 m · '+st.D+' m away · top at '+primaryAt(st.D).toFixed(1)+'°',Math.min(tx,W2-140),g-100*sc*.9-12);
-  ctx.textAlign='left';ctx.fillStyle='#9fb4dc';ctx.fillText('bright lines: primary bow (violet 40°, red 42°) · faint: secondary (red 50°, violet 53°, BONUS DATA)',20,20)}
+  ctx.textAlign='left';ctx.fillStyle='#9fb4dc';ctx.fillText('bright lines: primary bow (violet 40°, red 42°) · faint: secondary (red 50°, violet 53°, given data)',20,20)}
  const m=missions(root,['THREE CARDS','BOW OVER THE TOWER'],(i,body)=>{
   if(i===0){const [cv,ctx]=canvas(body,W,H);ctx1=ctx;draw(ctx);
    cv.addEventListener('pointerdown',ev=>{const b=cv.getBoundingClientRect(),x=(ev.clientX-b.left)*W/b.width,y=(ev.clientY-b.top)*H/b.height;if(y<300||y>400)return;const j=Math.floor((x-250)/80);if(j<0||j>5||((x-250)%80)<3||((x-250)%80)>77)return;

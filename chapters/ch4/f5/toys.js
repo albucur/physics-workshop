@@ -1,4 +1,4 @@
-/* IV.5 toy "Spectrum Doctor". Line library (BONUS DATA, standard wavelengths in nm): Na 589 · K 766, 404 · Cu 510, 515, 522 · H 656, 486, 434 · Ca 423, 397, 393.
+/* IV.5 toy "Spectrum Doctor". Line library (given data, standard wavelengths in nm): Na 589 · K 766, 404 · Cu 510, 515, 522 · H 656, 486, 434 · Ca 423, 397, 393.
    Lithium (671, 610) is NOT in the library until flame D is tagged NOT IN LIBRARY. Wien with the book's numbers: λ_peak = 3.0×10⁶ nm·K / T. Stefan: L ∝ T⁴.
    M1 Four Flames: A Na, B Cu, C Na+K (mix), D Li (unknown). Tap library cards to overlay their lines, tag, CHECK (2 checks per flame; the answer is shown after 2 misses).
    M2 Read the Glow: 3000 K (1000 nm), 5000 K (600 nm), 7500 K (400 nm), ±5 %. M3 How Much Brighter: 6000 vs 3000 K → 16× (±10 %), 4500 vs 3000 K → 5.06× (±10 %).
@@ -47,7 +47,7 @@
    const pick=f=>{st.fl=f;st.sel.clear();Object.entries(fbs).forEach(([k,b])=>{b.classList.toggle('on',k===f);b.classList.toggle('done',st.done[k])});lib();paint()};
    'ABCD'.split('').forEach(f=>fbs[f]=btn(fr,'FLAME '+f,'',()=>pick(f)));
    const lr=el('div',{class:'flames'});body.appendChild(lr);
-   const lib=()=>{lr.innerHTML='';lr.appendChild(el('span',{class:'small'},'Library <span class="badge-bonus">BONUS DATA</span>:'));Object.keys(LIB).forEach(e=>{if(e==='Li'&&!st.liUnlocked)return;const c=el('button',{class:'libcard'+(st.sel.has(e)?' on':'')},LIB[e][0]);c.onclick=()=>{st.sel.has(e)?st.sel.delete(e):st.sel.add(e);lib();paint()};lr.appendChild(c)});
+   const lib=()=>{lr.innerHTML='';lr.appendChild(el('span',{class:'small'},'Library <span class="badge-bonus">given data</span>:'));Object.keys(LIB).forEach(e=>{if(e==='Li'&&!st.liUnlocked)return;const c=el('button',{class:'libcard'+(st.sel.has(e)?' on':'')},LIB[e][0]);c.onclick=()=>{st.sel.has(e)?st.sel.delete(e):st.sel.add(e);lib();paint()};lr.appendChild(c)});
     const n=el('button',{class:'libcard'+(st.sel.has('NONE')?' on':'')},'NOT IN LIBRARY');n.onclick=()=>{st.sel.has('NONE')?st.sel.delete('NONE'):(st.sel.clear(),st.sel.add('NONE'));lib();paint()};lr.appendChild(n)};
    const r=el('div',{class:'row'});body.appendChild(r);
    btn(r,'CHECK TAGS','primary',()=>{const f=st.fl;if(st.done[f]){out.innerHTML='Flame '+f+' is closed. Pick another flame.';return}if(!st.sel.size){out.innerHTML='<span class="bad">Tap one or more library cards first.</span>';return}

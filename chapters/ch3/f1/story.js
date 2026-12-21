@@ -1,6 +1,6 @@
 /* Holo-file III.1 "Three Laws and a Bad Roommate": STORY. Facts: ch3 notes, biography + definitions (paraphrased). Art: assets/art/ch3/p1..p9.jpg */
 window.CH3_F1_STORY=[
- {img:'../../../assets/art/ch3/p1.jpg',alt:'The lab floor is flooded with a sheet of ice; Avram in the suit’s boots stands frozen in the middle, arms out, unable to move; Vera watches from the edge holding a tablet and a small crate',lines:[
+ {img:'../../../assets/art/ch3/p1.jpg',alt:'The lab floor is flooded with a sheet of ice; Avi in the suit’s boots stands frozen in the middle, arms out, unable to move; Vera watches from the edge holding a tablet and a small crate',lines:[
   ['n','LAB STATUS: FLOOR: ICE (TEST). SUIT: STUCK.'],
   ['a','Okay, I can’t walk. There’s nothing to push on. How do I get off this?'],
   ['v','The suit can aim now. It can’t move itself. That’s Chapter III: Thrust & Flight. Also Orbital Guidance. Also Light Filters. Newton was busy.'],
@@ -43,13 +43,13 @@ window.CH3_F1_STORY=[
   ['v','Because the horse’s hooves grip the ground and push it backwards. The ground pushes the horse forward. Put the horse on ice and the stone stays put while the hooves slip.'],
   ['a','So the ground is the secret third player.'],
   ['v','The ground is always the secret third player. Which is your problem right now.']]},
- {img:'../../../assets/art/ch3/p8.jpg',alt:'On the lab ice Avram throws the crate hard away from himself and slides off the other way; Vera ducks the crate',lines:[
+ {img:'../../../assets/art/ch3/p8.jpg',alt:'On the lab ice Avi throws the crate hard away from himself and slides off the other way; Vera ducks the crate',lines:[
   ['v','Two people push apart on ice: the light one slides back faster. A rifle kicks back, but slowly, because it’s heavier than the bullet. A rocket throws gas backwards and goes forwards.'],
   ['a','So if I throw the crate that way…'],
   ['a','…I go this way! I’m free!'],
   ['v','You also threw a crate at me.'],
   ['v','Gamow’s rocket joke: a teacher at a rocket base teaches a kid to count. He goes: ten, nine, eight… The kid had never heard anyone count upwards.']]},
- {img:'../../../assets/art/ch3/p9.jpg',alt:'The suit seen from behind: a compact red-and-silver thruster pack on its back and small nozzles in the boots glow cyan; Avram grins; Vera places her tablet face down',lines:[
+ {img:'../../../assets/art/ch3/p9.jpg',alt:'The suit seen from behind: a compact red-and-silver thruster pack on its back and small nozzles in the boots glow cyan; Avi grins; Vera places her tablet face down',lines:[
   ['n','THRUSTERS Mk I: READY TO INSTALL.'],
   ['a','Back pack, boot jets. Throw gas, go the other way.'],
   ['v','How fast you end up depends on how much of the rocket is fuel. Gamow says to leave Earth for good, the fuel share gets ridiculous fast.'],

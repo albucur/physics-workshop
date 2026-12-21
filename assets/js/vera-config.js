@@ -16,7 +16,7 @@ window.PW_VERA_CONFIG={
   {key:'jupiter',name:'Jupiter',g:2.53, draw:3, pass:2,   unlock:'perfect:earth', locked:true, lockMsg:'JUPITER · CLASSIFIED — Coming in a future mission. Complete Preflight through Earth first.'}
  ],
  /* v30: Preflight Check pool size per chapter (the conceptual items moved out of Jupiter). Used by the All Checkrides hub; tools/test_v30.py checks it against the data files. */
- preflightCounts:{2:4,3:4,4:6,5:6,6:2,7:2,8:3,9:2},
+ preflightCounts:{2:4,3:4,10:4,4:6,5:6,6:2,7:2,8:3,9:2},
  gEarth:9.81,          /* m/s2: every question computes planet gravity as tier g x this */
  fuelStart:100,        /* fuel at the start of a run */
  hintCost:25,          /* fuel per hint (one hint per question) */

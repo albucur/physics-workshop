@@ -1,4 +1,4 @@
-/* IV.3 toy "Engine Room". Hill pump x_max = D/(D+H). Engine ceiling η_C = 1 − T_c/T_h; the toy engine reaches η = 0.7·η_C (BONUS simplification).
+/* IV.3 toy "Engine Room". Hill pump x_max = D/(D+H). Engine ceiling η_C = 1 − T_c/T_h; the toy engine reaches η = 0.7·η_C (Simplification).
    M1 Hill House: 3 ft / 12 ft → 20 % ± 1, then 4 ft / 12 ft → 25 % ± 1. M2 Exactly 100: W ≥ 100 with cost ≤ 250 (best 700 K + river → F = 241;
    ice bath 273 K costs 20 → 255). M3 Perpetual Loop (demo): three different loops stall. Stars: 1 + (M2 at F = 241) + (M1 both dams first try). Hook: window.PW_ENGINE. */
 (function(){
@@ -56,7 +56,7 @@
     else if(f.pass)out.innerHTML='<span class="ok">100 units of work for '+f.cost+' fuel.'+(f.cost===241?' You hit the ceiling\u2019s best deal.':' Delivered. Could it be cheaper?')+'</span>';
     else if(st.cold==='ice'){out.innerHTML='<span class="bad">Colder side, better ceiling, but the ice cost more than it saved.</span> (cost '+f.cost+')';vsay(body,'You paid for a colder winter and got a worse deal.')}
     else out.innerHTML='<span class="bad">Delivered, but '+f.cost+' fuel is over the 250 budget.</span>';paint()});
-   body.appendChild(out);body.appendChild(el('p',{class:'small'},'The toy engine reaches 70% of the ceiling <span class="badge-bonus">BONUS DATA</span> (real engines always run below it; the book only says \u201clower\u201d).'));paint()}
+   body.appendChild(out);body.appendChild(el('p',{class:'small'},'The toy engine reaches 70% of the ceiling <span class="badge-bonus">given data</span> (real engines always run below it; the book only says \u201clower\u201d).'));paint()}
   else{const [cv,ctx]=canvas(body,W,300);const out=el('div',{class:'out'});let raf=null;
    const lp=el('p',{class:'readout'});const paint=(E,glow,lap)=>{ctx.clearRect(0,0,W,300);ctx.textAlign='center';const n=st.loop.length||1;
     st.loop.forEach((p,k)=>{const t=-Math.PI/2+k*2*Math.PI/n,x=450+170*Math.cos(t),y=150+100*Math.sin(t);ctx.fillStyle='#14233f';ctx.fillRect(x-70,y-18,140,36);ctx.strokeStyle='#3be3ff';ctx.strokeRect(x-70,y-18,140,36);ctx.fillStyle='#e5ecf6';ctx.font='bold 12px sans-serif';ctx.fillText(PARTS[p][0],x,y+4)});

@@ -1,6 +1,6 @@
 /* IV.1 toy "Find Absolute Zero". Fixed-volume gas P(T)=P0·(T+273.15)/273.15, P0=100 kPa (hidden), noise N(0,0.3 kPa), 3 readings per bulb.
    M1 Three Readings: player drags two handles to lay a line; LOCK passes within ±8 °C of −273. M2 Cold Mercury: 1000 g Hg at 10 °C + hot water at 80 °C,
-   target 50 ± 2 °C (c_Hg = 0.033 BONUS DATA). M3 Melt Plateau (demo). Stars: 1 + (M1 within ±4) + (M1 and M2 each on the first attempt). Hook: window.PW_ZERO. */
+   target 50 ± 2 °C (c_Hg = 0.033 given data). M3 Melt Plateau (demo). Stars: 1 + (M1 within ±4) + (M1 and M2 each on the first attempt). Hook: window.PW_ZERO. */
 (function(){
  const {el,slider,btn,canvas,missions,win,stars}=CH4, root=document.getElementById('zero-root');
  const P0=100,TZ=273.15,W=900,H=420,SD=0.3;
@@ -75,7 +75,7 @@
    btn(r,'POUR','primary',()=>{const T=pour(ms.get());cancelAnimationFrame(anim);const t0=performance.now();const step=t=>{const f=Math.min(1,(t-t0)/2000);paint(T,1-Math.pow(1-f,3));if(f<1)anim=requestAnimationFrame(step);else{
       out.innerHTML='Landed at '+T.toFixed(1)+' °C. '+(T>=48&&T<=52?'<span class="ok">Fifty on the nose. Water holds about thirty times more heat per gram than mercury.</span>':T>52?'<span class="bad">Too much hot water. Mercury barely fights back.</span>':'<span class="bad">Not enough hot water.</span>');
       if(T>52)vsay(body,'Mercury is heavy, not thirsty.')}};anim=requestAnimationFrame(step)});
-   body.appendChild(out);body.appendChild(el('p',{class:'small'},'Mercury holds 0.033 cal per gram per degree, water 1.00 <span class="badge-bonus">BONUS DATA</span> (the book only says water holds much more).'));paint(null)}
+   body.appendChild(out);body.appendChild(el('p',{class:'small'},'Mercury holds 0.033 cal per gram per degree, water 1.00 <span class="badge-bonus">given data</span> (the book only says water holds much more).'));paint(null)}
   else{const [cv,ctx]=canvas(body,W,300);const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});
    const Tof=t=>t<20?-20+t:t<60?0:Math.min(60,(t-60)*1.2);let t=0,raf=null;
    function paint(){ctx.clearRect(0,0,W,300);ctx.strokeStyle='#567';ctx.strokeRect(60,20,800,250);ctx.fillStyle='#9fb4dc';ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText('temperature',66,36);ctx.fillText('time →',800,262);

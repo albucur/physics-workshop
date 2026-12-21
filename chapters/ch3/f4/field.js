@@ -1,4 +1,4 @@
-/* III.4 Field Test "Dive Dart" (BUDGET BUILD). depth = length × (rod density ÷ water density); Al 2.7, steel 7.8, lead 11.3 g/cm³ (BONUS DATA);
+/* III.4 Field Test "Dive Dart" (BUDGET BUILD). depth = length × (rod density ÷ water density); Al 2.7, steel 7.8, lead 11.3 g/cm³;
    fresh 1.00, sea 1.03. Mass = ρ × 0.785 cm² × length. Rounds: 2.2–2.6 m ≤ 500 g · 3.3–3.6 m ≤ 300 g · SEA 5.3–5.6 m.
    One star per round on the first shot; retries allowed. Hook: window.PW_FT34={pick(mat,len),fire(),round(),stars}. */
 (function(){
@@ -11,7 +11,7 @@
  Object.keys(MAT).forEach(k=>LEN.forEach(L=>{const mass=MAT[k][1]*Math.PI/4*L*100;const b=el('button',{class:'tile','data-k':k+L},'<b>'+MAT[k][0]+'</b><span>'+L+' m · '+Math.round(mass)+' g</span>');b.onclick=()=>pick(k,L);grid.appendChild(b)}));
  const r=el('div',{class:'row'});box.appendChild(r);btn(r,'FIRE','primary',()=>fire());const out=el('div',{class:'out'});box.appendChild(out);
  const say=el('div',{class:'vsay'});say.innerHTML='<b>VERA</b>Speed doesn\u2019t matter here, as long as it\u2019s fast. Length and density do.';box.appendChild(say);
- const hint=el('p',{class:'small'});hint.innerHTML='Densities: aluminium 2.7, steel 7.8, lead 11.3 g/cm³ <span class="badge-bonus">BONUS DATA</span>';box.appendChild(hint);
+ const hint=el('p',{class:'small'});hint.innerHTML='Densities: aluminium 2.7, steel 7.8, lead 11.3 g/cm³ <span class="badge-bonus">given data</span>';box.appendChild(hint);
  const sc=el('p',{class:'readout'});root.appendChild(sc);
  function head1(){const q=R[st.r];head.textContent='ROUND '+(st.r+1)+' / 3 · '+(q.w>1?'SEA WATER · ':'FRESH WATER · ')+'WINDOW '+q.lo+'–'+q.hi+' m'+(q.max<1e8?' · MASS LIMIT '+q.max+' g':'');
   [...grid.children].forEach(b=>b.classList.toggle('on',b.dataset.k===st.mat+st.len))}

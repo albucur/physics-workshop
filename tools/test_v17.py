@@ -138,7 +138,7 @@ try:
    pg.click('#sc-file');pg.wait_for_timeout(900);ok('ch3/f2' in pg.url,f'{sz} III.2 FILE IT stays on the lesson')
    pg.click('#mount-root button:has-text("POINT TELESCOPE")');pg.wait_for_timeout(300);ok('Planet found on paper' in pg.inner_text('#mount-root'),f'{sz} M3 telescope / pass text');shot('ch3f2-planet',True)
    pg.click('[data-s=code]');pg.wait_for_timeout(300);ok(pg.locator('#code-cards button.sc-card').count()==4 and pg.locator('#code-cards .sc-card.locked').count()==0,f'{sz} III.2 cards unlocked');shot('ch3f2-code',True);over('ch3f2-code')
-   pg.click('#code-cards button.sc-card >> nth=3');pg.wait_for_timeout(300);ok('BONUS' in pg.inner_text('#sc-detail').upper(),f'{sz} escape card marked BONUS');shot('ch3f2-card');pg.click('#sc-x')
+   pg.click('#code-cards button.sc-card >> nth=3');pg.wait_for_timeout(300);ok('NOTE' in pg.inner_text('#sc-detail').upper(),f'{sz} escape card marked BONUS');shot('ch3f2-card');pg.click('#sc-x')
    pg.goto('about:blank');pg.goto(B+'chapters/ch3/f2/index.html#field');pg.wait_for_timeout(500);ok(pg.is_visible('#s-field'),f'{sz} III.2 #field deep link')
    pg.evaluate('PW_FT32.place(3000,1500);PW_FT32.mass(1e19);PW_FT32.predict(2)');r=pg.evaluate('PW_FT32.check()');ok(r['stars']==0,f'{sz} FT wrong answers 0 stars')
    pg.evaluate('PW_FT32.extend(0);PW_FT32.extend(1);const t=PW_FT32.truth;PW_FT32.place(t.x+20,t.y-20);PW_FT32.mass(3.1e19);PW_FT32.predict(.9)');r=pg.evaluate('PW_FT32.check()')

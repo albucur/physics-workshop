@@ -1,6 +1,6 @@
 /* Holo-file III.6 "Wave vs Bullet" (STRETCH, chapter finale): STORY. Facts: ch3 notes, rings, Huygens, Young, Iceland crystal, Newton's later life (paraphrased; Huygens and the Charterhouse letter are NOT quoted). Art: assets/art/ch3/p41..p48.jpg */
 window.CH3_F6_STORY=[
- {img:'../../../assets/art/ch3/p41.jpg',alt:'Close-up of the suit’s visor where a thin layer under the glass shows rainbow-coloured rings around a bright glint; Avram peers at it cross-eyed; Vera leans in with a magnifier',lines:[
+ {img:'../../../assets/art/ch3/p41.jpg',alt:'Close-up of the suit’s visor where a thin layer under the glass shows rainbow-coloured rings around a bright glint; Avi peers at it cross-eyed; Vera leans in with a magnifier',lines:[
   ['n','LAB STATUS: VISOR: RAINBOW RINGS. CAUSE: UNKNOWN.'],
   ['a','There are rainbow rings on my visor. Like a soap bubble.'],
   ['v','A thin gap of air between two layers of glass. Newton saw exactly this, and measured it beautifully. Then explained it wrong.'],
@@ -41,18 +41,18 @@ window.CH3_F6_STORY=[
   ['v','No big new discoveries in his last quarter century. Biographers argue whether he was too old or had simply used up every idea his era allowed.'],
   ['a','What does Gamow think?'],
   ['v','He did enough.']]},
- {img:'../../../assets/art/ch3/p47.jpg',alt:'In the lab a cyan hologram wave wiggles sideways through a grey translucent block shaped like solid jelly, with planets drifting through it; Avram frowns at it; Vera stands with her arms folded',lines:[
+ {img:'../../../assets/art/ch3/p47.jpg',alt:'In the lab a cyan hologram wave wiggles sideways through a grey translucent block shaped like solid jelly, with planets drifting through it; Avi frowns at it; Vera stands with her arms folded',lines:[
   ['v','One loose end. Waves need something to wave in. Sound needs air. A sideways wave needs something solid-ish to wiggle.'],
   ['a','So space is full of… jelly?'],
   ['v','Physicists called it the ether. Solid enough to carry sideways waves, thin enough that planets fly through it without slowing down.'],
   ['a','That’s impossible.'],
   ['v','It’s a headache. It stays a headache for a long time. Until someone throws it out of the window. Chapter VI.']]},
- {img:'../../../assets/art/ch3/p48.jpg',alt:'The full suit in its bay: thruster pack and fins on the back, a gyro ring glowing, hydraulic joints, and a visor with a faint anti-glare sheen; Avram stands next to it in the same pose; Vera beside him with a rare small half-smile',lines:[
+ {img:'../../../assets/art/ch3/p48.jpg',alt:'The full suit in its bay: thruster pack and fins on the back, a gyro ring glowing, hydraulic joints, and a visor with a faint anti-glare sheen; Avi stands next to it in the same pose; Vera beside him with a rare small half-smile',lines:[
   ['n','ANTI-GLARE COAT + POLARIZER Mk I: READY TO INSTALL. CHAPTER III: ONE PART AWAY.'],
   ['a','Thrusters, guidance, gyro, boosters, wings, filters, anti-glare. The suit flies, orbits, balances, lifts and sees.'],
   ['v','One man, one plague year, and a lot of arguing.'],
   ['a','Ledger check?'],
-  ['v','Avram six. Vera zero.'],
+  ['v','Avi six. Vera zero.'],
   ['a','You’re smiling.'],
   ['v','He did enough. So did you. Next: heat. Bring a sweater.']]}
 ];

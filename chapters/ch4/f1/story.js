@@ -1,17 +1,17 @@
 /* Holo-file IV.1 "Hot or Not": STORY. Facts: ch4 notes, thermometers + gas laws + heat fluid (paraphrased). Art: assets/art/ch4/p1..p9.jpg */
 window.CH4_F1_STORY=[
- {img:'../../../assets/art/ch4/p1.jpg',alt:'The lab after a thruster test: the red-and-silver suit stands in its bay with faint heat shimmer rising off its back pack; Avram has just yanked his hand off the armour, shaking it; Vera at a console, unimpressed',lines:[
+ {img:'../../../assets/art/ch4/p1.jpg',alt:'The lab after a thruster test: the red-and-silver suit stands in its bay with faint heat shimmer rising off its back pack; Avi has just yanked his hand off the armour, shaking it; Vera at a console, unimpressed',lines:[
   ['n','LAB STATUS: THRUSTER TEST COMPLETE. ARMOUR TEMPERATURE: UNKNOWN.'],
   ['a','Ow. Okay, it’s warm. Medium warm. I can tell by touch, I don’t need a sensor.'],
   ['v','Your hand is not a sensor. Your hand is a complaint department.'],
   ['a','My hand has never been wrong.'],
-  ['v','LEDGER: AVRAM, SEVEN. Chapter IV: Heat Management. The suit can fly now. It can also cook you from the inside, and right now it wouldn’t notice.']]},
+  ['v','LEDGER: AVI, SEVEN. Chapter IV: Heat Management. The suit can fly now. It can also cook you from the inside, and right now it wouldn’t notice.']]},
  {img:'../../../assets/art/ch4/p2.jpg',alt:'A prehistoric cave at night: a man warms his hands at a fire while a woman roasts meat on a stick over it; a second man in the background chews a raw bone and looks jealous',lines:[
   ['n','A LONG TIME AGO. A CAVE.'],
   ['v','Gamow starts with a caveman who discovers fire and uses it to keep warm. Then his partner invents cooking, which tastes better and is easier to digest than raw food.'],
   ['a','Best patch ever shipped.'],
   ['v','Humans have felt hot and cold ever since. Measuring it took until about four hundred years ago.']]},
- {img:'../../../assets/art/ch4/p3.jpg',alt:'A cyan hologram above a lab bench shows a blindfolded figure reaching toward two objects: a smoking block of dry ice and a glowing red-hot iron bar; nerve endings in the hand drawn as tiny lights; Avram leans in, sceptical; Vera points at the dry ice',lines:[
+ {img:'../../../assets/art/ch4/p3.jpg',alt:'A cyan hologram above a lab bench shows a blindfolded figure reaching toward two objects: a smoking block of dry ice and a glowing red-hot iron bar; nerve endings in the hand drawn as tiny lights; Avi leans in, sceptical; Vera points at the dry ice',lines:[
   ['v','Test. Blindfold on. One of these is red-hot iron, one is dry ice, way below freezing. Which one burnt you?'],
   ['a','Obviously I’d know.'],
   ['v','You wouldn’t. Both feel like a burn. The nerves in your skin report damage, not temperature. Your hand is an alarm, not a ruler.'],
@@ -49,7 +49,7 @@ window.CH4_F1_STORY=[
   ['v','Heat capacity. And melting ice soaks up heat without warming at all until it’s all water. Black’s fluid idea explained a lot.'],
   ['a','So heat is a fluid.'],
   ['v','No. Black was useful and wrong. Next file, a soldier breaks it.']]},
- {img:'../../../assets/art/ch4/p9.jpg',alt:'The suit in its bay, seen from behind: thin silver sensor strips with tiny cyan dots now run down the back pack and along the arms; a small cyan temperature graph glows in the air; Avram holds an ice pack on his hand; Vera stands beside the bay, not looking at him',lines:[
+ {img:'../../../assets/art/ch4/p9.jpg',alt:'The suit in its bay, seen from behind: thin silver sensor strips with tiny cyan dots now run down the back pack and along the arms; a small cyan temperature graph glows in the air; Avi holds an ice pack on his hand; Vera stands beside the bay, not looking at him',lines:[
   ['n','THERMAL SENSORS Mk I: READY TO INSTALL.'],
   ['v','Gas-calibrated sensors. Zero means zero. They’ll tell you the armour is hot before your hand files a complaint.'],
   ['a','My hand is fine.'],

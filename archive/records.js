@@ -1,5 +1,5 @@
 /* Lab Archive records: opened by archive/record.html?id=<id>. Same data format as chapter story.js files.
-   lines: [speaker, text]; speaker n = narrator/console, a = Avram, v = Vera.
+   lines: [speaker, text]; speaker n = narrator/console, a = Avi, v = Vera.
    Unlock rule (archive/index.html): chapter 1 records open when PW_STORE.chapterDone(1) is true (all four sub-files).
    Facts: docs/source-notes/ch1-gamow-notes.md item 8 (paraphrased). Art: assets/art/ch1/a1..a6.jpg (sheets in tools/sheets/ch1-archive/). */
 window.ARCHIVE_RECORDS={
@@ -14,7 +14,7 @@ window.ARCHIVE_RECORDS={
    ['v','Hypatia was killed by a mob. Gamow tells it in a sentence, and we will do the same. It was not a fair fight and it was not about physics.'],
    ['a','And the library?'],
    ['v','The old libraries were destroyed. Scroll after scroll that existed once, and then never again.']]},
-  {img:'../assets/art/ch1/a3.jpg',alt:'Avram and Vera stand quietly in the dim lab before a faint hologram of an empty library; Avram has no smile',lines:[
+  {img:'../assets/art/ch1/a3.jpg',alt:'Avi and Vera stand quietly in the dim lab before a faint hologram of an empty library; Avi has no smile',lines:[
    ['a','Okay. That one\u2019s not a joke.'],
    ['v','No.'],
    ['a','How much physics was in those scrolls?'],
@@ -33,7 +33,7 @@ window.ARCHIVE_RECORDS={
    ['n','THE PRECESSION OF THE EQUINOXES.'],
    ['a','A wobbling top. I can do that.'],
    ['v','You can make the top wobble. Hipparchus could measure the wobble. Nobody could say why.']]},
-  {img:'../assets/art/ch1/a6.jpg',alt:'A cold-case board in the lab: star charts and a spinning top connected by glowing strings around an empty glowing frame; Avram squints like a detective, Vera holds a tablet',lines:[
+  {img:'../assets/art/ch1/a6.jpg',alt:'A cold-case board in the lab: star charts and a spinning top connected by glowing strings around an empty glowing frame; Avi squints like a detective, Vera holds a tablet',lines:[
    ['a','So who has the answer?'],
    ['v','No one, for almost two thousand years. The case stays open. Gamow says it was Newton who finally explained it.'],
    ['a','There\u2019s an empty frame in the middle of the board.'],
@@ -48,7 +48,7 @@ window.ARCHIVE_RECORDS={
    ['v','Long. He reminds them he promised the work seven months ago, calls it the most precious and beautiful thing ever offered, compares nature to God’s temple, brings in Pythagoras, King David and Saint Paul, and then argues the sphere is not the most perfect shape.'],
    ['a','That’s a sponsor pitch.'],
    ['v','That’s exactly what it is.']]},
-  {img:'../assets/art/ch2/a2.jpg',alt:'Avram at the lab console reads his own over-the-top holographic sponsor pitch aloud with big gestures; Vera holds her tablet up like a judge’s scorecard',lines:[
+  {img:'../assets/art/ch2/a2.jpg',alt:'Avi at the lab console reads his own over-the-top holographic sponsor pitch aloud with big gestures; Vera holds her tablet up like a judge’s scorecard',lines:[
    ['a','Okay, my version. “Most noble and generous Lords of the Snack Budget: what I promised seven minutes ago, I now present to your gracious company.”'],
    ['v','Keep going.'],
    ['a','“Nothing greater, nothing more precious, nothing more beautiful has ever been offered than this suit, which also needs a new forearm.”'],
@@ -70,7 +70,7 @@ window.ARCHIVE_RECORDS={
    ['v','Yes. And Arabic gave us algebra, the digits we count with, and words like alcohol, alkali, amalgam and almanac. Astronomy also drifted into astrology, and chemistry into alchemy.'],
    ['a','Alchemy. Turning lead into gold.'],
    ['v','Gamow’s joke: alchemy is the ancestor of turning one element into another, which physicists finally did for real. Chapter VIII.'],
-   ['n','NOTE: historians often credit the caliph’s son with building up the House of Wisdom. BONUS.']]}]},
+   ['n','NOTE: historians often credit the caliph’s son with building up the House of Wisdom.']]}]},
  angels:{type:'HOLO-RECORD',title:'How many angels on a needle?',sub:'Chapter II · the greatest hits of the long pause',panels:[
   {img:'../assets/art/ch2/p2.jpg',alt:'A medieval monastery scriptorium at night: one monk copies a manuscript by candlelight',lines:[
    ['n','HOLO-RECORD. EUROPE, THE LONG PAUSE.'],
@@ -121,7 +121,7 @@ window.ARCHIVE_RECORDS={
    ['v','The story: at seventeen, bored in church, he times a swinging lamp with his pulse.'],
    ['v','Verdict: unsure. Gamow suspects the real version was less dramatic, dropping things from his roof or swinging stones in his backyard. The finding itself is real.'],
    ['a','Same result, worse lighting.']]},
-  {img:'../assets/art/ch2/a7.jpg',alt:'In the lab Avram brings a big holographic rubber stamp down onto a floating card; two stamped cards already float beside it; Vera watches with her tablet',stamp:'LEGEND',lines:[
+  {img:'../assets/art/ch2/a7.jpg',alt:'In the lab Avi brings a big holographic rubber stamp down onto a floating card; two stamped cards already float beside it; Vera watches with her tablet',stamp:'LEGEND',lines:[
    ['n','MYTH 3 OF 3: “AND YET IT MOVES.”'],
    ['v','The story: after the trial, getting up off his knees, he mutters “and yet it moves”.'],
    ['v','Verdict: Gamow says it didn’t happen. He mentions that the story got mixed up with a silly anecdote about a dog wagging its tail and a bit of comic verse. We don’t have the details, so we won’t invent them.'],
@@ -134,7 +134,7 @@ window.ARCHIVE_RECORDS={
    ['v','He asks: does God speak only through Scripture, or also through Nature? Nature doesn’t change and doesn’t bend to fit anyone’s reading. So if careful observation shows the Earth moves, that observation is also God’s work.'],
    ['a','So he wasn’t against religion. He was saying science and faith read two different books.'],
    ['v','Close. He also pointed out that nobody reads every line of Scripture literally anyway, so why insist on it for astronomy?']]},
-  {img:'../assets/art/ch2/a9.jpg',alt:'Avram and Vera sit side by side in the dim lab reading a glowing holographic letter; neither speaks',lines:[
+  {img:'../assets/art/ch2/a9.jpg',alt:'Avi and Vera sit side by side in the dim lab reading a glowing holographic letter; neither speaks',lines:[
    ['a','He wrote this, and then they put him on trial anyway.'],
    ['v','Yes. Months later.'],
    ['a','Was the letter wrong?'],
@@ -154,13 +154,13 @@ window.ARCHIVE_RECORDS={
    ['v','Some of the greatest physics ever, delayed by someone afraid of the comment section.'],
    ['n','FILED. LESSON: SHARE YOUR WORK. ALSO: FEED YOUR CAT.']]}]},
  units:{type:'HOLO-RECORD',title:'The units desk',sub:'Chapter III · dyne, erg, joule, watt',panels:[
-  {img:'../assets/art/ch3/a2.jpg',alt:'Vera at a lab desk arranges glowing cyan blocks like a price list: a tiny feather-weight block, a stack of blocks, a lightning-shaped block; Avram holds a gram weight in his palm',lines:[
+  {img:'../assets/art/ch3/a2.jpg',alt:'Vera at a lab desk arranges glowing cyan blocks like a price list: a tiny feather-weight block, a stack of blocks, a lightning-shaped block; Avi holds a gram weight in his palm',lines:[
    ['n','HOLO-RECORD. THE UNITS DESK.'],
    ['v','Newton’s second law made force measurable. One dyne is the push that makes one gram speed up by one centimetre per second, every second. A newton is a hundred thousand dynes.'],
    ['a','So a dyne is basically nothing.'],
    ['v','A mosquito landing is about that. Work is force times distance, which you met with the lever: an erg is a dyne pushed one centimetre; a joule is ten million ergs. Power is work per second: one joule per second is a watt.'],
    ['a','And horsepower?'],
-   ['v','A bit under 750 watts. The notes give a slightly odd number, so we won’t print it. BONUS footnote: the mosquito is our comparison, not Gamow’s.']]}]},
+   ['v','A bit under 750 watts. The notes give a slightly odd number, so we won’t print it. Footnote: the mosquito is our comparison, not Gamow’s.']]}]},
  apple:{type:'MYTH BUSTED',title:'The apple',sub:'Chapter III · fruit, a neighbour and the Moon',panels:[
   {img:'../assets/art/ch3/p11.jpg',alt:'Newton under an apple tree with a chatty neighbour at the fence',stamp:'UNSURE',lines:[
    ['n','MYTH BUSTED. WOOLSTHORPE, 1666.'],
@@ -178,7 +178,7 @@ window.ARCHIVE_RECORDS={
    ['a','Physics as a detective story.'],
    ['v','Physics IS a detective story. Some cases just take longer. See: Mercury.']]}]},
  mercury:{type:'COLD CASE',title:'Mercury’s orbit',sub:'Opened Chapter III · assigned Chapter VI',panels:[
-  {img:'../assets/art/ch3/a3.jpg',alt:'A cold-case board in the lab: a hologram of Mercury’s orbit as a loop that slowly turns, petal-like, around the Sun; one red string leads to an empty frame; Avram studies it',lines:[
+  {img:'../assets/art/ch3/a3.jpg',alt:'A cold-case board in the lab: a hologram of Mercury’s orbit as a loop that slowly turns, petal-like, around the Sun; one red string leads to an empty frame; Avi studies it',lines:[
    ['n','COLD CASE. OPENED: CHAPTER III. STATUS: OPEN.'],
    ['v','Neptune was found because an orbit didn’t match the maths. Mercury’s orbit doesn’t match either: the whole ellipse slowly turns a bit more than Newton’s law and the other planets can explain.'],
    ['a','Another hidden planet?'],
@@ -251,7 +251,7 @@ window.ARCHIVE_RECORDS={
    ['v','1635: Duke Ferdinand of Tuscany seals alcohol in a tube so it can’t evaporate. Around 1640 an Italian academy uses mercury, with the air removed from the top. That’s basically the one in your medicine cabinet.'],
    ['a','So Galileo didn’t really invent the thermometer.'],
    ['v','He invented the question. Other people spent fifty years making the answer readable. Gamow says big inventions often take about that long.'],
-   ['n','FILED. SPELLING NOTE: OUR SOURCE NOTES SAY “RAY”; THE USUAL SPELLING IS REY. BONUS.']]}]},
+   ['n','FILED. SPELLING NOTE: OUR SOURCE NOTES SAY “RAY”; THE USUAL SPELLING IS REY.']]}]},
  rumford:{type:'RIVALRY FILE',title:'The count, the doctor and the brewer’s son',sub:'Chapter IV · Rumford’s wild life, and Mayer vs Joule',panels:[
   {img:'../assets/art/ch4/p11.jpg',alt:'Rumford watching the cannon being bored at the Munich arsenal',lines:[
    ['n','RIVALRY FILE. MUNICH, 1790s.'],
@@ -264,7 +264,7 @@ window.ARCHIVE_RECORDS={
    ['a','So who wins?'],
    ['v','Gamow gives Mayer the idea and Joule the precise number. Mayer simply ran out of time: his patients came first.'],
    ['a','First to the idea, second to the leaderboard.'],
-   ['v','BONUS: Joule came from a brewing family, which is why the file title calls him the brewer’s son. Temperature control was the family business.']]}]},
+   ['v','Joule came from a brewing family, which is why the file title calls him the brewer’s son. Temperature control was the family business.']]}]},
  bellJar:{type:'HOLO-RECORD',title:'Proof by impossible machine',sub:'Chapter IV · how the second law wins arguments, and why it rains',panels:[
   {img:'../assets/art/ch4/a2.jpg',alt:'A 19th-century laboratory bench: a glass bell jar over a dish of water with a thin glass tube standing in it, the water risen inside the tube; a vacuum pump hose attached; tall rain clouds drawn faintly behind as if seen through the window',lines:[
    ['n','HOLO-RECORD. THE SECOND LAW AS A LIE DETECTOR.'],
@@ -287,21 +287,21 @@ window.ARCHIVE_RECORDS={
    ['a','So a duck could drink from the sea on a mountain.'],
    ['v','In a crude estimate, yes. Gamow says himself it’s rough, and admits he couldn’t even get one to work on a muggy Washington summer day.'],
    ['a','The duck has a weather setting.'],
-   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. BONUS: our version is a duck. His was a bird.']]}]},
+   ['v','STATUS: OPEN. Real numbers depend on humidity, wind and friction. If you ever test one, the case is yours. Our version is a duck. His was a bird.']]}]},
  robotDemon:{type:'HOLO-RECORD',title:'Why can’t a robot demon work?',sub:'Chapter IV · Maxwell’s demon, and why we are so big',panels:[
   {img:'../assets/art/ch4/p32.jpg',alt:'Maxwell sketching the imp at its sliding door',lines:[
    ['n','HOLO-RECORD. THE DEMON PROBLEM.'],
    ['v','Maxwell’s demon is a thought experiment: a doorkeeper sorting fast molecules from slow ones. If it worked, heat would flow uphill for free.'],
    ['a','So build a robot one. Small. Fast.'],
    ['v','Schrödinger once asked why atoms are so small. Gamow flips it: why are we so big? Because anything with a brain and muscles needs a huge number of atoms. You can’t build a cathedral from a handful of stones.']]},
-  {img:'../assets/art/ch4/a1.jpg',alt:'A cyan hologram of a small car in the lab whose parts keep swapping places: the wheels turning into a steering wheel, the radiator sliding into the fuel tank’s spot; Avram laughs; Vera watches the car flatly',lines:[
+  {img:'../assets/art/ch4/a1.jpg',alt:'A cyan hologram of a small car in the lab whose parts keep swapping places: the wheels turning into a steering wheel, the radiator sliding into the fuel tank’s spot; Avi laughs; Vera watches the car flatly',lines:[
    ['v','A demon built from a few atoms would be shaken by the same molecules it’s trying to sort. Gamow’s picture: a car where the wheels randomly become the steering wheel and the radiator swaps places with the fuel tank.'],
    ['a','That car would crash every second.'],
    ['v','And the demon would make mistakes every second. Too few atoms, too much jitter. You felt it in the toy.'],
-   ['v','BONUS: later physicists added another bill. Even a perfect demon has to remember and then forget what it saw, and forgetting costs energy. The second law still wins.'],
+   ['v','Later physicists added another bill. Even a perfect demon has to remember and then forget what it saw, and forgetting costs energy. The second law still wins.'],
    ['n','FILED.']]}]},
  lootOdds:{type:'HOLO-RECORD',title:'Loot-drop odds',sub:'Chapter IV · why entropy uses a logarithm',panels:[
-  {img:'../assets/art/ch4/a3.jpg',alt:'A cyan hologram loot table hovers in the lab: three glowing item slots, each with its own drop chance shown as a fraction-like bar; Avram, excited, taps the rarest slot; Vera stands back holding a tablet',lines:[
+  {img:'../assets/art/ch4/a3.jpg',alt:'A cyan hologram loot table hovers in the lab: three glowing item slots, each with its own drop chance shown as a fraction-like bar; Avi, excited, taps the rarest slot; Vera stands back holding a tablet',lines:[
    ['n','HOLO-RECORD. THE LOOT TABLE.'],
    ['v','Gamow uses a dating example from the 1950s. We’re re-skinning it as loot. Say an item has a one-in-four chance of being epic, one-in-three of having the right element, one-in-fifty of the perfect stat roll.'],
    ['a','All three at once?'],
@@ -317,7 +317,7 @@ window.ARCHIVE_RECORDS={
    ['v','An explosion, or a plane or missile flying faster than sound, pushes faster than the molecules can pass it on. The air piles up in front of it in a thin, very high-pressure layer: a shock wave.'],
    ['a','That’s the sonic boom.'],
    ['v','From an explosion the shock spreads out and weakens. A supersonic plane drags a standing shock with it as long as it stays that fast. The suit doesn’t go supersonic. Yet.'],
-   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S. BONUS.']]}]},
+   ['n','FILED. “SONIC BOOM” IS OUR WORD, NOT GAMOW’S.']]}]},
  cavendish:{type:'DELETED SCENE',title:'The man who weighed the Earth',sub:'Chapter V · the quietest genius in London',panels:[
   {img:'../assets/art/ch5/a1.jpg',alt:'A huge quiet Georgian mansion room at night: a shy, plainly dressed older gentleman in an old-fashioned tricorn hat peers through a small telescope at a large wooden case holding two big lead balls and two small ones on a hanging rod',lines:[
    ['n','DELETED SCENE. CLAPHAM, NEAR LONDON. LATE 1700s.'],
@@ -332,7 +332,7 @@ window.ARCHIVE_RECORDS={
    ['v','No unit is named after him. But the most famous physics lab in Cambridge is. You’ll see it again: Maxwell runs it in this chapter, and it keeps turning up. THE CAVENDISH CHAIN starts here.'],
    ['n','FILED.']]}]},
  backwards:{type:'OPEN CASE',title:'Why is current drawn backwards?',sub:'Chapter V · Franklin’s arrow vs the electron',panels:[
-  {img:'../assets/art/ch5/a4.jpg',alt:'A cyan hologram of a wire in the lab: a big bright arrow drawn along it from plus to minus, while tiny dots inside the wire drift the opposite way; Avram points from the arrow to the dots, outraged; Vera shrugs',lines:[
+  {img:'../assets/art/ch5/a4.jpg',alt:'A cyan hologram of a wire in the lab: a big bright arrow drawn along it from plus to minus, while tiny dots inside the wire drift the opposite way; Avi points from the arrow to the dots, outraged; Vera shrugs',lines:[
    ['n','OPEN CASE. THE ARROW.'],
    ['v','Franklin guessed one fluid, and called “too much” positive. Circuit arrows have pointed from plus to minus ever since.'],
    ['v','In metal wires, the only things that actually move are electrons, and they carry the other kind of charge. So they drift from minus to plus. The arrow is backwards for wires.'],
@@ -360,7 +360,7 @@ window.ARCHIVE_RECORDS={
    ['v','In 1800, London is where science gets announced. The two men handling the Society’s papers, Carlisle and Nicholson, shelve the letter, repeat the work, and publish first.'],
    ['a','And they got away with it?'],
    ['v','No. Volta’s results reached people through other routes, and the two were branded plagiarists. Gamow says they slipped into obscurity. Volta got the battery and a unit.'],
-   ['v','BONUS: in fairness, Carlisle and Nicholson did discover something real with their copy: the pile could split water into two gases. History remembers that too, just with an asterisk.'],
+   ['v','In fairness, Carlisle and Nicholson did discover something real with their copy: the pile could split water into two gases. History remembers that too, just with an asterisk.'],
    ['n','FILED. LESSON: PUBLISHING SOMEONE ELSE’S WORK IS STILL STEALING, EVEN IF YOU REDO IT.']]}]},
  boredLecture:{type:'DELETED SCENE',title:'The lecture nobody cared about',sub:'Chapter V · Oersted’s audience and the sheepish editors',panels:[
   {img:'../assets/art/ch5/p20.jpg',alt:'Oersted’s yawning class as the needle swings',lines:[
@@ -385,7 +385,7 @@ window.ARCHIVE_RECORDS={
    ['v','The only person in Europe who managed it without an army.'],
    ['n','FILED. VOLUME 2 TO FOLLOW, IF THE BOOK PROVIDES.']]}]},
  gadgets:{type:'HOLO-RECORD',title:'The gadget shelf',sub:'Chapter V · five machines from one discovery',panels:[
-  {img:'../assets/art/ch5/a6.jpg',alt:'A lab shelf lit in cyan holds five old brass-and-copper devices: a motor with two wire loops, a coil with a tiny mirror on a thread, a horseshoe-shaped electromagnet, two coils on one iron core, and a coil with a sliding contact; Avram reads them like a menu; Vera dusts one with a cloth',lines:[
+  {img:'../assets/art/ch5/a6.jpg',alt:'A lab shelf lit in cyan holds five old brass-and-copper devices: a motor with two wire loops, a coil with a tiny mirror on a thread, a horseshoe-shaped electromagnet, two coils on one iron core, and a coil with a sliding contact; Avi reads them like a menu; Vera dusts one with a cloth',lines:[
    ['n','HOLO-RECORD. THE GADGET SHELF.'],
    ['v','Electromotor: two wire loops, one fixed, one free. Opposite currents repel, the free one turns; flip the current every half-turn and it keeps going.'],
    ['v','Galvanometer: current in a coil twists a tiny magnet on a thread. A small mirror on it bounces a light beam across a scale, so tiny currents become big movements.'],
@@ -432,13 +432,13 @@ window.ARCHIVE_RECORDS={
    ['v','Then Cambridge at nineteen, a professor in Aberdeen at twenty-five, and in 1874 the first director of the Cavendish Laboratory.'],
    ['n','FILED. THE CAVENDISH CHAIN: LINK 2.']]}]},
  smasherTeaser:{type:'HOLO-RECORD',title:'The first atom smasher (teaser)',sub:'Chapter V · Leyden jars, grown up',panels:[
-  {img:'../assets/art/ch5/a5.jpg',alt:'A cyan hologram in the lab of a tall stack of capacitor plates beside a glass tube, a bright beam inside the tube striking a small target that splits into two glowing fragments; Avram leans in; Vera holds up a hand like a stop sign',lines:[
+  {img:'../assets/art/ch5/a5.jpg',alt:'A cyan hologram in the lab of a tall stack of capacitor plates beside a glass tube, a bright beam inside the tube striking a small target that splits into two glowing fragments; Avi leans in; Vera holds up a hand like a stop sign',lines:[
    ['n','HOLO-RECORD. TEASER.'],
    ['v','Leyden jars grew up into capacitors: metal plates separated by air, glass or mica. They’re in every circuit you own.'],
    ['v','In Cambridge in the early 1930s, two physicists, Cockcroft and Walton, charge a bank of them to hundreds of thousands of volts and fire hydrogen nuclei down a glass tube. The fast particles split lithium atoms in two.'],
    ['a','They split an atom with a giant Leyden jar.'],
    ['v','Basically. The full story is in Chapter VIII. This is a trailer.'],
-   ['n','FILED. DATE AND VOLTAGE IN OUR NOTES (“1930, 1 MILLION VOLTS”) DISAGREE WITH THE USUAL RECORD (1932, ABOUT 700,000 VOLTS). CHECK BEFORE CHAPTER VIII. BONUS.']]}]},
+   ['n','FILED. DATE AND VOLTAGE IN OUR NOTES (“1930, 1 MILLION VOLTS”) DISAGREE WITH THE USUAL RECORD (1932, ABOUT 700,000 VOLTS). CHECK BEFORE CHAPTER VIII.']]}]},
  units5:{type:'HOLO-RECORD',title:'Units confusion',sub:'Chapter V · esu, emu, and a factor of 3×10¹⁰',panels:[
   {img:'../assets/art/ch5/p41.jpg',alt:'The hologram of two mismatched rulers whose ratio becomes a beam of light',lines:[
    ['n','HOLO-RECORD. THE UNITS DESK, PART 2.'],
@@ -459,7 +459,7 @@ window.ARCHIVE_RECORDS={
    ['v','Gamow’s verdict: half true. The shrinking is real in a sense, but not because of an ether squeezing things. Einstein’s version: it depends on who’s measuring. File three goes further: you can’t even SEE it.'],
    ['n','FILED. VERDICT: RIGHT NUMBER, WRONG REASON.']]}]},
  timeCo:{type:'HOLO-RECORD',title:'Universal Time Company',sub:'Chapter VI · setting the world’s clocks, by hand',panels:[
-  {img:'../assets/art/ch6/a1.jpg',alt:'A cyan hologram of an old-fashioned clerk in a bowler hat carrying a large ship’s chronometer in a wooden box from town to town, setting each church clock; then the same towns with radio masts sending a single time signal; Avram laughs; Vera holds up her wrist',lines:[
+  {img:'../assets/art/ch6/a1.jpg',alt:'A cyan hologram of an old-fashioned clerk in a bowler hat carrying a large ship’s chronometer in a wooden box from town to town, setting each church clock; then the same towns with radio masts sending a single time signal; Avi laughs; Vera holds up her wrist',lines:[
    ['n','HOLO-RECORD. THE UNIVERSAL TIME COMPANY.'],
    ['v','Newton’s absolute time assumes all the clocks in the universe agree. Gamow imagines a company that makes it so: an employee travels around with a master chronometer, setting every local clock.'],
    ['a','That’s a terrible job.'],
@@ -471,24 +471,24 @@ window.ARCHIVE_RECORDS={
    ['n','COLD CASE. OPENED: CHAPTER II.'],
    ['v','Galileo: in a closed cabin on a smoothly moving ship, flies, fish and drips behave as if the ship stood still. Mechanics can’t tell you’re moving.'],
    ['a','But light could, maybe.']]},
-  {img:'../assets/art/ch6/p14.jpg',alt:'The windowless container lab on the truck, Avram shrugging inside',lines:[
+  {img:'../assets/art/ch6/p14.jpg',alt:'The windowless container lab on the truck, Avi shrugging inside',lines:[
    ['v','Michelson and Morley tried. Nothing. Einstein made it a law: no experiment of any kind, inside a smoothly moving room, reveals the motion.'],
    ['a','So why only “partial”?'],
    ['v','Because Galileo’s rule is for smooth, steady motion. Speeding up, slowing down and gravity are still open. File five.'],
    ['n','STATUS: CLOSED FOR STEADY MOTION. ACCELERATION: SEE VI.5.']]}]},
  rodMyth:{type:'MYTH BUSTED',title:'The rod you could photograph shrinking',sub:'Chapter VI · Gamow’s airliners vs a 1959 hotfix',panels:[
-  {img:'../assets/art/ch6/a2.jpg',alt:'A cyan hologram of two airliners passing each other at a ridiculous speed, one carrying a long measuring rod painted in stripes, a special high-speed camera on the other; the photo frame shows the rod looking turned at an angle rather than squashed; Avram squints at it; Vera holds a marker',lines:[
+  {img:'../assets/art/ch6/a2.jpg',alt:'A cyan hologram of two airliners passing each other at a ridiculous speed, one carrying a long measuring rod painted in stripes, a special high-speed camera on the other; the photo frame shows the rod looking turned at an angle rather than squashed; Avi squints at it; Vera holds a marker',lines:[
    ['n','MYTH BUSTED. CLAIM: A FAST ROD WOULD PHOTOGRAPH AS SHORTER.'],
    ['v','Gamow imagines two airliners passing at near light speed. Measure the other plane’s rod with clocks and signals, and it’s shorter. Agreed.'],
    ['a','So a photo would show it squished.'],
-   ['v','That’s the myth. BONUS: in 1959 physicists noticed a camera catches light that left different parts of the rod at different times. The rod looks rotated, not squashed.'],
+   ['v','That’s the myth. In 1959 physicists noticed a camera catches light that left different parts of the rod at different times. The rod looks rotated, not squashed.'],
    ['v','The contraction is real. It just isn’t a picture. Measurement and seeing aren’t the same thing.'],
    ['n','VERDICT: SHRINK REAL, PHOTO MYTH. BUSTED.']]}]},
  letter1939:{type:'HOLO-RECORD',title:'The letter',sub:'Chapter VI · 1939',panels:[
   {img:'../assets/art/ch6/a3.jpg',alt:'Albert Einstein in his sixties, white hair, in a cardigan, sitting at a plain wooden table on a summer porch, pen in hand, looking down at a short typed letter with a grave, thoughtful expression; quiet afternoon light',lines:[
    ['n','HOLO-RECORD. 1939.'],
    ['v','Einstein hated war all his life. In 1939, worried that Germany might build a bomb from the mass-energy idea, he signed a letter to President Roosevelt urging the United States to look into it.'],
-   ['v','BONUS: he did not work on the bomb itself, and he later said signing that letter was something he regretted.'],
+   ['v','He did not work on the bomb itself, and he later said signing that letter was something he regretted.'],
    ['a','Because of what came after.'],
    ['v','Yes. The equation is just true. What people do with it is the hard part.'],
    ['n','FILED.']]}]},
@@ -540,7 +540,7 @@ window.ARCHIVE_RECORDS={
    ['v','On a sphere, area grows slower than on a flat sheet as you go outward. In curved space, the same is true of volume.'],
    ['v','So count galaxies at greater and greater distances. Too few: space is closed, like a sphere. Too many: open, like a saddle. Edwin Hubble tried at Mount Wilson.'],
    ['a','And?'],
-   ['v','In Gamow’s day the counts weren’t good enough. BONUS: modern measurements say very close to flat. The case is still being argued.'],
+   ['v','In Gamow’s day the counts weren’t good enough. Modern measurements say very close to flat. The case is still being argued.'],
    ['n','STATUS: OPEN.']]}]},
  gravityCold6:{type:'COLD CASE',title:'UPDATE: Faraday’s gravity link',sub:'Opened Chapter V · reviewed Chapter VI',panels:[
   {img:'../assets/art/ch6/p43.jpg',alt:'Old Einstein in his cluttered Princeton study, late at night',lines:[
@@ -563,7 +563,7 @@ window.ARCHIVE_RECORDS={
    ['v','Röntgen worked alone for weeks before telling anyone, checking everything. Then he photographed his wife’s hand: bones and her wedding ring.'],
    ['a','A love letter, in bones.'],
    ['v','That’s… actually a nice way to put it. Within months, doctors everywhere were using the rays.'],
-   ['v','BONUS: he was the first person ever given the Nobel Prize in Physics, in 1901, and he never patented the discovery.'],
+   ['v','He was the first person ever given the Nobel Prize in Physics, in 1901, and he never patented the discovery.'],
    ['n','FILED.']]}]},
  crocodile:{type:'FIELD NOTE FROM GAMOW',title:'The Crocodile',sub:'Chapter VII · told by the author',panels:[
   {img:'../assets/art/ch7/p17.jpg',alt:'The Geo hologram beside the crocodile carving hologram',lines:[
@@ -584,9 +584,9 @@ window.ARCHIVE_RECORDS={
    ['a','Hours of staring at nothing for one flash.'],
    ['v','Thousands of flashes. The few at big angles were the whole discovery.'],
    ['n','FILED.']]}]},
- kayak:{type:'HOLO-RECORD',title:'Geo’s escape attempt',sub:'Chapter VII · BONUS · the Black Sea, 1932',panels:[
+ kayak:{type:'HOLO-RECORD',title:'Geo’s escape attempt',sub:'Chapter VII · the Black Sea, 1932',panels:[
   {img:'../assets/art/ch7/k4.jpg',alt:'The kayak tilting up a steep wave in the storm',lines:[
-   ['n','HOLO-RECORD. BONUS. SOURCES: GAMOW’S OWN MEMOIR AND BIOGRAPHIES.'],
+   ['n','HOLO-RECORD. SOURCES: GAMOW’S OWN MEMOIR AND BIOGRAPHIES.'],
    ['v','Summer 1932. Gamow and his wife, Lyubov Vokhmintseva (“Rho”, also a physicist), tried to paddle a collapsible kayak from Crimea toward Turkey, on the far side of the Black Sea. About a hundred and seventy miles by his own estimate.'],
    ['v','They carried no forecast. Weather forecasts were not for sharing, and asking could draw attention. On the second day the weather turned hostile and they were blown back to a small beach.'],
    ['a','What did they eat?'],
@@ -632,7 +632,7 @@ window.ARCHIVE_RECORDS={
    ['v','The record: an apparatus in Professor Franck’s lab at Göttingen exploded for no reason. It was later worked out that Pauli’s train from Zurich to Copenhagen was standing in Göttingen station at that exact moment. Five minutes.'],
    ['a','He wasn’t even in the building.'],
    ['v','That’s what makes it the champion case. It’s a legend, told for laughs.'],
-   ['n','FILED. LEGEND STAMP: UNSURE. SEE ALSO: AVRAM EFFECT LOG.']]}]},
+   ['n','FILED. LEGEND STAMP: UNSURE. SEE ALSO: AVI EFFECT LOG.']]}]},
  poemBohr:{type:'HOLO-RECORD',title:'The poem for Bohr',sub:'Chapter VII · a toast in verse',panels:[
   {img:'../assets/art/ch7/p32.jpg',alt:'Young Bohr and Rutherford shaking hands',lines:[
    ['n','HOLO-RECORD. A TOAST.'],
@@ -669,20 +669,20 @@ window.ARCHIVE_RECORDS={
    ['v','From first principles. Respect.'],
    ['n','FILED. LEGEND STAMP: CONFIRMED (TOLD BY THE AUTHOR).']]}]},
  donkey:{type:'HOLO-RECORD',title:'Donkey electrons',sub:'Chapter VII · Gamow’s name for negative mass',panels:[
-  {img:'../assets/art/ch7/p51.jpg',alt:'The donkey-eared ball rolling toward Avram',lines:[
+  {img:'../assets/art/ch7/p51.jpg',alt:'The donkey-eared ball rolling toward Avi',lines:[
    ['n','HOLO-RECORD.'],
    ['v','Negative mass means negative motion energy. A normal electron and a donkey electron chasing each other: one gains energy, the other loses the same. Total: zero. Physics allows it, which is the scary part.']]},
   {img:'../assets/art/ch7/p52.jpg',alt:'The Dirac-sea hologram with the bubble and the duck',lines:[
    ['v','Dirac filled the sea so nothing could fall in. Gamow’s deep-sea fish sees bubbles from a sunken ship rising, and decides they have negative weight. The bubble is the positron.'],
    ['a','And the duck?'],
-   ['v','BONUS. Gamow never met the duck.'],
+   ['v','Gamow never met the duck.'],
    ['n','FILED.']]}]},
  andromeda:{type:'OPEN CASE',title:'Is Andromeda made of antimatter?',sub:'Chapter VII · one kind, or two?',panels:[
-  {img:'../assets/art/ch7/a7.jpg',alt:'A large cyan hologram of the Andromeda galaxy turning slowly above the hologram table, half tinted normal cyan and half a faint mirrored violet; Avram and Vera stand on either side looking up; a dim warning glow where the two halves meet',lines:[
+  {img:'../assets/art/ch7/a7.jpg',alt:'A large cyan hologram of the Andromeda galaxy turning slowly above the hologram table, half tinted normal cyan and half a faint mirrored violet; Avi and Vera stand on either side looking up; a dim warning glow where the two halves meet',lines:[
    ['n','OPEN CASE.'],
    ['v','Anti-atoms would behave exactly like atoms. A rock made of antimatter would look like any rock, until it touched a normal one.'],
    ['v','Our galaxy is probably all one kind; if gas of both kinds met, we’d see the glow of annihilation. But a galaxy millions of light years away? Gamow says light alone can’t tell us.'],
-   ['a','So there could be an anti-Avram out there.'],
+   ['a','So there could be an anti-Avi out there.'],
    ['v','Don’t shake hands. And why the universe chose one kind, and how they’d be kept apart: Gamow leaves that to future generations.'],
    ['n','STATUS: OPEN.']]}]},
  quantumStats:{type:'HOLO-RECORD',title:'Quantum statistics',sub:'Chapter VII · two ways to fill the seats',panels:[
@@ -784,11 +784,11 @@ Object.assign(window.ARCHIVE_RECORDS,{
   {img:'../assets/art/ch8/p43.jpg',alt:'The ring-shaped plasma chamber hologram',lines:[
    ['n','FIELD NOTE.'],
    ['v','Most machines get grand names. Los Alamos called one of its early fusion devices the Perhapsatron: perhaps it will work.'],
-   ['v','Gamow liked that. So do we. BONUS: it is still “perhaps”, sixty-odd years later, but closer.'],
+   ['v','Gamow liked that. So do we. It is still “perhaps”, sixty-odd years later, but closer.'],
    ['n','FILED.']]}]},
- doughnut:{type:'BONUS',title:'Wheeler’s doughnut',sub:'Chapter VIII · a fun idea nobody built',panels:[
-  {img:'../assets/art/ch8/a4.jpg',alt:'A cyan hologram of a gigantic battleship hanging from a cable as thin as a spider’s thread, made of linked glowing rings; Avram looks up at it open-mouthed; Vera checks a reading on her tablet',lines:[
-   ['n','BONUS IDEA FROM THE BOOK (NEVER PUBLISHED).'],
+ doughnut:{type:'WILD IDEA',title:'Wheeler’s doughnut',sub:'Chapter VIII · a fun idea nobody built',panels:[
+  {img:'../assets/art/ch8/a4.jpg',alt:'A cyan hologram of a gigantic battleship hanging from a cable as thin as a spider’s thread, made of linked glowing rings; Avi looks up at it open-mouthed; Vera checks a reading on her tablet',lines:[
+   ['n','IDEA FROM THE BOOK (NEVER PUBLISHED).'],
    ['v','John Wheeler wondered about enormous nuclei shaped like rings, held together by electrons running round them like wire on a coil. Link them into a chain thin as a cobweb.'],
    ['v','Strong enough to hold a battleship. One problem: a metre of it would weigh about a thousand tonnes.'],
    ['a','So you’d need a battleship to hold the cable.'],
@@ -800,7 +800,7 @@ Object.assign(window.ARCHIVE_RECORDS,{
    ['v','Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are extra stable, like full electron shells. Maria Mayer in Chicago and Hans Jensen in Heidelberg explained it independently and shared a Nobel Prize.'],
    ['v','The book’s footnote says that when they met, they found they shared a birthday.'],
    ['a','Do they?'],
-   ['v','BONUS check: no. Hers was 28 June 1906, his 25 June 1907. Three days and a year apart. Nice story, not true.'],
+   ['v','Check: no. Hers was 28 June 1906, his 25 June 1907. Three days and a year apart. Nice story, not true.'],
    ['n','MYTH BUSTED. FILED.']]}]},
  mesonNames:{type:'FIELD NOTE',title:'Naming the meson',sub:'Chapter VIII · a particle with too many names',panels:[
   {img:'../assets/art/ch8/p46.jpg',alt:'Yukawa drawing two nucleons tossing a ball',lines:[
@@ -823,7 +823,7 @@ Object.assign(window.ARCHIVE_RECORDS,{
   {img:'../assets/art/ch8/p48.jpg',alt:'The spinning top beside the mirror',lines:[
    ['n','OPEN CASE.'],
    ['v','Gamow, after the mirror fell, asked where the “through-the-looking-glass” half of the particles had gone. His book has no answer.'],
-   ['v','BONUS: today’s version is the matter question. Every antiparticle Dirac predicted exists, yet the universe is almost all matter. Why the lopsidedness? Still not settled.'],
+   ['v','Today’s version is the matter question. Every antiparticle Dirac predicted exists, yet the universe is almost all matter. Why the lopsidedness? Still not settled.'],
    ['n','CASE OPEN.']]}]},
  integerMass:{type:'OPEN CASE',title:'Nearly whole numbers',sub:'Chapter VIII · how Gamow ends the book',panels:[
   {img:'../assets/art/ch8/p50.jpg',alt:'The abstract three-tally shape turning over the table',lines:[
@@ -834,7 +834,7 @@ Object.assign(window.ARCHIVE_RECORDS,{
    ['v','Good books do.'],
    ['n','CASE OPEN.']]}]},
  caseBoard:{type:'CASE FILE',title:'The case board',sub:'Chapter VIII · every stamp in the book',panels:[
-  {img:'../assets/art/ch8/a6.jpg',alt:'A large cyan hologram board floating in the dark hangar, rows of glowing cards connected by thin lines, most marked with a solid stamp shape, a few with an open ring shape; Avram and Vera stand looking up at it from below',lines:[
+  {img:'../assets/art/ch8/a6.jpg',alt:'A large cyan hologram board floating in the dark hangar, rows of glowing cards connected by thin lines, most marked with a solid stamp shape, a few with an open ring shape; Avi and Vera stand looking up at it from below',lines:[
    ['n','CASE BOARD.'],
    ['v','CLOSED: Hipparchus’s wobble (Chapter III). Fizeau’s forty-four percent (Chapter VI). Galileo’s cabin, now with light (Chapters II and VI, partly). Mercury’s extra turn (Chapter VI). The watermelon atom (Chapter VII). Moving clocks (Chapter VIII). Democritus (Chapter VIII).'],
    ['v','OPEN: Faraday’s gravity. The shape of the universe. Andromeda, matter or antimatter. The looking-glass half. Nearly whole numbers. 137.'],
@@ -845,7 +845,7 @@ Object.assign(window.ARCHIVE_RECORDS,{
   {img:'../assets/art/ch8/a6.jpg',alt:'The case board hologram with one card glowing amber',lines:[
    ['n','COLD CASE. FINAL REVIEW.'],
    ['v','Faraday spent years trying to link gravity to electricity and found nothing. Einstein spent his last decades on a theory joining them. Gamow’s book closes with it unsolved.'],
-   ['v','BONUS: it’s still unsolved. Gravity has not been joined to the quantum world. Gravitational waves were detected in 2015; Einstein would like that.'],
+   ['v','It’s still unsolved. Gravity has not been joined to the quantum world. Gravitational waves were detected in 2015; Einstein would like that.'],
    ['a','We’re leaving it open?'],
    ['v','Honestly open is better than falsely closed.'],
    ['n','CASE OPEN. HANDED ON.']]}]},
@@ -859,3 +859,15 @@ if(A.smasherTeaser)L('smasherTeaser',[{t:'PAID OFF IN VIII.4 ›',id:'admiralty'
 L('otherHalf',[{t:'‹ SEE ALSO: ANDROMEDA (VII)',id:'andromeda'}]);
 L('caseBoard',[{t:'‹ MERCURY (VI.5)',id:'mercuryClosed'},{t:'OPEN: THE MIRROR PARTNER ›',id:'otherHalf'},{t:'OPEN: NEARLY WHOLE NUMBERS ›',id:'integerMass'}]);
 })(window.ARCHIVE_RECORDS);
+
+/* v33 Chapter 3.5 (internal 10) records; art assets/art/ch10/a1..a10 (Batch 6) + story panels for second pages. */
+Object.assign(window.ARCHIVE_RECORDS,{"mvormv2":{"type":"RIVALRY FILE","title":"mv or mv²?","sub":"Chapter 3.5 · fifty years of shouting about one square","panels":[{"img":"../assets/art/ch10/a1.jpg","alt":"Two camps of 17th- and 18th-century scholars glare at each other across a long table covered in letters and brass balls","lines":[["n","RIVALRY FILE. EUROPE, 1686 TO ABOUT 1740."],["v","1686: Leibniz publishes a short paper saying Descartes got motion wrong. What a moving body really carries, he says, is mass times speed squared. He calls it vis viva, living force."],["a","And the Descartes fans took that well."],["v","They did not. Mass times speed, they said, and the total never changes. Letters, pamphlets, insults in Latin. It ran for half a century."],["a","Who won?"]]},{"img":"../assets/art/ch10/p3.jpg","alt":"Leibniz in a long curly wig argues across a table strewn with letters","lines":[["v","Both camps, eventually. They were measuring two different things. Momentum, mv with a direction, is what collisions keep. Energy, ½mv², is what the clay dent measures."],["v","In 1743 d’Alembert called the whole fight a dispute about words. He was mostly right, and nobody thanked him."],["a","Fifty years to find out they were both right."],["v","That’s fast, for a fight about a square."]]}]},
+"countess":{"type":"FIELD NOTE","title":"The countess and the Principia","sub":"Chapter 3.5 · the translation France still reads","panels":[{"img":"../assets/art/ch10/a2.jpg","alt":"An 18th-century French noblewoman writes by candlelight at a desk piled with manuscripts","lines":[["n","FIELD NOTE. CIREY AND PARIS, 1740s."],["v","Émilie du Châtelet read ’s Gravesande’s clay results and backed Leibniz: the dent goes with the square of the speed. She put it in her 1740 physics textbook."],["v","Then she took on Newton’s Principia: a full French translation, with her own commentary on the mathematics."],["a","The whole thing?"],["v","The whole thing. She worked through the nights of her last pregnancy to finish it."]]},{"img":"../assets/art/ch10/p5.jpg","alt":"Émilie du Châtelet at a desk with a clay tray, brass balls and a manuscript","lines":[["v","She finished in 1749 and died that year, days after giving birth. Her partner Voltaire wrote the preface. The complete translation came out in 1759."],["v","It is still the standard French Principia."],["a","She translated it, explained it and corrected the energy argument."],["v","In a decade when she wasn’t allowed into the Academy. File that."]]}]},
+"whereHalf":{"type":"DELETED SCENE","title":"Where the ½ came from","sub":"Chapter 3.5 · the accountant’s correction","panels":[{"img":"../assets/art/ch10/a3.jpg","alt":"A 19th-century French engineer at a drafting table, a factory waterwheel through the window","lines":[["n","DELETED SCENE. PARIS, 1829."],["v","Leibniz’s living force was mv². The ½ arrived 140 years later, from engineers who had to pay for machines."],["v","Gaspard-Gustave Coriolis wanted the effort a machine puts in, force times distance, to equal the motion it produces. With mv², the books were off by two."],["a","So he just halved it."],["v","He halved it and named the other side “work”. Now a joule of lifting buys exactly a joule of motion. Same Coriolis as the swirling-weather effect, by the way. Busy man."]]}]},
+"huygensNewton":{"type":"RIVALRY FILE","title":"Huygens, Newton and light","sub":"Chapter 3.5 · rivals on light, neighbours on circles","panels":[{"img":"../assets/art/ch10/a4.jpg","alt":"Two 17th-century scientists on opposite sides of a beam of light split by a prism","lines":[["n","RIVALRY FILE. THE HAGUE AND CAMBRIDGE, 1670s TO 1690s."],["v","You met this fight in III.6. Huygens: light is a wave. Newton: light is a stream of tiny particles. Neither gave an inch."],["a","So they hated each other."],["v","Not really. That’s the odd part."]]},{"img":"../assets/art/ch10/p10.jpg","alt":"Christiaan Huygens whirls a stone on a cord around his head","lines":[["v","On circles they agreed completely. Huygens worked out v²/r around 1659 and printed the rules, without proofs, in his 1673 clock book. Newton used them, and said so in the Principia."],["v","Huygens called the pull outward vis centrifuga. Newton turned the view around and named the inward one: centripetal, centre-seeking."],["a","One fight lost, one handshake."],["v","A better record than Newton managed with Hooke. You’ll see."]]}]},
+"centrifugal":{"type":"FIELD NOTE","title":"Centrifugal or centripetal?","sub":"Chapter 3.5 · what the road is really doing","panels":[{"img":"../assets/art/ch10/a5.jpg","alt":"Riders on a curving road lean while an arrow points toward the inside of the bend","lines":[["n","FIELD NOTE. EVERY BEND IN EVERY ROAD."],["v","Take a sharp bend in a car and you feel thrown outward. That’s the centrifugal feeling. It’s real to you, and to nobody watching from the roadside."],["v","From outside, your body is just trying to go straight, Newton’s first law. The car turns under you. The door pushes you inward to drag you round."],["a","So the outward force is me being stubborn."],["v","It’s your inertia, felt from inside a turning frame. The force that actually exists points in, toward the centre of the bend. Tyres, road, door. Not you."]]}]},
+"hookeNewton":{"type":"RIVALRY FILE","title":"Hooke v. Newton","sub":"Chapter 3.5 · who thought of the square first","panels":[{"img":"../assets/art/ch10/a6.jpg","alt":"Two 17th-century Englishmen exchange sharp glances across a cluttered Royal Society table","lines":[["n","RIVALRY FILE. LONDON AND CAMBRIDGE, 1672 TO 1703."],["v","First round, 1672: Hooke tears into Newton’s colour experiments. Newton nearly quits publishing."],["v","1679: Hooke writes to Newton with a big idea. An orbit is straight-line motion bent by a pull toward the Sun, and the pull weakens with the square of distance."],["a","That’s… the Principia."]]},{"img":"../assets/art/ch10/p18.jpg","alt":"Robert Hooke at a cluttered workbench with springs and a microscope","lines":[["v","The idea, yes. The proof, no. Hooke couldn’t do the mathematics; Newton could, and did. When Hooke asked for credit in 1686, Newton cut every friendly mention of him from Book III."],["v","Newton held back his book on light until Hooke died in 1703. No portrait of Hooke survives."],["a","Harsh."],["v","Bright men, bad colleagues. Take notes on the physics, not the manners."]]}]},
+"balanceSpring":{"type":"FIELD NOTE","title":"The balance spring","sub":"Chapter 3.5 · a hair of steel and a patent fight","panels":[{"img":"../assets/art/ch10/a7.jpg","alt":"A pocket-watch movement opened up, a fine coiled spring at the balance wheel","lines":[["n","FIELD NOTE. LONDON AND PARIS, 1658 TO 1675."],["v","A pendulum keeps time only if it hangs still. In a pocket or on a ship, it’s useless. Hooke’s fix: let a spring swing the balance wheel instead."],["v","He worked on it from about 1658. In 1675 Huygens built a watch with a fine spiral spring and went to patent it. Hooke exploded."],["a","Same fight as Newton."],["v","Same Hooke. He published his anagram the next year so nobody could steal the law behind it. The spiral balance spring is still in mechanical watches today."]]}]},
+"eulerDark":{"type":"FIELD NOTE","title":"Euler, writing in the dark","sub":"Chapter 3.5 · the most productive blind mathematician","panels":[{"img":"../assets/art/ch10/a8.jpg","alt":"An elderly 18th-century mathematician with clouded eyes dictates while a young man writes","lines":[["n","FIELD NOTE. ST PETERSBURG, 1771 ONWARD."],["v","Euler lost the sight of his right eye in his early thirties. In 1771, after a failed cataract operation, he was almost completely blind."],["v","His output went up. He dictated to his sons and assistants, did the long calculations in his head, and turned out roughly a paper a week."],["a","Without seeing the page."],["v","He said it removed a distraction. That same year his house burned down; a servant carried him out. He went back to work. Spinning-body laws included."]]}]},
+"spaceWheels":{"type":"HOLO-RECORD","title":"Wheels that turn spacecraft","sub":"Chapter 3.5 · steering with no air and no road","panels":[{"img":"../assets/art/ch10/a9.jpg","alt":"A lab hologram of a space telescope with spinning wheels glowing inside its body","lines":[["n","HOLO-RECORD. LOW EARTH ORBIT, NOW."],["v","A space telescope has nothing to push against. To point at a new star, it spins up a wheel inside one way, and the telescope turns the other."],["v","Stop the wheel and the turn stops. Total spin stays zero, exactly like your suit."],["a","What if a wheel breaks?"]]},{"img":"../assets/art/ch10/p32.jpg","alt":"A cutaway of the suit’s waist band with a heavy silver reaction wheel spinning","lines":[["v","Then the mission changes. One planet-hunting telescope lost two of its wheels and had to be steered with sunlight pressure for the rest of its life."],["v","The space station uses bigger cousins, control-moment gyros, spinning at about 6,600 revolutions a minute. Tilt their axes and the station turns."],["a","So my waist band is space-station tech."],["v","Your waist band is Euler. The station just paid more for it."]]}]},
+"fallingCat":{"type":"DELETED SCENE","title":"The falling cat","sub":"Chapter 3.5 · turning over with nothing to push on","panels":[{"img":"../assets/art/ch10/a10.jpg","alt":"A sequence of images of a cat twisting in mid-air and landing on its feet","lines":[["n","DELETED SCENE. PARIS, 1894."],["v","Étienne-Jules Marey dropped a cat upside down and photographed it 60 times a second. It landed on its feet. The Academy of Sciences was upset."],["a","Why upset?"],["v","No outside twist, so its total spin had to stay zero. Yet it turned over. Some members thought the photos broke the law of angular momentum."],["v","The cat bends in the middle, tucks one half and stretches the other, and turns each half in turn. Total spin: zero the whole way down. Astronauts copy it."],["a","So the cat was doing Euler."],["v","The cat has never read Euler. It doesn’t need to."]]}]}});

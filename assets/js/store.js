@@ -4,7 +4,7 @@ window.PW_EXPERT_LABEL='OVERDRIVE';
 window.PW_STORE=(function(){
   const KEY='pw.v1';
   /* required sub-files per chapter (chapter I uses the legacy built flag for I.1). STRETCH cut: 3:[1,2,3,5] */
-  const REQ={2:[1,2,3,4],3:[1,2,3,4,5,6],4:[1,2,3,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5],7:[1,2,3,4,5,6,7],8:[1,2,3,4,5,6,7],9:[1,2,3]}; /* v27: Ch IX. IX.4 (ALL-UP TEST) unlocks after IX.1-IX.3; IX.5 is the closer */
+  const REQ={10:[1,2,3,4],2:[1,2,3,4],3:[1,2,3,4,5,6],4:[1,2,3,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5],7:[1,2,3,4,5,6,7],8:[1,2,3,4,5,6,7],9:[1,2,3]}; /* v33: Ch 3.5 = internal ID 10 (folder chapters/ch10). v27: Ch IX. IX.4 (ALL-UP TEST) unlocks after IX.1-IX.3; IX.5 is the closer */
   function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
   function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}}
   return {
@@ -31,3 +31,28 @@ window.PW_STORE=(function(){
     reset(){try{localStorage.removeItem(KEY)}catch(e){}}
   };
 })();
+
+/* Learner name: one structural setting ("#define"), default 'Avi'. getLearnerName()/setLearnerName(name), stored in localStorage pw.learner.
+   Content is written with the default name; when a different name is set, a DOM hydration pass swaps whole-word Avi/AVI in visible text
+   and alt/title/aria-label/placeholder attributes (also for content added later). A future "What should I call you?" screen only calls setLearnerName(). */
+window.PW_LEARNER=(function(){
+  const KEY='pw.learner',DEF='Avi';
+  function clean(n){return String(n==null?'':n).replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,24)}
+  function get(){try{return clean(localStorage.getItem(KEY))||DEF}catch(e){return DEF}}
+  function set(n){n=clean(n);try{if(!n||n===DEF)localStorage.removeItem(KEY);else localStorage.setItem(KEY,n)}catch(e){}return get()}
+  function swap(s,name){return s.replace(/\bAvi\b/g,name).replace(/\bAVI\b/g,name.toUpperCase())}
+  const ATTRS=['alt','title','aria-label','placeholder'];
+  function fix(node,name){
+    if(node.nodeType===3){if(/\bAvi\b|\bAVI\b/.test(node.nodeValue)){const p=node.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;node.nodeValue=swap(node.nodeValue,name)}return}
+    if(node.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(node.nodeName))return;
+    ATTRS.forEach(a=>{const v=node.getAttribute&&node.getAttribute(a);if(v&&/\bAvi\b|\bAVI\b/.test(v))node.setAttribute(a,swap(v,name))});
+    for(let c=node.firstChild;c;c=c.nextSibling)fix(c,name)}
+  function hydrate(root){const name=get();if(name===DEF||/\bAvi\b|\bAVI\b/.test(name))return false;
+    fix(root||document.body||document.documentElement,name);if(!root&&document.title)document.title=swap(document.title,name);return true}
+  function watch(){if(!hydrate())return;if(!('MutationObserver' in window))return;const name=get();
+    new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')fix(m.target,name);else m.addedNodes.forEach(n=>fix(n,name))})).observe(document.body,{childList:true,subtree:true,characterData:true})}
+  if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else setTimeout(watch,0)}
+  return {DEFAULT:DEF,get,set,hydrate,swap:s=>swap(s,get())};
+})();
+window.getLearnerName=function(){return window.PW_LEARNER.get()};
+window.setLearnerName=function(n){return window.PW_LEARNER.set(n)};

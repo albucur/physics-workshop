@@ -16,7 +16,7 @@
  const fi=el('input',{class:'fc',type:'text',inputmode:'decimal',placeholder:'A','aria-label':'forecast legs current in amps'});fr.appendChild(fi);fi.addEventListener('input',()=>{const v=parseFloat(fi.value.replace(',','.'));st.fc=isFinite(v)?v:null});
  const r2=el('div',{class:'row'});box.appendChild(r2);btn(r2,'TEST','primary',()=>test());btn(r2,'NEW RUN','',()=>{st.tests=0;out.textContent='Harness reset. 3 tests.';head()});
  const out=el('div',{class:'out'});box.appendChild(out);box.appendChild(say);
- box.appendChild(el('p',{class:'small'},'Copper 0.017 Ω per metre for 1 mm²; the harness numbers are invented for the game <span class="badge-bonus">BONUS DATA</span>. Copper used = length × thickness (m·mm²).'));
+ box.appendChild(el('p',{class:'small'},'Copper 0.017 Ω per metre for 1 mm²; the harness numbers are invented for the game <span class="badge-bonus">given data</span>. Copper used = length × thickness (m·mm²).'));
  const sc=el('p',{class:'readout'});root.appendChild(sc);
  function head(capped){bl.textContent='COPPER '+used().toFixed(2)+' / '+BUD+' m·mm² · TESTS LEFT '+(3-st.tests)+(capped?' · BUDGET FULL: slider stopped':'')}
  function set(limb,A){sl[limb].set(A);return st.A[limb]}

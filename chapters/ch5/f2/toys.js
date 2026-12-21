@@ -1,4 +1,4 @@
-/* V.2 toy "Build the Pile". Cell 0.75 V, 0.2 Ω inside; lamp 10 Ω at 5 m (10 m of wire); copper R=0.017·L/A (BONUS DATA). I=0.75n/(0.2n+10+R_wire).
+/* V.2 toy "Build the Pile". Cell 0.75 V, 0.2 Ω inside; lamp 10 Ω at 5 m (10 m of wire); copper R=0.017·L/A. I=0.75n/(0.2n+10+R_wire).
    Spool 5 m·mm²: gauges 0.10/0.25/0.50 mm² use 1.0/2.5/5.0. M1 Light the Lamp: 0.30–0.35 A (DIM below, BURNOUT above).
    M2 Ohm's Bench: hidden 6.0 Ω coil, 1–12 V, ±2% noise, 3 readings; dial within ±5%; then predict the current at 6 V for a coil twice as long and twice as thick (1.0 A ±5%).
    Win: M1+M2. Stars: 1 + (M1 with 0.10 mm²) + (no BURNOUT in M1 and M2 resistance within ±2%). Hook: window.PW_PILE. */
@@ -63,7 +63,7 @@
     out.innerHTML=res.state==='DIM'?'<span class="bad">DIM: '+res.I.toFixed(3)+' A. More push, or less resistance.</span>':res.state==='BURNOUT'?'<span class="bad">BURNOUT: '+res.I.toFixed(3)+' A. The lamp wanted less.</span> (Spare lamp fitted.)':'<span class="ok">Lit. '+res.I.toFixed(3)+' A with '+res.copper+' of 5 copper.</span>';
     if(res.state==='BURNOUT'&&st.burn===1)vsay(body,'More isn\u2019t better. More is more.');
     if(res.state==='LIT'&&st.A===0.50&&!st.thickSaid){st.thickSaid=true;vsay(body,'Works. Also used the whole spool. Could you do it with a fifth?')}});
-   body.appendChild(out);body.appendChild(el('p',{class:'small'},'Each cell: 0.75 V with 0.2 Ω inside it; lamp 10 Ω; copper wire 0.017 Ω per metre for 1 mm² <span class="badge-bonus">BONUS DATA</span> (typical copper-zinc-brine values, not from the book). The wire runs there and back: 10 m.'));
+   body.appendChild(out);body.appendChild(el('p',{class:'small'},'Each cell: 0.75 V with 0.2 Ω inside it; lamp 10 Ω; copper wire 0.017 Ω per metre for 1 mm² <span class="badge-bonus">given data</span> (typical copper-zinc-brine values, not from the book). The wire runs there and back: 10 m.'));
    let drag=false;const pos=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]};
    cv.addEventListener('pointerdown',e=>{const [x,y]=pos(e);if(x>200&&x<340&&y>290&&y<390){drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
    cv.addEventListener('pointerup',e=>{if(!drag)return;drag=false;const [x,y]=pos(e);if(x>60&&x<200&&y>40&&y<390){cells(st.n+1);paint()}});

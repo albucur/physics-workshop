@@ -1,6 +1,6 @@
 /* Professor Mode console: save-code viewer (read-only), device tools, jump list. Spec: content-scripts/ADMIN-MODE.md section 4. */
 (function(){
- const $=id=>document.getElementById(id), R8=['','I','II','III','IV','V','VI','VII','VIII'];
+ const $=id=>document.getElementById(id), R8=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];
  if(!window.PW_ADMIN){$('denied').hidden=false;return}
  $('main').hidden=false;
  const real=PW_ADMIN_API.real;

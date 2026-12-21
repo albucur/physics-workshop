@@ -1,6 +1,6 @@
 /* Holo-file III.5 "White Light, Hidden Palette": STORY. Facts: ch3 notes, optics (paraphrased; the Opticks passages are NOT quoted). Art: assets/art/ch3/p33..p40.jpg */
 window.CH3_F5_STORY=[
- {img:'../../../assets/art/ch3/p33.jpg',alt:'Bright sunlight through the lab window floods the suit’s visor display with white glare; Avram squints and shields his eyes; Vera holds up a small glass prism',lines:[
+ {img:'../../../assets/art/ch3/p33.jpg',alt:'Bright sunlight through the lab window floods the suit’s visor display with white glare; Avi squints and shields his eyes; Vera holds up a small glass prism',lines:[
   ['n','LAB STATUS: VISOR: WHITE-OUT. COLOUR CHANNELS: NONE.'],
   ['a','I can’t see anything. It’s just white.'],
   ['v','Your visor treats light as one thing. It isn’t. Newton showed that at twenty-three, with this.'],
@@ -19,7 +19,7 @@ window.CH3_F5_STORY=[
   ['v','He focused the card on a screen. When the red half was sharp, the blue half was blurry, and the other way round. Blue focuses closer than red.'],
   ['a','So a lens can’t focus everything at once.'],
   ['v','That’s what he concluded. Hold that thought. It’s half right.']]},
- {img:'../../../assets/art/ch3/p36.jpg',alt:'A huge cyan hologram raindrop: a white sunbeam enters, reflects once inside the back, and leaves split into colours at slightly different angles; a small rainbow arc in the background; Avram walks around it',lines:[
+ {img:'../../../assets/art/ch3/p36.jpg',alt:'A huge cyan hologram raindrop: a white sunbeam enters, reflects once inside the back, and leaves split into colours at slightly different angles; a small rainbow arc in the background; Avi walks around it',lines:[
   ['n','THE RAINBOW. SOLVED.'],
   ['v','Sunlight goes into a raindrop, bounces once off the back, and comes out. Each colour comes out at a slightly different angle. Millions of drops, and your eye picks up red from some and violet from others.'],
   ['a','So the rainbow isn’t in one place. It’s just the angle.'],
@@ -38,13 +38,13 @@ window.CH3_F5_STORY=[
   ['a','Twenty years.'],
   ['v','His optics book came out only in 1704, and Gamow says part of the delay was Newton not wanting a fight with Hooke, who had died the year before.'],
   ['a','He waited for his rival to die to publish. That’s… a strategy.']]},
- {img:'../../../assets/art/ch3/p39.jpg',alt:'A cyan hologram of a human eye with three small coloured channels glowing red, green and blue at the back; Avram compares it with a game settings screen showing three colour sliders (no text)',lines:[
+ {img:'../../../assets/art/ch3/p39.jpg',alt:'A cyan hologram of a human eye with three small coloured channels glowing red, green and blue at the back; Avi compares it with a game settings screen showing three colour sliders (no text)',lines:[
   ['v','One more fact. Your eyes have three kinds of colour cells, roughly red, green and blue. Every colour you see is a mix of three signals.'],
   ['a','Three channels. Like a screen.'],
   ['v','And “white” is just the mix of colours in sunlight, because that’s the light we grew up under as a species.'],
   ['a','So white isn’t pure. White is everything.'],
   ['v','Correct.']]},
- {img:'../../../assets/art/ch3/p40.jpg',alt:'The suit’s visor now shows a clean split view in colour bands, with the glare gone; Avram looks out at a rainbow over the city through the lab window; Vera looks at the rainbow too, not at him',lines:[
+ {img:'../../../assets/art/ch3/p40.jpg',alt:'The suit’s visor now shows a clean split view in colour bands, with the glare gone; Avi looks out at a rainbow over the city through the lab window; Vera looks at the rainbow too, not at him',lines:[
   ['n','PRISM FILTERS Mk I: READY TO INSTALL.'],
   ['a','Visor can split the light now. No more white-out.'],
   ['v','Colour channels, glare filters, and it knows blue bends more than red.'],

@@ -1,6 +1,6 @@
 /* Hub intro: 40 s, 8 shots, skippable (INTRO-AND-SAVE.md 1.3). Owner decisions 2026-12-11: plays on a fresh load or a refresh only (owner fix, v11): NOT when you come back to the hub from inside the game,
    SKIP always visible, sound ON by default with a remembered mute (pw.ui.v1.muted); iPad blocks audio until a tap,
-   so audio starts on the first tap. Avram's line "So I just aim where it isn't yet" is left out.
+   so audio starts on the first tap. Avi's line "So I just aim where it isn't yet" is left out.
    Test switches: ?intro=off skips it, ?intro=on forces it. */
 (function(){
  const UIK='pw.ui.v1';
@@ -84,7 +84,7 @@
   LINES.forEach((l,k)=>{const on=t>=l.t&&t<l.end;
    if(on&&!lineOn.has(k)){lineOn.add(k);const d=document.createElement('div');d.dataset.k=k;
     if(l.spk==='close'){d.className='cap close';d.style.color=l.cls;chime(k===12?1568:k===11?1319:1047)}
-    else{d.className='cap '+l.spk;d.innerHTML=(l.spk==='n'?'':'<b>'+(l.spk==='v'?'VERA':'AVRAM')+'</b>')+l.text}
+    else{d.className='cap '+l.spk;d.innerHTML=(l.spk==='n'?'':'<b>'+(l.spk==='v'?'VERA':'AVI')+'</b>')+l.text}
     caps.insertBefore(d,btnEnter);
     if(l.clip&&!muted&&unlocked&&clips[l.clip]&&t-l.t<.6){try{clips[l.clip].currentTime=0;clips[l.clip].play().catch(()=>{})}catch(e){}}}
    if(!on&&lineOn.has(k)){lineOn.delete(k);const d=caps.querySelector('[data-k="'+k+'"]');if(d)d.remove()}});

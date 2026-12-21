@@ -1,6 +1,6 @@
 /* Holo-file III.3 "Gravity's Receipts": STORY. Facts: ch3 notes, precession, Earth's shape, Lapland, tides (paraphrased; Voltaire's couplet is NOT quoted). Art: assets/art/ch3/p18..p25.jpg */
 window.CH3_F3_STORY=[
- {img:'../../../assets/art/ch3/p18.jpg',alt:'Avram slaps a dusty glowing case folder onto the lab table; a hologram of Hipparchus’s star globe and a wobbling top float above it; Vera raises an eyebrow',lines:[
+ {img:'../../../assets/art/ch3/p18.jpg',alt:'Avi slaps a dusty glowing case folder onto the lab table; a hologram of Hipparchus’s star globe and a wobbling top float above it; Vera raises an eyebrow',lines:[
   ['n','LAB STATUS: COLD CASE FILE REOPENED. FILED: CHAPTER I.4.'],
   ['a','Remember this? Hipparchus. The sky slowly slides, one full lap every 26,000 years. Nobody could explain it. You said, “filed for Newton”.'],
   ['v','I did say that.'],
@@ -19,7 +19,7 @@ window.CH3_F3_STORY=[
   ['v','The French sent Maupertuis to Lapland to measure the curve of the Earth near the pole. Gamow mentions many adventures, wolves included.'],
   ['a','And?'],
   ['v','Squashed. Newton was right. A famous writer joked that Maupertuis went to the land of boredom to confirm what Newton knew without leaving his chair.']]},
- {img:'../../../assets/art/ch3/p21.jpg',alt:'Three hologram Earths on the lab table: a perfect sphere, a tall pumpkin shape and a slightly squashed shape; Avram has his hand on the tall one; Vera taps her tablet',lines:[
+ {img:'../../../assets/art/ch3/p21.jpg',alt:'Three hologram Earths on the lab table: a perfect sphere, a tall pumpkin shape and a slightly squashed shape; Avi has his hand on the tall one; Vera taps her tablet',lines:[
   ['v','Quick check. Which shape spins?'],
   ['a','The tall one. Pumpkin. The French had measurements.'],
   ['v','Wrong measurements. Ledger: five.'],
@@ -37,8 +37,8 @@ window.CH3_F3_STORY=[
   ['a','In spring?'],
   ['v','Twice a month. Nothing to do with the season. When they pull at right angles, at half moon, they fight: small tides. Neap tides.'],
   ['a','And the timing?'],
-  ['v','The book says the Earth’s spin gives a daily rhythm. A small correction: because the Moon moves along its orbit too, the full cycle is a bit under 25 hours, so high water comes about 50 minutes later each day. BONUS.']]},
- {img:'../../../assets/art/ch3/p24.jpg',alt:'Vera brings a big holographic stamp down on the glowing case folder with real force; papers jump; Avram flinches back, then grins',lines:[
+  ['v','The book says the Earth’s spin gives a daily rhythm. A small correction: because the Moon moves along its orbit too, the full cycle is a bit under 25 hours, so high water comes about 50 minutes later each day.']]},
+ {img:'../../../assets/art/ch3/p24.jpg',alt:'Vera brings a big holographic stamp down on the glowing case folder with real force; papers jump; Avi flinches back, then grins',lines:[
   ['a','So: Hipparchus saw the wobble. Newton explained it: the Sun pulling on a squashed, spinning Earth. Lapland proved the squash.'],
   ['v','Evidence complete.'],
   ['n','THUMP.'],
@@ -46,7 +46,7 @@ window.CH3_F3_STORY=[
   ['v','I placed it firmly.'],
   ['a','You were excited.'],
   ['v','I was being thorough. Case closed. Moving on.']],stamp:'CASE CLOSED'},
- {img:'../../../assets/art/ch3/p25.jpg',alt:'The suit balances on one boot in the lab bay; a glowing gyroscope ring spins inside its back pack; Avram pokes the suit’s shoulder and it does not tip; Vera holds her tablet',lines:[
+ {img:'../../../assets/art/ch3/p25.jpg',alt:'The suit balances on one boot in the lab bay; a glowing gyroscope ring spins inside its back pack; Avi pokes the suit’s shoulder and it does not tip; Vera holds her tablet',lines:[
   ['n','GYRO STABILIZER Mk I: READY TO INSTALL.'],
   ['a','A spinning wheel in the back pack. Push it, it doesn’t tip. It just turns, slowly.'],
   ['v','Same trick as the top and the Earth. The suit keeps its balance the way the planet keeps its axis.'],

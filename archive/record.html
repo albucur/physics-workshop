@@ -24,15 +24,15 @@
 <script>
 (function(){
  const from=(new URLSearchParams(location.search).get('from')||'').match(/^ch([1-9])$/);
- if(from){const R9=['','I','II','III','IV','V','VI','VII','VIII','IX'];document.querySelectorAll('a[href="index.html"]').forEach((a,i)=>{a.href='../chapters/ch'+from[1]+'/index.html';a.textContent=i?'Back to File '+R9[from[1]]+' ▶':'◀ File '+R9[from[1]]})}
+ if(from){const R9=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];document.querySelectorAll('a[href="index.html"]').forEach((a,i)=>{a.href='../chapters/ch'+from[1]+'/index.html';a.textContent=i?'Back to File '+R9[from[1]]+' ▶':'◀ File '+R9[from[1]]})}
  const id=new URLSearchParams(location.search).get('id'), r=ARCHIVE_RECORDS[id]||ARCHIVE_RECORDS.hypatia;
  document.getElementById('rt').textContent=r.type+' · '+r.sub.toUpperCase();document.getElementById('rh').textContent=r.title;
- const U=(window.ARCHIVE_UNLOCK||{})[id], R2=['','I','II','III','IV','V','VI','VII','VIII'];
+ const U=(window.ARCHIVE_UNLOCK||{})[id], R2=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];
  const open=window.PW_ADMIN||(U?!!((PW_STORE.chapter(U[0]).subs||{})[U[1]]):PW_STORE.chapterDone(1));
  if(U){document.querySelector('#sealed div').innerHTML='<b style="font:800 0.6875rem var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> This record opens when file '+R2[U[0]]+'.'+U[1]+' is done.'}
  if(!open){document.getElementById('sealed').hidden=false;}
  else{
-  const WHO={n:'',a:'AVRAM',v:'VERA',g:'GEO (HOLO)'},grid=document.getElementById('panels');
+  const WHO={n:'',a:'AVI',v:'VERA',g:'GEO (HOLO)'},grid=document.getElementById('panels');
   r.panels.forEach(p=>{
    const d=document.createElement('article');d.className='panel';
    const art=document.createElement('div');art.className='art-placeholder has-img';const im=new Image();im.src=p.img;im.alt=p.alt||'';art.appendChild(im);if(p.stamp){const s=document.createElement('span');s.className='stamp '+p.stamp;s.textContent=p.stamp;art.appendChild(s)}d.appendChild(art);

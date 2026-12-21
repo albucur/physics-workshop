@@ -21,7 +21,7 @@ window.CH8=(function(){
   function show(name){tabs.forEach(t=>t.classList.toggle('on',t.dataset.s===name));document.querySelectorAll('.sec').forEach(s=>s.hidden=(s.id!=='s-'+name));history.replaceState(null,'','#'+name);window.scrollTo(0,0)}
   tabs.forEach(t=>t.onclick=()=>show(t.dataset.s));
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
-  const grid=$('panels'),WHO={n:'',a:'AVRAM',v:'VERA',g:'GEO (HOLO)'};const CAMEO=window.PW_GAMOW_CAMEO!==false;
+  const grid=$('panels'),WHO={n:'',a:'AVI',v:'VERA',g:'GEO (HOLO)'};const CAMEO=window.PW_GAMOW_CAMEO!==false;
   (window['CH8_F'+k+'_STORY']||[]).forEach((p,i)=>{const d=el('article',{class:'panel'});const art=el('div',{class:'art-placeholder has-img'});
    const im=new Image();im.src=p.img;im.alt=p.alt||'';im.loading=i>1?'lazy':'eager';art.appendChild(im);
    if(p.stamp){const s=el('span',{class:'stamp '+p.stamp+(p.stampSmall?' small':'')},p.stamp);art.appendChild(s);if(p.stampChip)art.appendChild(el('span',{class:'stamp-chip'},p.stampChip))}

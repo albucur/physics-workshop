@@ -1,7 +1,7 @@
 /* SUIT LOG panel on the hub (copy per INTRO-AND-SAVE.md 2.5). */
 (function(){
  const $=id=>document.getElementById(id), box=$('suitlog'); if(!box)return;
- const ROMAN=['','I','II','III','IV','V','VI','VII','VIII'];
+ const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];
  let opener=null, pending=null;
  function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
  function vera(el,t){el.querySelector('span').textContent=t}

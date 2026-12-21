@@ -1,4 +1,4 @@
-/* VIII.2 toy "Barrier Gambler" (v25). BONUS toy fit: log10(odds) = −38 + 21(E−4.2)/3.5; 10^21 hits/s; wait = 1/(odds·10^21) s. Hook PW_TUNNEL. */
+/* VIII.2 toy "Barrier Gambler" (v25). Toy fit: log10(odds) = −38 + 21(E−4.2)/3.5; 10^21 hits/s; wait = 1/(odds·10^21) s. Hook PW_TUNNEL. */
 (function(){const {el,btn,slider,stage}=CH8;const lo=E=>-38+21*(E-4.2)/3.5,lw=E=>-(lo(E)+21);
 function crater(box,o){const S=stage(box,900,360),c=S.ctx,rd=el('p',{class:'readout'});box.appendChild(rd);const row=el('div',{class:'row'});box.appendChild(row);let E=o.E||5,t=0;
  const sl=o.fixed?null:slider(row,'Alpha energy',4,8,0.05,E,x=>x.toFixed(2)+' MeV',x=>E=x);if(sl)[-0.05,0.05].forEach(d=>btn(row,(d>0?'+':'−')+'0.05','',()=>sl.set(Math.max(4,Math.min(8,+(E+d).toFixed(2))))));

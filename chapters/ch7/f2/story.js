@@ -9,7 +9,7 @@ window.CH7_F2_STORY=[
   ['v','His first X-ray photograph was of his wife’s hand. The bones, and her wedding ring.'],
   ['a','That’s kind of amazing and kind of creepy.'],
   ['v','Gamow tells it kindly, so we will too. Now every hospital has one. Be nice to the X-ray machine.']]},
- {img:'../../../assets/art/ch7/p11.jpg',alt:'A cyan hologram of electrons streaking down a tube and slamming into a heavy metal target like bullets hitting armour plate, a burst of jagged short waves spraying out from the impact point; Avram mimes a car braking',lines:[
+ {img:'../../../assets/art/ch7/p11.jpg',alt:'A cyan hologram of electrons streaking down a tube and slamming into a heavy metal target like bullets hitting armour plate, a burst of jagged short waves spraying out from the impact point; Avi mimes a car braking',lines:[
   ['v','Where do they come from? The far end of the tube, where the beam hits. A heavy metal target makes more.'],
   ['v','Fast electrons slam into metal and dump their energy as very short light waves. Like bullets hitting armour: a crash of mixed frequencies.'],
   ['a','So it’s braking light.'],
@@ -25,12 +25,12 @@ window.CH7_F2_STORY=[
   ['v','The Braggs, a father and son, turned this into X-ray spectroscopy: measure the angles, get the wavelength, or the other way round, get the spacing of the atoms.'],
   ['a','Young’s two slits from Chapter III, but with atoms.'],
   ['v','Same idea. Smaller slits.']]},
- {img:'../../../assets/art/ch7/p14.jpg',alt:'A cyan hologram of a screen showing glowing parabola curves: two close curves for one element with abundance bars beside them, and a fan of eight faint curves for another; a ghostly old-fashioned chemist with sideburns stands nearby nodding; Avram counts the curves',lines:[
+ {img:'../../../assets/art/ch7/p14.jpg',alt:'A cyan hologram of a screen showing glowing parabola curves: two close curves for one element with abundance bars beside them, and a fan of eight faint curves for another; a ghostly old-fashioned chemist with sideburns stands nearby nodding; Avi counts the curves',lines:[
   ['v','Back to the early 1800s. Prout noticed atomic weights are nearly whole numbers of hydrogen. Maybe everything is built from hydrogen?'],
   ['v','Everyone ignored him, because chlorine weighs about 35 and a half. Then Thomson sent positive beams through fields and got parabolas on a screen. Chlorine made two: 35 and 37, mixed three to one.'],
   ['a','So the average is 35 and a half.'],
   ['v','Isotopes: same chemistry, same place in the table, different weights. Aston found eight kinds of cadmium. Prout was almost right.']]},
- {img:'../../../assets/art/ch7/p15.jpg',alt:'The suit’s helmet with a faint cyan X-ray overlay across the visor showing the shadowy bones of Avram’s gloved hand held up in front of it; a small hologram scale beside it with a pile of particles slightly heavier than a single combined nucleus; Vera watches from the console',lines:[
+ {img:'../../../assets/art/ch7/p15.jpg',alt:'The suit’s helmet with a faint cyan X-ray overlay across the visor showing the shadowy bones of Avi’s gloved hand held up in front of it; a small hologram scale beside it with a pile of particles slightly heavier than a single combined nucleus; Vera watches from the console',lines:[
   ['n','X-RAY IMAGER Mk I: READY TO INSTALL.'],
   ['v','One loose end. The isotopes are close to whole numbers, but not exactly. A nucleus weighs a little less than its parts.'],
   ['a','Where did the mass go?'],

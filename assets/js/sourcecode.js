@@ -3,7 +3,7 @@
 (function(){
  const here=(document.currentScript&&document.currentScript.src)||'';
  const ROOT=here.replace(/assets\/js\/sourcecode\.js(\?.*)?$/,'');
- const R8=['','I','II','III','IV','V','VI','VII','VIII'];
+ const R8=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];
  const MAC={'\\S':'\\htmlClass{s-#1}{#2}','\\Sin':'\\htmlClass{t-sin}{\\operatorname{sin}}','\\sin':'\\htmlClass{t-sin}{\\operatorname{sin}}','\\cos':'\\htmlClass{t-cos}{\\operatorname{cos}}',
   '\\tan':'\\htmlClass{t-tan}{\\operatorname{tan}}','\\ln':'\\htmlClass{t-ln}{\\operatorname{ln}}','\\log':'\\htmlClass{t-ln}{\\operatorname{log}}','\\exp':'\\htmlClass{t-ln}{\\operatorname{exp}}',
   '\\Dd':'\\htmlClass{o-d}{\\mathrm{d}}','\\Dp':'\\htmlClass{o-p}{\\partial}','\\Dn':'\\htmlClass{o-n}{\\nabla}',
@@ -289,9 +289,9 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
  function unpeek(box){if(box&&box._peek&&box._card){detail(box._card,box,false);const s=box.querySelector('.dbody');if(s)s.scrollTop=0;return true}return false}
  function detail0(c,box){
   box._card=c;const deep=deepOn(),hasF=!!c.eqFull,E=eqOf(c),syms=symsOf(c),ops=opsOf(c),tl=toolsOf(c,E);box._syms=syms;
-  const bon=c.bonus?'<div class="bonus">BONUS: '+prose(c.bonus)+'</div>':'';
+  const bon=c.bonus?'<div class="bonus">NOTE: '+prose(c.bonus)+'</div>':'';
   let note='';
-  if(c.eq&&deep&&hasF)note='<div class="deepnote"><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+'</b>'+(c.deepBonus?' <span class="dbon">BONUS</span>':'')+(c.fullNote?' '+prose(c.fullNote):'')+'<div class="litewas">LITE: <span class="lw"></span></div></div>';
+  if(c.eq&&deep&&hasF)note='<div class="deepnote"><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+'</b>'+(c.fullNote?' '+prose(c.fullNote):'')+'<div class="litewas">LITE: <span class="lw"></span></div></div>';
   else if(c.eq&&deep)note='<div class="samenote">Same in LITE and '+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+': this law has no deeper notation.</div>';
   else if(c.eq&&hasF)note='<div class="samenote deepoffer"><button type="button" class="btn deepbtn">SEE THIS CARD IN '+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' \u203a</button><span>Only this card; your switch stays on LITE.</span></div>';
   if(box._peek)note='<div class="peekbar"><span><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' PREVIEW</b> this card only; you are still in LITE</span><button type="button" class="btn peekback">\u25c0 BACK TO LITE CARD</button></div>'+note;
@@ -323,7 +323,7 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
  }
 
  /* ---------- "LAW DECRYPTED" hologram on lesson pages ---------- */
- function lessonKey(){const m=location.pathname.match(/chapters\/ch(\d)\/f(\d)\//);return m?[+m[1],+m[2]]:null}
+ function lessonKey(){const m=location.pathname.match(/chapters\/ch(\d+)\/f(\d)\//);return m?[+m[1],+m[2]]:null}
  function decrypted(n,k){
   const cards=PW_SC.filter(c=>c.ch===n&&c.sub===k);if(!cards.length)return;
   const o=document.createElement('div');o.id='sc-holo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Law decrypted');

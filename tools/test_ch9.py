@@ -135,7 +135,7 @@ try:
    pg.goto(B+'chapters/ch9/f5/index.html');pg.wait_for_timeout(700);pg.locator('.bp').nth(1).click();pg.wait_for_timeout(200);ok('Neptune' in pg.inner_text('#bpview'),f'{sz} dark matter blueprint opens');check('f5-blue');shot('13-f5-blueprints',True)
    pg.click('#tab-toy');pg.wait_for_timeout(300);ok('GEO (HOLO)' in pg.inner_text('#geo'),f'{sz} Geo zoom-out');pg.locator('#closer .picks .btn',has_text='COLD FUSION').click();pg.wait_for_timeout(200)
    pg.locator('#closer .btn',has_text='TRICK: SCREEN').click();pg.locator('#closer .btn',has_text='STAMP').click();pg.wait_for_timeout(900)
-   ok(pg.evaluate("PW_STORE.chapter(9).card.pick")==3,f'{sz} Avram card saved (COLD FUSION)');ok('COLD FUSION' in pg.inner_text('.ucard') and 'AVRAM' in pg.inner_text('.ucard'),f'{sz} card titled COLD FUSION, signed AVRAM');ok('STILL OPEN.' in pg.inner_text('#closer'),f'{sz} STILL OPEN last frame');check('f5-closer');shot('14-f5-card',True)
+   ok(pg.evaluate("PW_STORE.chapter(9).card.pick")==3,f'{sz} Avi card saved (COLD FUSION)');ok('COLD FUSION' in pg.inner_text('.ucard') and 'AVI' in pg.inner_text('.ucard'),f'{sz} card titled COLD FUSION, signed AVRAM');ok('STILL OPEN.' in pg.inner_text('#closer'),f'{sz} STILL OPEN last frame');check('f5-closer');shot('14-f5-card',True)
    pg.reload();pg.wait_for_timeout(700);pg.click('#tab-toy');pg.wait_for_timeout(200);ok('COLD FUSION' in pg.inner_text('.ucard'),f'{sz} card persists after reload')
    code=pg.evaluate("PW_SAVE?PW_SAVE.encode():''") if pg.evaluate("!!window.PW_SAVE") else None
    pg.goto(B+'index.html');pg.wait_for_timeout(800);code=pg.evaluate("PW_SAVE.encode()");dec=pg.evaluate(f"PW_SAVE.decode('{code}')")

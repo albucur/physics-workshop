@@ -15,7 +15,7 @@
   btn(r,'−','',()=>sl[i].set(Math.max(1,+(sl[i].get()-0.01).toFixed(2))));btn(r,'+','',()=>sl[i].set(Math.min(12,+(sl[i].get()+0.01).toFixed(2))));
   btn(r,'LOAD','primary',()=>load(i+1));const o=el('div',{class:'out'});box.appendChild(o);outs[i]=o});
  box.appendChild(say);
- box.appendChild(el('p',{class:'small'},'The push follows Coulomb\u2019s inverse square. The clear tube stops sideways drift; a soft stop forgives ±0.1 cm. Ball weights are invented for the game <span class="badge-bonus">BONUS DATA</span>.'));
+ box.appendChild(el('p',{class:'small'},'The push follows Coulomb\u2019s inverse square. The clear tube stops sideways drift; a soft stop forgives ±0.1 cm. Ball weights are invented for the game <span class="badge-bonus">given data</span>.'));
  const sc=el('p',{class:'readout'});root.appendChild(sc);
  /* sandbox: induction on a neutral scrap */
  const sb=el('div',{class:'box'});root.appendChild(sb);sb.innerHTML='<h3>Sandbox: why neutral paper jumps (no score)</h3>';const [c2,x2]=CH5.canvas(sb,900,200);const r2=el('div',{class:'row'});sb.appendChild(r2);

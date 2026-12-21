@@ -1,4 +1,4 @@
-/* VIII.7 toy "Mirror Test" (v25). Muons 0.994c (BONUS), τ 2.2 µs, 1,624 m: 8% vs 76% (γ ≈ 9.1). Cobalt 640/360 (toy) → 0.28. Masses ÷ 137. Hook PW_MIRROR. */
+/* VIII.7 toy "Mirror Test" (v25). Muons 0.994c, τ 2.2 µs, 1,624 m: 8% vs 76% (γ ≈ 9.1). Cobalt 640/360 (toy) → 0.28. Masses ÷ 137. Hook PW_MIRROR. */
 (function(){const {el,stage}=CH8;const M=[['μ',206.7],['π',273.2],['p',1836.1],['n',1838.6],['Λ',2182],['Σ',2330],['Ξ',2585]];
 function tiles(box,k){const S=stage(box,900,260),c=S.ctx;let t=0;S.loop(dt=>{t+=dt;c.clearRect(0,0,900,260);const st=window.PW_MIRROR&&PW_MIRROR.state?PW_MIRROR.state().pass:[];
  ['SKY CLOCK','MIRROR','INTEGERS'].forEach((n,i)=>{c.fillStyle=st[i]?'#1d5a3e':(i===k?'#3a3220':'#18263a');c.fillRect(30+i*290,20,260,80);c.fillStyle='#e5ecf6';c.font='bold 18px sans-serif';c.fillText((st[i]?'✓ ':'')+n,50+i*290,68)});

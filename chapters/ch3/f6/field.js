@@ -24,7 +24,7 @@
   else if(!st.okB)t='<span class="bad">Finish Part B first: predict blue before you see it.</span>';
   else{if(st.t>=100&&y<=.10&&b<=.10){t+='<span class="ok">Both dead at '+st.t+' nm. Two wavelengths, one gap.</span>';st.okC=true;if(st.okA&&st.okB)st.part=3}else t+='<span class="bad">One of them still glints.</span>'}
   const s=(st.okA?1:0)+(st.okB?1:0)+(st.okC?1:0);if(s>st.best){st.best=s;ft(s)}
-  if(st.best===3)say.innerHTML='<b>VERA</b>That\u2019s how anti-glare coatings work in real life. <span class="badge-bonus">BONUS</span> real coatings use thin solid films, not air.';
+  if(st.best===3)say.innerHTML='<b>VERA</b>That\u2019s how anti-glare coatings work in real life. real coatings use thin solid films, not air.';
   sc.textContent='Field score: '+stars(st.best);heading();return {g:Math.round((colour==='blue'&&st.aGap!=null?G(st.aGap,470):colour==='blue'?b:y)*100),yellow:y,blue:b,stars:st.best,html:t}}
  function show(r){out.innerHTML=r.html}
  draw();heading();sc.textContent='Field score: '+stars(0);

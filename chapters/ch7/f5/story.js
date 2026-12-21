@@ -5,7 +5,7 @@ window.CH7_F5_STORY=[
   ['v','Niels Bohr, 25, from Copenhagen, joins Rutherford’s lab. Rutherford later said Bohr was the most intelligent fellow he’d ever met. They became friends for life.'],
   ['a','High praise from the Crocodile.'],
   ['v','Rutherford had a nucleus with a bug in it. Bohr was the patch.']]},
- {img:'../../../assets/art/ch7/p33.jpg',alt:'The hangar: the translucent cyan-sepia Geo hologram stands by the hologram table, which projects a small dusty frontier-town street where two cowboy figures face off at noon; Avram watches the cowboys, Vera watches Gamow',lines:[
+ {img:'../../../assets/art/ch7/p33.jpg',alt:'The hangar: the translucent cyan-sepia Geo hologram stands by the hologram table, which projects a small dusty frontier-town street where two cowboy figures face off at noon; Avi watches the cowboys, Vera watches Gamow',lines:[
   ['n','FIELD NOTE FROM GAMOW. COPENHAGEN, LATE 1920s.'],
   ['g','I was one of the “Bohr boys” at his institute. In the evenings, physics or ping-pong. When Bohr got tired, he wanted the cinema, and only cowboy films.'],
   ['g','He lost the plot constantly and asked who was whose brother-in-law, out loud. But he had a theory: the villain always draws first, yet the hero wins. Why? The villain must decide; the hero only reacts, and reacting is faster.'],
@@ -22,7 +22,7 @@ window.CH7_F5_STORY=[
   ['v','Bohr, 1913: the electron’s energy also comes in packets. Only certain orbits, certain levels, are allowed. The lowest one is the floor. It can’t go lower.'],
   ['a','Stairs, not a ramp.'],
   ['v','And light comes out only when it jumps down a step: one packet, exactly the height of the step.']]},
- {img:'../../../assets/art/ch7/p36.jpg',alt:'A cyan hologram of three energy levels with arrows: one long arrow from top to bottom, and two shorter arrows top-to-middle and middle-to-bottom, each emitting a coloured light packet; beside it four glowing hydrogen lines, one red, one blue and two violet; Avram adds the two short arrows with his fingers',lines:[
+ {img:'../../../assets/art/ch7/p36.jpg',alt:'A cyan hologram of three energy levels with arrows: one long arrow from top to bottom, and two shorter arrows top-to-middle and middle-to-bottom, each emitting a coloured light packet; beside it four glowing hydrogen lines, one red, one blue and two violet; Avi adds the two short arrows with his fingers',lines:[
   ['v','Which explains an old rule from the spectroscopists: the line from step 3 to step 1 has the frequency of the line from 3 to 2 plus the one from 2 to 1. Of course it does: one big jump equals two small ones.'],
   ['v','And in 1885 a Swiss schoolteacher, Balmer, had found a formula for hydrogen’s lines without knowing why. Bohr’s stairs give exactly his formula.'],
   ['a','A schoolteacher beat everyone to it.'],
@@ -33,21 +33,21 @@ window.CH7_F5_STORY=[
   ['v','The best case: apparatus in a Göttingen lab blew up for no reason. Later they found it happened exactly while Pauli’s train stood five minutes in Göttingen station.'],
   ['a','That can’t be real.'],
   ['v','It’s a physicists’ legend. Gamow tells it with a straight face. So will I.']]},
- {img:'../../../assets/art/ch7/p38.jpg',alt:'The hangar: a small test rig on Avram’s workbench gives a comic little puff of grey smoke and a pop, a single bolt spinning in the air; Avram, unhurt, holds safety goggles and grins sheepishly; Vera, both eyebrows raised, types on her tablet; nothing is on fire',lines:[
+ {img:'../../../assets/art/ch7/p38.jpg',alt:'The hangar: a small test rig on Avi’s workbench gives a comic little puff of grey smoke and a pop, a single bolt spinning in the air; Avi, unhurt, holds safety goggles and grins sheepishly; Vera, both eyebrows raised, types on her tablet; nothing is on fire',lines:[
   ['n','LAB STATUS: TEST RIG 7. LOUD.'],
   ['a','The first prototype only exploded a little.'],
   ['v','You touched it with one finger.'],
   ['a','Lightly.'],
-  ['v','Logged. I’m calling it the Avram effect. AVRAM EFFECT LOG: ONE. Not a Ledger entry. A separate, much longer document.']]},
- {img:'../../../assets/art/ch7/p39.jpg',alt:'A cyan hologram of atoms as nested shells with seats: sodium with one lonely electron in its outer shell handing it across to chlorine, which has one empty seat; the two then stick together as a salt crystal; Avram frowns in concentration; Vera stands beside him, patient',lines:[
+  ['v','Logged. I’m calling it the Avi effect. AVI EFFECT LOG: ONE. Not a Ledger entry. A separate, much longer document.']]},
+ {img:'../../../assets/art/ch7/p39.jpg',alt:'A cyan hologram of atoms as nested shells with seats: sodium with one lonely electron in its outer shell handing it across to chlorine, which has one empty seat; the two then stick together as a salt crystal; Avi frowns in concentration; Vera stands beside him, patient',lines:[
   ['v','Pauli’s real contribution: no more than two electrons per orbit. Ever. So electrons can’t all crowd onto the bottom step; they fill shells, in order. First shell, 2. Next, 8.'],
   ['a','Wait. Wait. Say it again slower.'],
   ['v','Bohr needed it slower too. Sodium has 11 electrons: 2, then 8, then one left over, alone. Chlorine has 17: 2, 8, 7, one seat empty. Sodium hands over its spare. Now both shells are full, and they stick.'],
   ['a','That’s salt.'],
   ['v','That’s chemistry. Oxygen is two short, so it grabs two hydrogens. The noble gases are full and want nothing.']]},
- {img:'../../../assets/art/ch7/p40.jpg',alt:'The suit’s back pack with a small slotted panel open, a slim silver chip glowing cyan with tiny step-shaped circuit traces, being slid into place by Avram’s gloved hand; Vera holds the panel cover',lines:[
+ {img:'../../../assets/art/ch7/p40.jpg',alt:'The suit’s back pack with a small slotted panel open, a slim silver chip glowing cyan with tiny step-shaped circuit traces, being slid into place by Avi’s gloved hand; Vera holds the panel cover',lines:[
   ['n','LEVEL-LOGIC CHIP Mk I: READY TO INSTALL.'],
   ['v','A chip that thinks in steps: allowed levels only, jumps only, no in-between. Known issue: Bohr’s stairs can’t say how BRIGHT each line is. That needs the next file.'],
-  ['a','And the Avram effect?'],
+  ['a','And the Avi effect?'],
   ['v','Is a known issue with you. Toy: climb the stairs. Gently.']]}
 ];

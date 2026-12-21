@@ -1,12 +1,12 @@
 /* Holo-file V.5 "The Field Becomes a Wave": STORY. Facts: ch5 notes, fields + Maxwell + waves + Hertz + units (paraphrased). Art: assets/art/ch5/p36..p43.jpg */
 window.CH5_F5_STORY=[
- {img:'../../../assets/art/ch5/p36.jpg',alt:'In the big hangar, the suit stands far away at one end with Avram inside, helmet closed, waving his arms; at the other end Vera stands at a console cupping a hand to her ear; a long empty floor between them',lines:[
+ {img:'../../../assets/art/ch5/p36.jpg',alt:'In the big hangar, the suit stands far away at one end with Avi inside, helmet closed, waving his arms; at the other end Vera stands at a console cupping a hand to her ear; a long empty floor between them',lines:[
   ['n','LAB STATUS: SUIT ONLINE. COMMUNICATION: SHOUTING.'],
   ['a','(muffled) CAN YOU HEAR ME? I SAID THE LEFT GLOVE IS STICKY.'],
   ['v','I can hear that you’re saying something. The suit has power, motors and a charger. It has no way to talk.'],
   ['a','(muffled) WHAT?'],
   ['v','Last system in the chapter: Radio Link. For that we need to know what a field is.']]},
- {img:'../../../assets/art/ch5/p37.jpg',alt:'On the lab bench iron filings on a sheet of glass have arranged themselves into curved lines looping from one pole of a bar magnet underneath to the other; a cyan hologram above shows the same lines as stretchy rubber bands between a red and a blue sphere; Avram sprinkles more filings',lines:[
+ {img:'../../../assets/art/ch5/p37.jpg',alt:'On the lab bench iron filings on a sheet of glass have arranged themselves into curved lines looping from one pole of a bar magnet underneath to the other; a cyan hologram above shows the same lines as stretchy rubber bands between a red and a blue sphere; Avi sprinkles more filings',lines:[
   ['v','Before Faraday, people said forces act across empty space, instantly, with nothing in between. He thought that was nonsense: a load only moves if a rope pulls it or a stick pushes it.'],
   ['v','So he imagines space full of lines, like rubber bands. Between opposite charges or opposite poles they pull them together. Between like ones they push apart.'],
   ['a','And the iron filings show the lines.'],
@@ -25,14 +25,14 @@ window.CH5_F5_STORY=[
   ['a','So they feed each other.'],
   ['v','Exactly. Which means a field doesn’t have to stay attached to a magnet or a charge. It can detach and travel.'],
   ['v','Later he becomes the first director of a new lab in Cambridge named after Cavendish. Remember the chain.']]},
- {img:'../../../assets/art/ch5/p40.jpg',alt:'A cyan hologram of two metal spheres, one red-glowing and one blue-glowing, joined by a wire; beside it a pendulum swinging; arrows show energy passing from the spheres’ electric glow into rings of magnetic field around the wire and back; Avram swings a key on a string in time with it',lines:[
+ {img:'../../../assets/art/ch5/p40.jpg',alt:'A cyan hologram of two metal spheres, one red-glowing and one blue-glowing, joined by a wire; beside it a pendulum swinging; arrows show energy passing from the spheres’ electric glow into rings of magnetic field around the wire and back; Avi swings a key on a string in time with it',lines:[
   ['v','His example. Two spheres, one charged plus, one minus. The electric field between them stores energy, like a wound-up spring.'],
   ['v','Join them with a wire. Current flows, the charge drains, and the current makes a magnetic field. When the spheres are empty, all the energy is in the magnetic field.'],
   ['a','And then it stops.'],
   ['v','No. The current keeps going and charges the spheres the other way round. Then back again. Back and forth, until the wire’s heat eats it.'],
   ['a','It’s a pendulum. Swinging between electric and magnetic.'],
   ['v','And every swing throws off a wave into space: electric and magnetic fields at right angles to each other and to the direction it travels.']]},
- {img:'../../../assets/art/ch5/p41.jpg',alt:'A cyan hologram of two mismatched rulers side by side, one marked with a small spark symbol and one with a magnet symbol, and a glowing number between them that turns into a beam of light; Avram’s mouth falls open; Vera points at the beam',lines:[
+ {img:'../../../assets/art/ch5/p41.jpg',alt:'A cyan hologram of two mismatched rulers side by side, one marked with a small spark symbol and one with a magnet symbol, and a glowing number between them that turns into a beam of light; Avi’s mouth falls open; Vera points at the beam',lines:[
   ['v','Now the best part. Electric charge can be measured in two systems of units: one built from Coulomb’s law, one built from Oersted’s magnetic effect. They don’t match. The conversion factor is about three times ten to the ten.'],
   ['a','Random number.'],
   ['v','It’s in centimetres per second. It comes out of Maxwell’s equations as the speed of his waves. And it is exactly the speed of light, which people had measured long before he was born.'],
@@ -44,7 +44,7 @@ window.CH5_F5_STORY=[
   ['v','Maxwell dies before anyone catches his waves. Heinrich Hertz does it: a big spark on one side of his lab, and a tiny answering spark in a separate loop of wire across the room. Nothing connects them but the field.'],
   ['a','Wireless.'],
   ['v','Radio. Within a lifetime it was a whole industry. And your suit is about to get it.']]},
- {img:'../../../assets/art/ch5/p43.jpg',alt:'The suit in the hangar with a slim silver antenna fin along the back of the helmet glowing cyan; a holographic waveform flows from the helmet across the hangar to Vera’s headset; Avram inside, helmet closed, speaking normally; Vera at the far console, headset on, with a rare small half-smile',lines:[
+ {img:'../../../assets/art/ch5/p43.jpg',alt:'The suit in the hangar with a slim silver antenna fin along the back of the helmet glowing cyan; a holographic waveform flows from the helmet across the hangar to Vera’s headset; Avi inside, helmet closed, speaking normally; Vera at the far console, headset on, with a rare small half-smile',lines:[
   ['n','RADIO LINK Mk I: READY TO INSTALL. CHAPTER V: COMPLETE ON WIN.'],
   ['a','(on the radio, clear) Testing. Can you hear me now?'],
   ['v','Clearly. Unfortunately.'],

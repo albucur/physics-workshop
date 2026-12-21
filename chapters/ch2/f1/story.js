@@ -1,8 +1,8 @@
 /* Holo-file II.1 "The Sky's Rulebook": STORY panels.
-   lines: [speaker, text]; n = narrator/lab console, a = Avram, v = Vera.
+   lines: [speaker, text]; n = narrator/lab console, a = Avi, v = Vera.
    Facts: /workspace/book-notes/ch2-gamow-notes.md, Dark Ages + Kepler (paraphrased). Art: assets/art/ch2/p1..p9.jpg */
 window.CH2_F1_STORY=[
- {img:'../../../assets/art/ch2/p1.jpg',alt:'The lab: the suit’s left forearm has an empty rail; Avram throws a crumpled paper ball at a bin across the room and misses badly; Vera watches over her tablet',lines:[
+ {img:'../../../assets/art/ch2/p1.jpg',alt:'The lab: the suit’s left forearm has an empty rail; Avi throws a crumpled paper ball at a bin across the room and misses badly; Vera watches over her tablet',lines:[
   ['n','LAB STATUS: SUIT HEARS, LIFTS, FLOATS, SEES. AIM: NONE.'],
   ['a','Watch this. Three-pointer.'],
   ['v','That was your ninth miss. The bin has not moved once.'],
@@ -21,7 +21,7 @@ window.CH2_F1_STORY=[
   ['a','So they ran the backup server.'],
   ['v','They did. And they added to it. Algebra, the numerals you count with, and a pile of words that still start with the Arabic “al”: alcohol, alkali, almanac.'],
   ['a','I use algebra every day. Against my will, but still.']]},
- {img:'../../../assets/art/ch2/p4.jpg',alt:'A cyan hologram of the Earth-centred universe: planets on circles riding on more circles, tangled like spaghetti; Avram squints at it; Vera points',lines:[
+ {img:'../../../assets/art/ch2/p4.jpg',alt:'A cyan hologram of the Earth-centred universe: planets on circles riding on more circles, tangled like spaghetti; Avi squints at it; Vera points',lines:[
   ['v','Europe slowly rebuilt: abbey schools, then universities like Paris, Bologna, Oxford and Cambridge. The textbook was mostly Aristotle, often from Arabic translations.'],
   ['a','The confident-wrong guy from Chapter I.'],
   ['v','Brilliant at a lot of things. Weak at physics. So for centuries the sky looked like this: Earth in the middle, circles on circles to make the planets behave.'],
@@ -46,15 +46,15 @@ window.CH2_F1_STORY=[
   ['v','Eventually. Two pins, a loop of string, a pencil pulling it tight: that draws an ellipse. The Sun sits on one pin. That’s law one, published in 1609.'],
   ['a','The day the circle died.'],
   ['v','Two thousand years of “perfect circles”, gone. Note it.']]},
- {img:'../../../assets/art/ch2/p8.jpg',alt:'A glowing hologram ellipse with the Sun at one focus and shaded wedges of equal area, a fat short wedge far out and a long thin wedge close in; Avram traces a wedge; Vera’s tablet glows',lines:[
+ {img:'../../../assets/art/ch2/p8.jpg',alt:'A glowing hologram ellipse with the Sun at one focus and shaded wedges of equal area, a fat short wedge far out and a long thin wedge close in; Avi traces a wedge; Vera’s tablet glows',lines:[
   ['v','Law two: near the Sun the planet speeds up, far away it slows down. A line from the Sun to the planet sweeps equal areas in equal times.'],
   ['a','Short and fat when it’s far, long and thin when it’s close. Same area.'],
   ['v','Law three took him nine more years of wrong guesses, including one where the planets fitted between perfect solids. The square of a planet’s year matches the cube of its distance.'],
   ['a','Wait. I said circles. Earlier. In my head.'],
-  ['v','I know. I started a Ledger. Avram: one. Me: zero.'],
+  ['v','I know. I started a Ledger. Avi: one. Me: zero.'],
   ['a','You keep score of wrong answers?'],
   ['v','Somebody has to.']]},
- {img:'../../../assets/art/ch2/p9.jpg',alt:'The suit’s left forearm now carries a glowing ring tracker projecting a tiny orbit; Avram throws another paper ball and misses; Vera does not look up from her tablet',lines:[
+ {img:'../../../assets/art/ch2/p9.jpg',alt:'The suit’s left forearm now carries a glowing ring tracker projecting a tiny orbit; Avi throws another paper ball and misses; Vera does not look up from her tablet',lines:[
   ['n','ORBIT TRACKER Mk I: READY TO INSTALL.'],
   ['a','Tracker’s on. Watch: swish.'],
   ['v','It tracks planets. It doesn’t throw paper. That’s file three.'],
