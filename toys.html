@@ -44,10 +44,10 @@
 <script>
 (function(){
  const R=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'],L=document.getElementById('list');let last=0,grid=null;
- const chName=n=>n===9?PW_CH9.part:(PW_CHAPTERS.find(c=>c.n===n)||{}).part;
- const open=n=>window.PW_ADMIN||n===9||((PW_CHAPTERS.find(c=>c.n===n)||{}).status==='open');
+ const chName=n=>(PW_CH(n)||{}).part;
+ const open=n=>window.PW_ADMIN||n===9||((PW_CH(n)||{}).status==='open');
  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- PW_TOYS.forEach(t=>{
+ PW_TOYS.slice().sort((a,b)=>PW_CHPOS(a.ch)-PW_CHPOS(b.ch)||a.k-b.k).forEach(t=>{
   if(t.ch!==last){last=t.ch;const h=document.createElement('h2');h.className='chs';h.textContent='Chapter '+R[t.ch]+' · '+chName(t.ch);L.appendChild(h);grid=document.createElement('div');grid.className='lgrid';L.appendChild(grid)}
   const c=PW_STORE.chapter(t.ch),ts=(c.toy||{})[t.k]||((c.subs||{})[t.k]?1:0),fs=(c.ft||{})[t.k]||0,ok=open(t.ch);
   const base='chapters/ch'+t.ch+'/f'+t.k+'/index.html',noHash=(t.ch===9&&(t.k===2||t.k===5));

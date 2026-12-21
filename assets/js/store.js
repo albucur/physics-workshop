@@ -24,6 +24,9 @@ window.PW_STORE=(function(){
       const r=REQ[n];if(!r)return !!c.built;
       return r.every(k=>!!s[k])},
     /* v25: game.complete once every chapter I–VIII is done (old saves: false) */
+    /* v33: systems on the hub, in curriculum order (I-VIII + 3.5 + 5.5) */
+    systems(){return [1,2,3,10,4,5,11,6,7,8]},
+    partsOnline(){return this.systems().filter(n=>this.chapterDone(n)).length},
     gameComplete(){return !!(this.get().game||{}).complete},
     markComplete(){for(let n=1;n<=8;n++)if(!this.chapterDone(n))return false;const s=this.get();s.game=Object.assign({},s.game||{},{complete:true});save(s);return true},
     backup(){try{localStorage.setItem(KEY+'.bak',JSON.stringify({t:Date.now(),p:load()}))}catch(e){}},

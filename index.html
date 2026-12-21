@@ -31,8 +31,12 @@
    box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
  .wall::before{content:"";position:absolute;left:50%;top:-2px;width:120px;height:14px;transform:translateX(-50%);
    background:linear-gradient(#d9a24d,#8a5a1c);border-radius:0 0 40px 40px;box-shadow:0 10px 40px 14px rgba(255,190,90,.35)}
- .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
- @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+ .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ /* v33: ten blueprints (I-VIII + 3.5 + 5.5) in curriculum order = two rows of five; narrow phones fall back to two columns */
+ @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(min-width:601px) and (max-width:820px){.grid{gap:10px}}
+ /* v33: five-across tiles: tighter label tracking so long single words (MANAGEMENT, NAVIGATION, SUSPENSION) never clip */
+ @media(min-width:601px){#grid .slot{padding:10px 6px}#grid .slot .lab{padding:0 4px}#grid .slot .nm{font-size:.8125rem;letter-spacing:.04em}#grid .slot .pp{font-size:.65625rem}}
  .slot{position:relative;aspect-ratio:3/4;border-radius:12px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;
    align-items:center;justify-content:space-between;color:var(--ink);overflow:hidden;
    background:
@@ -49,7 +53,8 @@
  .slot .ft{flex:none;min-height:0}
  /* portrait / narrow: tiles grow with their label instead of squeezing the icon (labels-on-top, v22) */
  @media (max-aspect-ratio:1/1){.slot{aspect-ratio:auto;min-height:250px}.slot .icw{min-height:76px}.slot .lab{padding:0 2px}.slot .nm{letter-spacing:.05em;font-size:.8125rem}}
- @media(min-aspect-ratio:1/1) and (min-width:700px){.slot{aspect-ratio:1/1}}
+ @media (max-aspect-ratio:1/1) and (min-width:601px){#grid .slot{min-height:268px;padding:10px 4px}#grid .slot .lab{padding:0}#grid .slot .nm{font-size:.6875rem;letter-spacing:.02em}#grid .slot .pp{font-size:.625rem}}
+ @media(min-aspect-ratio:1/1) and (min-width:700px){.slot{aspect-ratio:4/5}} /* v33: five across, so a little taller than square: the icon keeps its room */
  .slot .nm{font:800 0.875rem/1.15 var(--head);letter-spacing:.1em;text-transform:uppercase}
  .slot .pp{font-size:0.6875rem;color:#9fb4dc;margin-top:3px;line-height:1.25}
  .slot.open{border-color:var(--cyan);color:#d8fbff;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
@@ -66,13 +71,31 @@
  /* bench: suit progress */
  .bench{margin-top:16px;display:flex;gap:18px;align-items:center;background:linear-gradient(#1a1409,#0e0b06);border:2px solid #4a3515;
    border-radius:14px;padding:12px 18px}
- .suit{width:84px;flex:none}
+ .suit{width:96px;flex:none}
+ @media(min-width:700px){.suit{width:116px}}
+ @media(max-width:820px){.mod b{font-size:.6875rem;letter-spacing:.03em}}
  .vcert{display:inline-block;margin-left:6px;font-size:.625rem;letter-spacing:.12em;color:var(--ok);border:2px solid var(--ok);border-radius:6px;padding:2px 6px;transform:rotate(-4deg)}
  .suit .z{fill:#0d1530;stroke:#2c3d66;stroke-width:1.5;transition:all .4s}
  .suit .base{fill:none;stroke:#26355a;stroke-width:1.5}
  .suit .z.un{stroke:var(--amber);fill:rgba(255,184,74,.12)}
  .suit .z.bt{stroke:var(--cyan);fill:rgba(59,227,255,.45);filter:drop-shadow(0 0 4px var(--cyan))}
- .prog{flex:1}
+ .suit .m{fill:#0d1530;stroke:#2c3d66;stroke-width:1.3;transition:all .4s}
+ .suit .m.un{stroke:var(--amber);fill:rgba(255,184,74,.14)}
+ .suit .m.on{stroke:var(--ok);fill:rgba(93,255,176,.55);filter:drop-shadow(0 0 4px var(--ok))}
+ .suit .m.hi{stroke-width:2.4}
+ .prog{flex:1;min-width:0}
+ /* v33: new-module callouts (3.5 + 5.5) beside the schematic */
+ .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+ @media(max-width:600px){.mods{grid-template-columns:1fr}}
+ .mod{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 9px;border-radius:10px;border:1.5px dashed #3a3020;background:rgba(0,0,0,.25);color:#8d8068;min-width:0}
+ .mod svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
+ .mod div{min-width:0;line-height:1.2}
+ .mod b{display:block;font:800 0.75rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:inherit}
+ .mod small{display:block;font-size:0.6875rem;color:#7d7462}
+ .mod.un{border-style:solid;border-color:rgba(255,184,74,.7);color:var(--amber)}
+ .mod.on{border-style:solid;border-color:var(--ok);color:var(--ok);box-shadow:0 0 12px rgba(93,255,176,.25)}
+ .mod.on small{color:#a9e9cb}
+ .mod .new{font:800 0.5625rem var(--head);letter-spacing:.12em;padding:1px 5px;border-radius:5px;border:1px solid currentColor;margin-left:4px;vertical-align:1px}
  .prog h2{margin:0 0 8px;font-size:0.9375rem;color:var(--amber)}
  .segs{display:flex;gap:6px}
  .seg{flex:1;height:14px;border-radius:4px;background:#121a30;border:1.5px solid #26355a}
@@ -102,7 +125,7 @@
  <header>
   <div>
    <h1 class="hd">The <em>Workshop</em></h1>
-   <div class="sub">Eight systems. Twenty-six giants of physics. Stand on their shoulders to build the suit, then fly it as one machine.</div>
+   <div class="sub" id="subline">Ten systems. Forty-two giants of physics. Stand on their shoulders to build the suit, then fly it as one machine.</div>
   </div>
   <div class="hbtns"><button id="demobtn" type="button" hidden title="Parent demo: unlock every chapter and Show Answers">DEMO MODE</button><span class="sep demosep">·</span><button id="watchintro" type="button" title="Play the Build the Suit teaser again">▶ WATCH INTRO</button><span class="sep">·</span><button id="savebtn" aria-haspopup="dialog">SAVE / RESTORE</button><span class="sep">·</span><button class="reset" id="reset" title="Reset progress">reset</button></div>
  </header>
@@ -124,11 +147,17 @@
    <rect class="z" data-z="wrist" x="12" y="90" width="20" height="14" rx="4"/>
    <rect class="z" data-z="armR" x="88" y="50" width="20" height="54" rx="8"/>
    <rect class="z" data-z="boots" x="38" y="172" width="42" height="18" rx="6"/>
+   <path class="z" data-z="legs" d="M42 116h14v50h-14zM64 116h14v50h-14z"/>
+   <!-- v33 modules: own shapes, drawn over (never replacing) the older parts -->
+   <g class="m" data-m="rwheel"><circle cx="60" cy="99" r="6.2"/><path d="M60 93v12M54 99h12" fill="none"/></g>
+   <g class="m" data-m="pbank"><rect x="44.5" y="124" width="9" height="6" rx="1.5"/><rect x="44.5" y="132" width="9" height="6" rx="1.5"/><rect x="44.5" y="140" width="9" height="6" rx="1.5"/><rect x="66.5" y="124" width="9" height="6" rx="1.5"/><rect x="66.5" y="132" width="9" height="6" rx="1.5"/><rect x="66.5" y="140" width="9" height="6" rx="1.5"/></g>
+   <g class="m" data-m="zvisor"><rect x="46" y="27" width="28" height="7" rx="3.5"/><circle cx="68" cy="30.5" r="2.6"/></g>
   </svg>
   <div class="prog">
    <h2 class="hd">Suit status</h2>
    <div class="segs" id="segs"></div>
    <p id="ptxt"></p>
+   <div class="mods" id="mods" aria-label="New suit modules"></div>
   </div>
  </section>
  <div class="quick" id="quick"><a class="qbtn" id="q-toys" href="toys.html"><span class="hd">ALL TOYS &amp; FIELD TESTS</span><small>every toy and Field Test, by chapter</small><b>›</b></a><a class="qbtn" id="q-checks" href="checkrides.html"><span class="hd">ALL CHECKRIDES</span><small>every VERA ASKS checkride</small><b>›</b></a></div>
@@ -175,7 +204,12 @@
 <script src="assets/js/savepanel.js"></script>
 <script>
 (function(){
- const CH=PW_CHAPTERS, grid=document.getElementById('grid');
+ const CH=PW_CH_ALL(), N=CH.length, grid=document.getElementById('grid');
+ /* v33: headline counts follow the tiles (systems = tiles; giants = distinct names on the tiles, a name counted once) */
+ (function(){const W=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],U=['','one','two','three','four','five','six','seven','eight','nine'],T=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const g=new Set();CH.forEach(c=>c.people.split('\u00b7').forEach(p=>{p=p.trim();if(p)g.add(p)}));const n=g.size,words=n<13?W[n]:T[Math.floor(n/10)]+(n%10?'-'+U[n%10]:'');
+  window.PW_GIANTS=n;document.getElementById('subline').textContent=W[N]+' systems. '+words+' giants of physics. Stand on their shoulders to build the suit, then fly it as one machine.'})();
+ const MG={rwheel:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>',pbank:'<rect x="6" y="3" width="12" height="5" rx="1"/><rect x="6" y="10" width="12" height="5" rx="1"/><rect x="6" y="17" width="12" height="5" rx="1"/>',zvisor:'<rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="16" cy="12" r="2.5"/>'};
  function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
  function render(){
   grid.innerHTML='';let un=0,bt=0;
@@ -186,7 +220,7 @@
    zones[c.zone]=built?'bt':open?'un':'';
    const d=document.createElement('div');
    d.className='slot '+(built?'open built':open?'open':'locked')+(window.PW_ADMIN&&!open?' adm':'');
-   d.setAttribute('role','button');d.tabIndex=0;
+   d.setAttribute('role','button');d.tabIndex=0;d.dataset.ch=c.n;d.dataset.roman=c.roman;if(c.title)d.title='Chapter '+c.roman+' \u00b7 '+c.title;
    d.innerHTML=(open?'':'<span class="lk">'+PW_ICON('lock')+'</span>')+
      '<div class="lab"><div class="rn hd" aria-label="Chapter '+c.roman+'">'+c.roman+'</div><div class="nm">'+c.part+'</div><div class="pp">'+c.people+'</div></div>'+
      '<div class="icw">'+PW_ICON(c.icon)+'</div><div class="ft">'+
@@ -199,9 +233,17 @@
    d.innerHTML='<div class="ixart"><img src="'+x.img+'" alt=""></div><div class="lab"><div><span class="rn hd" aria-label="Chapter IX">IX</span></div><div class="nm">'+x.part+'</div><div class="pp">'+x.people+'</div><div class="ft"><span class="go">'+(ixd?'INTEGRATED ✓':'OPEN FILE')+'</span>'+((c9.vera||{}).cert?'<span class="vcert hd">FLIGHT CERTIFIED</span>':'')+'</div></div>';
    const g9=()=>{location.href='chapters/ch9/index.html'};d.addEventListener('click',g9);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')g9()});grid.appendChild(d)}
   document.querySelectorAll('#suit .z').forEach(z=>{z.setAttribute('class','z '+(zones[z.dataset.z]||''))});
+  /* v33: module callouts. A module lights when its own file is done (amber = its chapter is open, not built yet). */
+  const mods=document.getElementById('mods');mods.innerHTML='';let mon=0;
+  (window.PW_MODULES||[]).forEach(m=>{const c=PW_CH(m.ch),open=c&&c.status==='open',on=open&&!!((PW_STORE.chapter(m.ch).subs||{})[m.sub]),st=on?'on':open?'un':'';if(on)mon++;
+   const g=document.querySelector('#suit .m[data-m="'+m.id+'"]');if(g)g.setAttribute('class','m '+st);
+   const e=document.createElement('div');e.className='mod '+st;e.dataset.m=m.id;e.id='mod-'+m.id;
+   e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+MG[m.id]+'</svg><div><b>'+m.name+'<span class="new">'+c.roman+'</span></b><small>'+m.where+' \u00b7 '+(on?'ONLINE \u2713':'finish file '+m.file)+'</small></div>';
+   e.addEventListener('mouseenter',()=>g&&g.classList.add('hi'));e.addEventListener('mouseleave',()=>g&&g.classList.remove('hi'));
+   mods.appendChild(e)});
   const segs=document.getElementById('segs');segs.innerHTML='';
   CH.forEach(c=>{const s=document.createElement('div');const open=c.status==='open';s.className='seg '+(open&&PW_STORE.chapterDone(c.n)?'bt':open?'un':'');segs.appendChild(s)});
-  document.getElementById('ptxt').textContent=un+' of 8 blueprints unlocked · '+bt+' of 8 parts online';
+  document.getElementById('ptxt').textContent=un+' of '+N+' blueprints unlocked · '+bt+' of '+N+' parts online · '+mon+' of '+(window.PW_MODULES||[]).length+' new modules';
  }
  document.getElementById('reset').onclick=()=>{if(confirm('Reset all progress?')){PW_STORE.reset();render()}};
  window.PW_RENDER=render;render();

@@ -52,7 +52,7 @@ try:
     pg.evaluate("document.querySelector('.tab[data-s=patch]').click()");pg.wait_for_timeout(200);ok('ONLINE' in pg.inner_text('#part-state'),f'{sz} VII.{k} part online');over(f'f{k}-patch')
    ok(pg.evaluate("PW_STORE.chapterDone(7)"),f'{sz} chapterDone(7)')
    ok(not pg.locator('#chapter-done').is_hidden(),f'{sz} VII.7 chapter-done visible');
-   pg.goto(B+'archive/index.html');pg.wait_for_timeout(600);ok(open('archive/index.html').read().count("\n [7,'")==16,f'{sz} 16 Ch VII archive rows');ok(pg.locator('text=Geo’s escape attempt').count()>=1 or 'kayak' in open('archive/index.html').read(),f'{sz} kayak row');over('archive')
+   pg.goto(B+'archive/index.html');pg.wait_for_timeout(600);ok(open('archive/list.js').read().count("\n [7,'")==16,f'{sz} 16 Ch VII archive rows');ok(pg.locator('text=Geo’s escape attempt').count()>=1 or 'kayak' in open('archive/index.html').read(),f'{sz} kayak row');over('archive')
    pg.goto(B+'archive/record.html?id=kayak');pg.wait_for_timeout(600);ok('escape attempt' in pg.inner_text('body').lower() and 'black sea' in pg.inner_text('body').lower() and pg.locator('#sealed').is_hidden(),f'{sz} kayak record renders');shot('kayak-record');over('kayak')
    pg.goto(B+'chapters/ch7/f6/index.html#code');pg.wait_for_timeout(800);shot('ch7-sourcecode');over('sc')
    ok(pg.evaluate("PW_SC.filter(c=>c.ch===7).length")>=12,f'{sz} SOURCE CODE Ch VII cards')

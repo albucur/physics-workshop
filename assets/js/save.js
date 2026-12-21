@@ -28,6 +28,6 @@ window.PW_SAVE=(function(){
   if(b&&typeof b==='object'){const o=Object.assign({},(a&&typeof a==='object')?a:{});for(const k in b)o[k]=merge(o[k],b[k]);return o}return a===undefined?b:a}
  function files(p){const L=[];const ch=(p&&p.ch)||{};Object.keys(ch).sort((a,b)=>a-b).forEach(n=>{const c=ch[n]||{};if(+n===1&&c.built)L.push('I.1');const s=c.subs||{};Object.keys(s).sort((a,b)=>a-b).forEach(k=>{if(s[k])L.push(ROMAN[n]+'.'+k)})});return L}
  function diff(before,after){const b=files(before);return files(after).filter(x=>b.indexOf(x)<0)}
- function partsOnline(p){let k=0;const save=PW_STORE.raw();PW_STORE.write(p);for(let n=1;n<=8;n++)if(PW_STORE.chapterDone(n))k++;PW_STORE.write(save);return k}
+ function partsOnline(p){let k=0;const save=PW_STORE.raw();PW_STORE.write(p);k=PW_STORE.partsOnline();PW_STORE.write(save);return k}
  return {encode,decode,merge,diff,files,crc32,canon,partsOnline,b64e,b64d};
 })();

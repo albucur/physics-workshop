@@ -1,5 +1,5 @@
 """v30 verification: PREFLIGHT CHECK tier (29 conceptual items moved out of Jupiter), Preflight splash, Jupiter LOCKED (14 numeric items banked),
-active-tier totals, All Checkrides hub, Professor/Demo Mode, build v32 / pw-v32 (v31: Jupiter banner removed). 4 viewports. Run from site root: /workspace/pw-venv/bin/python tools/test_v30.py"""
+active-tier totals, All Checkrides hub, Professor/Demo Mode, build v33 / pw-v33 (v31: Jupiter banner removed). 4 viewports. Run from site root: /workspace/pw-venv/bin/python tools/test_v30.py"""
 import subprocess, time, os, sys, json, re, glob
 from playwright.sync_api import sync_playwright
 PORT = 8830; B = 'http://localhost:%d/' % PORT
@@ -11,7 +11,7 @@ def chk(c, msg):
     global ok
     if c: ok += 1
     else: bad.append(msg); print('FAIL', msg)
-PF = {2: 4, 3: 4, 4: 6, 5: 6, 6: 2, 7: 2, 8: 3, 9: 2}; JB = {2: 0, 3: 0, 4: 0, 5: 0, 6: 4, 7: 4, 8: 3, 9: 3}
+PF = {2: 4, 3: 4, 4: 6, 5: 6, 6: 2, 7: 2, 8: 3, 9: 2, 10: 4, 11: 4}; JB = {2: 0, 3: 0, 4: 0, 5: 0, 6: 4, 7: 4, 8: 3, 9: 3}
 # ---- static: data files
 ex = json.loads(subprocess.run(['node', '-e', r'''
 const fs=require('fs'),vm=require('vm');const out={};
@@ -29,15 +29,15 @@ for c in ex:
 heavy = sorted((c, i['id'], i['hn']) for c in ex for i in ex[c] if i['heavy'])
 chk(len(heavy) == 12, 'heavy/heavyNote flags intact in source: %d' % len(heavy))
 cfg = open('assets/js/vera-config.js').read()
-chk("preflightCounts:{2:4,3:4,10:4,4:6,5:6,6:2,7:2,8:3,9:2}" in cfg, 'vera-config preflightCounts matches the data files')
+chk("preflightCounts:{2:4,3:4,10:4,11:4,4:6,5:6,6:2,7:2,8:3,9:2}" in cfg, 'vera-config preflightCounts matches the data files')
 txt = ''
 for f in glob.glob('**/*', recursive=True):
     if os.path.isfile(f) and f.endswith(('.js', '.html', '.md', '.css', '.json')) and not f.startswith(('tools/', 'preview/')):
         txt += open(f, encoding='utf-8', errors='ignore').read()
 chk(re.search('not in the ' + 'bo' + 'ok', txt, re.I) is None, 'banned phrase appears 0 times')
 chk(re.search(r"(password|passcode)\s*[:=]\s*['\"](?!\s*['\"])[^'\"]{3,}['\"]", txt, re.I) is None and ("'" + PASS + "'") not in open('assets/js/admin.js').read(), 'no plaintext passwords/passcodes')
-chk("CACHE='pw-v32'" in open('sw.js').read(), 'sw.js CACHE pw-v32'); chk("PW_BUILD='build v32'" in open('assets/js/admin.js').read(), 'admin.js build v32')
-DONE8 = "if(!localStorage.getItem('pw.v1'))localStorage.setItem('pw.v1',JSON.stringify({ch:{1:{built:true,subs:{2:true,3:true,4:true}},2:{subs:{1:1,2:1,3:1,4:1}},3:{subs:{1:1,2:1,3:1,4:1,5:1,6:1}},4:{subs:{1:1,2:1,3:1,4:1,5:1}},5:{subs:{1:1,2:1,3:1,4:1,5:1}},6:{subs:{1:1,2:1,3:1,4:1,5:1}},7:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},8:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},9:{subs:{1:1,2:1,3:1,4:1,5:1}}}}));localStorage.setItem('pw.ui.v1',JSON.stringify({teaserSeen:true,teaserVer:1,introSeen:true,introVer:1}));sessionStorage.setItem('pw.intro.seen','1')"
+chk("CACHE='pw-v33'" in open('sw.js').read(), 'sw.js CACHE pw-v33'); chk("PW_BUILD='build v33'" in open('assets/js/admin.js').read(), 'admin.js build v33')
+DONE8 = "if(!localStorage.getItem('pw.v1'))localStorage.setItem('pw.v1',JSON.stringify({ch:{1:{built:true,subs:{2:true,3:true,4:true}},2:{subs:{1:1,2:1,3:1,4:1}},3:{subs:{1:1,2:1,3:1,4:1,5:1,6:1}},4:{subs:{1:1,2:1,3:1,4:1,5:1}},5:{subs:{1:1,2:1,3:1,4:1,5:1}},6:{subs:{1:1,2:1,3:1,4:1,5:1}},7:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},8:{subs:{1:1,2:1,3:1,4:1,5:1,6:1,7:1}},9:{subs:{1:1,2:1,3:1,4:1,5:1}},10:{subs:{1:1,2:1,3:1,4:1}},11:{subs:{1:1,2:1,3:1,4:1,5:1}}}}));localStorage.setItem('pw.ui.v1',JSON.stringify({teaserSeen:true,teaserVer:1,introSeen:true,introVer:1}));sessionStorage.setItem('pw.intro.seen','1')"
 OVF = "(()=>{const W=innerWidth;return document.documentElement.scrollWidth-W})()"
 VPS = {'desktop-1440x900': (1440, 900), 'ipad-land-1024x768': (1024, 768), 'ipad-port-768x1024': (768, 1024), 'mobile-390x844': (390, 844)}
 SHOTV = ('desktop-1440x900', 'ipad-land-1024x768')
@@ -64,9 +64,9 @@ try:
         shot = lambda tag, full=False: p.screenshot(path=os.path.join(PREV, '%s-%s.png' % (name, tag)), full_page=full) if name in SHOTV else None
         # --- checkrides hub
         p.goto(B + 'checkrides.html'); p.wait_for_timeout(400)
-        chk(p.locator('.tp[data-t=preflight]').count() == 8 and p.locator('.tp.lk[data-t=jupiter]').count() == 8, name + ' hub: 8 Preflight pills + 8 Jupiter LOCKED pills')
+        chk(p.locator('.tp[data-t=preflight]').count() == 10 and p.locator('.tp.lk[data-t=jupiter]').count() == 10, name + ' hub: 10 Preflight pills + 10 Jupiter LOCKED pills')
         pfs = p.eval_on_selector_all('.tp[data-t=preflight]', 'e=>e.map(x=>x.textContent)')
-        chk(pfs == ['PREFLIGHT · %d' % PF[n] for n in range(2, 10)], name + ' hub Preflight counts %s' % pfs)
+        chk(pfs == ['PREFLIGHT · %d' % PF[n] for n in (2, 3, 10, 4, 5, 11, 6, 7, 8, 9)], name + ' hub Preflight counts %s' % pfs)
         chk(all('0 / 4 active tiers cleared' in x for x in p.eval_on_selector_all('.prog .pc', 'e=>e.map(x=>x.textContent)')), name + ' hub totals count 4 active tiers')
         chk(p.evaluate(OVF) <= 1, name + ' hub no overflow'); shot('01-checkrides-hub', True)
         # --- chapter checkride home
@@ -105,7 +105,7 @@ try:
         chk(p.evaluate("PW_VERA.state().pass") == 1.5, name + ' ch6 Preflight pass mark 1.5 of 2')
         # --- every chapter: preflight full run + active total reaches 100%
         if name == 'ipad-land-1024x768':
-            for n in range(2, 10):
+            for n in (2, 3, 10, 4, 5, 11, 6, 7, 8, 9):
                 p.goto(B + 'chapters/ch%d/vera.html' % n); p.wait_for_timeout(400)
                 chk(p.locator('.va-tier.classified[data-t=jupiter]').count() == 1, 'ch%d Jupiter locked' % n)
                 for k in ('preflight', 'moon', 'mars', 'earth'):
@@ -114,7 +114,7 @@ try:
             p.goto(B + 'checkrides.html'); p.wait_for_timeout(400)
             pcs = p.eval_on_selector_all('.prog .pc', 'e=>e.map(x=>x.textContent)')
             chk(all('4 / 4 active tiers cleared · 100%' in x for x in pcs), 'hub reaches 100%% on active tiers with Jupiter locked %s' % pcs[:2])
-            chk(p.locator('.cert').count() == 8, 'all 8 FLIGHT CERTIFIED after Earth')
+            chk(p.locator('.cert').count() == 10, 'all 10 FLIGHT CERTIFIED after Earth')
             p.goto(B + 'chapters/ch2/index.html'); p.wait_for_timeout(400)
             chk('Jupiter 🔒' in p.inner_text('#va-tile') and 'Preflight ✓' in p.inner_text('#va-tile'), 'chapter tile: Preflight ✓ … Jupiter 🔒')
             p.goto(B + 'chapters/ch2/vera.html'); p.wait_for_timeout(400)
