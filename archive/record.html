@@ -23,7 +23,7 @@
 <script src="records.js"></script>
 <script>
 (function(){
- const from=(new URLSearchParams(location.search).get('from')||'').match(/^ch([1-9])$/);
+ const from=(new URLSearchParams(location.search).get('from')||'').match(/^ch([1-9]|1[01])$/);
  if(from){const R9=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];document.querySelectorAll('a[href="index.html"]').forEach((a,i)=>{a.href='../chapters/ch'+from[1]+'/index.html';a.textContent=i?'Back to File '+R9[from[1]]+' ▶':'◀ File '+R9[from[1]]})}
  const id=new URLSearchParams(location.search).get('id'), r=ARCHIVE_RECORDS[id]||ARCHIVE_RECORDS.hypatia;
  document.getElementById('rt').textContent=r.type+' · '+r.sub.toUpperCase();document.getElementById('rh').textContent=r.title;

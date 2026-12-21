@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file 5.5.5 — Sound you can see</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch11.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File 5.5</a>
+  <h1 class="hd"><small>HOLO-FILE 5.5.5 · STANDING WAVES</small>Sound you can see</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Sand that draws its own patterns, pipes that sing at certain lengths, and a helmet that hums</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Chladni Plate &amp; Pipe Bench</h2>
+  <p class="lead">A square brass plate with fine sand, a shaker and a frequency dial; a clear tube with a movable piston and a speaker. Find resonances and measure the speed of sound.</p>
+  <div id="chladni-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Sprinkle salt on a drumhead and tap: the salt gathers where the head barely moves.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Helmet Resonance Check <span class="chip">TRIAGE · DEBUG</span></h2>
+  <div class="ftscen">At certain engine speeds the helmet hums. The engine’s noise band runs from 380 to 460 Hz. The helmet’s air cavity behaves like a pipe closed at one end, with resonances at odd multiples of its fundamental. A damping insert changes the effective length. Current effective length 0.200 m; sound speed 343 m/s. Set the insert so no resonance falls in the engine band.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · 5.5.5 · Sound you can see</h2>
+<div class="patch">
+ <div class="pn"><h3>v5.5.7 — CHLADNI: SOUND DRAWN IN SAND (1787)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Sand gathers on the nodes of a vibrating plate.</li>
+</ul></div>
+ <div class="pn"><h3>v5.5.8 — PIPES AND RESONATORS</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Air columns resonate at set lengths. Open: all harmonics. Closed: odd harmonics.</li>
+  <li><span class="tag note">KEPT</span>I.1 string nodes; IV.4 resonance.</li>
+  <li><span class="tag new">INSTALLED</span>RESONANCE MAPPER Mk I. COMMS &amp; OPTICS: COMPLETE. Win the toy to bring it online.</li>
+</ul></div>
+ <div class="pn"><h3>v5.5.9 — CHAPTER 5.5 CLOSE</h3><ul>
+  <li><span class="tag note">NEXT</span>VI.1: light has a speed, and it is the same for everyone. That tiny radio delay breaks physics.</li>
+</ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">RESONANCE MAPPER Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn" href="../index.html" style="text-decoration:none">◀ File 5.5</a> <a class="btn primary" href="../../ch6/index.html" style="text-decoration:none">Next: Chapter VI ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH11_K=5;window.CH11_CARD=["RESONANCE MAPPER Mk I","Resonance Mapper Mk I installed. Quiet helmet. COMMS & OPTICS complete.","Draw a sand pattern, measure the speed of sound and tune the pipe to 512 Hz to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('wave')</script>
+<script src="../ch11lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH11.page()</script>
+</body>
+</html>
