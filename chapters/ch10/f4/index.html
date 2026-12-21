@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file 3.5.4 — Spin and balance</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch10.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File 3.5</a>
+  <h1 class="hd"><small>HOLO-FILE 3.5.4 · SPIN</small>Spin and balance</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">A lever grows up, a wheel that refuses to tip, and a turn in mid-air</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Gyro &amp; Flywheel Bench</h2>
+  <p class="lead">A brass flywheel with a torque arm and hanging masses, a gimbal gyroscope and a turntable with sliding masses. Apply a twist, time the spin-up, tilt the gyro, and pull masses inward.</p>
+  <div id="gyro-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Twirl a drumstick holding it near the end: it resists turning more than when held at its middle.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Mid-Air Turn <span class="chip">CASE FILE · FORECAST</span></h2>
+  <div class="ftscen">Free-fall case file. The suit drifts facing 60° away from a hatch. Only the waist reaction wheel can turn it. Read the wheel’s spin log, find the suit’s unknown inertia from an earlier log entry, forecast the wheel spin that turns the suit to face the hatch in 4.0 s, then run it.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · 3.5.4 · Spin and balance</h2>
+<div class="patch">
+ <div class="pn"><h3>v3.5.7 — EULER: RIGID BODIES (1765)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Torque, moment of inertia, τ = Iα.</li></ul></div>
+ <div class="pn"><h3>v3.5.8 — GYROSCOPES (1817, 1852)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>A fast wheel holds its axis. Foucault names it.</li>
+  <li><span class="tag note">KEPT</span>III.3 GYRO STABILIZER Mk I.</li></ul></div>
+ <div class="pn"><h3>v3.5.9 — SPIN IS CONSERVED</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>L = Iω constant without outside torque. Reaction wheels turn spacecraft.</li>
+  <li><span class="tag note">LEDGER</span>Avi 8. Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>REACTION WHEEL Mk I. GYROS &amp; SUSPENSION: COMPLETE.</li></ul></div>
+ <div class="pn"><h3>v3.5.10 — CHAPTER 3.5 CLOSE</h3><ul>
+  <li><span class="tag note">NEXT</span>IV.1: heat. Those dents had to go somewhere.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">REACTION WHEEL Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../../ch4/index.html" style="text-decoration:none">Next: Chapter IV, heat ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH10_K=4;window.CH10_CARD=["REACTION WHEEL Mk I", "Reaction Wheel Mk I installed. GYROS & SUSPENSION complete: lands soft, banks clean, bounces in tune, turns in mid-air.", "Meet the torque budget, weigh the hidden flywheel, balance on the gyro and run the turntable to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('regen')</script>
+<script src="../ch10lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH10.page()</script>
+</body>
+</html>

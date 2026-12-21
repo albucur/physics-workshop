@@ -1,5 +1,5 @@
 /* V.3 Field Test "Hidden Cable" (CASE FILE). Long straight N–S cable, 50 A (hidden), 0.5 m down, at hidden x0 in 1–9 m across a 10 m strip.
-   Horizontal field at the surface B_h = 2e-7·I·h/(h²+x²) T; Earth 5e-5 T (BONUS DATA); needle swing θ = atan(B_h/B_E): 21.8° above it, 11.3° at 0.5 m, 4.6° at 1 m.
+   Horizontal field at the surface B_h = 2e-7·I·h/(h²+x²) T; Earth 5e-5 T; needle swing θ = atan(B_h/B_E): 21.8° above it, 11.3° at 0.5 m, 4.6° at 1 m.
    Same side on both sides of the cable. Current north → needle swings east (right-hand grip rule). Max 4 readings.
    Stars: marked within ±0.25 m · direction right · done in ≤ 3 readings. Hook: window.PW_FT53. */
 (function(){
@@ -22,8 +22,8 @@
  const db=btn(r,'CURRENT: ↑ NORTH','',()=>{st.mdir=st.mdir==='N'?'S':'N';db.textContent='CURRENT: '+(st.mdir==='N'?'↑ NORTH':'↓ SOUTH');draw()});
  btn(r,'MARK','primary',()=>mark(st.mark,st.mdir));btn(r,'NEW CASE','',()=>{newCase();out.textContent='New cable, somewhere else. 4 readings.';});
  const out=el('div',{class:'out'});box.appendChild(out);box.appendChild(say);
- box.appendChild(el('details',null,'<summary>Hint card: the right-hand grip rule</summary><p class="small">Grip the wire with your right hand, thumb along the current. Your fingers curl the way the field circles. Above a cable carrying current north, the field points east, so the needle\u2019s north end swings east. <span class="badge-bonus">BONUS</span></p>'));
- box.appendChild(el('p',{class:'small'},'Field around a long wire 2×10⁻⁷·I/r tesla (Ampère\u2019s rule in SI units) and Earth\u2019s field 5×10⁻⁵ T <span class="badge-bonus">BONUS DATA</span>.'));
+ box.appendChild(el('details',null,'<summary>Hint card: the right-hand grip rule</summary><p class="small">Grip the wire with your right hand, thumb along the current. Your fingers curl the way the field circles. Above a cable carrying current north, the field points east, so the needle\u2019s north end swings east.</p>'));
+ box.appendChild(el('p',{class:'small'},'Field around a long wire 2×10⁻⁷·I/r tesla (Ampère\u2019s rule in SI units) and Earth\u2019s field 5×10⁻⁵ T <span class="badge-bonus">given data</span>.'));
  const sc=el('p',{class:'readout'});root.appendChild(sc);
  function head(){hd.textContent='READINGS LEFT '+(4-st.reads.length)+' · CABLE ~0.5 m DOWN, RUNS NORTH–SOUTH'}
  function read(x){if(st.done)return null;if(st.reads.length>=4){out.innerHTML='<span class="bad">Four readings used. Mark it.</span>';return null}x=Math.max(0,Math.min(10,Math.round(x*20)/20));

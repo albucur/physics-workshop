@@ -1,4 +1,4 @@
-/* VII.7 Field Test "Energy Budget" (v24). Threshold 1.022 MeV; sources A 0.662, B 1.33, C 2.61 MeV (BONUS); lamp 600 J / 1.64e-13 J ≈ 3.7e15. Hook PW_FT77. */
+/* VII.7 Field Test "Energy Budget" (v24). Threshold 1.022 MeV; sources A 0.662, B 1.33, C 2.61 MeV; lamp 600 J / 1.64e-13 J ≈ 3.7e15. Hook PW_FT77. */
 (function(){CH7.quiz('ft-root',{hook:'PW_FT77',missions:[
  {n:'Source A',t:'Source A: 0.662 MeV gamma. An electron-positron pair costs 2 × 0.511 MeV of rest mass. Type the deficit (source − rest cost).',f:[{l:'Deficit',u:'MeV',a:()=>-0.36,tol:0.02}],ok:'Source A can’t pay: rejected.',v:'Two-thirds of what you need. Light doesn’t do instalments.'},
  {n:'Source B ledger',t:'Source B: 1.33 MeV. Fill the energy ledger.',f:[{l:'Rest-mass cost',u:'MeV',a:()=>1.022,tol:0.005},{l:'Motion of the pair',u:'MeV',a:()=>0.31,tol:0.02},{l:'Unaccounted',u:'MeV',a:()=>0,tol:0.001}],ok:'BALANCED.',v:'Two electrons’ worth of energy, minimum. Not one.'},

@@ -2,7 +2,7 @@
    Inserts tab "SOURCE CODE" (data-s="code") right after TOY and renumbers the labels; data-s ids stay, so #story/#toy/#field/#patch
    deep links still work; #sourcecode is an alias for #code. Cards are ENCRYPTED until the lesson is done and unlock live on 'pw-built'. */
 (function(){
- const X=window.PW_SCX, nav=document.querySelector('nav.tabs'), m=location.pathname.match(/chapters\/ch(\d)\/f(\d)\//);
+ const X=window.PW_SCX, nav=document.querySelector('nav.tabs'), m=location.pathname.match(/chapters\/ch(\d+)\/f(\d)\//);
  if(!X||!nav||!m)return;
  const n=+m[1],k=+m[2], cards=PW_SC.filter(c=>c.ch===n&&c.sub===k);
  if(location.hash==='#sourcecode')history.replaceState(null,'','#code');

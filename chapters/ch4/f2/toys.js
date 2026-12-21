@@ -1,6 +1,6 @@
 /* IV.2 toy "Paddle Wheel Rig". Work per drop W = w·h (ft·lb); ΔT(°F) = W·(1 − f)/(772·m) with friction f ~ U(0, 4%) per drop; thermometer noise N(0, 0.02 °F).
    M1 Find the Rate: 1 lb water, 10 lb × 7 ft, 40 drops; pass 734–811. M2 Exactly Five: 2 lb water, one RUN, 5.0 ± 0.2 °F.
-   M3 Blunt vs Sharp: 50 kg bronze +40 °C (753 kJ; c 0.09 cal/g·°C, 1 cal = 4.186 J, horse 750 W: BONUS DATA), blunt 95 % / sharp 70 %, 20-min shift.
+   M3 Blunt vs Sharp: 50 kg bronze +40 °C (753 kJ; c 0.09 cal/g·°C, 1 cal = 4.186 J, horse 750 W: given data), blunt 95 % / sharp 70 %, 20-min shift.
    Stars: 1 + (M2 on the first run) + (M3 with one horse). Hook: window.PW_JOULE. */
 (function(){
  const {el,slider,btn,canvas,missions,win,stars}=CH4, root=document.getElementById('joule-root');
@@ -60,7 +60,7 @@
     const step=t=>{const min=Math.min(20,(t-t0)/1000),dT=Math.min(40,min*60*HP*horses*eff/NEED*40);st.heatOut+=HP*horses*60*.016*eff;paint(min,dT,st.heatOut);
      if(min<Math.min(20,res.min))raf=requestAnimationFrame(step);else{paint(Math.min(20,res.min),res.pass?40:dT,st.heatOut);out.innerHTML=res.pass?'<span class="ok">Bored and boiling in '+res.min+' min. The horse is still walking and the heat is still coming.</span>':'<span class="bad">Shift\u2019s over. Sharp borers cut fast but carry heat away in the chips. (Needed '+res.min+' min.)</span>';
       if(!res.pass&&type==='sharp')vsay(body,'The chips are leaving with your heat.')}};raf=requestAnimationFrame(step)});
-   body.appendChild(out);body.appendChild(el('p',{class:'small'},'Horse about 750 W (one horsepower), 1 cal = 4.186 J, bronze 0.09 cal/g·°C <span class="badge-bonus">BONUS DATA</span>'));paint(0,0,st.heatOut)}
+   body.appendChild(out);body.appendChild(el('p',{class:'small'},'Horse about 750 W (one horsepower), 1 cal = 4.186 J, bronze 0.09 cal/g·°C <span class="badge-bonus">given data</span>'));paint(0,0,st.heatOut)}
   readout()});
  m.go(0);
  window.PW_JOULE={mission:()=>m,go:i=>m.go(i),drop,rate,plan,run,bore,drops:()=>st.left,won:()=>wonOnce,stars:()=>st.stars||0,state:st};

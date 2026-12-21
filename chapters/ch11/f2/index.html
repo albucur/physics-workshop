@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file 5.5.2 — Loops and junctions</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch11.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File 5.5</a>
+  <h1 class="hd"><small>HOLO-FILE 5.5.2 · NETWORKS</small>Loops and junctions</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">A 21-year-old student, two bookkeeping rules, and a limb that browns out</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Power-Bus Breadboard</h2>
+  <p class="lead">A breadboard, plug-in resistor blocks, a battery pack and clip-on meters. Build series and parallel chains, read currents and voltages, and watch the junction and loop sums balance.</p>
+  <div id="bus-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Split a signal to two amps: more paths, and the load the mixer sees changes, like parallel resistors.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Bus Fault Hunt <span class="chip">DEBUG · TRIAGE</span></h2>
+  <div class="ftscen">On the suit’s leg bus one limb is dim and one wire is warm. The bus: 12 V feeding a 2 Ω line resistor, then two leg branches in parallel, each built as 6 Ω. You may place meters at no more than 4 points. Find the faulty branch and its resistance.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · 5.5.2 · Loops and junctions</h2>
+<div class="patch">
+ <div class="pn"><h3>v5.5.2 — KIRCHHOFF: NETWORK RULES (1845)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Junction rule: current in = current out.</li>
+  <li><span class="tag new">NEW FEATURE</span>Loop rule: rises = drops around any loop.</li>
+  <li><span class="tag new">NEW FEATURE</span>Series adds; parallel lowers.</li>
+  <li><span class="tag note">LORE</span>Same Kirchhoff later reads spectra with Bunsen (IV.5).</li>
+  <li><span class="tag new">INSTALLED</span>POWER BUS Mk I. Win the toy to bring it online.</li>
+  <li><span class="tag note">NEXT</span>5.5.3: the pitch that shifts.</li>
+</ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">POWER BUS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f3/index.html" style="text-decoration:none">Next: file 5.5.3 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH11_K=2;window.CH11_CARD=["POWER BUS Mk I","Power Bus Mk I installed. Every limb gets its share, and every junction balances.","Set the branch current, find the hidden resistor and power three limbs to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('power')</script>
+<script src="../ch11lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH11.page()</script>
+</body>
+</html>

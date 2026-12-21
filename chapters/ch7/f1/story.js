@@ -1,16 +1,16 @@
 /* Holo-file VII.1 "The Particle in the Tube": STORY. Facts: ch7 notes, divisibility of matter, gas discharge, Crookes, Perrin, Lenard, J. J. Thomson, Wilson's cloud method, watermelon model (paraphrased). Art: assets/art/ch7/p1..p8.jpg */
 window.CH7_F1_STORY=[
- {img:'../../../assets/art/ch7/p1.jpg',alt:'The hangar: Avram holds a small flashlight against a polished metal plate on the hologram table, eager; Vera stands with a tablet, one eyebrow raised; a faint cyan hologram of the 1905 paper floats between them',lines:[
+ {img:'../../../assets/art/ch7/p1.jpg',alt:'The hangar: Avi holds a small flashlight against a polished metal plate on the hologram table, eager; Vera stands with a tablet, one eyebrow raised; a faint cyan hologram of the 1905 paper floats between them',lines:[
   ['n','LAB STATUS: PHOTOELECTRIC PAPER, QUEUED.'],
   ['a','Einstein’s other 1905 paper. Light hits metal, stuff flies off. Let’s do it.'],
   ['v','“Stuff.” Light knocks something out of the metal. Before we explain how, you should know what it knocks out.'],
   ['a','Which is?'],
   ['v','The first piece anybody ever chipped off an atom. Back up thirty years.']]},
- {img:'../../../assets/art/ch7/p2.jpg',alt:'A cyan hologram of an ancient Greek philosopher cutting a loaf of bread in half again and again on a marble table until the pieces are too small to see; beside it a modern atom hologram with a cloudy interior; Avram looking between them',lines:[
+ {img:'../../../assets/art/ch7/p2.jpg',alt:'A cyan hologram of an ancient Greek philosopher cutting a loaf of bread in half again and again on a marble table until the pieces are too small to see; beside it a modern atom hologram with a cloudy interior; Avi looking between them',lines:[
   ['v','Chapter I: Democritus said if you keep cutting, you hit pieces you can’t cut. He called them atoms: “uncuttable”. Dalton gave them chemistry.'],
   ['a','And they turned out to be cuttable.'],
   ['v','They have insides. Gamow even wonders whether today’s “elementary” particles have insides too. Nobody can promise matter has a bottom.']]},
- {img:'../../../assets/art/ch7/p3.jpg',alt:'Three small cyan holograms side by side: a tiny spark jumping from a fingertip to a brass doorknob, a teenager shuffling across a carpet in rubber-soled shoes, and a thunderstorm with lightning over hills; Avram rubs his socks on the hangar mat',lines:[
+ {img:'../../../assets/art/ch7/p3.jpg',alt:'Three small cyan holograms side by side: a tiny spark jumping from a fingertip to a brass doorknob, a teenager shuffling across a carpet in rubber-soled shoes, and a thunderstorm with lightning over hills; Avi rubs his socks on the hangar mat',lines:[
   ['v','Gas is normally an insulator. Push the voltage high enough and it gives up: a doorknob spark, a carpet zap, a thunderstorm. Same thing, different sizes.'],
   ['a','So electricity can go through air.'],
   ['v','Through air, badly. Through almost no air, beautifully. That’s where the story starts.']]},
@@ -31,7 +31,7 @@ window.CH7_F1_STORY=[
   ['v','Put both together and the speed drops out. You get charge divided by mass. And it was the same for every gas and every voltage.'],
   ['a','Same particle, whatever you start with.'],
   ['v','So every atom has these in it. He called them electrons.']]},
- {img:'../../../assets/art/ch7/p7.jpg',alt:'A cyan hologram of a glass cylinder full of fog with a piston below; tiny droplets settle onto a metal disc wired to a small leaf electroscope; beside it, a hydrogen atom and a single tiny electron dot on a balance scale, the scale tipped hard toward the atom; Vera slides her tablet across to Avram',lines:[
+ {img:'../../../assets/art/ch7/p7.jpg',alt:'A cyan hologram of a glass cylinder full of fog with a piston below; tiny droplets settle onto a metal disc wired to a small leaf electroscope; beside it, a hydrogen atom and a single tiny electron dot on a balance scale, the scale tipped hard toward the atom; Vera slides her tablet across to Avi',lines:[
   ['v','Charge on its own came from a cloud trick by Wilson: damp air, cooled suddenly, makes droplets around charged specks. Count the drops, weigh the water, measure the charge.'],
   ['v','The charge per drop matched Faraday’s electrolysis charge from Chapter V. And the mass: 1,840 times lighter than a hydrogen atom.'],
   ['a','So an atom is mostly not electrons.'],

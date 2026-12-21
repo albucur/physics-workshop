@@ -1,6 +1,6 @@
-/* V.5 Field Test "Moon Ping" (FORECAST). Moon ≈ 60 Earth radii (Chapter III) = 384,400 km (BONUS DATA: average distance); c = 299,792 km/s (the book's 3×10¹⁰ cm/s, refined; BONUS DATA).
+/* V.5 Field Test "Moon Ping" (FORECAST). Moon ≈ 60 Earth radii (Chapter III) = 384,400 km (given data: average distance); c = 299,792 km/s (the book's 3×10¹⁰ cm/s, refined; given data).
    Echo t = 2·384,400/299,792 = 2.564 s. Mystery pulses (one-way distance, round trip): (a) mountain 15 km, 100.0 µs → 300,000 km/s: radio / light; (b) 15 km, 88.0 s → 0.341 km/s: sound (Chapter IV);
-   (c) cable 15 km, 150 µs → 200,000 km/s: an electromagnetic wave slowed by the cable (BONUS).
+   (c) cable 15 km, 150 µs → 200,000 km/s: an electromagnetic wave slowed by the cable.
    Stars: forecast within ±0.03 s · echo caught with a gate ≤ 0.10 s wide · all three speeds within ±3 %. Hook: window.PW_FT55. */
 (function(){
  const {el,btn,slider,ft,stars}=CH5, root=document.getElementById('ft-root');
@@ -8,7 +8,7 @@
  const st={fc:null,a:2.0,w:0.5,got:[false,false,false],sp:{},best:0,pings:0};
  const box=el('div',{class:'box'});root.appendChild(box);
  const say=el('div',{class:'vsay'});say.innerHTML='<b>VERA</b>There and back. Don\u2019t forget the back.';
- box.appendChild(el('p',{class:'small'},'<b>STEP 1 · FORECAST.</b> The Moon is about 60 Earth radii away: 384,400 km <span class="badge-bonus">BONUS DATA</span>. Radio travels at the speed Maxwell predicted, 299,792 km/s <span class="badge-bonus">BONUS DATA</span>. When does the echo come back?'));
+ box.appendChild(el('p',{class:'small'},'<b>STEP 1 · FORECAST.</b> The Moon is about 60 Earth radii away: 384,400 km <span class="badge-bonus">given data</span>. Radio travels at the speed Maxwell predicted, 299,792 km/s <span class="badge-bonus">given data</span>. When does the echo come back?'));
  const r1=el('div',{class:'fcrow'});box.appendChild(r1);const fi=el('input',{class:'fc',type:'text',inputmode:'decimal',placeholder:'s','aria-label':'echo forecast in seconds'});r1.appendChild(el('span',null,'Echo after'));r1.appendChild(fi);r1.appendChild(el('span',null,'s'));
  btn(r1,'LOG FORECAST','primary',()=>forecast(parseFloat(fi.value.replace(',','.'))));const fo=el('span',{class:'small'});r1.appendChild(fo);
  box.appendChild(el('p',{class:'small'},'<b>STEP 2 · LISTEN.</b> Drag the gate on the trace (or use the sliders). A narrow gate at the right time beats the noise.'));
@@ -33,7 +33,7 @@
  function ping(){st.pings++;noise=Array.from({length:410},()=>Math.random());echoShow=true;const caught=ECHO>=st.a&&ECHO<=st.a+st.w;
   const v=!caught?'<span class="bad">Missed: you were listening at the wrong time.</span>':st.w>0.10?'<span class="warn">Caught, but your gate is so wide you heard everything.</span>':'<span class="ok">Caught it. Hello, Moon.</span>';
   po.innerHTML='Echo at '+ECHO.toFixed(3)+' s. Gate '+st.a.toFixed(2)+'–'+(st.a+st.w).toFixed(2)+' s. '+v;if(caught&&st.w<=0.10){st.got[1]=true;score()}draw();return {t:Math.round(ECHO*1000)/1000,caught,narrow:caught&&st.w<=0.10}}
- function label(v){if(v>=250000&&v<=350000)return 'radio / light';if(v>=150000&&v<250000)return 'an electromagnetic wave slowed by the cable <span class="badge-bonus">BONUS</span>';if(v>=0.2&&v<=2)return 'sound';return 'nothing we know travels at that speed'}
+ function label(v){if(v>=250000&&v<=350000)return 'radio / light';if(v>=150000&&v<250000)return 'an electromagnetic wave slowed by the cable';if(v>=0.2&&v<=2)return 'sound';return 'nothing we know travels at that speed'}
  function speed(k,v){if(!P[k]||!isFinite(v))return null;const ok=Math.abs(v-P[k].v)/P[k].v<=0.03;st.sp[k]=ok;const lb=label(v);rows[k].innerHTML=' Pulse '+k+': '+v+' km/s → '+lb+(ok?' <span class="ok">✓</span>':' <span class="bad">✗</span>');
   if(k==='b'&&ok)say.innerHTML='<b>VERA</b>That one\u2019s slow. You\u2019ve met it before, in a hot hangar.';if(['a','b','c'].every(x=>st.sp[x])){st.got[2]=true;score()}return {label:lb.replace(/ <span.*$/,''),ok}}
  function score(){const s=st.got.filter(Boolean).length;if(s>st.best){st.best=s;ft(s)}sc.textContent='Field score: '+stars(st.best);if(st.got.every(Boolean))say.innerHTML='<b>VERA</b>You pinged the Moon and caught the reply. Two and a half seconds. Light\u2019s quick, but space is big.'}

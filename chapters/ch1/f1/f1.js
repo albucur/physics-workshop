@@ -11,8 +11,8 @@
  tabs.forEach(t=>t.onclick=()=>show(t.dataset.s));
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
- // ---- story (data-driven: see story.js). lines: [speaker, text]; speaker n=narrator a=Avram v=Vera
- const grid=$('panels'), WHO={n:'',a:'AVRAM',v:'VERA'};
+ // ---- story (data-driven: see story.js). lines: [speaker, text]; speaker n=narrator a=Avi v=Vera
+ const grid=$('panels'), WHO={n:'',a:'AVI',v:'VERA'};
  CH1_STORY.forEach((p,i)=>{
   const d=document.createElement('article');d.className='panel';
   const art=document.createElement('div');art.className='art-placeholder'+(p.img?' has-img':'');

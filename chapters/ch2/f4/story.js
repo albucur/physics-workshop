@@ -1,6 +1,6 @@
 /* Holo-file II.4 "The Star Messenger": STORY panels. Facts: ch2 notes, Galileo the astronomer + trial (paraphrased; the confession and the letter are NOT quoted). Art: assets/art/ch2/p28..p37.jpg */
 window.CH2_F4_STORY=[
- {img:'../../../assets/art/ch2/p28.jpg',alt:'Night in the lab with the roof hatch open; Avram in the suit helmet looks up at a blurry smear of sky in the visor feed; Vera holds a small brass spyglass',lines:[
+ {img:'../../../assets/art/ch2/p28.jpg',alt:'Night in the lab with the roof hatch open; Avi in the suit helmet looks up at a blurry smear of sky in the visor feed; Vera holds a small brass spyglass',lines:[
   ['n','LAB STATUS: ROOF OPEN. VISOR ZOOM: NONE.'],
   ['a','I can see the Moon. It’s… a bright blob.'],
   ['v','The visor sees angles. It doesn’t magnify. Last file of the chapter: the scope.'],
@@ -23,13 +23,13 @@ window.CH2_F4_STORY=[
   ['a','So it’s a rock. A big, beat-up rock.'],
   ['v','The planets show little round discs. The stars stay points, but there are far more of them. And the Milky Way is a huge crowd of stars packed together.'],
   ['a','Every look was a new patch.']]},
- {img:'../../../assets/art/ch2/p32.jpg',alt:'A cyan hologram of Jupiter with three small dots in a line beside it, shown as a stack of night-by-night strips where the dots shift position; Avram counts on his fingers',lines:[
+ {img:'../../../assets/art/ch2/p32.jpg',alt:'A cyan hologram of Jupiter with three small dots in a line beside it, shown as a stack of night-by-night strips where the dots shift position; Avi counts on his fingers',lines:[
   ['n','JANUARY 7, 1610. JUPITER.'],
   ['v','Next to Jupiter: three little “stars” in a straight line. The next night they’d moved. Night after night they swung back and forth.'],
   ['a','They’re circling it. They’re moons!'],
   ['v','That was his conclusion. A whole little system going around Jupiter, the way planets go around the Sun. He ended up counting four.'],
   ['a','So not everything goes around the Earth. Copernicus mode: confirmed.']]},
- {img:'../../../assets/art/ch2/p33.jpg',alt:'A cyan hologram shows Venus going around the Sun, drawn at several points as a large thin crescent near Earth and a small round disc far away; Vera holds her tablet; Avram leans in',lines:[
+ {img:'../../../assets/art/ch2/p33.jpg',alt:'A cyan hologram shows Venus going around the Sun, drawn at several points as a large thin crescent near Earth and a small round disc far away; Vera holds her tablet; Avi leans in',lines:[
   ['v','And Venus has phases, like the Moon: crescent, half, almost full. Mercury too.'],
   ['a','Why does that matter?'],
   ['v','Run it in the toy. If Venus circles the Sun, sometimes it’s on the far side, small and nearly full. If it just hung around between us and the Sun, you’d only ever see crescents.'],
@@ -47,14 +47,14 @@ window.CH2_F4_STORY=[
   ['v','He was convicted and confined to his villa outside Florence. He lost his sight. He died on January 8, 1642, blind and tired.'],
   ['a','That’s… not a fair ending.'],
   ['v','No. The man who first really looked at the sky couldn’t see it at the end. Months before the trial he wrote a letter about why studying nature can’t be wrong. It’s in the Archive. Read it when you’re ready.']]},
- {img:'../../../assets/art/ch2/p36.jpg',alt:'In the quiet lab Avram sits without his usual grin, watching a slow hologram of the Earth circling the Sun; Vera stands beside him, tablet lowered',lines:[
+ {img:'../../../assets/art/ch2/p36.jpg',alt:'In the quiet lab Avi sits without his usual grin, watching a slow hologram of the Earth circling the Sun; Vera stands beside him, tablet lowered',lines:[
   ['a','So he was right, and he had to say he was wrong.'],
   ['v','Yes.'],
   ['a','And it still moves.'],
   ['v','It still moves. Whatever anyone says out loud. That’s the thing about measurements: they don’t take back what they saw.'],
   ['a','Okay. Not joking about this one.'],
   ['v','Good.']]},
- {img:'../../../assets/art/ch2/p37.jpg',alt:'The full suit stands in its bay, its left arm glowing with tracker ring, fall sensor, ballistic arc and a slim scope on the wrist; Avram bumps fists with the suit’s hand; Vera gives a rare small half-smile',lines:[
+ {img:'../../../assets/art/ch2/p37.jpg',alt:'The full suit stands in its bay, its left arm glowing with tracker ring, fall sensor, ballistic arc and a slim scope on the wrist; Avi bumps fists with the suit’s hand; Vera gives a rare small half-smile',lines:[
   ['n','STAR SCOPE Mk I: READY TO INSTALL. TARGETING & TRAJECTORY: ONE PART AWAY.'],
   ['a','Tracker, fall sensor, ballistics, scope. The left arm is done. It can find anything and hit it.'],
   ['v','It knows how things move. Orbits, falls, throws. It still has no idea why.'],

@@ -1,5 +1,7 @@
 /* Simple original SVG icons for suit parts (48x48, stroke=currentColor). */
 window.PW_ICONS={
+ gyro:'<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M24 9v30M9 24h30" opacity=".55"/><ellipse cx="24" cy="24" rx="21" ry="7"/><path d="M24 2v5M24 41v5"/>',
+ lens:'<path d="M24 6q9 18 0 36q-9-18 0-36z"/><path d="M3 14l21 10M3 34l21-10M24 24l21-10M24 24l21 10" opacity=".6"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/>',
  sound:'<circle cx="12" cy="24" r="4" fill="currentColor"/><path d="M21 14a14 14 0 0 1 0 20M29 8a22 22 0 0 1 0 32M37 3a30 30 0 0 1 0 42"/>',
  wave:'<circle cx="24" cy="14" r="9"/><path d="M15 14h18"/><path d="M3 30q5.5-6 11 0t11 0 11 0 11 0M3 40q5.5-6 11 0t11 0 11 0 11 0"/>',
  target:'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M24 3v10M24 35v10M3 24h10M35 24h10"/>',

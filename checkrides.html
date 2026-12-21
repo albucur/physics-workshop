@@ -51,11 +51,11 @@
 <script src="assets/js/vera-config.js"></script>
 <script>
 (function(){
- const R=['','I','II','III','IV','V','VI','VII','VIII','IX'],L=document.getElementById('list');
+ const R=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'],L=document.getElementById('list');
  /* v30: tiers from vera-config.js; progress counts only active tiers (Preflight, Moon, Mars, Earth); locked Jupiter is shown but never counted */
  const CF=window.PW_VERA_CONFIG||{tiers:[]},TIERS=CF.tiers,PF=CF.preflightCounts||{};
- const T={2:'Kepler & Galileo checkride (covers I–II)',3:'Newton checkride',4:'Heat checkride',5:'Electricity & magnetism checkride',6:'Relativity checkride',7:'Quantum checkride',8:'Nuclear checkride',9:'ALL-UP TEST · multi-chapter checkride'};
- [2,3,4,5,6,7,8,9].forEach(n=>{const c=PW_STORE.chapter(n),v=c.vera||{},name=n===9?PW_CH9.part:PW_CHAPTERS.find(x=>x.n===n).part;
+ const T={2:'Kepler & Galileo checkride (covers I–II)',3:'Newton checkride',4:'Heat checkride',5:'Electricity & magnetism checkride',6:'Relativity checkride',7:'Quantum checkride',8:'Nuclear checkride',10:'Applied Newton checkride',11:'Wires, waves & lenses checkride',9:'ALL-UP TEST · multi-chapter checkride'};
+ [2,3,10,4,5,11,6,7,8,9].forEach(n=>{const c=PW_STORE.chapter(n),v=c.vera||{},name=PW_CH(n).part;
   const vt=v.tiers||{},act=TIERS.filter(t=>!t.locked&&(t.key!=='preflight'||PF[n])),lk=TIERS.filter(t=>t.locked),done=act.filter(t=>(vt[t.key]||{}).cleared).length;
   const d=document.createElement('div');d.className='lcard vcard';
   d.innerHTML='<div><h3><small>CHAPTER '+R[n]+' · '+name+'</small>VERA ASKS · '+T[n]+'</h3>'+'<div class="tbar">'+act.map(t=>'<span class="tp'+(t.key==='preflight'?' pf':'')+((vt[t.key]||{}).cleared?' clr':'')+'" data-t="'+t.key+'">'+(t.key==='preflight'?'PREFLIGHT · '+(PF[n]||0):t.name.toUpperCase())+((vt[t.key]||{}).cleared?' ✓':'')+'</span>').join('')+lk.map(t=>'<span class="tp lk" data-t="'+t.key+'" title="'+(t.lockMsg||'')+'">'+t.name.toUpperCase()+' 🔒 LOCKED</span>').join('')+'</div>'+

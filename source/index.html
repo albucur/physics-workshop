@@ -29,10 +29,10 @@
 <script>
 (function(){
  /* ?from=chN/fK: Back returns to that lesson's SOURCE CODE tab (owner, v11); otherwise Back goes to the hub */
- const fr=(new URLSearchParams(location.search).get('from')||'').match(/^ch(\d)\/f(\d)$/);
- if(fr){const bk=document.getElementById('vault-back');bk.href='../chapters/ch'+fr[1]+'/f'+fr[2]+'/index.html#code';bk.textContent='◀ File '+['','I','II','III','IV','V','VI','VII','VIII'][+fr[1]]+'.'+fr[2]}
+ const fr=(new URLSearchParams(location.search).get('from')||'').match(/^ch(\d+)\/f(\d)$/);
+ if(fr){const bk=document.getElementById('vault-back');bk.href='../chapters/ch'+fr[1]+'/f'+fr[2]+'/index.html#code';bk.textContent='◀ File '+['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'][+fr[1]]+'.'+fr[2]}
  /* ?from=vera-chN (owner t18u): a card opened from VERA ASKS "REVIEW THESE CARDS" closes straight back to that checkride; direct browsing is unchanged */
- const fv=(new URLSearchParams(location.search).get('from')||'').match(/^vera-ch(\d)$/),veraURL=fv?'../chapters/ch'+fv[1]+'/vera.html':null;
+ const fv=(new URLSearchParams(location.search).get('from')||'').match(/^vera-ch(\d+)$/),veraURL=fv?'../chapters/ch'+fv[1]+'/vera.html':null;
  if(fv){const bk=document.getElementById('vault-back');bk.href=veraURL;bk.textContent='◀ VERA ASKS';document.getElementById('sc-x').setAttribute('aria-label','Close and return to VERA ASKS')}
  /* v29 (owner t91u): ?from=ch9fK (law chips in IX.1) closes straight back to that Chapter IX file, same as VERA ASKS */
  const f9=(new URLSearchParams(location.search).get('from')||'').match(/^ch9f([1-5])$/),retURL=veraURL||(f9?'../chapters/ch9/f'+f9[1]+'/index.html':null);
@@ -47,7 +47,8 @@
   b.onclick=()=>{topic=t;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));render()};fl.appendChild(b)});
  function render(){
   el.innerHTML='';let last=0,grid=null,open=0;
-  const list=PW_SC.filter(c=>topic==='All'||c.topic===topic);
+  const ORD=[1,2,3,10,4,5,11,6,7,8,9],pos=n=>{const i=ORD.indexOf(n);return i<0?99:i};
+  const list=PW_SC.map((c,i)=>[c,i]).filter(([c])=>topic==='All'||c.topic===topic).sort((a,b)=>pos(a[0].ch)-pos(b[0].ch)||a[1]-b[1]).map(x=>x[0]); /* v33: 3.5 after III, 5.5 after V */
   list.forEach((c,i)=>{
    if(c.ch!==last){last=c.ch;const h=document.createElement('h3');h.className='sec';h.textContent='CHAPTER '+X.R8[c.ch];el.appendChild(h);grid=document.createElement('div');grid.className='sc-grid';el.appendChild(grid)}
    const u=X.unlocked(c,p);if(u)open++;

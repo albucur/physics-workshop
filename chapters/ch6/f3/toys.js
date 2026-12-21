@@ -27,5 +27,5 @@ CH6.quiz('adder-root',{hook:'PW_ADDER',missions:[
  {n:'Beat Light',t:'Each stage boosts you 0.6c relative to where you just were. Fire 5 stages: the grey ghost (Galileo) runs off past 3c. What is your REAL speed?',sim:b=>adder(b,{mode:'stack'}),f:[{l:'Real speed',u:'× c',a:()=>0.9981,tol:0.001}],ok:'You did the arithmetic for 3c. The universe gave you 0.9981c.',v:'That’s the grey line. Look at the cyan one.'},
  {n:'Two Ships',t:'Two ships head toward each other at 0.75c each (station view). How fast does one measure the other closing?',sim:b=>adder(b,{mode:'ships'}),f:[{l:'Closing speed',u:'× c',a:()=>0.96,tol:0.005}],ok:'0.75 + 0.75 = 0.96. In this universe.',v:'Divide by one plus the product. Light speed counts as 1.'},
  {n:'Weigh the Suit',t:'The suit has 200 kg rest mass. Slide the speed until the scale reads 459 kg. Then: what does it read at 0.99c?',sim:b=>adder(b,{mode:'mass'}),f:[{l:'Speed',sim:true,a:()=>0.9,tol:0.005},{l:'Mass at 0.99c',u:'kg',a:()=>1418,rel:0.02}],ok:'MASS-ENERGY METER reads true. γ(0.9c) = 2.294, γ(0.99c) = 7.09.',v:'459 ÷ 200 = γ. Which speed gives that γ?'}],
- win:{msg:'MASS-ENERGY METER ONLINE. You’re heavy and still slower than light.',vera:'Avram, thirteen. Physics, everything.'}});
+ win:{msg:'MASS-ENERGY METER ONLINE. You’re heavy and still slower than light.',vera:'Avi, thirteen. Physics, everything.'}});
 })();

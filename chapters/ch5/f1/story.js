@@ -1,7 +1,7 @@
 /* Holo-file V.1 "Sparks & Fluids": STORY. Facts: ch5 notes, early discoveries + Coulomb (paraphrased). Art: assets/art/ch5/p1..p9.jpg */
 window.CH5_F1_STORY=[
- {img:'../../../assets/art/ch5/p1.jpg',alt:'In the lab Avram in socks on a fluffy rug touches the suit’s glove; a small bright spark jumps between his finger and the metal; the suit’s visor lights flicker off; Vera stands nearby in thick rubber-soled boots',lines:[
-  ['n','LAB STATUS: SUIT REBOOTING. CAUSE: AVRAM.'],
+ {img:'../../../assets/art/ch5/p1.jpg',alt:'In the lab Avi in socks on a fluffy rug touches the suit’s glove; a small bright spark jumps between his finger and the metal; the suit’s visor lights flicker off; Vera stands nearby in thick rubber-soled boots',lines:[
+  ['n','LAB STATUS: SUIT REBOOTING. CAUSE: AVI.'],
   ['a','OW. It bit me. And it… turned off?'],
   ['v','You shuffled across a rug in socks and handed the suit a spark. Everything in there runs on electricity, and you just reminded it who’s boss.'],
   ['a','Why don’t YOU get zapped?'],
@@ -23,13 +23,13 @@ window.CH5_F1_STORY=[
   ['n','EARLY 1700s. PARIS.'],
   ['v','Du Fay sorts it out: there are two kinds. Rub amber or resin and you get one kind; rub glass and you get the other. He calls them resinous and vitreous.'],
   ['v','Same kinds push apart. Opposite kinds pull together. A normal object holds equal amounts of both, so it’s neutral.']]},
- {img:'../../../assets/art/ch5/p5.jpg',alt:'On a lab bench Avram holds a rubbed plastic rod above scattered scraps of paper, which leap up and cling to it; his mouth is open in surprise; a small cyan hologram beside the rod shows plus and minus signs separating inside one scrap; Vera watches, arms folded',lines:[
+ {img:'../../../assets/art/ch5/p5.jpg',alt:'On a lab bench Avi holds a rubbed plastic rod above scattered scraps of paper, which leap up and cling to it; his mouth is open in surprise; a small cyan hologram beside the rod shows plus and minus signs separating inside one scrap; Vera watches, arms folded',lines:[
   ['a','Okay, so a charged rod pulls on charged stuff. But paper isn’t charged. It shouldn’t move.'],
   ['n','THE PAPER JUMPS.'],
-  ['v','LEDGER: AVRAM, TEN. Bring a charged rod near, and inside the paper the opposite kind slides closer and the same kind gets pushed to the far side.'],
+  ['v','LEDGER: AVI, TEN. Bring a charged rod near, and inside the paper the opposite kind slides closer and the same kind gets pushed to the far side.'],
   ['v','The near side pulls harder than the far side pushes, because it’s closer. Net result: attraction. That’s induction.'],
   ['a','Double digits. Great.']]},
- {img:'../../../assets/art/ch5/p6.jpg',alt:'A cyan hologram of two old devices floats over the bench: a glass flask with two thin gold leaves hanging from a metal rod, spread apart; and a glass jar wrapped inside and outside in silver foil with a chain coming from its lid; Vera touches the jar’s top and outside with an insulated discharge tool and a fat spark leaps between the prongs; Avram flinches backwards',lines:[
+ {img:'../../../assets/art/ch5/p6.jpg',alt:'A cyan hologram of two old devices floats over the bench: a glass flask with two thin gold leaves hanging from a metal rod, spread apart; and a glass jar wrapped inside and outside in silver foil with a chain coming from its lid; Vera touches the jar’s top and outside with an insulated discharge tool and a fat spark leaps between the prongs; Avi flinches backwards',lines:[
   ['v','Two gadgets of the age. The electroscope: two light leaves hanging from a metal rod. Charge the rod and the leaves get the same kind, so they fly apart. The first one used straws, in 1705.'],
   ['v','And the Leyden jar, from the university in Holland: a glass jar with foil inside and out. Charge piles up on the inside, can’t get through the glass, and waits.'],
   ['n','CRACK.'],
@@ -47,7 +47,7 @@ window.CH5_F1_STORY=[
   ['v','His law: the force is the two charges multiplied, divided by the distance squared. Twice as far, a quarter of the force. Three times as far, a ninth.'],
   ['a','That’s Newton’s gravity.'],
   ['v','Same maths. New force.']]},
- {img:'../../../assets/art/ch5/p9.jpg',alt:'The suit stands in its bay with thin silver grounding strips running down the legs to the boot soles and a small cyan capacitor module glowing on the back pack; Avram, now in rubber-soled sneakers, touches the glove carefully with no spark; Vera nods once',lines:[
+ {img:'../../../assets/art/ch5/p9.jpg',alt:'The suit stands in its bay with thin silver grounding strips running down the legs to the boot soles and a small cyan capacitor module glowing on the back pack; Avi, now in rubber-soled sneakers, touches the glove carefully with no spark; Vera nods once',lines:[
   ['n','STATIC BUFFER Mk I: READY TO INSTALL.'],
   ['v','Grounding strips to the boots and a capacitor bank to soak up stray charge. You can shuffle on carpets again.'],
   ['a','And it won’t reboot when I high-five it.'],

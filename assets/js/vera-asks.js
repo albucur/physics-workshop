@@ -16,7 +16,9 @@ function loadGrav(cb){if(window.PW_GRAV)return cb(true);let d=false;const fin=ok
 function launch(key){if(launching)return;const t=tierOf(key);if(!t)return;if(t.locked){lockMsg(t);return}launching=true;const go=()=>{launching=false;start(key)};
  loadGrav(ok=>{if(!ok||!window.PW_GRAV){go();return}try{PW_GRAV.play({key:t.key,name:t.name,g:t.g,gEarth:CFG.gEarth,onDone:go})}catch(e){go()}})}
 const FMT={tools:'PICK YOUR TOOLS',mc:'MULTIPLE CHOICE',commit:'COMMIT, THEN SEE',bug:'FIND THE BUG',plan:'PLAN THE FLIGHT',argue:'VERA ARGUES BACK'};
-const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX'];
+/* v33: interlude chapters keep internal IDs 10 (3.5) and 11 (5.5) but sort in story order */
+const ORD=n=>n===10?3.5:n===11?5.5:n;
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const prose=t=>(window.PW_SCX&&window.katex)?PW_SCX.prose(t):esc(t);
@@ -146,7 +148,7 @@ function bar(){const t=S.tier,alt=Math.max(0,Math.min(1,S.alt/S.draw)),gl=S.pass
 function renderRun(){const cur=S.items[S.k];if(!cur){return results()}skipBtn(true);ansBtn(true);
  const it=cur.it;cur.stage=0;cur.parts=[];
  root.innerHTML='<div class="va-run"><div class="va-side">'+bar()+'</div><div class="va-main"><div class="va-head"><span class="va-tag hd">'+(S.tier.ground?preflightIcon(26)+' '+esc(S.tier.short||S.tier.name)+' · '+esc(S.tier.name):planet(S.tier.key,26)+' '+esc(S.tier.name)+' · '+S.tier.g.toFixed(2)+' g')+'</span><span class="va-fmt hd">'+FMT[it.fmt]+'</span><span class="va-chs">'+esc(it.tags||'')+'</span></div>'+
-  '<h2 class="va-title">'+esc(it.id)+' · '+esc(it.title)+(it.bonus?' <span class="chip va-bonus">BONUS</span>':'')+'</h2>'+
+  '<h2 class="va-title">'+esc(it.id)+' · '+esc(it.title)+'</h2>'+
   '<div class="va-q">'+(it.fmt==='bug'?portrait('fen-eager','sm'):'')+'<p>'+prose(it.text(cur.p))+'</p></div>'+
   '<div class="va-vera">'+portrait(it.fmt==='argue'?'v-argue':'v-sceptic','sm')+'<p><b>VERA</b>'+prose(typeof it.vera==='function'?it.vera(cur.p):it.vera)+'</p></div>'+
   '<div class="va-work" id="va-work"></div><div class="va-ctl"><button class="btn" id="va-hint" type="button"'+(S.fuel<CFG.hintCost?' disabled':'')+'>HINT · −'+CFG.hintCost+' fuel</button><span class="sp"></span><button class="btn primary" id="va-go" type="button">LOCK IT IN</button></div><div id="va-fb"></div></div></div>'+(CFG.flash?'<div class="va-flash"></div>':'');
@@ -196,11 +198,11 @@ function optsHTML(name,opts){return '<div class="va-opts">'+opts.map((o,i)=>'<bu
 function choose(box){$$('.va-opt',box).forEach(b=>b.onclick=()=>{$$('.va-opt',box).forEach(x=>x.classList.remove('on'));b.classList.add('on')})}
 function chosen(box){const b=$('.va-opt.on',box);return b?+b.dataset.i:null}
 function need(box,msg){let n=$('.va-need',box);if(!n){n=document.createElement('div');n.className='va-need';box.appendChild(n)}n.textContent=msg;return null}
-function deck(){const all=window.PW_SC||[];const seen=new Set();return all.filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return c.ch<=D.ch||(window.PW_SCX&&PW_SCX.unlocked(c))})}
+function deck(){const all=window.PW_SC||[];const seen=new Set();return all.filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return ORD(c.ch)<=ORD(D.ch)||(window.PW_SCX&&PW_SCX.unlocked(c))})}
 const PARTS={
  deck:{render(b,cur,it){const cs=deck();cur.deckOrder=cs.map(c=>c.id);
    /* v22: one chapter at a time (chapter tabs + topic tabs), selections kept and counted across chapters, no inner scrollbar */
-   const chs=[...new Set(cs.map(c=>c.ch))],TP=c=>c.topic||'Other';
+   const chs=[...new Set(cs.map(c=>c.ch))].sort((a,b)=>ORD(a)-ORD(b)),TP=c=>c.topic||'Other';
    b.innerHTML='<div class="va-lbl hd">1 · PICK YOUR TOOLS <small>from your SOURCE CODE deck ('+cs.length+' cards, one chapter at a time). Good pilots ignore distractions: pick every law you need, nothing extra.</small></div>'+
    '<div class="va-chtabs" role="tablist" aria-label="Chapters">'+chs.map(ch=>'<button type="button" role="tab" class="va-chtab" data-ch="'+ch+'"><span class="hd">'+ROM[ch]+'</span><span class="n" hidden>0</span></button>').join('')+'</div>'+
    '<div class="va-tptabs" hidden></div>'+
@@ -284,8 +286,8 @@ const SIMS={
   const T=p.t,v=p.v,X=d=>20+d*360/(v*T);anim(2600,u=>{const t=u*T;el.querySelector('#g1').setAttribute('cx',X(v*t));const dc=Math.min(v*t-0.9*t*t, v*v/3.6);el.querySelector('#g2').setAttribute('cx',X(Math.max(0,dc)));el.querySelector('#gt').textContent='t = '+t.toFixed(1)+' s · v = '+v+' m/s'},done)},
  orbit(el,p,done){el.innerHTML='<svg viewBox="0 0 300 300" class="sim"><circle cx="150" cy="150" r="26" fill="#3a8fe0"/><circle cx="150" cy="150" r="60" fill="none" stroke="#3be3ff" stroke-dasharray="3 5"/><circle cx="150" cy="150" r="'+(60*Math.min(p.k,2.3))+'" fill="none" stroke="#ffb84a" stroke-dasharray="3 5"/><circle id="o1" r="7" fill="#3be3ff"/><circle id="o2" r="7" fill="#ffb84a"/><text x="10" y="20" class="t">cyan: old orbit · amber: '+p.k+'× the radius</text></svg>';
   const R2=60*Math.min(p.k,2.3),w1=1,w2=Math.pow(p.k,-1.5);anim(4200,u=>{const a1=u*Math.PI*4*w1,a2=u*Math.PI*4*w2;const s=(id,r,a)=>{const e=el.querySelector(id);e.setAttribute('cx',150+r*Math.cos(a));e.setAttribute('cy',150-r*Math.sin(a))};s('#o1',60,a1);s('#o2',R2,a2)},done)},
- cable(el,p,done){el.innerHTML='<svg viewBox="0 0 400 140" class="sim"><line x1="60" y1="60" x2="340" y2="60" stroke="#ccc" stroke-width="4"/><rect id="cw" x="20" y="30" width="40" height="60" fill="#ff5a5a"/><rect x="340" y="30" width="40" height="60" fill="#8a6a4a"/><rect x="170" y="44" width="60" height="32" rx="6" fill="#101e3c" stroke="#3be3ff"/><text id="cm" x="200" y="66" text-anchor="middle" class="t big">0 N</text><text id="cl" x="200" y="120" text-anchor="middle" class="t">Torque ⟵ cable meter ⟶ Avram</text></svg>';
-  anim(1800,u=>{el.querySelector('#cm').textContent=Math.round(u*p.F).toLocaleString('en-US')+' N'},()=>{setTimeout(()=>{el.querySelector('#cw').setAttribute('fill','#6b6f7a');el.querySelector('#cl').textContent='Swap Avram for a wall: the meter still reads '+p.F.toLocaleString('en-US')+' N';done()},600)})},
+ cable(el,p,done){el.innerHTML='<svg viewBox="0 0 400 140" class="sim"><line x1="60" y1="60" x2="340" y2="60" stroke="#ccc" stroke-width="4"/><rect id="cw" x="20" y="30" width="40" height="60" fill="#ff5a5a"/><rect x="340" y="30" width="40" height="60" fill="#8a6a4a"/><rect x="170" y="44" width="60" height="32" rx="6" fill="#101e3c" stroke="#3be3ff"/><text id="cm" x="200" y="66" text-anchor="middle" class="t big">0 N</text><text id="cl" x="200" y="120" text-anchor="middle" class="t">Torque ⟵ cable meter ⟶ Avi</text></svg>';
+  anim(1800,u=>{el.querySelector('#cm').textContent=Math.round(u*p.F).toLocaleString('en-US')+' N'},()=>{setTimeout(()=>{el.querySelector('#cw').setAttribute('fill','#6b6f7a');el.querySelector('#cl').textContent='Swap Avi for a wall: the meter still reads '+p.F.toLocaleString('en-US')+' N';done()},600)})},
  filters(el,p,done){el.innerHTML='<svg viewBox="0 0 400 140" class="sim"><rect x="0" y="55" width="400" height="30" fill="url(#lg)"/><defs><linearGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity=".5"/><stop id="ls1" offset=".55" stop-color="#fff" stop-opacity=".25"/><stop id="ls2" offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
   [100,200,300].map((x,i)=>'<g transform="translate('+x+',70)"><rect x="-6" y="-50" width="12" height="100" fill="#3be3ff" opacity="'+(i===1?0:.6)+'" id="f'+i+'"/><text y="64" text-anchor="middle" class="t" id="ft'+i+'">'+(i===0?'0°':i===2?'90°':'')+'</text></g>').join('')+'<text id="fo" x="390" y="20" text-anchor="end" class="t big">0 %</text></svg>';
   setTimeout(()=>{anim(1500,u=>{el.querySelector('#f1').setAttribute('opacity',.6*u);el.querySelector('#ft1').textContent='45°';el.querySelector('#ls2').setAttribute('stop-opacity',.12*u);el.querySelector('#fo').textContent=(12.5*u).toFixed(1)+' %'},done)},700)}
@@ -311,7 +313,7 @@ Object.assign(SIMS,{
   el.innerHTML='<svg viewBox="0 0 400 200" class="sim"><rect x="8" y="6" width="384" height="188" rx="26" fill="none" stroke="#2c3d66" stroke-width="2"/><line x1="20" y1="'+my+'" x2="380" y2="'+my+'" stroke="#bfe9ff" stroke-width="4"/><text x="384" y="'+(my-6)+'" text-anchor="end" class="t">mirror strip</text>'+
    '<text x="24" y="188" class="t">ferry → '+p.v+' m/s, smooth (top view)</text><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+I[0]+'" y2="'+I[1]+'" stroke="#ffb84a" stroke-dasharray="5 5" opacity="0" id="ml"/>'+
    '<circle cx="'+I[0]+'" cy="'+I[1]+'" r="6" fill="none" stroke="#ffb84a" stroke-dasharray="2 2" id="mi" opacity="0"/><text x="'+(I[0]-4)+'" y="'+(I[1]-12)+'" text-anchor="end" class="t" id="mit" opacity="0">sensor’s mirror image</text>'+
-   '<circle cx="'+A[0]+'" cy="'+A[1]+'" r="7" fill="#ff5a5a"/><text x="'+A[0]+'" y="'+(A[1]-11)+'" text-anchor="middle" class="t">Avram</text><rect x="'+(Sn[0]-6)+'" y="'+(Sn[1]-6)+'" width="12" height="12" fill="#3be3ff"/><text x="'+(Sn[0]-10)+'" y="'+(Sn[1]+4)+'" text-anchor="end" class="t">sensor</text>'+
+   '<circle cx="'+A[0]+'" cy="'+A[1]+'" r="7" fill="#ff5a5a"/><text x="'+A[0]+'" y="'+(A[1]-11)+'" text-anchor="middle" class="t">Avi</text><rect x="'+(Sn[0]-6)+'" y="'+(Sn[1]-6)+'" width="12" height="12" fill="#3be3ff"/><text x="'+(Sn[0]-10)+'" y="'+(Sn[1]+4)+'" text-anchor="end" class="t">sensor</text>'+
    '<polyline id="bm" points="" fill="none" stroke="#ff5a5a" stroke-width="2.5"/><circle id="bp" cx="'+B[0]+'" cy="'+B[1]+'" r="5" fill="#5dffb0" opacity="0"/><text id="bt" x="'+B[0]+'" y="'+(my+18)+'" text-anchor="middle" class="t" opacity="0">'+fmt(p.x,1)+' m along</text></svg>';
   const q=k=>el.querySelector(k);setTimeout(()=>{['#ml','#mi','#mit'].forEach(k=>q(k).setAttribute('opacity','.9'))},250);
   anim(2600,u=>{let pts;if(u<.5){const f=u/.5;pts=A.join(',')+' '+(A[0]+(B[0]-A[0])*f)+','+(A[1]+(B[1]-A[1])*f)}else{const f=(u-.5)/.5;pts=A.join(',')+' '+B.join(',')+' '+(B[0]+(Sn[0]-B[0])*f)+','+(B[1]+(Sn[1]-B[1])*f);q('#bp').setAttribute('opacity','1');q('#bt').setAttribute('opacity','1')}q('#bm').setAttribute('points',pts)},done)}
@@ -370,7 +372,7 @@ Object.assign(SIMS,{
  race(el,p,done){const x0=40,x1=356,gy=78,T=p.T,us=p.d/300000*1e6;
   el.innerHTML='<svg viewBox="0 0 400 175" class="sim"><defs><clipPath id="rc"><rect x="0" y="26" width="400" height="104"/></clipPath></defs>'+
    '<polygon points="'+(x0+4)+',30 '+(x0-8)+','+(gy-2)+' '+(x0+2)+','+(gy-2)+' '+(x0-6)+','+(gy+28)+' '+(x0+12)+','+(gy-12)+' '+(x0+2)+','+(gy-12)+' '+(x0+10)+',30" fill="#ffd84a"/>'+
-   '<text x="'+x0+'" y="124" text-anchor="middle" class="t">strike</text><circle cx="'+x1+'" cy="'+gy+'" r="8" fill="#ff5a5a"/><text x="'+x1+'" y="124" text-anchor="middle" class="t">Avram</text>'+
+   '<text x="'+x0+'" y="124" text-anchor="middle" class="t">strike</text><circle cx="'+x1+'" cy="'+gy+'" r="8" fill="#ff5a5a"/><text x="'+x1+'" y="124" text-anchor="middle" class="t">Avi</text>'+
    '<g clip-path="url(#rc)"><circle id="rs" cx="'+x0+'" cy="'+gy+'" r="0" fill="none" stroke="#c9ccd6" stroke-width="3" stroke-dasharray="6 5"/></g><circle id="rf" cx="'+x0+'" cy="'+gy+'" r="6" fill="#fff"/>'+
    '<text id="rl" x="8" y="18" class="t"></text><text id="rt" x="392" y="18" text-anchor="end" class="t big">t = 0.0 s</text>'+
    '<line x1="60" y1="146" x2="380" y2="146" stroke="#8d93a3"/><line x1="60" y1="164" x2="380" y2="164" stroke="#8d93a3"/><text x="8" y="149" class="t">light</text><text x="8" y="167" class="t">sound</text>'+

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file 3.5.2 — Circles need a pull</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch10.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File 3.5</a>
+  <h1 class="hd"><small>HOLO-FILE 3.5.2 · CIRCLES</small>Circles need a pull</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">A Dutch clockmaker, a whirling stone, and the Moon that keeps falling</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Whirling-Bung Bench</h2>
+  <p class="lead">A glass tube, a cord, a rubber bung whirling above and slotted masses hanging below. Whirl until the masses float level, read the lap time, change the pull and the radius, and then cut the cord.</p>
+  <div id="bung-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Swing a stick on a lanyard round your hand: faster swing, much harder pull on the lanyard.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Banked Curve Survey <span class="chip">FORECAST</span></h2>
+  <div class="ftscen">A Moon rover track (0.17 g) has a banked curve of radius 20 m. Survey it before the rover runs it: set the bank the builders used, forecast the fastest safe speed with no help from friction, then send the rover.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · 3.5.2 · Circles need a pull</h2>
+<div class="patch">
+ <div class="pn"><h3>v3.5.3 — HUYGENS: THE WHIRL (around 1659; printed 1673)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>The inward pull for a circle: grows with v², shrinks with r.</li>
+  <li><span class="tag new">NEW FEATURE</span>Let go and the stone flies off along the tangent.</li>
+  <li><span class="tag note">LORE</span>Full proofs published after his death, 1703.</li></ul></div>
+ <div class="pn"><h3>v3.5.4 — NEWTON: THE MOON IS A WHIRLING STONE</h3><ul>
+  <li><span class="tag fix">FIX</span>Same pull, now gravity, holding the Moon (III.2 Moon test, 0.27 cm/s²).</li>
+  <li><span class="tag note">LEDGER</span>Avi 7 (guessed outward). Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>BANK &amp; SWING GYRO LINK Mk I.</li>
+  <li><span class="tag note">NEXT</span>3.5.3: springs fight back.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">BANK &amp; SWING GYRO LINK Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f3/index.html" style="text-decoration:none">Next: file 3.5.3 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH10_K=2;window.CH10_CARD=["BANK & SWING GYRO LINK Mk I", "Bank & Swing Gyro Link Mk I installed. The suit leans into turns and swings on a cable without flying off the circle.", "Balance the weights, weigh the hidden bung, hit the target lap and cut the cord once to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('target')</script>
+<script src="../ch10lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH10.page()</script>
+</body>
+</html>

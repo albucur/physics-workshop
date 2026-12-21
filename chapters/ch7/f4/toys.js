@@ -1,4 +1,4 @@
-/* VII.4 toy "Photoelectric Gate" (v24 canvas sim). E = 1240/λ eV (BONUS form); sodium W = 2.36 eV (BONUS); I = bright%/100 × 1.6 nA if E > W. Hook PW_GATE. */
+/* VII.4 toy "Photoelectric Gate" (v24 canvas sim). E = 1240/λ eV (Form); sodium W = 2.36 eV; I = bright%/100 × 1.6 nA if E > W. Hook PW_GATE. */
 (function(){const {el,btn,slider,stage}=CH7,W=2.36;
 const col=l=>l<380?'#b46cff':l<450?'#8a5cff':l<495?'#4aa8ff':l<570?'#4cff7a':l<590?'#ffe04a':l<620?'#ffa04a':'#ff4a4a';
 function rig(box,o){const S=stage(box,900,380),c=S.ctx,rd=el('p',{class:'readout'});box.appendChild(rd);const row=el('div',{class:'row'});box.appendChild(row);

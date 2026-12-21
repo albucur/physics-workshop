@@ -1,6 +1,6 @@
 /* Holo-file V.2 "Frog Legs & the Pile": STORY. Facts: ch5 notes, eel + Galvani + Volta + potential + Ohm (paraphrased). Art: assets/art/ch5/p10..p18.jpg */
 window.CH5_F2_STORY=[
- {img:'../../../assets/art/ch5/p10.jpg',alt:'Mid-test in the lab, the suit freezes in a half-step with its visor lights dying one by one; Avram inside, helmet open, presses buttons with no effect; Vera at the console reads a flat-line power graph',lines:[
+ {img:'../../../assets/art/ch5/p10.jpg',alt:'Mid-test in the lab, the suit freezes in a half-step with its visor lights dying one by one; Avi inside, helmet open, presses buttons with no effect; Vera at the console reads a flat-line power graph',lines:[
   ['n','LAB STATUS: POWER 0%. SUIT: STATUE MODE.'],
   ['a','It just… stopped. Mid-step. I’m stuck in a lunge.'],
   ['v','The Static Buffer stores sparks. Sparks are one big jolt, then nothing. A suit needs a steady flow: a current. For that, you need a battery.'],
@@ -30,7 +30,7 @@ window.CH5_F2_STORY=[
   ['a','No way.'],
   ['v','It doesn’t work. Word of Volta’s discovery spreads anyway. They’re remembered as plagiarists, if at all. Volta gets the pile and the unit: the volt.'],
   ['a','Speedrunners who cheated and got banned.']]},
- {img:'../../../assets/art/ch5/p15.jpg',alt:'At a lab bench Avram builds a short stack of coins interleaved with small paper discs, dipping each paper in a tray of salt water in which a small yellow rubber duck floats; a tiny cyan bulb wired to the stack glows faintly; Vera holds a multimeter probe to the stack',lines:[
+ {img:'../../../assets/art/ch5/p15.jpg',alt:'At a lab bench Avi builds a short stack of coins interleaved with small paper discs, dipping each paper in a tray of salt water in which a small yellow rubber duck floats; a tiny cyan bulb wired to the stack glows faintly; Vera holds a multimeter probe to the stack',lines:[
   ['n','THE BENCH. A TRAY OF SALT WATER. THE DUCK.'],
   ['a','Two kinds of coin, salty paper. Copper, zinc, paper. Done. It’s glowing!'],
   ['v','Barely. Each layer adds a small push. The volt measures that push: the work it takes to move a unit of charge from one end to the other.'],
@@ -38,7 +38,7 @@ window.CH5_F2_STORY=[
   ['v','More push, yes. But how much current actually flows depends on what it’s flowing through. That’s Ohm.'],
   ['a','Why is the duck here?'],
   ['v','It’s yours. You tell me.']]},
- {img:'../../../assets/art/ch5/p16.jpg',alt:'A cyan hologram of a pump pushing water through a long pipe packed with glass fibre; beside it a shorter, wider pipe with less fibre gushes far more water; Avram squints at both; Vera stands in front of the long fibre-stuffed pipe with her arms folded',lines:[
+ {img:'../../../assets/art/ch5/p16.jpg',alt:'A cyan hologram of a pump pushing water through a long pipe packed with glass fibre; beside it a shorter, wider pipe with less fibre gushes far more water; Avi squints at both; Vera stands in front of the long fibre-stuffed pipe with her arms folded',lines:[
   ['v','Picture a pump pushing water through a pipe stuffed with glass fibre. Harder pump, more flow. Wider pipe, more flow. Longer pipe, less flow. More fibre, less flow.'],
   ['a','So the fibre is the enemy.'],
   ['v','The fibre is resistance. It limits the flow so things don’t burn out.'],
@@ -51,7 +51,7 @@ window.CH5_F2_STORY=[
   ['v','One ohm: one volt pushes one amp. And the opposite of resistance, conductance, got the unit “mho”. Ohm, backwards.'],
   ['a','Physicists made a pun.'],
   ['v','They do that. Don’t encourage them.']]},
- {img:'../../../assets/art/ch5/p18.jpg',alt:'The suit in its bay with a slim silver battery pack of stacked cyan-edged plates now fitted into its back pack, a short thick cable running to the hips; the visor glows steadily; Avram gives a thumbs-up from the console; Vera checks a gauge',lines:[
+ {img:'../../../assets/art/ch5/p18.jpg',alt:'The suit in its bay with a slim silver battery pack of stacked cyan-edged plates now fitted into its back pack, a short thick cable running to the hips; the visor glows steadily; Avi gives a thumbs-up from the console; Vera checks a gauge',lines:[
   ['n','POWER CELL Mk I: READY TO INSTALL.'],
   ['v','Stacked cells on the back pack, short thick cables. More push from more cells, less loss from better wires.'],
   ['a','And no fish.'],

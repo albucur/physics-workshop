@@ -2,7 +2,7 @@
    Each card opens archive/record.html?id=<id>&from=chN (the record's Back link then returns to this chapter). Sealed records stay sealed in student mode. */
 (function(){
  const n=window.PW_ARCH_CH;if(!n||!window.ARCHIVE_LIST)return;
- const R=['','I','II','III','IV','V','VI','VII','VIII','IX'],recs=window.ARCHIVE_RECORDS||{},U=window.ARCHIVE_UNLOCK||{};
+ const R=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'],recs=window.ARCHIVE_RECORDS||{},U=window.ARCHIVE_UNLOCK||{};
  const list=ARCHIVE_LIST.filter(r=>r[0]===n&&r[4]&&recs[r[4]]);if(!list.length)return;
  const st=document.createElement('style');st.textContent='.archs{margin-top:22px}.archs h2{margin:0 0 4px;font:800 0.9375rem var(--head);letter-spacing:.16em;color:var(--amber)}.archs p.sm{margin:0 0 10px;color:var(--dim);font-size:0.8125rem}'+
   '.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:820px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}'+

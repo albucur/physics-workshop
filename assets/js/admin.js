@@ -5,7 +5,7 @@
    a Toy or Field Test load assets/js/prof-answers.js (SHOW ANSWERS + PLUG THEM IN); student mode never loads it. */
 window.PW_DEMO_BTN = true;   /* flip to false to hide the Workshop's DEMO MODE button (the magic link and the long-press keep working) */
 (function(){
- const PW_BUILD='build v32';
+ const PW_BUILD='build v33';
  const PW_ADMIN_HASH='a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a';  /* personal Professor Mode password */
  const PW_DEMO_HASH='04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00';   /* parent demo passcode (v28) */
  const SK='pw.admin', SW='pw.admin.w', SD='pw.admin.demo';

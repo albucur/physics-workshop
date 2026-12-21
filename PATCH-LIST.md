@@ -134,3 +134,7 @@ Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 - DONE: static intro gate (ENGAGE with sound on / JUMP TO WORKSHOP); SKIP during playback.
 - DONE: drag cues on all live math pop-ups; VECTOR chip label; ELLIPSE math tool on Kepler 1; LITE in-card DEEP CODE preview with return.
 - OPEN: v22 iPad check (gate audio on first tap, tab sizes, ellipse drag, DEEP preview button).
+
+## v33
+- DONE: Chapters 3.5 (*Applied Newton*, `ch10`, 4 lessons, 43 panels) and 5.5 (*Wires, Waves & Lenses*, `ch11`, 5 lessons, 51 panels), Workshop hub order (`I, II, III, 3.5, IV, V, 5.5, VI, VII, VIII` + `IX`), Suit schematic modules (Reaction Wheel Mk I, Pulse Bank Mk I, Zoom Visor Mk II), global learner-name setting (`PW_LEARNER`, default Avi), `BONUS` stripped, and Lab Archive index (`archive/index.html`) script-tag fix bundled.
+- OPEN: Chapter IX intro/card, trailer copy ("eight chapters / eight systems / 26 giants"), and propagating the remaining cross-chapter updates needed by adding the new `.5` chapters — address together as one rebuild.

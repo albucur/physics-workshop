@@ -1,4 +1,4 @@
-/* III.5 Field Test "Telescope Triage" (DEBUG). Numbers are BONUS DATA; the two-glass idea is in the book.
+/* III.5 Field Test "Telescope Triage" (DEBUG). Numbers are given data; the two-glass idea is in the book.
    Lens power P = 1/f (D). Δf (mm) = 1000·|P1/60 + P2/30| / (P1 + P2)²; need total 1.00 ± 0.05 D and Δf < 0.5 mm. Solution crown +2.0, flint −1.0.
    Route A mirror: curved mirror + flat mirror + eyepiece + tube (10 credits, Δf = 0). Route B: crown + flint + eyepiece + tube (9 credits).
    Stars: ★ clean star within budget · ★ route B solved · ★ both routes, each on its first test. Hook: window.PW_FT35={add,remove,lens,test,stars}. */
@@ -7,7 +7,7 @@
  const P={curved:['CURVED MIRROR',5],flat:['FLAT MIRROR',2],eye:['EYEPIECE',2],crown:['CROWN LENS',3],flint:['FLINT LENS',3],tube:['TUBE',1]};
  const st={bay:[],crown:1.0,flint:-.5,tA:0,tB:0,okA:false,okB:false,firstA:false,firstB:false,best:0};
  const box=el('div',{class:'box'});root.appendChild(box);
- box.appendChild(el('p',{class:'small'},'Drag parts into the scope bay (or tap them). Tap a part in the bay to take it out. Lens numbers are <span class="badge-bonus">BONUS DATA</span>'));
+ box.appendChild(el('p',{class:'small'},'Drag parts into the scope bay (or tap them). Tap a part in the bay to take it out. Lens numbers are <span class="badge-bonus">given data</span>'));
  const shelf=el('div',{class:'tiles parts'});box.appendChild(shelf);const bay=el('div',{class:'bay',id:'ft35-bay'});box.appendChild(bay);const meter=el('p',{class:'readout'});box.appendChild(meter);
  Object.keys(P).forEach(k=>{const b=el('button',{class:'tile','data-p':k},'<b>'+P[k][0]+'</b><span>'+P[k][1]+' credits</span>');shelf.appendChild(b);
   b.style.touchAction='none';b.addEventListener('pointerdown',ev=>{ev.preventDefault();const x0=ev.clientX,y0=ev.clientY;let g=null;

@@ -1,4 +1,4 @@
-/* VII.5 toy "Electron Stairs" (v24 canvas sim). Hydrogen levels −13.6/−3.40/−1.51 eV (BONUS); lines 1.89, 10.2, 12.09 eV. Hook PW_STAIRS. */
+/* VII.5 toy "Electron Stairs" (v24 canvas sim). Hydrogen levels −13.6/−3.40/−1.51 eV; lines 1.89, 10.2, 12.09 eV. Hook PW_STAIRS. */
 (function(){const {el,btn,slider,stage}=CH7;
 function atom(box,lv,o){const S=stage(box,900,380),c=S.ctx,rd=el('p',{class:'readout'});box.appendChild(rd);const row=el('div',{class:'row'});box.appendChild(row);
  const st={n:0,lines:new Set(),photons:0,e:o.e0||1.89,flash:0,msg:''};

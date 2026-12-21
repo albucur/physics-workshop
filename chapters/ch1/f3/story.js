@@ -1,10 +1,10 @@
 /* Holo-file I.3 "Eureka! & the War Machines": STORY panels.
-   lines: [speaker, text] where speaker is 'n' narrator/lab console, 'a' Avram, 'v' Vera.
+   lines: [speaker, text] where speaker is 'n' narrator/lab console, 'a' Avi, 'v' Vera.
    Facts: docs/source-notes/ch1-gamow-notes.md items 6-7 (paraphrased; no quotes).
    Art: assets/art/ch1/p18..p28.jpg (576 px wide; sheets in tools/sheets/ch1-I3/). */
 window.CH1_I3_STORY=[
- {img:'../../../assets/art/ch1/p18.jpg',alt:'The red-and-silver suit sits on the bottom of a glass tank; Avram holds a mop; Vera holds a towel',lines:[
-  ['n','WATER TEST: SUIT: SUNK. AVRAM: WET. VERA: HOLDING A TOWEL.'],
+ {img:'../../../assets/art/ch1/p18.jpg',alt:'The red-and-silver suit sits on the bottom of a glass tank; Avi holds a mop; Vera holds a towel',lines:[
+  ['n','WATER TEST: SUIT: SUNK. AVI: WET. VERA: HOLDING A TOWEL.'],
   ['a','So the suit does a lot now. Hearing, lifting. And it sinks like a rock.'],
   ['v','It is a lot of metal. A real one would also need to land in water without drowning its pilot.'],
   ['a','Why does anything float, then? Ships are heavy.'],
@@ -25,14 +25,14 @@ window.CH1_I3_STORY=[
   ['v','Right. So silver spills more, gold spills less. The crown spilled more than the gold, and less than the silver.'],
   ['a','So it was part silver. Busted.'],
   ['v','The goldsmith did not enjoy the next part of the story. Neither did his reputation.']]},
- {img:'../../../assets/art/ch1/p22.jpg',alt:'An iron ball sinks in a tank next to a scale; a hologram arrow points down, another up; Avram grins; Vera holds a tablet',lines:[
+ {img:'../../../assets/art/ch1/p22.jpg',alt:'An iron ball sinks in a tank next to a scale; a hologram arrow points down, another up; Avi grins; Vera holds a tablet',lines:[
   ['n','BUOYANCY: A BODY IN WATER LOSES WEIGHT. HOW MUCH? THE WEIGHT OF THE WATER IT PUSHES ASIDE.'],
   ['v','Gamow\u2019s example: a 7-pound iron ball weighed in water reads 6 pounds. It lost 1 pound.'],
   ['a','And one pound is the weight of the water that fits where the ball is.'],
   ['v','Yes. Same law keeps a giant steel ship up: it pushes aside enough water to weigh as much as the whole ship.'],
   ['a','So if I make the suit hollow enough\u2026']]},
- {img:'../../../assets/art/ch1/p23.jpg',alt:'Avram holds a long tube with a glowing copper-wire spiral inside; water climbs it into a bucket; Vera covers her mouth in surprise',lines:[
-  ['n','BONUS GADGET: THE ARCHIMEDEAN SCREW.'],
+ {img:'../../../assets/art/ch1/p23.jpg',alt:'Avi holds a long tube with a glowing copper-wire spiral inside; water climbs it into a bucket; Vera covers her mouth in surprise',lines:[
+  ['n','GADGET: THE ARCHIMEDEAN SCREW.'],
   ['v','He also designed a device for lifting water for irrigation and for draining mines: a spiral turning inside a tube.'],
   ['a','So water goes uphill because you turn a screw?'],
   ['v','Gamow\u2019s tip: make one with a spiral of wire. Turn it, and the water climbs the spiral without any pump at all.'],
@@ -58,7 +58,7 @@ window.CH1_I3_STORY=[
   ['a','They lost his grave?'],
   ['v','He found it overgrown with thorns, and spotted the marker: a sphere inside a cylinder.'],
   ['a','His own diagram on his own tomb. That is a heck of a signature.']]},
- {img:'../../../assets/art/ch1/p28.jpg',alt:'The suit floats upright in the tank with glowing cyan ballast pods; Avram holds a mop like a trophy; Vera gives a small smile',lines:[
+ {img:'../../../assets/art/ch1/p28.jpg',alt:'The suit floats upright in the tank with glowing cyan ballast pods; Avi holds a mop like a trophy; Vera gives a small smile',lines:[
   ['n','BALLAST / WATER-LANDING Mk I: ONLINE. SUIT: AFLOAT. UPRIGHT. SMUG.'],
   ['a','It floats. Upright. I would like it noted that I figured that out.'],
   ['v','You did not. A man in a bath did, about 2,200 years ago. But yes. Nice work.'],

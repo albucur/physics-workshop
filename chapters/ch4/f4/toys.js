@@ -2,7 +2,7 @@
    Gap G = (KE_R − KE_L)/KE_avg in %, smoothed over 1.5 s so random flicker can't pass. The wall conducts: each side relaxes toward the average with a 20 s time constant. 2 new molecules arrive per second at the average temperature.
    M1 Demon: hold the door, reach G ≥ 40 % within 60 s. M2 Tiny Demon: 0–250 ms door lag, 20 % colour flicker, random 50 ms door jiggles (~1/s); G ≥ 15 %;
    after 2 failed runs it completes anyway with the explanation card. M3 Smell Clock: 10 m ≈ 20 days, t ∝ d²: 1 m → 0.2 days (4.8 h), 30 m → 180 days (±10 %);
-   ears: 331 m/s at 273 K (BONUS DATA), v ∝ √T → 303 K: 349 ± 3 m/s. Stars: 1 + (M1 at G ≥ 60 %) + (M2 actually passed). Hook: window.PW_DEMON. */
+   ears: 331 m/s at 273 K, v ∝ √T → 303 K: 349 ± 3 m/s. Stars: 1 + (M1 at G ≥ 60 %) + (M2 actually passed). Hook: window.PW_DEMON. */
 (function(){
  const {el,slider,btn,canvas,missions,win,stars}=CH4, root=document.getElementById('demon-root');
  const W=900,H=400,TOP=40,WALL=450,DOOR=[TOP+100,TOP+250],SIG=260,MAXN=140;
@@ -77,7 +77,7 @@
      out.innerHTML=d+' m → '+(sel.value==='hours'?v+' h':v+' days')+' · '+(g.pass?'<span class="ok">'+(which===2?'Ten times further, a hundred times longer. ':'Right. ')+'(model: '+(which===1?'0.2 days ≈ 4.8 h':'180 days')+')</span>':'<span class="bad">Not quite. Distance grows with the square root of the steps.</span>');
      if(!g.pass&&which===1&&Math.abs(days-2)<.2&&!st.linSaid){st.linSaid=true;vsay(body,'Distance grows with the square root. Time grows with the square.')}if(g.pass)inp.classList.add('ok')})};
    dial('Dial 1 · popcorn to a nose 1 m away',1,['hours','days']);dial('Dial 2 · popcorn to a nose 30 m away',2,['days','hours']);
-   const er=el('div',{class:'row'});body.appendChild(er);er.appendChild(el('span',{class:'small'},'👂 Ears: sound is 331 m/s at 273 K <span class="badge-bonus">BONUS DATA</span>, speed ∝ √T. Hangar at 303 K:'));
+   const er=el('div',{class:'row'});body.appendChild(er);er.appendChild(el('span',{class:'small'},'👂 Ears: sound is 331 m/s at 273 K <span class="badge-bonus">given data</span>, speed ∝ √T. Hangar at 303 K:'));
    const es=slider(er,'',320,380,1,331,v=>v+' m/s');btn(er,'RECALIBRATE','primary',()=>{const g=guess('ear',es.get());out.innerHTML=g.pass?'<span class="ok">Hangar sound speed '+es.get()+' m/s. Ears recalibrated.</span>':'<span class="bad">'+es.get()+' m/s is off. Warmer air, faster molecules: use the square root of the temperature ratio.</span>'});
    body.appendChild(out)}
   readout()});

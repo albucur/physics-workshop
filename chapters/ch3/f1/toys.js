@@ -1,7 +1,7 @@
 /* III.1 toy "Ice Rink Recoil". Momentum mA·vA = mB·vB; spring energy E = ½kx² (k = 2000 N/m) shared between the carts.
    M1 No Scale: suit cart 60 kg, crate from {15,24,40} kg, x = 0.20 m; guess mC = 60·dA/dC (±5%).
    M2 Payload Launch: payload 10 kg, choose mA 20–80 kg and x 0.05–0.40 m; vB = 3.0 ± 0.15 and vA ≤ 1.0 (wall).
-   M3 Fuel Share (BONUS rocket equation): v = 2.5·ln((1 + 1.1F)/(1 + 0.1F)) km/s, payload 1 t, tank = 10% of fuel.
+   M3 Fuel Share (Rocket equation): v = 2.5·ln((1 + 1.1F)/(1 + 0.1F)) km/s, payload 1 t, tank = 10% of fuel.
    RUNS LEFT 6 shared by M1+M2; refill resets both. Hook: window.PW_ICE. */
 (function(){
  const {el,slider,btn,canvas,missions,win,stars}=CH3, root=document.getElementById('ice-root');
@@ -60,7 +60,7 @@
     else out.innerHTML='Payload at <b>'+res.vB.toFixed(2)+' m/s</b>. Target 3.0.'})});
    btn(r,'REFILL','',refill);body.appendChild(out)}
   if(i===2){const [cv,ctx]=canvas(body,W,H);const r=el('div',{class:'row'});body.appendChild(r);const out=el('div',{class:'out'});
-   body.insertBefore(el('p',{class:'lead'},'Payload 1 tonne. The tank weighs 10% of the fuel it holds. Exhaust leaves at 2.5 km/s. Hit 2.5 km/s, then 5.0, then try for 7.5. <span class="badge-bonus">BONUS</span> the rocket equation; Gamow gives only the rule.'),cv);
+   body.insertBefore(el('p',{class:'lead'},'Payload 1 tonne. The tank weighs 10% of the fuel it holds. Exhaust leaves at 2.5 km/s. Hit 2.5 km/s, then 5.0, then try for 7.5. the rocket equation; Gamow gives only the rule.'),cv);
    const goals=el('div',{class:'readout'});body.appendChild(goals);
    function plot(F){ctx.clearRect(0,0,W,H);const x0=470,y0=270,gw=400,gh=230;
     ctx.fillStyle='#8b95a5';ctx.fillRect(120,260-0,60,10);const share=F/(1+1.1*F);ctx.fillStyle='#c0c6d0';ctx.beginPath();ctx.moveTo(150,30);ctx.lineTo(185,80);ctx.lineTo(185,260);ctx.lineTo(115,260);ctx.lineTo(115,80);ctx.closePath();ctx.fill();

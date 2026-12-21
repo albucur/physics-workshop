@@ -1,30 +1,30 @@
 /* Holo-file IV.4 "Crowd Physics": STORY. Facts: ch4 notes, kinetic theory + entropy as probability + demon + Brownian motion + sound (paraphrased). Art: assets/art/ch4/p27..p35.jpg */
 window.CH4_F4_STORY=[
- {img:'../../../assets/art/ch4/p27.jpg',alt:'Avram at the far end of the lab opens a bag of fresh popcorn; across the room Vera at her console looks up from her keyboard, pen in hand, already irritated; faint cyan swirls drift through the air between them',lines:[
+ {img:'../../../assets/art/ch4/p27.jpg',alt:'Avi at the far end of the lab opens a bag of fresh popcorn; across the room Vera at her console looks up from her keyboard, pen in hand, already irritated; faint cyan swirls drift through the air between them',lines:[
   ['n','LAB STATUS: COOLING LOOP ONLINE. SNACK DETECTED.'],
   ['v','I can smell that from here. Ten metres. In seconds.'],
   ['a','Because popcorn molecules are fast. Like, really fast.'],
   ['v','They are fast: about a thousand miles an hour. But if they had to find me on their own, bumping through still air, it would take them around twenty days.'],
   ['a','Then why can you smell it now?'],
   ['v','Air currents carry them. The vent, your arms, the heat off the bag. On their own, molecules are terrible at getting anywhere. Let me show you why.']]},
- {img:'../../../assets/art/ch4/p28.jpg',alt:'A split cyan hologram: on the left an old-fashioned insurance office with clerks at desks and filing cabinets; on the right a box of air crammed with countless tiny dots; Avram looks from one side to the other',lines:[
+ {img:'../../../assets/art/ch4/p28.jpg',alt:'A split cyan hologram: on the left an old-fashioned insurance office with clerks at desks and filing cabinets; on the right a box of air crammed with countless tiny dots; Avi looks from one side to the other',lines:[
   ['v','Late 1800s: Boltzmann in Austria, Maxwell in Britain, Gibbs in America. They realise following each molecule is impossible, and pointless.'],
   ['v','So they do what insurance companies do. An insurer can’t predict one customer’s life, but it can predict a whole country. Gamow’s comparison: about 170 million Americans, against roughly 20 billion billion molecules in one cubic centimetre of air.'],
   ['a','So statistics works way better on molecules than on people.'],
   ['v','Molecules don’t have opinions.']]},
- {img:'../../../assets/art/ch4/p29.jpg',alt:'A cyan hologram box with a hammer icon striking its wall to stand for molecules hitting it; next to it big slow dots and small quick dots; Avram points confidently at the big dots; Vera raises one eyebrow',lines:[
+ {img:'../../../assets/art/ch4/p29.jpg',alt:'A cyan hologram box with a hammer icon striking its wall to stand for molecules hitting it; next to it big slow dots and small quick dots; Avi points confidently at the big dots; Vera raises one eyebrow',lines:[
   ['v','Pressure is the molecules hammering the walls. Squeeze the box to half the size: twice as many molecules per space, twice the hits. Boyle’s law, explained.'],
   ['v','Heat them and they move faster: more hits, and harder hits. Temperature is just a measure of how much motion energy each molecule has, on average.'],
   ['a','Then oxygen is hotter than hydrogen. Oxygen’s sixteen times heavier, so it hits harder.'],
-  ['v','Same room, same temperature, same average energy. Heavier means slower: oxygen moves four times slower than hydrogen and hits exactly as hard on average. LEDGER: AVRAM, NINE.'],
+  ['v','Same room, same temperature, same average energy. Heavier means slower: oxygen moves four times slower than hydrogen and hits exactly as hard on average. LEDGER: AVI, NINE.'],
   ['a','Nine.']]},
- {img:'../../../assets/art/ch4/p30.jpg',alt:'A cyan hologram of a football field: a single player sprinting toward the goal keeps getting tackled and knocked in random directions, his zigzag path traced in light, barely ahead of where he started; Avram watches, wincing',lines:[
+ {img:'../../../assets/art/ch4/p30.jpg',alt:'A cyan hologram of a football field: a single player sprinting toward the goal keeps getting tackled and knocked in random directions, his zigzag path traced in light, barely ahead of where he started; Avi watches, wincing',lines:[
   ['v','Why is a molecule so slow to get anywhere? In air it crashes into another one after about a hundred-thousandth of a centimetre. Then it bounces off in a random direction.'],
   ['a','Like a player tackled every two steps.'],
   ['v','And blind. That’s a random walk. Your distance from the start only grows with the square root of the number of steps. A hundred steps gets you about ten steps away.'],
   ['a','So ten metres takes…'],
   ['v','About ten thousand trillion bumps. Roughly twenty days. That’s the number from the start of the file.']]},
- {img:'../../../assets/art/ch4/p31.jpg',alt:'Avram shakes a clear bucket of thoroughly mixed black and white beads; Vera rests her chin on her hand, unimpressed',lines:[
+ {img:'../../../assets/art/ch4/p31.jpg',alt:'Avi shakes a clear bucket of thoroughly mixed black and white beads; Vera rests her chin on her hand, unimpressed',lines:[
   ['v','Same thing for entropy. Half black beads, half white. Shake. They mix. Keep shaking. Will they ever un-mix?'],
   ['a','If I shake long enough?'],
   ['v','In theory. In practice, not in millions of years. Hot gas and cold gas mix their speeds the same way. Boltzmann’s idea: entropy going up just means the system sliding to the more probable state.'],

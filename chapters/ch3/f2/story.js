@@ -1,6 +1,6 @@
 /* Holo-file III.2 "The Apple Question": STORY. Facts: ch3 notes, apple, Moon test, cannon, Neptune (paraphrased; the apple verse is NOT quoted). Art: assets/art/ch3/p10..p17.jpg */
 window.CH3_F2_STORY=[
- {img:'../../../assets/art/ch3/p10.jpg',alt:'Night on the lab roof: Avram in the suit helmet points up at the Moon while a dropped drumstick falls past his boots; Vera looks up from her tablet',lines:[
+ {img:'../../../assets/art/ch3/p10.jpg',alt:'Night on the lab roof: Avi in the suit helmet points up at the Moon while a dropped drumstick falls past his boots; Vera looks up from her tablet',lines:[
   ['n','LAB STATUS: THRUSTERS ONLINE. NAVIGATION: NONE.'],
   ['a','Question. I drop a stick, it falls. Why doesn’t the Moon fall?'],
   ['v','It does.'],
@@ -24,7 +24,7 @@ window.CH3_F2_STORY=[
   ['a','And it never lands.'],
   ['v','That’s a satellite. In a book from the 1680s.'],
   ['a','He invented satellites before cars.']]},
- {img:'../../../assets/art/ch3/p14.jpg',alt:'Hologram orbits around a small Earth: a short arc hitting the ground, a perfect circle, and a long ellipse; the Sun hologram behind shows Kepler’s ellipse; Avram traces the ellipse',lines:[
+ {img:'../../../assets/art/ch3/p14.jpg',alt:'Hologram orbits around a small Earth: a short arc hitting the ground, a perfect circle, and a long ellipse; the Sun hologram behind shows Kepler’s ellipse; Avi traces the ellipse',lines:[
   ['v','Even faster, and the circle stretches into an ellipse. Newton worked out that an inverse-square pull gives exactly Kepler’s three laws.'],
   ['a','Wait. Chapter II said Kepler knew how but not why.'],
   ['v','This is the why. Known issue from Chapter II: closed.'],
@@ -41,7 +41,7 @@ window.CH3_F2_STORY=[
   ['v','Close. One more case: the planet Mercury doesn’t quite follow Newton’s maths. It’s a tiny miss. It’s now a cold case.'],
   ['a','Who solves it?'],
   ['v','Einstein. Chapter VI.']]},
- {img:'../../../assets/art/ch3/p17.jpg',alt:'The suit’s helmet visor displays glowing orbit paths around the Earth and Moon; Avram holds a drumstick up beside the Moon in the sky; Vera with her tablet and a rare small half-smile',lines:[
+ {img:'../../../assets/art/ch3/p17.jpg',alt:'The suit’s helmet visor displays glowing orbit paths around the Earth and Moon; Avi holds a drumstick up beside the Moon in the sky; Vera with her tablet and a rare small half-smile',lines:[
   ['n','ORBITAL GUIDANCE Mk I: READY TO INSTALL.'],
   ['a','So the Moon is falling.'],
   ['v','Constantly.'],

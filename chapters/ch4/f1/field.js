@@ -1,4 +1,4 @@
-/* IV.1 Field Test "Coolant Swap" (BUDGET BUILD). 2 kg steel panel at 300 °C (c 0.11 → 220 cal/°C, BONUS DATA); ice 80 cal/g to melt (BONUS DATA), oil c 0.5.
+/* IV.1 Field Test "Coolant Swap" (BUDGET BUILD). 2 kg steel panel at 300 °C (c 0.11 → 220 cal/°C, given data); ice 80 cal/g to melt, oil c 0.5.
    220(300 − T) = m_i(80 + T) + m_w(T − 20) + 0.5·m_o(T − 20). Stock: ice ≤ 300 g, water ≤ 1000 g, oil ≤ 1000 g. Reference: 300 / 1000 / 120 → 40.0 °C.
    Stars: final T 38.5–41.5 · forecast within ±2 °C before a dunk · first dunk in the window. 3 dunks per run. Hook: window.PW_FT41. */
 (function(){
@@ -14,7 +14,7 @@
  const fi=el('input',{class:'fc',type:'text',inputmode:'decimal',placeholder:'°C','aria-label':'forecast in degrees Celsius'});fr.appendChild(fi);fi.addEventListener('input',()=>{const v=parseFloat(fi.value.replace(',','.'));st.fc=isFinite(v)?v:null});
  const r2=el('div',{class:'row'});box.appendChild(r2);btn(r2,'DUNK','primary',()=>dunk());btn(r2,'NEW RUN','',()=>{st.dunks=0;out.textContent='Panel reheated to 300 °C. 3 dunks.';head()});
  const hd=el('p',{class:'readout'});box.appendChild(hd);const out=el('div',{class:'out'});box.appendChild(out);box.appendChild(say);
- box.appendChild(el('p',{class:'small'},'Steel 0.11 cal/g·°C; ice needs 80 cal/g to melt; oil 0.5 cal/g·°C <span class="badge-bonus">BONUS DATA</span>. One sealed, pressurised tank: nothing boils off.'));
+ box.appendChild(el('p',{class:'small'},'Steel 0.11 cal/g·°C; ice needs 80 cal/g to melt; oil 0.5 cal/g·°C <span class="badge-bonus">given data</span>. One sealed, pressurised tank: nothing boils off.'));
  const sc=el('p',{class:'readout'});root.appendChild(sc);
  function head(){hd.textContent='PANEL 2 kg STEEL · 300 °C · TARGET 40 °C (±1.5) · DUNKS LEFT '+(3-st.dunks)}
  function temp(i,w,o){let T=(66000-80*i+20*w+10*o)/(220+i+w+.5*o);if(T<0)T=0;return T}

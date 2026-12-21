@@ -5,7 +5,7 @@ window.CH7_F6_STORY=[
   ['v','Louis de Broglie: French aristocrat, studied medieval history, switched to physics. At 32 his doctoral thesis says every particle comes with a wave.'],
   ['a','How do you say his name?'],
   ['v','Gamow says it sounds like “broccoli”. Close enough. Never say that to a French physicist.']]},
- {img:'../../../assets/art/ch7/p42.jpg',alt:'A cyan hologram of three Bohr orbits with waves running around them: one wave fits once, two waves fit the second, three the third, all joining smoothly; a fourth ring with a mismatched wave that fails to meet its own tail glows red and fades; Avram traces a wave with his finger',lines:[
+ {img:'../../../assets/art/ch7/p42.jpg',alt:'A cyan hologram of three Bohr orbits with waves running around them: one wave fits once, two waves fit the second, three the third, all joining smoothly; a fourth ring with a mismatched wave that fails to meet its own tail glows red and fades; Avi traces a wave with his finger',lines:[
   ['v','Here’s why it mattered. Wrap the electron’s wave around an orbit. If a whole number of waves fits, the wave meets its own tail: allowed.'],
   ['v','If it doesn’t fit, it tangles with itself and cancels: forbidden. Bohr’s mysterious stairs, explained by waves fitting, like notes on a guitar string.'],
   ['a','Newton versus Huygens. Bullets or waves.'],
@@ -21,25 +21,25 @@ window.CH7_F6_STORY=[
   ['v','At the same time Heisenberg, about 24, does it with grids of numbers called matrices, where A times B is not B times A. Like Douglas Malcolm and Malcolm Douglas: different people.'],
   ['a','Two different maths.'],
   ['v','Same answers. They turned out to be the same theory in two outfits.']]},
- {img:'../../../assets/art/ch7/p45.jpg',alt:'A cyan hologram of an ideal microscope aimed at a single electron: with a long red wave the electron appears as a big blurry smudge; with a short violet wave the electron is sharp but gets knocked flying off-screen; Avram holds one hand up for each, confident',lines:[
+ {img:'../../../assets/art/ch7/p45.jpg',alt:'A cyan hologram of an ideal microscope aimed at a single electron: with a long red wave the electron appears as a big blurry smudge; with a short violet wave the electron is sharp but gets knocked flying off-screen; Avi holds one hand up for each, confident',lines:[
   ['v','Heisenberg’s question: what can you actually measure? To see an electron, you have to hit it with light.'],
   ['v','Long waves blur it: you don’t know where it is. Short waves pin it down, but each packet kicks it hard: now you don’t know how fast it’s going.'],
   ['a','So I’ll use gentle light AND sharp light. Both at once. Problem solved.'],
-  ['v','LEDGER: AVRAM, FOURTEEN. Gentle and sharp are the same knob. Turn one way, you lose the other. Position times speed-blur can’t go below a limit.'],
+  ['v','LEDGER: AVI, FOURTEEN. Gentle and sharp are the same knob. Turn one way, you lose the other. Position times speed-blur can’t go below a limit.'],
   ['a','Even with a perfect microscope?'],
   ['v','Especially with a perfect one. That’s the point.']]},
- {img:'../../../assets/art/ch7/p46.jpg',alt:'The hangar door just sliding shut, a blur of Vera’s jacket vanishing through the gap; Avram at his bench writing on a notepad with great concentration, a little too late; a small cyan readout above the door shows a fading arrow',lines:[
+ {img:'../../../assets/art/ch7/p46.jpg',alt:'The hangar door just sliding shut, a blur of Vera’s jacket vanishing through the gap; Avi at his bench writing on a notepad with great concentration, a little too late; a small cyan readout above the door shows a fading arrow',lines:[
   ['v','Demonstration. Where am I, and how fast am I leaving?'],
   ['n','(THE DOOR CLOSES.)'],
   ['a','Position: the door. Speed: … she’s gone.'],
   ['n','UNCERTAINTY: DEMONSTRATED. VERA: UNAVAILABLE FOR COMMENT.']]},
- {img:'../../../assets/art/ch7/p47.jpg',alt:'The hangar: the translucent cyan-sepia Geo hologram beside the hologram table, which projects a box hanging from a spring scale with a pointer against a vertical ruler, a small clock on the side and a shutter; two tiny hologram figures stand on either side, one with wild hair, one tall and gentle; Vera, back, pushes her tablet across to Avram',lines:[
+ {img:'../../../assets/art/ch7/p47.jpg',alt:'The hangar: the translucent cyan-sepia Geo hologram beside the hologram table, which projects a box hanging from a spring scale with a pointer against a vertical ruler, a small clock on the side and a shutter; two tiny hologram figures stand on either side, one with wild hair, one tall and gentle; Vera, back, pushes her tablet across to Avi',lines:[
   ['n','FIELD NOTE FROM GAMOW. BRUSSELS, 1930.'],
   ['g','The sixth Solvay Congress. Einstein proposed a box full of light, with a clock that opens a shutter at an exact moment. Weigh the box before and after: you know the energy that left, through his own E equals m c squared, and the exact time. Both sharp.'],
   ['g','Bohr did not sleep that night. In the morning he answered with Einstein’s own relativity: weighing the box moves it up and down in gravity, and a clock moved in gravity changes its rate. The blur comes back, exactly the size Heisenberg said.'],
   ['a','He beat Einstein with Einstein.'],
   ['v','And Einstein agreed the maths held together. He just never accepted it. He lost the argument and kept the opinion.']]},
- {img:'../../../assets/art/ch7/p48.jpg',alt:'The suit’s back pack beside the level chip, a second small silver module glowing with a soft cloudy cyan pattern instead of sharp lines; a hologram above shows a fuzzy band in place of a thin orbit line; Avram looks at the fuzz; Vera has returned and leans in the doorway',lines:[
+ {img:'../../../assets/art/ch7/p48.jpg',alt:'The suit’s back pack beside the level chip, a second small silver module glowing with a soft cloudy cyan pattern instead of sharp lines; a hologram above shows a fuzzy band in place of a thin orbit line; Avi looks at the fuzz; Vera has returned and leans in the doorway',lines:[
   ['n','PROBABILITY ENGINE Mk I: READY TO INSTALL.'],
   ['v','Electrons don’t have sharp paths. They have bands of probability, set by the wave. In a TV tube the band is thinner than the beam; inside an atom it’s as wide as the orbit. There is no orbit.'],
   ['a','Is it only us that can’t measure it, or is it really fuzzy?'],

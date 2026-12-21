@@ -1,7 +1,7 @@
 /* V.5 toy "Tune the Station". Receiver response A(f) = 1/√((1 − (f/f₀)²)² + (f/(f₀·Q))²), Q = 60 (shown normalised: A/Q, 1 at resonance).
    Stations 0.920, 1.000, 1.070 MHz on a 0.800–1.200 dial (coarse outer ring, fine inner ring); one (random, hidden) carries the voice, the others a carrier hum.
    M1 "Find the Voice": battery 60 s; lock = within ±0.004 MHz of a station for 2 s; pass = lock the voice station. M2 "Two Spheres": C ∈ {10,20,40,80} pF, L ∈ {1.25,2.5,5,10} mH,
-   T = 2π√(LC) (BONUS DATA, standard formula), target 2.0 µs ± 3 %; coil heat ∝ coil size (more wire) so big coils decay faster; best pair (1.25 mH, 80 pF).
+   T = 2π√(LC) (given data, standard formula), target 2.0 µs ± 3 %; coil heat ∝ coil size (more wire) so big coils decay faster; best pair (1.25 mH, 80 pF).
    Win: M1 + M2 (f5 also shows #chapter-done). Stars: 1 + (M1 with ≥ 30 s battery left) + (M2 with the lowest-loss pair). Audio only after a tap and only with SOUND on. Hook: window.PW_TUNE. */
 (function(){
  const {el,btn,canvas,missions,win,stars}=CH5, root=document.getElementById('tune-root');
@@ -82,7 +82,7 @@
   else{const r1=el('div',{class:'row'});b.appendChild(r1);r1.appendChild(el('b',null,'Spheres: '));CS.forEach(C=>{const x=btn(r1,C+' pF','',()=>{pick(C,st.L);r1.querySelectorAll('button').forEach(z=>z.classList.toggle('primary',z===x))})});
    const r2=el('div',{class:'row'});b.appendChild(r2);r2.appendChild(el('b',null,'Coil: '));LS.forEach(L=>{const x=btn(r2,L+' mH','',()=>{pick(st.C,L);r2.querySelectorAll('button').forEach(z=>z.classList.toggle('primary',z===x))})});
    out=el('div',{class:'out'});b.appendChild(out);out.textContent='Pick a sphere pair and a coil. Make the swing match the ghost: one full slosh every 2.0 µs.';
-   b.appendChild(el('p',{class:'small'},'Period of a sphere-and-coil oscillator: T = 2π√(LC) <span class="badge-bonus">BONUS DATA</span> (the book gives the picture, not the formula). More coil means more wire, and more heat.'))}
+   b.appendChild(el('p',{class:'small'},'Period of a sphere-and-coil oscillator: T = 2π√(LC) <span class="badge-bonus">given data</span> (the book gives the picture, not the formula). More coil means more wire, and more heat.'))}
   loop()});
  m.go(0);
  window.PW_TUNE={mission:()=>m,go:i=>m.go(i),start,dial,locked:()=>st.locked,battery:()=>st.bat,pick,voice:()=>st.voice,passed:()=>st.passed.slice(),won:()=>wonOnce,stars:()=>st.stars,state:st};

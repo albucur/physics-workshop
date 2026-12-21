@@ -1,10 +1,10 @@
 /* Holo-file I.4 "Alexandria Mirror Lab": STORY panels.
-   lines: [speaker, text] where speaker is 'n' narrator/lab console, 'a' Avram, 'v' Vera.
+   lines: [speaker, text] where speaker is 'n' narrator/lab console, 'a' Avi, 'v' Vera.
    Facts: docs/source-notes/ch1-gamow-notes.md item 8 (paraphrased; no quotes).
    Art: assets/art/ch1/p29..p36.jpg (576 px wide; sheets in tools/sheets/ch1-I4/). */
 window.CH1_I4_STORY=[
- {img:'../../../assets/art/ch1/p29.jpg',alt:'The red-and-silver suit stands with a dark visor; Avram waves a hand in front of it; Vera holds a round bronze mirror',lines:[
-  ['n','VISION CHECK: SUIT: BLIND. AVRAM: WAVING AT A BLANK VISOR.'],
+ {img:'../../../assets/art/ch1/p29.jpg',alt:'The red-and-silver suit stands with a dark visor; Avi waves a hand in front of it; Vera holds a round bronze mirror',lines:[
+  ['n','VISION CHECK: SUIT: BLIND. AVI: WAVING AT A BLANK VISOR.'],
   ['a','It can hear, lift and float. It still can\u2019t see. I\u2019m waving. Nothing.'],
   ['v','It needs eyes. And the last stop of Chapter I is full of people who thought very hard about light, mirrors and what the eye does.'],
   ['a','Alexandria?'],
@@ -25,7 +25,7 @@ window.CH1_I4_STORY=[
   ['v','He built pulleys, gears and a siphon, and a hollow bronze ball on a boiler with two bent nozzles. Steam shot out of the nozzles and the ball spun.'],
   ['a','Like a lawn sprinkler that spins itself.'],
   ['v','Exactly Gamow\u2019s comparison. It\u2019s an ancestor of jet engines and steam turbines. Almost nobody built on it for a very long time.']]},
- {img:'../../../assets/art/ch1/p33.jpg',alt:'Avram looks into two tall mirrors joined at a right angle and grins at his un-flipped reflection; Vera watches, amused',lines:[
+ {img:'../../../assets/art/ch1/p33.jpg',alt:'Avi looks into two tall mirrors joined at a right angle and grins at his un-flipped reflection; Vera watches, amused',lines:[
   ['v','Heron also wrote about mirrors. Put two mirrors edge to edge at a right angle, and you see yourself un-flipped: raise your right hand and the reflection raises the hand on the same side.'],
   ['a','Wait, normal mirrors flip me?'],
   ['v','Left and right, yes. The corner mirror flips you twice, so it undoes the flip. Like seeing your own back at the barber\u2019s. Tilt them differently and you get a funhouse: three eyes, two noses.'],
@@ -43,7 +43,7 @@ window.CH1_I4_STORY=[
   ['v','She was killed by a mob, and the old libraries were destroyed or scattered. After that, physics in Europe went quiet for a very long time.'],
   ['a','\u2026That\u2019s heavy.'],
   ['v','It is. Remember her name.']]},
- {img:'../../../assets/art/ch1/p36.jpg',alt:'The suit stands with a glowing cyan visor and targeting rings; Avram gives a thumbs-up; Vera smiles a little',lines:[
+ {img:'../../../assets/art/ch1/p36.jpg',alt:'The suit stands with a glowing cyan visor and targeting rings; Avi gives a thumbs-up; Vera smiles a little',lines:[
   ['n','OPTICS HUD Mk I: ONLINE. SUIT: SEEING. AIMING. SMUG.'],
   ['a','Eyes. And a heads-up display. I would like it noted that I\u2026'],
   ['v','You noted nothing. A whole city of scholars did it, over about 700 years.'],

@@ -1,6 +1,6 @@
 /* Holo-file IV.2 "The Cannon Borer": STORY. Facts: ch4 notes, Rumford + Mayer + Joule + first law (paraphrased). Art: assets/art/ch4/p10..p17.jpg */
 window.CH4_F2_STORY=[
- {img:'../../../assets/art/ch4/p10.jpg',alt:'Avram at a practice drum pad in the lab, mid-fill, sticks blurred, sweat on his forehead; a cyan thermal-sensor readout over the pad shows its surface warming; Vera holds a stopwatch',lines:[
+ {img:'../../../assets/art/ch4/p10.jpg',alt:'Avi at a practice drum pad in the lab, mid-fill, sticks blurred, sweat on his forehead; a cyan thermal-sensor readout over the pad shows its surface warming; Vera holds a stopwatch',lines:[
   ['n','LAB STATUS: THERMAL SENSORS ONLINE. TEST SUBJECT: DRUM PAD.'],
   ['v','Ten minutes of your fastest fill. The pad is two degrees warmer.'],
   ['a','I put heat into it? I didn’t put anything into it. I just hit it.'],
@@ -29,19 +29,19 @@ window.CH4_F2_STORY=[
   ['v','Work in: the weight times how far it fell. Heat out: the water’s mass times its rise in temperature. He repeats it again and again, in different setups.'],
   ['a','And they line up?'],
   ['v','Every time. His number: the work of lifting one pound by 772 feet heats one pound of water by one degree Fahrenheit. We still use that rate, in modern units.']]},
- {img:'../../../assets/art/ch4/p15.jpg',alt:'A cyan hologram exchange board in the lab like a currency rate display: a falling weight icon on the left, a thermometer icon on the right, a glowing equals sign between them; Avram reads it with his arms crossed; Vera taps the equals sign',lines:[
+ {img:'../../../assets/art/ch4/p15.jpg',alt:'A cyan hologram exchange board in the lab like a currency rate display: a falling weight icon on the left, a thermometer icon on the right, a glowing equals sign between them; Avi reads it with his arms crossed; Vera taps the equals sign',lines:[
   ['v','So motion and heat are two currencies with a fixed exchange rate. Not a fluid. A conversion.'],
   ['a','Like turning coins into gems in a game.'],
   ['v','Except the shop never cheats. Work turns into heat, heat can turn into work, and the total never changes. That’s the first law of thermodynamics: energy is conserved.'],
   ['a','So it can’t be destroyed?'],
   ['v','Or made from nothing. Every joule is accounted for. Write that down, because the suit is about to start keeping score.']]},
- {img:'../../../assets/art/ch4/p16.jpg',alt:'Back at the practice pad: Vera, concentrating, writes with a black marker beside a cyan ledger hologram of two equal bars, WORK and HEAT, while Avram jots the numbers on a notepad',lines:[
+ {img:'../../../assets/art/ch4/p16.jpg',alt:'Back at the practice pad: Vera, concentrating, writes with a black marker beside a cyan ledger hologram of two equal bars, WORK and HEAT, while Avi jots the numbers on a notepad',lines:[
   ['a','So my ten minutes of drumming is in the pad. As heat.'],
   ['v','Most of it. Some went into sound, and the sound ends up as heat in the walls. The ledger balances.'],
   ['n','VERA WRITES THE EXCHANGE RATE ON HIS DRUM SKIN. IN MARKER.'],
   ['a','That’s my good pad.'],
   ['v','Now it’s educational.']]},
- {img:'../../../assets/art/ch4/p17.jpg',alt:'The suit in its bay with a thin silver panel on the lower back glowing cyan, connected to sensor strips; a floating cyan display shows two balanced columns, IN and OUT; Avram nods at it; Vera arms crossed beside the bay',lines:[
+ {img:'../../../assets/art/ch4/p17.jpg',alt:'The suit in its bay with a thin silver panel on the lower back glowing cyan, connected to sensor strips; a floating cyan display shows two balanced columns, IN and OUT; Avi nods at it; Vera arms crossed beside the bay',lines:[
   ['n','ENERGY LEDGER Mk I: READY TO INSTALL.'],
   ['v','The suit now counts every joule. Thruster fuel in, motion out, heat out. If the columns don’t match, something is leaking or something is lying.'],
   ['a','A cheat detector for physics.'],

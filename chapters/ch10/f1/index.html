@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Holo-file 3.5.1 — Energy that never dies</title>
+<link rel="stylesheet" href="../../../assets/css/shared.css">
+<link rel="stylesheet" href="../ch10.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ File 3.5</a>
+  <h1 class="hd"><small>HOLO-FILE 3.5.1 · ENERGY</small>Energy that never dies</h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Two camps, one clay tray, and a countess who settled the fight</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Clay Drop Bench</h2>
+  <p class="lead">A brass drop tower, a tray of soft grey clay and a pair of calipers. Drop brass balls from different heights, measure each dent, and find out what the dent really measures: speed, or speed squared.</p>
+  <div id="clay-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Hit a drum twice as fast and it is not twice as loud in energy terms: the energy of the moving stick grows with the square of its speed.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Landing Gear Audit <span class="chip">AUDIT · BUDGET BUILD</span></h2>
+  <div class="ftscen">Audit day at the Mars yard. The suit’s new suspension legs must pass a drop from a 1.50 m tower, first on the Earth pad (1.00 g), then on the Mars pad (0.38 g). Suit plus Avi: 120 kg. Each leg has 0.25 m of travel before it bottoms out, and the knee joints crush above 18,000 N of spring force. You have 4 test drops.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+<h2 class="hd">Patch notes · 3.5.1 · Energy that never dies</h2>
+<div class="patch">
+ <div class="pn"><h3>v3.5.0 — DESCARTES: QUANTITY OF MOTION (1644)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Motion measured as mass × speed. The universe keeps the same total.</li>
+  <li><span class="tag dep">DEPRECATED</span>Counted without direction; mixed momentum with energy.</li></ul></div>
+ <div class="pn"><h3>v3.5.1 — LEIBNIZ: LIVING FORCE (1686)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>vis viva = mv². Falling from 4× the height gives 2× the speed.</li>
+  <li><span class="tag note">SIDE EFFECT</span>Fifty-year quarrel with the followers of Descartes.</li></ul></div>
+ <div class="pn"><h3>v3.5.2 — ’S GRAVESANDE / DU CHÂTELET: THE CLAY TEST (1722, 1740)</h3><ul>
+  <li><span class="tag new">NEW FEATURE</span>Brass balls into clay: twice the speed, about four times the dent.</li>
+  <li><span class="tag note">KEPT</span>Momentum (mv, with direction) and kinetic energy (½mv²), each with its own job.</li>
+  <li><span class="tag note">LEDGER</span>Avi 6. Vera 0.</li>
+  <li><span class="tag new">INSTALLED</span>SUSPENSION LEGS Mk I. Win the toy to bring them online.</li>
+  <li><span class="tag note">NEXT</span>3.5.2: circles need a pull.</li></ul></div>
+</div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">SUSPENSION LEGS Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow"><a class="btn primary" href="../f2/index.html" style="text-decoration:none">Next: file 3.5.2 ▶</a></div>
+ </section>
+</div>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/admin.js"></script>
+<script src="../../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../../assets/js/sourcecode-data.js"></script>
+<script src="../../../assets/js/sourcecode.js"></script>
+<script src="../../../assets/js/sctab.js"></script>
+<script src="../../../assets/js/icons.js"></script>
+<script>window.CH10_K=1;window.CH10_CARD=["SUSPENSION LEGS Mk I", "Suspension Legs Mk I installed. Landings now go into springs, not knees.", "Chart the dents, weigh the hidden ball and call a dent before you drop it to bring this part online."];document.getElementById('part-ic').innerHTML=PW_ICON('power')</script>
+<script src="../ch10lib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>CH10.page()</script>
+</body>
+</html>

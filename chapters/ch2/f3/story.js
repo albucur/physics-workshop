@@ -1,6 +1,6 @@
 /* Holo-file II.3 "Shots & Ships": STORY panels. Facts: ch2 notes, composite motion, popgun puzzle, mast, Dialogue, cabin (paraphrased). Art: assets/art/ch2/p19..p27.jpg */
 window.CH2_F3_STORY=[
- {img:'../../../assets/art/ch2/p19.jpg',alt:'In a lab test range Avram fires a foam ball from a small launcher; it sails high over a round target; Vera stands by the target with her tablet',lines:[
+ {img:'../../../assets/art/ch2/p19.jpg',alt:'In a lab test range Avi fires a foam ball from a small launcher; it sails high over a round target; Vera stands by the target with her tablet',lines:[
   ['n','LAB STATUS: TARGETING: GUESSWORK.'],
   ['a','I aimed right at it.'],
   ['v','You aimed right at it, and then the ball fell on the way. Gravity doesn’t wait for you to finish aiming.'],
@@ -13,7 +13,7 @@ window.CH2_F3_STORY=[
   ['v','They land together. Just over half a second each. Sideways speed doesn’t change how fast you fall.'],
   ['a','Wait. Really?'],
   ['v','The two motions don’t interfere. Sideways: steady. Downward: the same speed-up as the ramp.']]},
- {img:'../../../assets/art/ch2/p21.jpg',alt:'A cyan hologram grid: equal sideways steps and downward drops of 1, 4, 9, 16 and 25 squares trace a glowing curve; Avram traces it; Vera slides her tablet across the desk to him',lines:[
+ {img:'../../../assets/art/ch2/p21.jpg',alt:'A cyan hologram grid: equal sideways steps and downward drops of 1, 4, 9, 16 and 25 squares trace a glowing curve; Avi traces it; Vera slides her tablet across the desk to him',lines:[
   ['v','Put it on a grid. Every beat, one step sideways. Every beat, the downward drop grows like the ramp: one, four, nine, sixteen, twenty-five.'],
   ['a','That’s a curve. That’s… the arc of a thrown ball. Every jump shot ever. It’s a parabola, isn’t it?'],
   ['v','Correct.'],
@@ -46,14 +46,14 @@ window.CH2_F3_STORY=[
   ['v','Nothing changes. Flies fly the same, fish swim the same, drips fall straight down, a thrown ball takes the same effort. From inside, you can’t tell.'],
   ['a','That’s like being in a plane with the window shade down.'],
   ['v','Exactly that. It’s called Galileo’s relativity. Remember the word. Einstein picks it up three hundred years later.']]},
- {img:'../../../assets/art/ch2/p26.jpg',alt:'Avram sits in a closed windowless test pod on lab rails, juggling two drumsticks; through a monitor window Vera watches from outside',lines:[
+ {img:'../../../assets/art/ch2/p26.jpg',alt:'Avi sits in a closed windowless test pod on lab rails, juggling two drumsticks; through a monitor window Vera watches from outside',lines:[
   ['n','LAB TEST: THE POD IS MOVING. OR NOT.'],
   ['v','You’re in the test pod. Is it moving?'],
   ['a','I’m juggling, everything’s normal, so… no?'],
   ['v','It’s moving at a steady speed. It has been for a minute.'],
   ['a','Prove it.'],
   ['v','I can’t, from inside. Neither can you. That’s the point. If it speeds up or brakes, you’ll know.']]},
- {img:'../../../assets/art/ch2/p27.jpg',alt:'The suit’s left forearm projects a glowing cyan parabola onto the range; Avram’s foam ball hits the target dead centre; Vera, behind, gives a small approving nod without smiling',lines:[
+ {img:'../../../assets/art/ch2/p27.jpg',alt:'The suit’s left forearm projects a glowing cyan parabola onto the range; Avi’s foam ball hits the target dead centre; Vera, behind, gives a small approving nod without smiling',lines:[
   ['n','BALLISTIC COMPUTER Mk I: READY TO INSTALL.'],
   ['a','Arc predicted. Fire. Bullseye.'],
   ['v','Sideways steady, downward speeding up, and it doesn’t matter if you’re on a ship. That’s the whole file.'],

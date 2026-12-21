@@ -1,12 +1,12 @@
 /* SUIT LOG panel on the hub (copy per INTRO-AND-SAVE.md 2.5). */
 (function(){
  const $=id=>document.getElementById(id), box=$('suitlog'); if(!box)return;
- const ROMAN=['','I','II','III','IV','V','VI','VII','VIII'];
+ const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];
  let opener=null, pending=null;
  function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
  function vera(el,t){el.querySelector('span').textContent=t}
- function status(){let k=0;for(let n=1;n<=8;n++)if(PW_STORE.chapterDone(n))k++;const c1=PW_STORE.chapter(1);
-  $('sl-st').textContent=k+' of 8 parts online · I.1 ★'+(c1.stars||0)}
+ function status(){const k=PW_STORE.partsOnline(),N=PW_STORE.systems().length;const c1=PW_STORE.chapter(1);
+  $('sl-st').textContent=k+' of '+N+' parts online · I.1 ★'+(c1.stars||0)}
  function tab(w){const sv=w==='save';$('sl-tsave').setAttribute('aria-selected',sv);$('sl-trest').setAttribute('aria-selected',!sv);$('sl-save').hidden=!sv;$('sl-rest').hidden=sv}
  function open(){opener=document.activeElement;status();$('sl-code').value=PW_SAVE.encode();$('sl-share').hidden=!navigator.share;$('sl-out').innerHTML='';
   vera($('sl-sv'),"This is your suit's memory, written down. Copy it somewhere safe, like a note to yourself. I won't judge the spelling.");
@@ -38,7 +38,7 @@
   if(!hasProg(r.p)){out('<div class="card"><div class="msg">That save code is empty.</div></div>');vera($('sl-rv'),'That code holds no progress. Bold choice.');window.PW_SAVE_LAST='emptysave';return}
   pending=r;const k=PW_SAVE.partsOnline(r.p);
   const cur=PW_STORE.raw(), fresh=!hasProg(cur);
-  out('<div class="card"><div class="msg">SAVE CODE OK · '+k+' of 8 parts online'+when(r.t)+'</div><div>saved files: '+(r.files.join(', ')||'none')+'</div></div>'+
+  out('<div class="card"><div class="msg">SAVE CODE OK · '+k+' of '+PW_STORE.systems().length+' parts online'+when(r.t)+'</div><div>saved files: '+(r.files.join(', ')||'none')+'</div></div>'+
    '<div class="row">'+(fresh?'<button class="pri" id="sl-merge">RESTORE</button>':'<button class="pri" id="sl-merge">MERGE (KEEP THE BEST)</button><button class="dng" id="sl-repl">REPLACE THIS IPAD\'S PROGRESS</button>')+'<button class="txt" id="sl-cancel">CANCEL</button></div>');
   vera($('sl-rv'),"Looks legit. Here's what's in it.");window.PW_SAVE_LAST='ok';
   $('sl-merge').onclick=doMerge;$('sl-cancel').onclick=()=>{out('');pending=null};

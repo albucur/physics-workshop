@@ -1,6 +1,6 @@
 /* Holo-file III.4 "Pressure Points" (STRETCH): STORY. Facts: ch3 notes, penetration, Pascal, Bernoulli (paraphrased). Art: assets/art/ch3/p26..p32.jpg */
 window.CH3_F4_STORY=[
- {img:'../../../assets/art/ch3/p26.jpg',alt:'Avram drops a steel rod into a tall glass water tank in the lab; it sinks to a certain depth and stops in the soft gel at the bottom; Vera measures with her tablet',lines:[
+ {img:'../../../assets/art/ch3/p26.jpg',alt:'Avi drops a steel rod into a tall glass water tank in the lab; it sinks to a certain depth and stops in the soft gel at the bottom; Vera measures with her tablet',lines:[
   ['n','LAB STATUS: THRUSTERS, GUIDANCE, GYRO ONLINE. LIFTING HEAVY THINGS: STILL BAD.'],
   ['a','Question. If I fire something into water really fast, it goes in forever, right? Faster, deeper.'],
   ['v','Newton says no. Fast things stop at about the same depth whatever their speed.'],
@@ -24,7 +24,7 @@ window.CH3_F4_STORY=[
   ['v','Bernoulli found something that feels backwards. Water flowing through a pipe speeds up where the pipe narrows. And right there, its pressure drops.'],
   ['a','Squeeze it and the pressure goes down? That’s wrong.'],
   ['v','Think about it: to speed water up going into the narrow part, the wide part has to push harder. So the narrow, fast part has lower pressure. Faster flow, lower pressure.']]},
- {img:'../../../assets/art/ch3/p30.jpg',alt:'Avram blows hard through a short glass tube against a small cardboard disc held loosely in place by a pin; the disc sticks to the tube instead of flying off; Vera watches with folded arms',lines:[
+ {img:'../../../assets/art/ch3/p30.jpg',alt:'Avi blows hard through a short glass tube against a small cardboard disc held loosely in place by a pin; the disc sticks to the tube instead of flying off; Vera watches with folded arms',lines:[
   ['v','The book’s demo: a tube, a cardboard disc, a pin through the disc to keep it centred. Blow through the tube at the disc.'],
   ['a','Easy. It flies off.'],
   ['a','…It’s stuck. The harder I blow, the tighter it sticks.'],
@@ -36,7 +36,7 @@ window.CH3_F4_STORY=[
   ['v','Roughly. The full story of lift has more parts, but the book’s point is right: faster flow, lower pressure.'],
   ['a','Then the suit needs wings.'],
   ['v','Small ones. You’re not a plane. You’re a drummer in a tin can.']]},
- {img:'../../../assets/art/ch3/p32.jpg',alt:'The suit in its bay with slim fold-out wing fins on its back pack and hydraulic pistons glowing at the knees and elbows; Avram lifts the front of a small car with one gauntlet; Vera unimpressed',lines:[
+ {img:'../../../assets/art/ch3/p32.jpg',alt:'The suit in its bay with slim fold-out wing fins on its back pack and hydraulic pistons glowing at the knees and elbows; Avi lifts the front of a small car with one gauntlet; Vera unimpressed',lines:[
   ['n','HYDRAULIC BOOSTERS + WINGS Mk I: READY TO INSTALL.'],
   ['a','Hydraulic knees, hydraulic elbows, fold-out fins. I can lift a car.'],
   ['v','You can lift a car slowly. The pump trades force for distance. You pay in strokes.'],

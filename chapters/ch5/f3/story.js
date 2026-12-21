@@ -1,6 +1,6 @@
 /* Holo-file V.3 "The Compass Twitch": STORY. Facts: ch5 notes, Oersted + Ampere + motor (paraphrased). Art: assets/art/ch5/p19..p26.jpg */
 window.CH5_F3_STORY=[
- {img:'../../../assets/art/ch5/p19.jpg',alt:'Avram holds a small hiking compass next to the suit’s thick power cable running to its arm; the needle has swung sideways; he shakes the compass, annoyed; the suit’s glove hangs limp; Vera watches from a stool',lines:[
+ {img:'../../../assets/art/ch5/p19.jpg',alt:'Avi holds a small hiking compass next to the suit’s thick power cable running to its arm; the needle has swung sideways; he shakes the compass, annoyed; the suit’s glove hangs limp; Vera watches from a stool',lines:[
   ['n','LAB STATUS: POWER ONLINE. ARMS: NO MOTORS.'],
   ['a','The suit has power, but the arms just hang there. And my compass is broken. It points at the cable.'],
   ['v','Your compass is fine. That cable carries current, and current makes a magnet. That’s how we get motors.'],
@@ -34,14 +34,14 @@ window.CH5_F3_STORY=[
   ['a','And then the cab left.'],
   ['v','And he followed it down the street to finish his calculation.'],
   ['a','That’s the most relatable thing anyone has done in this book.']]},
- {img:'../../../assets/art/ch5/p25.jpg',alt:'A cyan hologram of a simple electric motor: a rotating coil between two curved magnets, with a split ring on its axle flipping the current every half-turn; Avram drums the beat on the bench with two pens; Vera taps the same rhythm on her console with one finger',lines:[
+ {img:'../../../assets/art/ch5/p25.jpg',alt:'A cyan hologram of a simple electric motor: a rotating coil between two curved magnets, with a split ring on its axle flipping the current every half-turn; Avi drums the beat on the bench with two pens; Vera taps the same rhythm on her console with one finger',lines:[
   ['v','Now build it. A coil that can spin, near a fixed magnet. Current in, the coil turns to line up. Then it stops.'],
   ['a','Unless you flip the current at the right moment.'],
   ['v','Every half-turn, exactly. Then it keeps chasing and never catches up. That’s the electric motor.'],
-  ['n','VERA TAPS THE TIMING ON THE CONSOLE. SHE STOPS AS SOON AS AVRAM NOTICES.'],
+  ['n','VERA TAPS THE TIMING ON THE CONSOLE. SHE STOPS AS SOON AS AVI NOTICES.'],
   ['a','It’s a beat. Motors are drummers.'],
   ['v','Off the beat and it stalls. Like your fills.']]},
- {img:'../../../assets/art/ch5/p26.jpg',alt:'Close-up of the suit’s elbow and knee joints opened up to show neat copper coils around silver axles glowing cyan, and the glove’s fingertips with small electromagnet pads; the arm lifts a heavy steel toolbox; Avram grins; Vera checks a readout',lines:[
+ {img:'../../../assets/art/ch5/p26.jpg',alt:'Close-up of the suit’s elbow and knee joints opened up to show neat copper coils around silver axles glowing cyan, and the glove’s fingertips with small electromagnet pads; the arm lifts a heavy steel toolbox; Avi grins; Vera checks a readout',lines:[
   ['n','COIL DRIVE Mk I: READY TO INSTALL.'],
   ['v','Coil motors in the elbows and knees, electromagnet pads in the gloves. The arms finally move on their own power.'],
   ['a','So the suit is basically a drum kit with motors.'],

@@ -1,4 +1,4 @@
-/* VIII.6 toy "Magnetic Bottle" (v25). r = mv/(qB); deuteron v ≈ 1.1×10⁶ m/s (BONUS) → 2.3 cm at 1 T; 2.3 T for r < 1 cm. Live hold 30 s with coil + twist. Hook PW_BOTTLE. */
+/* VIII.6 toy "Magnetic Bottle" (v25). r = mv/(qB); deuteron v ≈ 1.1×10⁶ m/s → 2.3 cm at 1 T; 2.3 T for r < 1 cm. Live hold 30 s with coil + twist. Hook PW_BOTTLE. */
 (function(){const {el,btn,slider,stage}=CH8;let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 function torus(box,live,st){const S=stage(box,900,360),c=S.ctx,rd=el('p',{class:'readout'});box.appendChild(rd);const row=el('div',{class:'row'});box.appendChild(row);let B=1,tw=0,x=0,y=0,vx=0,vy=0,t=0,hold=0,cool=0,minGap=1;
  slider(row,'Coil',0.5,4,0.05,B,v=>v.toFixed(2)+' T',v=>B=v);const tws=slider(row,'Twist',-1,1,0.02,0,v=>v.toFixed(2),v=>tw=v);

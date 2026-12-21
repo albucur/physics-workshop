@@ -1,11 +1,11 @@
 /* Holo-file II.2 "Slow-Motion Gravity": STORY panels. Facts: ch2 notes, Stevinus / pendulum / laws of fall (paraphrased). Art: assets/art/ch2/p10..p18.jpg */
 window.CH2_F2_STORY=[
- {img:'../../../assets/art/ch2/p10.jpg',alt:'From a lab mezzanine Avram drops a heavy steel ball and a drumstick at the same moment; Vera below holds up her tablet as a timer, unimpressed',lines:[
+ {img:'../../../assets/art/ch2/p10.jpg',alt:'From a lab mezzanine Avi drops a heavy steel ball and a drumstick at the same moment; Vera below holds up her tablet as a timer, unimpressed',lines:[
   ['n','LAB STATUS: FALL SENSOR: NONE. EXPERIMENT IN PROGRESS. SORT OF.'],
   ['a','Heavy ball, drumstick. The ball wins. Obviously.'],
   ['v','They hit the floor together. It took under a second. What did you measure?'],
   ['a','…The vibe?'],
-  ['v','Gravity is too fast to watch with your eyes. Galileo had the same problem and no phone. He solved it. Ledger: Avram, two.'],
+  ['v','Gravity is too fast to watch with your eyes. Galileo had the same problem and no phone. He solved it. Ledger: Avi, two.'],
   ['a','I didn’t even say it out loud!'],
   ['v','You said “obviously”.']]},
  {img:'../../../assets/art/ch2/p11.jpg',alt:'A Flemish engineer in a workshop drapes a closed loop of chain over a triangular wooden block with one steep side and one long gentle side',lines:[
@@ -14,7 +14,7 @@ window.CH2_F2_STORY=[
   ['a','The long side has more chain on it. More weight. So it pulls the whole loop round.'],
   ['v','Forever? A chain that spins by itself and runs machines for free?'],
   ['a','…That sounds too good.']]},
- {img:'../../../assets/art/ch2/p12.jpg',alt:'A cyan hologram of the chain over the triangle; Avram pushes it to make it spin; it stays perfectly still; small arrows show the pull along each slope',lines:[
+ {img:'../../../assets/art/ch2/p12.jpg',alt:'A cyan hologram of the chain over the triangle; Avi pushes it to make it spin; it stays perfectly still; small arrows show the pull along each slope',lines:[
   ['v','Stevinus said: free endless work doesn’t exist, so the chain must sit still. And if it sits still, the pull along a slope must get weaker as the slope gets gentler. Exactly enough to balance the extra links.'],
   ['a','So steep slope, few links, strong pull. Gentle slope, lots of links, weak pull. Tie.'],
   ['v','The pull along a slope follows the slope’s sine, the same sine Ptolemy forgot in Chapter I. On flat ground: zero pull.'],
@@ -38,7 +38,7 @@ window.CH2_F2_STORY=[
   ['a','Then prove it. Drop stuff.'],
   ['v','Falling is too fast to time with drips of water. So he made gravity weaker: a ball rolling down a gentle ramp is still falling, just slowly. Steeper ramp, faster. Straight up and down: free fall.'],
   ['a','He put gravity in slow motion. With a plank.']]},
- {img:'../../../assets/art/ch2/p16.jpg',alt:'A cyan hologram ramp with a ball and glowing flags spaced wider and wider apart; drips fall from a water clock; Avram taps the beat on the desk with a drumstick',lines:[
+ {img:'../../../assets/art/ch2/p16.jpg',alt:'A cyan hologram ramp with a ball and glowing flags spaced wider and wider apart; drips fall from a water clock; Avi taps the beat on the desk with a drumstick',lines:[
   ['v','The clock: water dripping out of a small hole. Equal amounts of water, equal times. He marked where the ball was at each beat.'],
   ['a','And the gaps get bigger. One, then three, then five, then seven.'],
   ['v','Add them up: one, four, nine, sixteen. Distance grows with time squared. Twice the time, four times the distance.'],
@@ -50,7 +50,7 @@ window.CH2_F2_STORY=[
   ['v','Great story. Historians say it probably never happened. Gamow agrees.'],
   ['a','But it’s the most famous experiment ever!'],
   ['v','Famous isn’t the same as true. The ramp is how he actually knew. Stamping it.']],stamp:'LEGEND'},
- {img:'../../../assets/art/ch2/p18.jpg',alt:'Avram jumps off a crate in the suit’s boots; a cyan HUD arc shows the fall curve and drip ticks; Vera writes on her tablet',lines:[
+ {img:'../../../assets/art/ch2/p18.jpg',alt:'Avi jumps off a crate in the suit’s boots; a cyan HUD arc shows the fall curve and drip ticks; Vera writes on her tablet',lines:[
   ['n','FALL SENSOR Mk I: READY TO INSTALL.'],
   ['a','Sensor says I fell for a beat and a bit. Heavy suit, light me: same fall.'],
   ['v','Aristotle’s heavy-falls-faster rule: retired. About two thousand years late.'],

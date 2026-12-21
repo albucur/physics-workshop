@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     p.goto(BASE + 'chapters/ch3/f2/index.html?from=toys#field'); p.wait_for_timeout(500)  # v30: toys Field Test links are locked in a fresh profile (pre-existing v29 test failure); open the target directly
     chk(p.evaluate("!document.getElementById('s-field').hidden"), 'toys link lands on Field Test tab')
     p.goto(BASE + 'index.html'); p.click('#q-checks'); p.wait_for_load_state(); chk(p.url.endswith('checkrides.html'), 'checkrides link')
-    chk(p.locator('a[href*="vera.html"]').count() == 8, 'checkrides 8 launch links')
+    chk(p.locator('a[href*="vera.html"]').count() == 10, 'checkrides 10 launch links (v33: + 3.5, 5.5)')
     # 3. demo mode: wrong password, right password, exit
     p.goto(BASE + 'index.html'); p.click('#demobtn'); p.fill('#pw-adm-in', 'nope'); p.click('#pw-adm-dlg button[type=submit]'); p.wait_for_timeout(500)
     chk(p.text_content('#pw-adm-msg') == 'Nope.' and not p.is_visible('#pw-adm-bar'), 'wrong password rejected')
@@ -150,7 +150,7 @@ with sync_playwright() as pw:
             p.click('a.back'); p.wait_for_load_state(); chk(p.url.endswith('/toys.html'), 'click Back returns to toys.html')
         p.goto(BASE + 'checkrides.html'); p.wait_for_timeout(300)
         hrefs = p.evaluate("[...document.querySelectorAll('.lrow a.toy')].map(a=>a.getAttribute('href'))")
-        chk(len(hrefs) == 8 and all('from=checkrides' in x for x in hrefs), tag + ' checkrides links carry ?from=checkrides')
+        chk(len(hrefs) == 10 and all('from=checkrides' in x for x in hrefs), tag + ' checkrides links carry ?from=checkrides')
         for x in hrefs:
             p.goto(BASE + x); p.wait_for_timeout(200); t = p.inner_text('a.back').strip(); tg = p.evaluate("document.querySelector('a.back').href")
             chk(t == '\u25c0 All Checkrides' and tg.endswith('/checkrides.html'), tag + ' checkride Back %s: %s %s' % (x, t, tg))
@@ -272,7 +272,7 @@ for f in glob.glob('**/*', recursive=True):
     if os.path.isfile(f) and f.endswith(('.js', '.html', '.md', '.css')) and not f.startswith(('tools/',)):
         txt += open(f, encoding='utf-8', errors='ignore').read()
 chk(re.search('not in the ' + 'bo' + 'ok', txt, re.I) is None, 'banned phrase appears 0 times')
-sw = open('sw.js').read(); chk("CACHE='pw-v32'" in sw and all(x in sw for x in ['toys.html', 'checkrides.html', 'assets/js/prof-answers.js']), 'sw.js pw-v32 + new files')
-adm = open('assets/js/admin.js').read(); chk("PW_BUILD='build v32'" in adm and 'a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a' in adm and "'" + PASS + "'" not in adm, 'admin.js build v32, admin hash intact, no plaintext passcode')
+sw = open('sw.js').read(); chk("CACHE='pw-v33'" in sw and all(x in sw for x in ['toys.html', 'checkrides.html', 'assets/js/prof-answers.js']), 'sw.js pw-v33 + new files')
+adm = open('assets/js/admin.js').read(); chk("PW_BUILD='build v33'" in adm and 'a0e92e92d69805401664161edf7633677621bd54e9fd481fa54b6a9923aec22a' in adm and "'" + PASS + "'" not in adm, 'admin.js build v33, admin hash intact, no plaintext passcode')
 print('PASS %d / FAIL %d' % (ok, len(bad)))
 sys.exit(1 if bad else 0)

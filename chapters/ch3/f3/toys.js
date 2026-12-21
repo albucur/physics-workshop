@@ -1,4 +1,4 @@
-/* III.3 toy "Harbour Master". Toy tide model (a simplification; numbers labelled "toy model, BONUS"):
+/* III.3 toy "Harbour Master". Toy tide model (a simplification; numbers labelled "toy model"):
    h(d,t) = 1.00·cos(2π(t − tL(d))/12.42) + 0.46·cos(2π(t − 12)/12), tL(d) = 6.0 + 0.84·(d − 1) h. Day 1 neap (half moon), day ≈ 8.1 spring.
    Ship needs h ≥ 1.30 m (mouth 2.5 m deep, ship needs 3.8 m). Pilot slots 06–08, 11–13, 16–18.
    M1 Pick the Day and Minute (fee day per fail). M2 Best Margin: valid and h ≥ 1.42. M3 Next Time: next neap ≈ 15.3, next spring ≈ 22.4 (±1 day).
@@ -37,7 +37,7 @@
   ctx.strokeStyle='#3be3ff';ctx.lineWidth=2;ctx.beginPath();for(let u=0;u<=24;u+=.1)ctx.lineTo(x0+u/24*gw,y0-h(d,u)*K);ctx.stroke();ctx.lineWidth=1;
   ctx.fillStyle='#5dffb0';ctx.beginPath();ctx.arc(x0+t/24*gw,y0-hh*K,6,0,7);ctx.fill();
   ctx.fillStyle='#9fb4dc';ctx.font='12px sans-serif';ctx.textAlign='center';for(let u=0;u<=24;u+=3)ctx.fillText(String(u).padStart(2,'0')+':00',x0+u/24*gw,y0+118);
-  ctx.textAlign='left';ctx.fillText('Day '+d+' tide (toy model, BONUS) · shaded: pilot slots',x0,y0-106)}
+  ctx.textAlign='left';ctx.fillText('Day '+d+' tide (toy model) · shaded: pilot slots',x0,y0-106)}
  function sail(d,minutes){if(d!=null){st.d=d;st.min=minutes}const t=st.min/60,hh=h(st.d,t);let ok=false,scrape=false,msg;
   if(!inSlot(t)){st.fees++;msg=hh>=NEED?'<span class="bad">Water\u2019s fine, but the pilot is having lunch. Pick a slot.</span>':'<span class="bad">The pilot is off duty then, and the water\u2019s too low anyway. Pick a slot. Fee day.</span>'}
   else if(hh<NEED){st.fees++;scrape=true;msg='<span class="bad">SCRAAAPE. Only '+hh.toFixed(2)+' m of tide. The ship stays. Fee day.</span>'}
@@ -58,7 +58,7 @@
     if(!res.ok&&(st.d<=3||st.d>=13)&&!st.neapSaid){st.neapSaid=true;vsay(body,'Half moon. Sun and Moon are fighting. Nobody wins, especially not your ship.')}
     else if(res.scrape&&!st.scraped){st.scraped=true;vsay(body,'The gauge said what time the water peaks on day one. It\u2019s later every day.')}
     if(res.ok)vsay(body,'Now squeeze out the best margin. Mission 2.')});
-   else{body.insertBefore(el('p',{class:'lead'},'Bonus margin: among the valid choices, pick the time with the most water under the keel. Pass at 1.42 m or more.'),cv);
+   else{body.insertBefore(el('p',{class:'lead'},'Extra margin: among the valid choices, pick the time with the most water under the keel. Pass at 1.42 m or more.'),cv);
     btn(r,'SAIL FOR MARGIN','primary',()=>{const res=best(st.d,st.min);red(res.ok?{ok:true}:null);out.innerHTML=res.ok?'<span class="ok">'+res.h.toFixed(2)+' m at the mouth: '+(res.h-NEED).toFixed(2)+' m under the keel. The pilot approves.</span>':'<span class="bad">'+res.h.toFixed(2)+' m. Not the best you can do'+(inSlot(st.min/60)?'':', and outside a slot')+'.</span>'})}
    body.appendChild(out);red()}
   else{body.appendChild(el('p',{class:'lead'},'A 30-day calendar. Mark the next NEAP tide after day 8, then the SPRING tide after that.'));
