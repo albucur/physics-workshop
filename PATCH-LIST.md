@@ -4,6 +4,12 @@ Running list of known bugs, polish and content gaps. This file ships in every bu
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).
 
+## v34 (2026-12-22 ET) — Option A Suit Boosters + Core Finale + 10-System Chapter IX Rebuild
+- **done** Separated post-high-school frontier topics (VII.7 antimatter, VIII.7 particle zoo/parity/137, IX.5 unfinished blueprints) into the 3-file **Suit Boosters** Experimental Bay (`boosters/b1`, `b2`, `b3`) with automatic v33→v34 save migration.
+- **done** Added the in-world `CORE SUIT | SUIT + BOOSTERS` hardware switch to the Workshop Suit Status bench, with amber Booster badges/filtering across Source Code, Lab Archive, Vera Asks, and Toys (`DEEP CODE` untouched).
+- **done** Rewrote Core VII.6 & VIII.7 (*Full-Suit Diagnostics*) finales and fixed `markComplete()` to verify all 10 Core chapters.
+- **done** Rebuilt Chapter IX for all 10 Core systems: ten-system hub & intro, IX.1 stages + 2 new *Kill One Law* breakers (`fail-spin-tumble.jpg`, `fail-doppler-optics.jpg`), IX.2 rulings 9.6 & 9.7 swapped to 3.5.2 & 5.5.3, IX.3 tech tree updated with 3.5/5.5 giants, and IX.4 ALL-UP TEST expanded with 6 cross-chapter 3.5 & 5.5 items.
+
 ## Handover note · Sun 2026-12-20 (ET)
 - v31 and v32 are **live** (v32 published Sun 2026-12-13, 3:00 AM ET). The headings below that say "built locally, awaiting owner sign-off" are stale wording from before the publish.
 - **open / bug** (logged Tue 2026-12-15, 12:33 PM ET) V.4 Field Test scenario text in `chapters/ch5/f4/index.html` has stray markdown asterisks (`*Scenario.** *The suit...`); still present in v32. Fix in the next patch.

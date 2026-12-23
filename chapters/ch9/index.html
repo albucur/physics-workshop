@@ -28,33 +28,32 @@
 <div class="wrap">
  <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
   <h1 class="hd"><small>HOLO-FILE IX · INTEGRATION</small>The Whole Machine</h1></div>
- <div class="intro9"><div class="art-placeholder has-img"><img src="../../assets/art/ch9/ch9-intro-card.jpg" alt="The suit in the Spaceport Ferrum launch bay at dusk, eight system rings lit around it"></div>
+ <div class="intro9"><div class="art-placeholder has-img"><img src="../../assets/art/ch9/ch9-intro-card.jpg" alt="The suit in the Spaceport Ferrum launch bay at dusk, ten system rings lit around it"></div>
  <div class="cap">
-  <p class="ln s-n">Spaceport Ferrum. Dusk. Eight rings light up around the suit, one by one.</p>
-  <p class="ln s-v"><b>VERA</b> Eight systems online. Every one passed its own test. Do you know what that proves?</p>
+  <p class="ln s-n">Spaceport Ferrum. Dusk. Ten rings light up around the suit, one by one.</p>
+  <p class="ln s-v"><b>VERA</b> Ten systems online. Every one passed its own test. Do you know what that proves?</p>
   <p class="ln s-a"><b>AVI</b> That I’m a genius.</p>
   <p class="ln s-v"><b>VERA</b> That each part works alone. Parts that pass alone fail together all the time. Today we test the whole machine.</p>
   <p class="ln s-f"><b>FEN</b> (from behind a crate) I labelled the main switch. It says “main”. Is that the main one?</p>
   <p class="ln s-v"><b>VERA</b> Intern. Step away from the switch.</p>
  </div></div>
- <p class="lead"><b>INTEGRATION: THE WHOLE MACHINE.</b> Five files. One flight. One ALL-UP TEST. Any order: IX.4 unlocks after IX.1 to IX.3.</p>
+ <p class="lead"><b>INTEGRATION: THE WHOLE MACHINE.</b> Four Core files. One flight. One ALL-UP TEST. Any order: IX.4 unlocks after IX.1 to IX.3.</p>
  <div class="subs" id="subs"></div>
- <p class="lead" id="ix-done" hidden style="margin-top:14px;color:var(--ok)"><b>INTEGRATED ✓</b> All five files flown. The suit is one machine.</p>
+ <p class="lead" id="ix-done" hidden style="margin-top:14px;color:var(--ok)"><b>INTEGRATED ✓</b> All Core integration files flown. The suit is one machine.</p>
 </div>
 <script src="../../assets/js/store.js"></script>
 <script src="../../assets/js/admin.js"></script>
 <script>
 const SUBS=[
- {n:1,t:'8 Minutes to Orbit',who:'All eight systems · Kill One Law',q:'One continuous ascent, T+0:00 to T+8:30, six stages on overlapping lanes. Then pull one law out of the universe mid-flight and watch exactly how the suit fails.',href:'f1/index.html',img:'../../assets/art/ch9/ascent-hero.jpg'},
+ {n:1,t:'8 Minutes to Orbit',who:'All ten systems · Kill One Law',q:'One continuous ascent, T+0:00 to T+8:30, six stages on overlapping lanes. Then pull one law out of the universe mid-flight and watch exactly how the suit fails.',href:'f1/index.html',img:'../../assets/art/ch9/ascent-hero.jpg'},
  {n:2,t:'Nature Is the Ultimate Referee',who:'Referee Rulings v9.1–v9.8',q:'Eight showdowns you already played. No retelling: each time, find the assumption everyone made without checking.',href:'f2/index.html',img:'../../assets/art/ch9/referee-hero.jpg'},
  {n:3,t:'Kill One System',who:'The Censor’s Desk · Fen’s vibe pitch',q:'The biggest law of all. Four breakers on my desk: printing, rival patrons, societies and letters, the freedom to leave. Pick one. I stamp it. Watch the dominoes.',href:'f3/index.html',img:'../../assets/art/ch9/censor-desk.jpg'},
- {n:4,t:'ALL-UP TEST',who:'VERA ASKS · Preflight · Moon · Mars · Earth · Jupiter 🔒',q:'Every system flies together for the first time. No partial credit for parts that worked alone.',href:'vera.html',img:'../../assets/art/ch9/allup-briefing.jpg',vera:1},
- {n:5,t:'The Unfinished Blueprints',who:'Future Lab Archive · Geo · Avi',q:'Four problems nobody has finished. Geo zooms out over two thousand years. Then you pick one and stamp your own card.',href:'f5/index.html',img:'../../assets/art/ch9/geo-zoom-ribbon.jpg',final:1}];
+ {n:4,t:'ALL-UP TEST',who:'VERA ASKS · Preflight · Moon · Mars · Earth · Jupiter 🔒',q:'Every system flies together for the first time. No partial credit for parts that worked alone.',href:'vera.html',img:'../../assets/art/ch9/allup-briefing.jpg',vera:1}];
 const c9=PW_STORE.chapter(9),subs=c9.subs||{},toy=c9.toy||{},v=c9.vera||{},g=document.getElementById('subs');
 const st=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';const ready=window.PW_ADMIN||PW_STORE.chapterDone(9);
 SUBS.forEach(s=>{const done=s.vera?!!v.cert:!!subs[s.n];const lock=s.vera&&!ready;const a=document.createElement('a');a.href=s.href;a.className='sub play'+(done?' done':'')+(lock?' lockd':'');
- a.innerHTML='<div class="imgwrap"><img src="'+s.img+'" alt=""></div><h3>IX.'+s.n+' · '+s.t+(s.final?' <span class="chip stretch">FINAL</span>':'')+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p><div class="who">'+(s.vera?(v.cert?'FLIGHT CERTIFIED ✓':lock?'🔒 Finish IX.1 to IX.3 first.':''):(toy[s.n]?'Toy '+st(toy[s.n]):''))+'</div><span class="btn primary go">'+(done?'DONE ✓  REPLAY':lock?'LOCKED':'PLAY')+'</span>';g.appendChild(a)});
-document.getElementById('ix-done').hidden=!(PW_STORE.chapterDone(9)&&subs[5]);
+ a.innerHTML='<div class="imgwrap"><img src="'+s.img+'" alt=""></div><h3>IX.'+s.n+' · '+s.t+'</h3><div class="who">'+s.who+'</div><p class="q"><b>VERA</b>'+s.q+'</p><div class="who">'+(s.vera?(v.cert?'FLIGHT CERTIFIED ✓':lock?'🔒 Finish IX.1 to IX.3 first.':''):(toy[s.n]?'Toy '+st(toy[s.n]):''))+'</div><span class="btn primary go">'+(done?'DONE ✓  REPLAY':lock?'LOCKED':'PLAY')+'</span>';g.appendChild(a)});
+document.getElementById('ix-done').hidden=!PW_STORE.chapterDone(9);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script>
 </body></html>

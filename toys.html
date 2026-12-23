@@ -17,8 +17,10 @@
  .lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  @media(max-width:700px){.lgrid{grid-template-columns:1fr}}
  .lcard{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
- .lcard h3{margin:0;font:800 0.9375rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+ .lcard.booster-card{border-color:#b87a1c;background:linear-gradient(180deg,rgba(255,184,74,.08),rgba(14,29,64,.9))}
+ .lcard h3{margin:0;font:800 0.9375rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
  .lcard h3 small{display:block;color:var(--dim);font-size:0.6875rem;letter-spacing:.14em;margin-bottom:2px}
+ .bbadge{font:800 0.625rem var(--head);letter-spacing:.14em;padding:2px 7px;border-radius:5px;background:var(--amber);color:#2a1a00;white-space:nowrap}
  .lrow{display:flex;flex-wrap:wrap;gap:8px}
  .lrow a{flex:1 1 180px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);border:1.5px solid #2d4f96;background:#0e1d40;font-weight:700;font-size:0.875rem;min-width:0}
  .lrow a .k{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:var(--cyan);color:#021a22;white-space:nowrap}
@@ -43,19 +45,36 @@
 <script src="assets/js/toys-index.js"></script>
 <script>
 (function(){
- const R=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'],L=document.getElementById('list');let last=0,grid=null;
+ const R=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'],L=document.getElementById('list');
  const chName=n=>(PW_CH(n)||{}).part;
  const open=n=>window.PW_ADMIN||n===9||((PW_CH(n)||{}).status==='open');
  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- PW_TOYS.slice().sort((a,b)=>PW_CHPOS(a.ch)-PW_CHPOS(b.ch)||a.k-b.k).forEach(t=>{
-  if(t.ch!==last){last=t.ch;const h=document.createElement('h2');h.className='chs';h.textContent='Chapter '+R[t.ch]+' · '+chName(t.ch);L.appendChild(h);grid=document.createElement('div');grid.className='lgrid';L.appendChild(grid)}
-  const c=PW_STORE.chapter(t.ch),ts=(c.toy||{})[t.k]||((c.subs||{})[t.k]?1:0),fs=(c.ft||{})[t.k]||0,ok=open(t.ch);
-  const base='chapters/ch'+t.ch+'/f'+t.k+'/index.html',noHash=(t.ch===9&&(t.k===2||t.k===5));
-  const d=document.createElement('div');d.className='lcard';
-  d.innerHTML='<h3><small>'+R[t.ch]+'.'+t.k+(t.title?' · '+esc(t.title):'')+'</small></h3><div class="lrow">'+
-   '<a class="toy'+(ok?'':' lock')+'" href="'+base+'?from=toys'+(noHash?'':'#toy')+'"><span>'+esc(t.toy||'Toy')+'</span><span class="st">'+(ts?'★'.repeat(Math.min(3,ts)):'')+'</span><span class="k">TOY</span></a>'+
-   (t.hasFt?'<a class="ft'+(ok?'':' lock')+'" href="'+base+'?from=toys#field"><span>'+esc(t.ft||'Field Test')+'</span><span class="st">'+(fs?'★'.repeat(fs):'')+'</span><span class="k">FIELD TEST</span></a>':'')+'</div>';
-  grid.appendChild(d)});
+ function render(){
+  L.innerHTML='';let last=0,grid=null;
+  PW_TOYS.slice().sort((a,b)=>PW_CHPOS(a.ch)-PW_CHPOS(b.ch)||a.k-b.k).forEach(t=>{
+   if(t.ch!==last){last=t.ch;const h=document.createElement('h2');h.className='chs';h.textContent='Chapter '+R[t.ch]+' · '+chName(t.ch);L.appendChild(h);grid=document.createElement('div');grid.className='lgrid';L.appendChild(grid)}
+   const c=PW_STORE.chapter(t.ch),ts=(c.toy||{})[t.k]||((c.subs||{})[t.k]?1:0),fs=(c.ft||{})[t.k]||0,ok=open(t.ch);
+   const base='chapters/ch'+t.ch+'/f'+t.k+'/index.html',noHash=(t.ch===9&&t.k===2);
+   const d=document.createElement('div');d.className='lcard';
+   d.innerHTML='<h3><small>'+R[t.ch]+'.'+t.k+(t.title?' · '+esc(t.title):'')+'</small></h3><div class="lrow">'+
+    '<a class="toy'+(ok?'':' lock')+'" href="'+base+'?from=toys'+(noHash?'':'#toy')+'"><span>'+esc(t.toy||'Toy')+'</span><span class="st">'+(ts?'★'.repeat(Math.min(3,ts)):'')+'</span><span class="k">TOY</span></a>'+
+    (t.hasFt?'<a class="ft'+(ok?'':' lock')+'" href="'+base+'?from=toys#field"><span>'+esc(t.ft||'Field Test')+'</span><span class="st">'+(fs?'★'.repeat(fs):'')+'</span><span class="k">FIELD TEST</span></a>':'')+'</div>';
+   grid.appendChild(d)});
+  if(PW_STORE.getBoosters()&&Array.isArray(window.PW_BOOSTER_TOYS)){
+   const h=document.createElement('h2');h.className='chs';h.id='booster-toys-hd';h.textContent='Suit Boosters · Experimental Bay';L.appendChild(h);
+   const bg=document.createElement('div');bg.className='lgrid';bg.id='booster-toys-grid';L.appendChild(bg);
+   window.PW_BOOSTER_TOYS.forEach(b=>{
+    const st=PW_STORE.booster(b.id),ts=st.toy||(st.done?1:0),fs=st.ft||0;
+    const d=document.createElement('div');d.className='lcard booster-card';
+    d.innerHTML='<h3><small>'+esc(b.code)+' · '+esc(b.title)+'</small><span class="bbadge">BOOSTER</span></h3><div class="lrow">'+
+     '<a class="toy" href="'+b.href+'?from=toys'+(b.noHash?'':'#toy')+'"><span>'+esc(b.toy||'Toy')+'</span><span class="st">'+(ts?'★'.repeat(Math.min(3,ts)):'')+'</span><span class="k">TOY</span></a>'+
+     (b.hasFt?'<a class="ft" href="'+b.href+'?from=toys#field"><span>'+esc(b.ft||'Field Test')+'</span><span class="st">'+(fs?'★'.repeat(fs):'')+'</span><span class="k">FIELD TEST</span></a>':'')+'</div>';
+    bg.appendChild(d);
+   });
+  }
+ }
+ render();
+ window.addEventListener('pw-boosters',render);
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
