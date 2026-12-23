@@ -1,5 +1,11 @@
 # PATCH LIST: Build the Suit (Physics Workshop)
 
+## v35 (2026-12-23 ET)
+- **added** Unlocked Jupiter (`2.53 g`) Vera Asks tier across all 10 Core chapters (`unlock: 'earth'`) with gold **★ TEST PILOT** badge on completion screen, checkride home, chapter Vera tiles, `checkrides.html`, and Workshop hub.
+- **content** Authored 50 Core Jupiter items (5/chapter across Ch II–IX + 3.5 & 5.5; 12 kept + 38 new, plus `C7J1` Booster bonus); dropped all 8 plug-and-chug / `heavy: 1` Jupiter items. Added optional `follow` support to `tools` format in `vera-asks.js`.
+- **bumped** Service Worker `pw-v35`, `admin.js` `build v35`.
+
+
 Running list of known bugs, polish and content gaps. This file ships in every build. Read it back to the owner when he asks.
 Kinds: **bug** = something is wrong · **polish** = works, but could feel or look better · **content** = missing or imperfect material.
 Last updated: 2026-12-11, 9:30 PM ET (v18 live; handover pass).

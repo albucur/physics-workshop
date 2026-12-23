@@ -310,6 +310,46 @@ const items=[
  sol:p=>['1/f = 1/'+p.f1+' + 1/'+p.f2+' − '+p.d+'/('+p.f1+' × '+p.f2+') = '+F(1/p.f1+1/p.f2-p.d/(p.f1*p.f2),4)+' per cm.','f = '+F(1/(1/p.f1+1/p.f2-p.d/(p.f1*p.f2)),2)+' cm.','If the gap were zero, they would just add as thin lenses: '+F(1/(1/p.f1+1/p.f2),2)+' cm.'],
  insight:'Thickness and spacing change the answer. The thin-lens rule is the zero-gap limit.',wrong:'Subtract the spacing term before flipping.',hint:'What does the formula become when d = 0?',snark:'Thin. Fuel.'}
 ];
+
+/* v35: 5th Jupiter item for Ch 5.5 (Approved Sample #4) */
+items.push(
+ {id:'J5',tier:'jupiter',fmt:'plan',title:'Measuring Without a Ruler',tags:'Ch III + 5.5',
+  gen:R=>R.pick([
+    {lamNm:600,lam:6.0e-7,L:2.0,sCm:1.0,s:0.010,dMm:0.12},
+    {lamNm:500,lam:5.0e-7,L:2.0,sCm:0.8,s:0.008,dMm:0.125},
+    {lamNm:600,lam:6.0e-7,L:2.5,sCm:1.0,s:0.010,dMm:0.15}
+  ]),
+  text:p=>'A hairline crack in Avi’s helmet visor acts like a double slit, and he has no microscope to check if it exceeds the 0.10 mm safety limit. He shines his '+p.lamNm+' nm ('+p.lam.toExponential(1)+' m) helmet laser through the crack onto a bulkhead '+PW_VERA.fmt(p.L,1)+' m away and measures bright fringes spaced '+PW_VERA.fmt(p.sCm,1)+' cm ('+p.s+' m) apart. Using spacing = λ × L ÷ d, plan the measurement and find the crack width in mm.',
+  vera:'Wave interference is a microscope you can carry in a pocket. Don’t trip on the inverse rule.',
+  steps:()=>[
+    'Shine the known-wavelength helmet laser through the visor crack onto a distant bulkhead',
+    'Measure the bright fringe spacing s on the bulkhead and the distance L from visor to wall',
+    'Rearrange spacing = λ × L ÷ d to solve for d = λ × L ÷ s and compare against the 0.10 mm limit'
+  ],
+  decoys:()=>[
+    'Assume wider fringes always mean a wider crack',
+    'Measure the visor thickness instead of the distance to the bulkhead'
+  ],
+  ask:{q:'Crack width d in millimeters (mm)?',val:p=>p.dMm,unit:'mm',alt:{m:0.001},units:['mm','m','cm','nm'],dp:3},
+  follow:{q:'Your crack exceeds the 0.10 mm limit, so the visor is GROUNDED. What if the fringes had been spaced TWICE as far apart?',
+    opts:[
+      {t:'The crack would be HALF as wide (narrower) — under 0.10 mm, so the visor would be SAFE',ok:true},
+      {t:'The crack would be twice as wide — even more dangerous'},
+      {t:'Fringe spacing does not depend on crack width'}
+    ],
+    why:'d = λL / s: fringe spacing and slit width are INVERSELY proportional. Tighter fringes mean a wider crack; wider fringes mean a narrower crack.'},
+  sol:p=>[
+    'Rearrange spacing = λ × L ÷ d → d = (λ × L) ÷ spacing.',
+    'd = ('+p.lam.toExponential(1)+' × '+PW_VERA.fmt(p.L,1)+') ÷ '+p.s+' = '+(p.dMm/1000).toFixed(6)+' m = '+p.dMm+' mm.',
+    'Since '+p.dMm+' mm > 0.10 mm safety limit, the visor is GROUNDED.'
+  ],
+  insight:'Interference turns microscopic gaps into centimeter-scale patterns — and remember the inverse rule: a NARROWER slit spreads fringes WIDER.',
+  wrong:'Rearrange spacing = λ × L ÷ d to d = (λ × L) ÷ spacing, then multiply meters by 1,000 to get mm.',
+  hint:'Solve d = (λ × L) ÷ spacing in meters first, then convert to mm (× 1,000).',
+  snark:'A laser pointer just beat a lab microscope. And your visor is grounded.',
+  review:['young','thinlens']}
+);
+
 window.PW_VERA_DATA={ch:11,part:'Comms & Optics',items,
  homeLine:'I’m the examiner. You’re the pilot, allegedly. Chapter 5.5: capacitors, circuits, Doppler, lenses and standing waves, plus anything earlier I feel like. Pick a planet.',
  certLine:'Burst power, fair wiring, ears, eyes and a quiet helmet. Comms and optics, certified. Don’t let it go to your head. It’s already humming.'};

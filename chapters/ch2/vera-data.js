@@ -282,6 +282,160 @@ const items=[
  wrong:'Shorter is faster, yes. Twice as fast, no.',
  hint:'Was Pythagoras’ rule ever tested on a swinging weight?',snark:'Two laws, one hint, zero pendulums harmed.',review:['pitch','pendulum','intervals']}
 ];
+
+/* v35: Jupiter (2.53 g) — 5 handcrafted creative synthesis items (lower high-school math, zero plug-and-chug) */
+items.push(
+ {id:'C2J5',tier:'jupiter',fmt:'tools',title:'The Broken Scale',tags:'Ch I + II',
+  gen:(R,g)=>R.pick([
+    {m1:12,d1:0.50,m2:15,V:0.010,rho:500,g},
+    {m1:15,d1:0.40,m2:17,V:0.010,rho:500,g},
+    {m1:18,d1:0.50,m2:20,V:0.010,rho:500,g}
+  ]),
+  text:p=>'On the Jupiter test rig (g = '+PW_VERA.fmt(p.g,1)+' m/s²), Avi’s force gauge is dead. He has a 2.0 m balance beam, a '+p.m1+' kg counterweight hung '+PW_VERA.fmt(p.d1,2)+' m left of the pivot, and a tank of cryogenic fluid (density = '+p.rho+' kg/m³). He dunks a sealed '+p.m2+' kg suit battery (volume = '+p.V+' m³) completely into the fluid on the right side. How far from the pivot must he hang it to balance the beam?',
+  vera:'Two laws, one broken gauge. Notice what drops out before you reach for a calculator.',
+  cards:['buoyancy','lever'],
+  ask:{q:'Distance from the pivot on the right side?',val:p=>(p.m1*p.d1)/(p.m2-p.rho*p.V),unit:'m',alt:{cm:100},units:['m','cm','kg','N'],dp:2},
+  follow:{q:'If Avi moved this exact beam, fluid, and battery to the Moon (0.17 g), where would the battery balance?',
+    opts:[
+      {t:'At the exact same distance — gravity cancels out of both the lever weights and the buoyant lift',ok:true},
+      {t:'Closer to the pivot, because buoyancy disappears in weak gravity'},
+      {t:'Farther from the pivot, because the counterweight is lighter on the Moon'}
+    ],
+    why:'Both weight (m·g) and buoyancy (ρ·V·g) are proportional to g, so g cancels from every term on the balance beam.'},
+  sol:p=>{
+    const mDisp=p.rho*p.V, mApp=p.m2-mDisp, x=(p.m1*p.d1)/mApp;
+    return [
+      'Displaced cryogenic fluid supports a mass of ρ × V = '+p.rho+' × '+p.V+' = '+PW_VERA.fmt(mDisp,1)+' kg.',
+      'So the submerged battery pulls down with an apparent mass of '+p.m2+' − '+PW_VERA.fmt(mDisp,1)+' = '+PW_VERA.fmt(mApp,1)+' kg.',
+      'Balance torques (g cancels on both sides!): '+p.m1+' × '+PW_VERA.fmt(p.d1,2)+' = '+PW_VERA.fmt(mApp,1)+' × x.',
+      'x = '+PW_VERA.fmt(p.m1*p.d1,2)+' ÷ '+PW_VERA.fmt(mApp,1)+' = '+PW_VERA.fmt(x,2)+' m.'
+    ];
+  },
+  insight:'Submerging a weight subtracts the displaced fluid’s mass. Because g multiplies both weight and buoyancy, Jupiter’s 24.8 m/s² cancels completely.',
+  wrong:'Find the displaced fluid mass (ρ × V) first, subtract it from the battery mass, then balance mass × distance on the lever.',
+  hint:'The fluid pushes up with the weight of the fluid the battery pushes aside. Subtract that from the battery’s mass, then balance the lever.',
+  snark:'You reached for 24.8 m/s², didn’t you? It cancels.',
+  review:['buoyancy','lever','density']},
+
+ {id:'C2J6',tier:'jupiter',fmt:'tools',title:'Timing the Well Without a Tape Measure',tags:'Ch II',
+  gen:(R,g)=>R.pick([
+    {L:0.50,N:2,g},{L:0.50,N:3,g},{L:1.00,N:2,g}
+  ]),
+  text:p=>'Avi drops a bolt down a dark service shaft on Jupiter (g = '+PW_VERA.fmt(p.g,1)+' m/s²) and times the fall using a '+PW_VERA.fmt(p.L,2)+' m lanyard pendulum — no stopwatch, no tape measure. He counts exactly '+p.N+' full pendulum swings before he hears the clank. Using T = 2π√(L/g) and h = ½ g t² (use 2π² = 19.7), how deep is the shaft?',
+  vera:'A bolt, a string, and no ruler. Combine the two laws before you plug in a single number.',
+  cards:['freefall','pendulum'],
+  ask:{q:'Depth of the shaft?',val:p=>19.7*p.N*p.N*p.L,unit:'m',alt:{cm:100},units:['m','s','m/s','m/s²'],dp:1},
+  follow:{q:'If Avi ran the exact same test on Mars (0.38 g) and counted the exact same number of swings, how deep would the shaft be?',
+    opts:[
+      {t:'The exact same depth — both the fall time and the pendulum swing scale as 1/√g, so g cancels out',ok:true},
+      {t:'Shallower, because the bolt falls slower on Mars'},
+      {t:'Deeper, because the pendulum swings faster on Mars'}
+    ],
+    why:'Substituting t = N·2π√(L/g) into h = ½ g t² gives h = 2π² N² L — gravity vanishes completely.'},
+  sol:p=>{
+    const h=19.7*p.N*p.N*p.L;
+    return [
+      'Fall time is t = N × T = '+p.N+' × 2π√(L/g).',
+      'Square it: t² = 4π² N² (L / g).',
+      'Plug into h = ½ g t²: the g in the numerator and denominator cancel, leaving h = 2π² × N² × L.',
+      'h = 19.7 × '+p.N+'² × '+PW_VERA.fmt(p.L,2)+' = '+PW_VERA.fmt(h,1)+' m.'
+    ];
+  },
+  insight:'A pendulum is a gravity-powered clock, so timing a free fall with a pendulum cancels gravity completely — it turns a piece of string into a universal ruler.',
+  wrong:'Substitute t = N × 2π√(L/g) into h = ½ g t² and watch g cancel out: h = 2π² N² L.',
+  hint:'Write t = N × T and square it before plugging into h = ½ g t². Watch what happens to g.',
+  snark:'Galileo used his pulse; you have a lanyard. Same trick.',
+  review:['freefall','pendulum']},
+
+ {id:'C2J7',tier:'jupiter',fmt:'tools',title:'Two Moons, One Ruler',tags:'Ch II',
+  gen:R=>R.pick([
+    {T1:2,T2:16,ratio:8,rRatio:4,note:'∛64 = 4'},
+    {T1:1,T2:27,ratio:27,rRatio:9,note:'∛729 = 9'},
+    {T1:3,T2:12,ratio:4,rRatio:2.52,note:'∛16 = 2.52'}
+  ]),
+  text:p=>'From Jupiter’s orbit, Avi spots two tiny shepherd moons circling a distant gas giant. The inner moon completes one orbit every '+p.T1+' days at distance R. The outer moon takes '+p.T2+' days. Without knowing the planet’s mass, how many times farther out is the outer moon? (Use '+p.note+'.)',
+  vera:'No telescope rangefinder, no planet mass. Kepler’s Third Law is a pure ratio machine.',
+  cards:['kepler3'],
+  ask:{q:'Outer moon’s orbital radius divided by inner moon’s radius (R₂ / R₁)?',val:p=>p.rRatio,unit:'×',units:['×','days','m','m/s'],dp:2},
+  follow:{q:'Which moon moves faster along its orbit?',
+    opts:[
+      {t:'The inner moon — deeper in the gravity well, orbits are faster',ok:true},
+      {t:'The outer moon — it has a bigger circle to cover'},
+      {t:'Both travel at the exact same speed'}
+    ],
+    why:'Outer orbits are both longer AND slower, which is why the period grows faster than the radius (T² ∝ R³).'},
+  sol:p=>[
+    'Kepler’s Third Law says T² ∝ R³, so (R₂ / R₁)³ = (T₂ / T₁)².',
+    'Period ratio: T₂ / T₁ = '+p.T2+' ÷ '+p.T1+' = '+p.ratio+'.',
+    'Square it: '+p.ratio+'² = '+(p.ratio*p.ratio)+'.',
+    'Take the cube root ('+p.note+'): R₂ / R₁ = '+p.rRatio+'×.'
+  ],
+  insight:'Scaling laws let you measure the solar system with ratios alone — no mass, no G, no giant tape measure.',
+  wrong:'Use (R₂/R₁)³ = (T₂/T₁)². Find the period ratio, square it, then take the cube root given in the prompt.',
+  hint:'Find T₂ ÷ T₁, square it, then use the cube root given in the prompt.',
+  snark:'Kepler did this by candlelight with Tycho’s ledger. You have a hint.',
+  review:['kepler3','kepler2']},
+
+ {id:'C2J8',tier:'jupiter',fmt:'bug',title:'Fen’s Flat-Earth Range Shortcut',tags:'Ch II',
+  gen:(R,g)=>R.pick([
+    {h:49.6,v:12,g:24.8},{h:111.6,v:15,g:24.8},{h:12.4,v:20,g:24.8}
+  ]),
+  text:p=>'Fen launches a supply pod horizontally at '+p.v+' m/s off a '+p.h+' m cliff on Jupiter (g = 24.8 m/s²) and predicts where to place the landing net. Find the ONE line where Fen wrecked the calculation, then give the true horizontal range.',
+  vera:'The Intern memorized a formula from a different problem and pasted it onto a cliff.',
+  lines:p=>{
+    const t=Math.sqrt(2*p.h/p.g);
+    return [
+      'Vertical drop starts from zero vertical speed: h = ½ g t² → t² = 2 × '+p.h+' ÷ 24.8 = '+PW_VERA.fmt(2*p.h/p.g,1)+' s².',
+      'Take the square root: fall time t = '+PW_VERA.fmt(t,1)+' s.',
+      'Total flight time = 2 × t = '+PW_VERA.fmt(2*t,1)+' s (up and down takes twice as long).',
+      'Horizontal range = v × total time = '+p.v+' × '+PW_VERA.fmt(2*t,1)+' = '+PW_VERA.fmt(p.v*2*t,1)+' m.'
+    ];
+  },
+  bad:2,
+  why:[
+    {t:'A horizontal launch from a cliff has NO upward climb — it only falls once, so you must NOT double the time',ok:true},
+    {t:'Horizontal speed slows down under Jupiter’s 24.8 m/s² gravity'},
+    {t:'He should have divided by 2 instead of multiplying by 2'}
+  ],
+  ask:{q:'True horizontal distance from the cliff base?',val:p=>p.v*Math.sqrt(2*p.h/p.g),unit:'m',units:['m','s','m/s','m/s²'],dp:1},
+  sol:p=>{
+    const t=Math.sqrt(2*p.h/p.g);
+    return [
+      'Line 3 is wrong: the pod is fired horizontally from the cliff top, so there is no climb phase.',
+      'Fall time is just t = √(2h/g) = √(2 × '+p.h+' ÷ 24.8) = '+PW_VERA.fmt(t,1)+' s.',
+      'Horizontal speed stays constant: range = '+p.v+' × '+PW_VERA.fmt(t,1)+' = '+PW_VERA.fmt(p.v*t,1)+' m.'
+    ];
+  },
+  insight:'Never paste a "2t" symmetry shortcut onto a one-way drop. Check the physical story before trusting a memorized factor of 2.',
+  wrong:'Line 3 doubled the fall time as if the pod climbed up first. A horizontal launch only falls: range = v × √(2h/g).',
+  hint:'Did the pod ever go UP? Look at line 3.',
+  snark:'Fen’s landing net is now twice as far out as the pod. Bring a broom.',
+  review:['projectile','freefall']},
+
+ {id:'C2J9',tier:'jupiter',fmt:'argue',title:'Shooting the Drift-Box',tags:'Ch II',
+  gen:()=>({}),
+  text:()=>'Avi rides an open mag-rail flatcar gliding smoothly at 20 m/s across a Jupiter test track (2.53 g, no air). He tosses a brass bolt straight up from his hand.',
+  vera:'Because Jupiter pulls 2.5 times harder than Earth, the bolt falls behind the fast flatcar and slams into the rear bulkhead. Defend my claim, or concede it.',
+  opts:[
+    {t:'Concede — the bolt keeps the flatcar’s 20 m/s sideways speed and lands right back in Avi’s hand',ok:true,
+     push:'Even at 2.53 g? Jupiter’s gravity is brutal — surely a heavier pull drags the bolt backward relative to a moving car?'},
+    {t:'Defend — stronger gravity pulls the bolt behind the moving car',ok:false,
+     push:'Which direction does gravity pull — sideways or straight down? Check your axes before you lock that in.'},
+    {t:'Concede, but only if the flatcar slows down while the bolt is in the air',ok:false,
+     push:'If the flatcar slowed down while the bolt kept going 20 m/s, the bolt would land AHEAD of Avi, not in his hand.'}
+  ],
+  sol:()=>[
+    'Galilean relativity: the bolt already shares the flatcar’s 20 m/s horizontal speed when released.',
+    'Gravity pulls strictly vertically — it has zero horizontal component, no matter how strong g is.',
+    'Jupiter’s 2.53 g only makes the bolt peak lower and return to Avi’s hand sooner.'
+  ],
+  insight:'Vertical gravity never changes horizontal motion. Inside any steady-velocity frame — even at 2.53 g — a straight-up toss lands right back in your hand.',
+  wrong:'Gravity pulls straight down, never backward. Stronger g shortens the hang time, not the shared horizontal speed.',
+  hint:'Ask yourself which direction gravity points — and whether anything pushes the bolt sideways after it leaves Avi’s hand.',
+  snark:'Galileo settled this on a ship’s cabin four hundred years ago. Jupiter doesn’t repeal him.',
+  review:['relativity','projectile','fall-alike']}
+);
+
 window.PW_VERA_DATA={ch:2,part:'Targeting & Trajectory',items,
  homeLine:'I’m the examiner. You’re the pilot, allegedly. Chapter II: Kepler, Stevinus, Galileo, plus whatever I feel like from Chapter I. Pick a planet.',
  certLine:'Glasses off. The sky has rules and you read them. Don’t let it go to your head; it’s already in orbit.'};

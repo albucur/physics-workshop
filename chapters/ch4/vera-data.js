@@ -367,6 +367,157 @@ const items=[
  wrong:'Right comparison, wrong use of “typical”. The fast ones leave, and the rest keep making new fast ones.',
  hint:'Does every molecule move at the typical speed?',snark:'The Moon tried your argument. It has no air.',review:['escape','equipart','soundT']}
 ];
+
+/* v35: Jupiter (2.53 g) — 5 handcrafted creative synthesis items (lower high-school math, zero plug-and-chug) */
+items.push(
+ {id:'C4J7',tier:'jupiter',fmt:'tools',title:'Half a Radiator',tags:'Ch IV',
+  gen:R=>R.pick([
+    {T0:300},{T0:280},{T0:320}
+  ]),
+  text:p=>'A micrometeorite wipes out HALF of Avi’s radiator area (A drops to 0.5 A), while the Core still dumps the exact same waste heat P. Radiated power follows P ∝ A × T⁴. If the radiator normally runs at '+p.T0+' K, what temperature must it reach now to dump the same heat? (Use ⁴√2 = 1.19.)',
+  vera:'No Stefan–Boltzmann constant needed. Pure fourth-power scaling.',
+  cards:['stefan'],
+  ask:{q:'New radiator temperature in kelvin?',val:p=>p.T0*1.19,unit:'K',units:['K','°C','W','J'],dp:0},
+  follow:{q:'You lost 50% of your radiator area, yet the temperature only rose 19% — why?',
+    opts:[
+      {t:'The fourth power (T⁴) turns a small rise in temperature into a huge jump in radiated heat',ok:true},
+      {t:'Space gets colder when your radiator shrinks'},
+      {t:'Half the heat leaves by convection into vacuum instead'}
+    ],
+    why:'Because radiated power grows as T⁴, raising T by just 19% (1.19⁴ ≈ 2) doubles the heat dumped per square meter.'},
+  sol:p=>[
+    'Same power P means A₁ T₁⁴ = A₂ T₂⁴.',
+    'Since A₂ = 0.5 A₁, we need T₂⁴ = 2 T₁⁴.',
+    'Take the fourth root (given ⁴√2 = 1.19): T₂ = 1.19 × '+p.T0+' = '+PW_VERA.fmt(p.T0*1.19,0)+' K.'
+  ],
+  insight:'Fourth-power scaling is forgiving in one direction and brutal in the other: a 19% temperature jump doubles radiated power.',
+  wrong:p=>'Halving area means T⁴ must double, so T rises by ⁴√2 = 1.19. Multiply '+p.T0+' K by 1.19.',
+  hint:'Keep A × T⁴ constant. If A drops by half, T⁴ must double — so T multiplies by ⁴√2 = 1.19.',
+  snark:'That fourth power just saved your suit. Thank Stefan and Boltzmann.',
+  review:['stefan','kelvin-scale']},
+
+ {id:'C4J8',tier:'jupiter',fmt:'tools',title:'Ice-Melt Coolant Budget',tags:'Ch IV',
+  gen:R=>R.pick([
+    {m:2.0,dT:50},{m:1.5,dT:40},{m:2.5,dT:20}
+  ]),
+  text:p=>'Avi’s emergency coolant pack holds '+PW_VERA.fmt(p.m,1)+' kg of ice at 0 °C. During a thruster burn, Core waste heat melts ALL the ice and then warms the resulting water up to '+p.dT+' °C. Using L_f = 334 kJ/kg (latent heat of melting) and c = 4.2 kJ/(kg·K) for water, how much total heat did the pack absorb?',
+  vera:'Two stages: breaking the crystal bonds, then warming the liquid. Don’t forget either one.',
+  cards:['latent','heatmix'],
+  ask:{q:'Total heat absorbed (in kJ)?',val:p=>p.m*(334+4.2*p.dT),unit:'kJ',alt:{MJ:0.001},units:['kJ','MJ','K','W'],dp:0},
+  follow:{q:'Which stage absorbed MORE heat — melting the ice at 0 °C, or warming the melted water afterward?',
+    opts:[
+      {t:'Melting the ice — phase change hides a massive energy buffer without raising temperature at all',ok:true},
+      {t:'Warming the water — temperature never changes during melting so no heat enters'},
+      {t:'Both stages always absorb the exact same amount of heat'}
+    ],
+    why:'334 kJ/kg to melt ice is equivalent to warming liquid water by nearly 80 °C — that’s why phase-change packs are so effective.'},
+  sol:p=>{
+    const q1=p.m*334, q2=p.m*4.2*p.dT, tot=q1+q2;
+    return [
+      'Stage 1 (melt ice at 0 °C): Q₁ = m × L_f = '+PW_VERA.fmt(p.m,1)+' × 334 = '+PW_VERA.fmt(q1,0)+' kJ.',
+      'Stage 2 (warm water by '+p.dT+' K): Q₂ = m × c × ΔT = '+PW_VERA.fmt(p.m,1)+' × 4.2 × '+p.dT+' = '+PW_VERA.fmt(q2,0)+' kJ.',
+      'Total heat absorbed: '+PW_VERA.fmt(q1,0)+' + '+PW_VERA.fmt(q2,0)+' = '+PW_VERA.fmt(tot,0)+' kJ.'
+    ];
+  },
+  insight:'Phase changes are nature’s thermal shock absorbers: melting 1 kg of ice soaks up as much heat as warming 1 kg of water by 80 °C.',
+  wrong:'Add both stages: Q = m×334 (melting) + m×4.2×ΔT (warming).',
+  hint:'Compute melting heat (m × 334) and warming heat (m × 4.2 × ΔT) separately, then add them.',
+  snark:'Ice at 0 °C is a battery for cold. That’s why your iced drink stays cold until the last cube vanishes.',
+  review:['latent','heatmix','firstlaw']},
+
+ {id:'C4J9',tier:'jupiter',fmt:'tools',title:'Two-Stage Carnot Stack',tags:'Ch IV',
+  gen:R=>R.pick([
+    {Th:600,Tm:400,Tc:300,Qin:600},
+    {Th:800,Tm:600,Tc:400,Qin:800},
+    {Th:900,Tm:600,Tc:300,Qin:900}
+  ]),
+  text:p=>'Avi stacks two ideal Carnot engines in sequence. Engine A takes '+p.Qin+' J from the '+p.Th+' K Core and exhausts its leftover heat at '+p.Tm+' K straight into Engine B, which exhausts to the '+p.Tc+' K radiator. Using η = 1 − T_cold/T_hot for each stage, how much TOTAL work do the two engines produce together?',
+  vera:'Run Engine A, feed its waste into Engine B, add the work — then stare at your final number.',
+  cards:['carnot','secondlaw'],
+  ask:{q:'Total combined work from Engine A + Engine B?',val:p=>p.Qin*(1-p.Tc/p.Th),unit:'J',units:['J','K','W','%'],dp:0},
+  follow:{q:'Notice the combined efficiency equals 1 − T_cold/T_hot — the EXACT same ceiling as one single Carnot engine across the outer temperatures. Why?',
+    opts:[
+      {t:'The Carnot limit depends only on the hottest source and coldest sink — stacking ideal engines can never beat it',ok:true},
+      {t:'Engine B was broken and did zero work'},
+      {t:'Stacking three engines would finally beat the Carnot limit'}
+    ],
+    why:'If stacking ideal engines beat Carnot, you could run one backward to make a perpetual-motion machine — forbidden by the Second Law.'},
+  sol:p=>{
+    const wA=p.Qin*(1-p.Tm/p.Th), qM=p.Qin-wA, wB=qM*(1-p.Tc/p.Tm), tot=wA+wB;
+    return [
+      'Engine A: η_A = 1 − '+p.Tm+'/'+p.Th+', so W_A = '+PW_VERA.fmt(wA,0)+' J, leaving '+PW_VERA.fmt(qM,0)+' J of exhaust heat.',
+      'Engine B: η_B = 1 − '+p.Tc+'/'+p.Tm+', so W_B = '+PW_VERA.fmt(qM,0)+' × (1 − '+p.Tc+'/'+p.Tm+') = '+PW_VERA.fmt(wB,0)+' J.',
+      'Total work = '+PW_VERA.fmt(wA,0)+' + '+PW_VERA.fmt(wB,0)+' = '+PW_VERA.fmt(tot,0)+' J — identical to one Carnot engine from '+p.Th+' K to '+p.Tc+' K!'
+    ];
+  },
+  insight:'Carnot’s ceiling is recursive: chaining ideal engines in series produces the exact same maximum work as a single ideal engine across the outer temperatures.',
+  wrong:'Step 1: W_A = Q_in × (1 − T_mid/T_hot). Step 2: Q_mid = Q_in − W_A. Step 3: W_B = Q_mid × (1 − T_cold/T_mid). Add W_A + W_B.',
+  hint:'Track the heat flow step by step: Q_in → W_A + Q_mid, then Q_mid → W_B + Q_cold.',
+  snark:'You tried to outsmart Sadi Carnot with a double-decker engine. Carnot still wins.',
+  review:['carnot','secondlaw','firstlaw']},
+
+ {id:'C4J10',tier:'jupiter',fmt:'bug',title:'Fen’s Celsius Carnot Claim',tags:'Ch IV',
+  gen:R=>R.pick([
+    {ThC:127,TcC:27},
+    {ThC:227,TcC:27},
+    {ThC:177,TcC:27}
+  ]),
+  text:p=>'Fen promises a suit heat engine running between '+p.ThC+' °C and '+p.TcC+' °C will deliver jaw-dropping efficiency. Find the ONE line where Fen broke thermodynamics, then compute the real Carnot ceiling (in %).',
+  vera:'Never trust an intern who forgets where absolute zero lives.',
+  lines:p=>{
+    const badEta=100*(1-p.TcC/p.ThC);
+    return [
+      'Hot reservoir is '+p.ThC+' °C; cold radiator is '+p.TcC+' °C.',
+      'Carnot’s maximum efficiency formula is η = 1 − T_cold / T_hot.',
+      'Plug in the temperatures: η = 1 − '+p.TcC+' / '+p.ThC+' = '+PW_VERA.fmt(badEta,1)+'%.',
+      'So for every 100 J of Core heat, we can expect '+PW_VERA.fmt(badEta,1)+' J of useful work.'
+    ];
+  },
+  bad:2,
+  why:[
+    {t:'Carnot’s ratio requires ABSOLUTE temperature in kelvin (K = °C + 273), never Celsius',ok:true},
+    {t:'He put T_hot on top instead of T_cold'},
+    {t:'He forgot to multiply by Jupiter’s gravity'}
+  ],
+  ask:{q:'True maximum Carnot efficiency (in %)?',val:p=>100*(1-(p.TcC+273)/(p.ThC+273)),unit:'%',units:['%','K','J','W'],dp:1},
+  sol:p=>{
+    const Th=p.ThC+273, Tc=p.TcC+273, eta=100*(1-Tc/Th);
+    return [
+      'Line 3 is wrong: Celsius has an arbitrary zero at freezing water, so ratios in °C are meaningless.',
+      'Convert to kelvin: T_hot = '+p.ThC+' + 273 = '+Th+' K; T_cold = '+p.TcC+' + 273 = '+Tc+' K.',
+      'η = (1 − '+Tc+'/'+Th+') × 100% = '+PW_VERA.fmt(eta,1)+'%.'
+    ];
+  },
+  insight:'Every temperature ratio in physics (gas laws, Carnot, Stefan–Boltzmann) demands kelvin. Celsius ratios are a guaranteed trap.',
+  wrong:'Convert both temperatures to kelvin (+273) first: η = (1 − T_cold/T_hot) × 100%.',
+  hint:'What happens to Fen’s formula if T_cold is 0 °C? Look at line 3.',
+  snark:'By Fen’s math, an ice cube gives 100% efficiency. Fire up the Nobel committee.',
+  review:['kelvin-scale','carnot']},
+
+ {id:'C4J11',tier:'jupiter',fmt:'argue',title:'The Sealed-Room Freezer',tags:'Ch IV',
+  gen:()=>({}),
+  text:()=>'The workshop air conditioner fails on a sweltering afternoon inside a sealed, insulated test bay. A giant electric lab freezer is humming in the corner.',
+  vera:'Simple fix: prop the freezer door wide open so its cold air spills out and cools the whole sealed room down. Defend or concede.',
+  opts:[
+    {t:'Concede — the sealed room gets WARMER, because the freezer dumps all the extracted heat PLUS its electrical compressor power back into the same room',ok:true,
+     push:'Come on — stand in front of an open freezer and it clearly feels cold! How can something blowing cold air heat a room?'},
+    {t:'Defend — cold air flows out of the freezer and lowers the average room temperature',ok:false,
+     push:'Touch the back coils of that freezer. Where does the heat pulled out of the ice box go?'},
+    {t:'Concede — the temperature stays exactly the same, because cold and hot cancel out',ok:false,
+     push:'Did you forget the power cord plugged into the wall? That electrical energy has to end up somewhere.'}
+  ],
+  sol:()=>[
+    'A freezer doesn’t destroy heat — it pumps heat from inside the box to the warm coils on its back.',
+    'With the door open inside a sealed room, the heat pumped out just loops right back in.',
+    'Meanwhile, the electric motor draws wall power and turns it into extra heat — so net room temperature RISES.'
+  ],
+  insight:'Air conditioners only cool a room because their hot coils sit OUTSIDE the room. Inside a sealed box, First + Second Law guarantee a net heater.',
+  wrong:'A fridge dumps Q_cold + W_electric out its back coils. In a sealed room, the net energy entering the air is +W_electric, so the room warms up.',
+  hint:'Draw a boundary around the entire sealed room. What crosses the wall — only the electrical power cord!',
+  snark:'The only way an open freezer cools your room is if you cut a hole in the wall and shove its back half outside.',
+  review:['firstlaw','secondlaw','hillpump']}
+);
+
 window.PW_VERA_DATA={ch:4,part:'Heat Management',items,
  homeLine:'I’m the examiner. You’re the pilot, allegedly. Chapter IV: heat, work and the law nobody can cheat, plus whatever from Chapters I to III I feel like. Pick a planet.',
  certLine:'Glasses off. You kept the books and they balance. Don’t let it go to your head; it’s already running hot.',

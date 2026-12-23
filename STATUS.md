@@ -1,5 +1,12 @@
 # STATUS: Build the Suit (Physics Workshop)
 
+## v35 (2026-12-23 ET) — Jupiter (2.53 g) Vera Asks Tier & Gold TEST PILOT Badge
+- **Live build:** `build v35`, Service Worker `pw-v35`.
+- **Jupiter unlocked:** `vera-config.js` unlocks Jupiter (`2.53 g`, draw 3, pass 2) immediately after clearing Earth (`unlock: 'earth'`), keeping Earth as the Suit Part `FLIGHT CERTIFIED` checkride and awarding the gold **★ TEST PILOT** badge on Jupiter clear (completion screen, checkride home, chapter Vera tile, `checkrides.html`, and Workshop hub).
+- **Full 10-chapter Jupiter bank:** 50 Core Jupiter items (5 per chapter across all 10 Core chapters: Ch II, III, 3.5, IV, V, 5.5, VI, VII, VIII, IX) + 1 Booster bonus item (`C7J1`). All 8 plug-and-chug / `heavy: 1` items dropped; 12 clever existing synthesis items kept; 38 new lower-high-school creative items added. Zero calculus; zero save migration needed.
+- **Backups:** `backup/v34-pre-v35-20261223` pushed to GitHub (all prior backup branches `v31`, `v32`, `v33` untouched).
+
+
 Kept by the bot and updated after every step. Last updated: Sun 2026-12-20, ~4 PM ET (v32 zero-start handover committed on GitHub `main`; v32 is LIVE on GitHub Pages, app unchanged).
 Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/store-13b0c2c3-487f-4374-bcd2-26c007576d80/backups/` (short: **store:**). The previous bot's store root was `/cursor/stores/store-0832725b-2bd6-43a9-94af-bfa3304a39d0/backups/`; the older store folders named below (`build-vera3`, `handover-1`, `handover-2`, …) live there.
 

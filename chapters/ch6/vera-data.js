@@ -181,18 +181,7 @@ T({id:'C6J1',tier:'jupiter',title:'The 0.96c dash',tags:'Ch VI',gen:R=>({d:R.pic
  ask:{q:'Time aboard:',val:p=>p.d/0.96*0.28,unit:'years',units:['years','light-years','c','s'],dp:2},
  sol:p=>['Spaceport time: '+p.d+' ÷ 0.96 = '+F(p.d/0.96,2)+' years.','Aboard: × 0.28 (γ = 25/7) = '+F(p.d/0.96*0.28,2)+' years.'],
  insight:'7-24-25: at 0.96c a year aboard is 25/7 years outside.',wrong:'Divide by speed, then multiply by 0.28.',hint:'γ = 1/0.28 = 25/7.',snark:'The crew packed for five years. They needed under two.'}),
-T({id:'C6J2',tier:'jupiter',title:'Energy bill for 0.6c',tags:'Ch IV + VI',gen:R=>({m:R.pick([500,1000,2000])}),
- text:p=>'How much energy does it take to bring a '+p.m+' kg probe to 0.6c? Kinetic energy = (γ − 1)mc². Give exajoules (1 EJ = 10¹⁸ J).',
- vera:'Not ½mv². Not at this speed.',cards:['emc2','massgrowth'],
- ask:{q:'Energy:',val:p=>0.25*p.m*9e16/1e18,unit:'EJ',units:['EJ','J','kg','W'],alt:{J:1e18},dp:2},
- sol:p=>['γ − 1 = 0.25.','KE = 0.25 × '+p.m+' × 9×10¹⁶ = '+F(0.25*p.m*9e16/1e18,2)+'×10¹⁸ J.'],
- insight:'Near light speed, kinetic energy grows without limit as γ does.',wrong:'Use (γ − 1)mc² with γ = 1.25.',hint:'What is γ − 1 at 0.6c?',snark:'Humanity uses about 600 EJ a year. Budget accordingly.'}),
-T({id:'C6J3',tier:'jupiter',title:'Working the adding rule backwards',tags:'Ch VI',heavy:1,heavyNote:'multi-step algebra',gen:R=>R.pick([{V:0.8,v:0.5},{V:0.96,v:0.75}]),
- text:p=>'A patrol ship moves at '+p.v+'c relative to Spaceport Ferrum. The spaceport sees a smuggler (same direction, ahead) at '+p.V+'c. How fast does the patrol ship measure the smuggler?',
- vera:'Solve for the unknown speed. Carefully.',cards:['veladd'],
- ask:{q:'Smuggler speed, patrol measure:',val:p=>(p.V-p.v)/(1-p.V*p.v),unit:'c',units:['c','m/s','km','ns'],dp:3},
- sol:p=>['Need u with ('+p.v+' + u) ÷ (1 + '+p.v+'u) = '+p.V+'.','Rearranged: u = (V − v) ÷ (1 − Vv) = '+F(p.V-p.v,2)+' ÷ '+F(1-p.V*p.v,2)+' = '+F((p.V-p.v)/(1-p.V*p.v),3)+'c.'],
- insight:'Subtracting speeds uses the same rule with signs flipped.',wrong:'It isn’t V − v: divide by 1 − Vv.',hint:'Write the adding rule with u unknown, then solve.',snark:'The smuggler is faster than you think. Relatively.'}),
+
 A({id:'C6J4',tier:'preflight',title:'Stack enough boosts',tags:'Ch VI',
  text:p=>'Avi (Ledger entry 13, again): “Each stage adds 0.6c in its own frame. Stages are cheap. Fire a hundred and I MUST pass light.” Defend or concede?',
  vera:'You already lost this once. Lose it better.',
@@ -222,6 +211,90 @@ T({id:'C6J6',tier:'jupiter',title:'Lunch, party, and a fast observer',tags:'Ch V
 ];
 function p0(){return 0.5}
 const it1=items.find(i=>i.id==='C6R1');it1.predict.opts[0].t='Exactly the plain sum of the two speeds.';
+
+/* v35: 3 new creative Jupiter items for Ch VI (replacing plug-and-chug C6J2 & heavy C6J3) */
+items.push(
+ {id:'C6J2',tier:'jupiter',fmt:'tools',title:'The Muon’s Two Stories',tags:'Ch VI',
+  gen:R=>R.pick([
+    {H:10000,gam:20},{H:12000,gam:20},{H:15000,gam:25}
+  ]),
+  text:p=>'Cosmic-ray muons are created '+p.H.toLocaleString('en-US')+' m above Earth and live only 2.2 μs at rest (enough to travel 660 m at light speed) — yet they reach the ground because they move near c with Lorentz factor γ = '+p.gam+'. From the MUON’S OWN reference frame, how thick is that '+p.H.toLocaleString('en-US')+' m atmosphere?',
+  vera:'Earth says the muon’s clock slowed down. The muon disagrees about its own clock — so how did IT make the trip?',
+  cards:['timedilation','lengthcontract'],
+  ask:{q:'Atmosphere thickness measured in the muon’s frame?',val:p=>p.H/p.gam,unit:'m',alt:{km:0.001},units:['m','km','μs','c'],dp:0},
+  follow:{q:'Earth says "the muon’s clock ran slow." The muon says "my clock ran normal, the atmosphere shrank." Who is right?',
+    opts:[
+      {t:'Both are right — time dilation and length contraction are two consistent views of the exact same trip',ok:true},
+      {t:'Only Earth is right — the atmosphere can’t physically shrink'},
+      {t:'Only the muon is right — Earth’s clocks are broken'}
+    ],
+    why:'Every inertial frame agrees the muon hits the ground; they simply split the explanation between time dilation and length contraction.'},
+  sol:p=>[
+    'In the muon’s own rest frame, its lifetime is unchanged (2.2 μs, max distance 660 m), while the rushing atmosphere is length-contracted by γ = '+p.gam+'.',
+    'Contracted thickness: L′ = L ÷ γ = '+p.H.toLocaleString('en-US')+' ÷ '+p.gam+' = '+PW_VERA.fmt(p.H/p.gam,0)+' m.',
+    'Because '+PW_VERA.fmt(p.H/p.gam,0)+' m < 660 m, the muon easily reaches the ground before decaying!'
+  ],
+  insight:'Relativity is always self-consistent: what looks like time dilation in one frame looks like length contraction in the other.',
+  wrong:'Length contraction divides the proper distance by γ: L′ = L ÷ γ.',
+  hint:'In the muon’s frame, the atmosphere is rushing past at near c, so its thickness shrinks by a factor of γ.',
+  snark:'Nature doesn’t pick a favorite observer. Both stories end at the same detector.',
+  review:['timedilation','lengthcontract','postulates']},
+
+ {id:'C6J3',tier:'jupiter',fmt:'plan',title:'The Accelerating Elevator',tags:'Ch VI',
+  gen:()=>({}),
+  text:()=>'Avi is sealed inside a windowless pod with a horizontal laser aimed at the opposite wall. Use Einstein’s Equivalence Principle to build the exact thought-experiment chain proving that gravity bends light.',
+  vera:'No telescope, no star — just a closed box and a laser pointer. Put Einstein’s steps in order.',
+  steps:()=>[
+    'Accelerate the pod upward in empty space: while the horizontal laser beam crosses the cabin, the floor rises to meet it, so the beam curves downward relative to the walls',
+    'Invoke the Equivalence Principle: no experiment inside a closed pod can tell uniform upward acceleration apart from sitting still in a gravity field',
+    'Conclude that a horizontal laser beam inside a stationary pod in gravity must also bend downward'
+  ],
+  decoys:()=>[
+    'Conclude that photons must have large rest mass so Newton’s F = GMm/r² pulls them down',
+    'Conclude that light travels faster on the floor than near the ceiling'
+  ],
+  follow:{q:'If photons have ZERO rest mass, why does starlight bend when skimming past the Sun?',
+    opts:[
+      {t:'Mass curves spacetime itself, and light simply follows the straightest path through that curved geometry',ok:true},
+      {t:'Photons gain mass only when they fly near hot stars'},
+      {t:'The Sun’s magnetic field pulls on the light'}
+    ],
+    why:'General relativity replaces gravitational "pull" with curved spacetime — everything, massless light included, follows spacetime geodesics.'},
+  sol:()=>[
+    'Step 1: In an upward-accelerating cabin, the wall rises during the beam’s crossing, so the laser hits low on a curved arc.',
+    'Step 2: Equivalence Principle says acceleration and uniform gravity are locally indistinguishable.',
+    'Step 3: Therefore gravity bends light — explained by curved spacetime, not photon mass.'
+  ],
+  insight:'Einstein deduced gravitational light bending with pure thought-experiment analogy — an elevator in empty space — years before eclipses confirmed it.',
+  wrong:'Start with the accelerating pod (beam hits low), apply the Equivalence Principle, then transfer the result to gravity.',
+  hint:'What happens to a horizontal laser beam inside a rocket accelerating upward? Now swap the rocket for gravity.',
+  snark:'Einstein called that elevator his happiest thought. Not bad for a patent clerk.',
+  review:['equivalence','curvedspace','lightspeed']},
+
+ {id:'C6J7',tier:'jupiter',fmt:'argue',title:'The Headlight Speed Trap',tags:'Ch VI',
+  gen:()=>({}),
+  text:()=>'Two scout ships race head-on toward each other, each flying at 0.7c relative to Spaceport Ferrum. Ship A flashes its headlamp straight at Ship B.',
+  vera:'Ship B is rushing toward the beam at 0.7c while the beam rushes toward Ship B at 1.0c, so Ship B obviously measures that light arriving at 1.7c. Defend or concede.',
+  opts:[
+    {t:'Concede — Ship B measures the light arriving at EXACTLY 1.0c; instead of speeding up, the light shifts bluer (higher frequency)',ok:true,
+     push:'Wait — if two cars approach each other at 50 km/h, they close at 100 km/h. Why doesn’t light add the same way?'},
+    {t:'Defend — relative closing speed is 0.7c + 1.0c = 1.7c',ok:false,
+     push:'Check Einstein’s second postulate. Is there ANY observer in vacuum who measures light faster than c?'},
+    {t:'Concede — Ship B measures the light at 0.3c because their speeds subtract',ok:false,
+     push:'Light doesn’t slow down to 0.3c either! Its speed in vacuum is invariant.'}
+  ],
+  sol:()=>[
+    'Einstein’s second postulate: the speed of light in vacuum is ALWAYS c for every inertial observer, regardless of source or receiver motion.',
+    'Relativistic velocity addition gives (0.7c + c) / (1 + 0.7) = 1.7c / 1.7 = 1.0c!',
+    'The head-on motion shows up as a Doppler blueshift (higher energy photons), never as speed > c.'
+  ],
+  insight:'Add ANY speed to c with Einstein’s rule and you get c right back. Relative motion changes light’s color, never its speed.',
+  wrong:'Every inertial observer measures light in vacuum at exactly c — never 1.7c. Approaching light shifts bluer instead of faster.',
+  hint:'Plug u = 0.7c and v = 1.0c into Einstein’s velocity-addition rule, or just recall Postulate 2.',
+  snark:'You can’t outrun light, and you can’t make it hurry up by running into it.',
+  review:['postulates','veladd','lightspeed']}
+);
+
 window.PW_VERA_DATA={ch:6,part:'Clocks & Navigation',items,
  homeLine:'I’m the examiner. From where I’m standing, you’re late. Chapter VI: light’s speed, clocks that disagree, speeds that won’t add, energy that weighs something and gravity that’s really geometry, plus anything from Chapters I to V. Pick a planet.',
  certLine:'Glasses off. Clocks synced, nav live, and nobody passed light speed. Don’t let it go to your head; your head is moving relative to mine.',

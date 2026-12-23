@@ -298,13 +298,35 @@ const items=[
  ask:{q:'Work done stretching it:',val:p=>0.5*p.k*p.xL*p.xL+p.k*p.xL*(p.x-p.xL),unit:'J',units:EN,dp:2},
  sol:p=>['Up to the limit: ½·k·x_L² = '+F(0.5*p.k*p.xL*p.xL,2)+' J.','Beyond: steady force k·x_L = '+F(p.k*p.xL,0)+' N over '+F(p.x-p.xL,2)+' m = '+F(p.k*p.xL*(p.x-p.xL),2)+' J.','Total '+F(0.5*p.k*p.xL*p.xL+p.k*p.xL*(p.x-p.xL),2)+' J; the second part bends it for good and comes back as heat, not bounce.'],
  insight:'½kx² is only the stored part, and only inside the limit.',wrong:'Split it at the limit: triangle, then rectangle.',hint:'Draw force against stretch.',snark:'A triangle and a rectangle. Geometry costs fuel too.'},
-{id:'J2',tier:'jupiter',fmt:'tools',title:'Dent into heat',tags:'3.5 + Ch IV',
- gen:(R,g)=>({m:R.pick([0.1,0.2,0.5]),h:R.step(0.5,2,0.5),g}),
- text:p=>'On a Jupiter-gravity test rig (2.53 g, g = '+F(p.g,2)+' m/s²) a '+F(p.m,1)+' kg brass ball drops '+F(p.h,1)+' m into clay and stops dead. How much mechanical energy turned into heat (and dent)?',
- vera:'Mechanical energy vanished. It went somewhere. Chapter IV wants to know where.',cards:['pegrav','mechcons'],review:['pegrav','mechcons'],
- ask:{q:'Energy turned to heat:',val:p=>p.m*p.g*p.h,unit:'J',units:EN,dp:2},
- sol:p=>['All the height energy: m·g·h = '+F(p.m,1)+' × '+F(p.g,2)+' × '+F(p.h,1)+' = '+F(p.m*p.g*p.h,2)+' J.','None is left as motion or stored as spring energy.','It warms the clay and ball: the bridge to Chapter IV.'],
- insight:'Mechanical energy isn\u2019t conserved in a dent. Total energy is.',wrong:'All of the drop energy, m·g·h with Jupiter g.',hint:'What is left once the ball stops?',snark:'Nothing mechanical. Fuel, though, is gone.'},
+{id:'J2',tier:'jupiter',fmt:'tools',title:'Two Springs, One Bump',tags:'3.5',
+ gen:R=>R.pick([
+   {k:2000,E:80},{k:2500,E:100},{k:1800,E:144}
+ ]),
+ text:p=>'Each boot-landing strut has spring constant k = '+p.k+' N/m. Avi mounts TWO identical struts side-by-side in parallel under his heel (so together they act like a single spring of stiffness 2k). On a hard Jupiter touchdown, the pair absorbs '+p.E+' J of kinetic energy. How far do the struts compress?',
+ vera:'Side-by-side springs share the load. Watch the factor of 2 before you take the square root.',
+ cards:['hooke','springpe','mechcons'],
+ ask:{q:'Compression distance x?',val:p=>Math.sqrt(p.E/p.k),unit:'m',alt:{cm:100},units:['m','cm','N','J'],dp:2},
+ follow:{q:'What if Fen accidentally stacked those same two struts END-TO-END (in series) instead of side-by-side?',
+   opts:[
+     {t:'The suspension gets SOFTER (half the stiffness, k/2), so the boot compresses twice as far for the same force',ok:true},
+     {t:'The suspension gets twice as stiff, same as parallel'},
+     {t:'Stiffness doesn’t change — two springs always have the same k'}
+   ],
+   why:'In series, both springs feel the full force and both stretch, doubling the total compression for the same load.'},
+ sol:p=>{
+   const x=Math.sqrt(p.E/p.k);
+   return [
+     'Two identical springs in parallel have combined stiffness k_eff = 2k = '+(2*p.k)+' N/m.',
+     'Spring energy: E = ½ k_eff x² = ½ (2k) x² = k x².',
+     'So x² = E ÷ k = '+p.E+' ÷ '+p.k+' = '+PW_VERA.fmt(p.E/p.k,4)+' m².',
+     'Take the square root: x = '+PW_VERA.fmt(x,2)+' m ('+PW_VERA.fmt(x*100,0)+' cm).'
+   ];
+ },
+ insight:'Parallel springs add stiffness (k_eff = 2k); series springs soften it (k_eff = k/2). And in E = ½(2k)x², the ½ and 2 cancel cleanly!',
+ wrong:'Combined parallel stiffness is 2k, so E = ½(2k)x² = k x². Divide E by k and take the square root.',
+ hint:'Write E = ½ k_eff x² with k_eff = 2k. Notice the ½ and 2 cancel.',
+ snark:'Parallel = stiffer. Series = softer. Don’t let Fen wire your landing gear.',
+ review:['hooke','springpe','mechcons']},
 {id:'J3',tier:'jupiter',fmt:'tools',title:'Fast spin, wobbly gyro',tags:'3.5',
  gen:R=>({I:R.pick([0.02,0.05]),w:R.step(300,600,50),tf:R.pick([0.01,0.02,0.05])}),
  text:p=>'A gyro rotor (I = '+F(p.I,2)+' kg·m²) spins at '+p.w+' rad/s. Bearing friction drags on it with a steady '+F(p.tf,2)+' N·m. If nothing drives it, how long until it stops?',
@@ -320,6 +342,33 @@ const items=[
  sol:p=>['Frictionless: 2.5 r = '+F(2.5*p.r,2)+' m.','Extra height to pay for the loss: E ÷ (m·g) = '+p.E+' ÷ '+F(p.m*p.g,0)+' = '+F(p.E/(p.m*p.g),2)+' m.','h = '+F(2.5*p.r+p.E/(p.m*p.g),2)+' m.'],
  insight:'Friction doesn\u2019t change the top-of-loop rule, only the energy budget.',wrong:'Add the lost energy as extra height: E ÷ (m·g).',hint:'How much height buys E joules?',snark:'Height buys energy at m·g per metre. Fuel buys hints.'}
 ];
+
+/* v35: 5th Jupiter item for Ch 3.5 */
+items.push(
+ {id:'J5',tier:'jupiter',fmt:'argue',title:'The Figure-Skater Suit',tags:'3.5',
+  gen:()=>({}),
+  text:()=>'Avi spins freely in zero-g with his arms out, then pulls his arms tight to his chest. His moment of inertia I drops to half, so his spin rate ω doubles.',
+  vera:'Angular momentum is conserved and no thruster fired, so his rotational kinetic energy stayed the exact same too. Defend or concede.',
+  opts:[
+    {t:'Concede — his rotational kinetic energy DOUBLES; the extra energy came from his muscles pulling his arms inward',ok:true,
+     push:'No outside force, no thruster — how can energy appear out of nowhere inside an isolated suit?'},
+    {t:'Defend — conserved angular momentum automatically means conserved kinetic energy',ok:false,
+     push:'Check the formula: KE = ½ I ω². Cut I in half and double ω — what happens to ω²?'},
+    {t:'Concede — his rotational kinetic energy drops to half because his arms got smaller',ok:false,
+     push:'Halving I cuts KE by 2, but doubling ω multiplies ω² by 4. Check the product.'}
+  ],
+  sol:()=>[
+    'Angular momentum L = Iω stays constant: I → ½ I and ω → 2ω.',
+    'Rotational kinetic energy is KE = ½ I ω² = ½ (½ I)(2ω)² = 2 × (½ I ω²) — it DOUBLES!',
+    'Energy wasn’t created from nothing: Avi’s arms did positive mechanical work pulling inward against the outward centrifugal pull.'
+  ],
+  insight:'Conserving angular momentum (Iω) does NOT conserve rotational energy (½ Iω²). Pulling mass inward always pumps work into the spin.',
+  wrong:'Plug ½ I and 2ω into ½ I ω²: you get ½ × (½) × 4 = 2× the energy. Your muscles supplied that extra work!',
+  hint:'Test ½ I ω² with I → ½ and ω → 2. Where does the difference come from?',
+  snark:'Momentum is conserved automatically; kinetic energy makes you pay for it in muscle.',
+  review:['angmom','rotke','inertia','work']}
+);
+
 window.PW_VERA_DATA={ch:10,part:'Gyros & Suspension',items,
  homeLine:'I\u2019m the examiner. You\u2019re the pilot, allegedly. Chapter 3.5: energy, circles, springs and spin, plus anything from Chapters I to III I feel like. Pick a planet.',
  certLine:'Landed, leaned, bounced and turned on nothing. That\u2019s flying. I\u2019m almost impressed. Almost.'};
