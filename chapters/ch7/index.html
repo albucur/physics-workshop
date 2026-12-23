@@ -28,7 +28,7 @@
 <div class="wrap">
  <div class="top"><a class="back" href="../../index.html">◀ Workshop</a>
   <h1 class="hd"><small>HOLO-FILE VII · THE LAW OF QUANTUM</small>Pick a file</h1></div>
- <p class="lead">Chapter VII: atoms turn out to have insides, light comes in packets, electrons take the stairs, nobody gets to know everything and empty space has holes in it. Two systems: <span class="chip">IMAGING SUITE</span> <span class="chip">QUANTUM CHIPS</span>. Seven files, any order (VII.2 and VII.7 are STRETCH). Each brings a part online: <b>VII.1</b> Beam Sensor, <b>VII.2</b> X-ray Imager, <b>VII.3</b> Scatter Radar, <b>VII.4</b> Photocell Skin, <b>VII.5</b> Level-Logic Chip, <b>VII.6</b> Probability Engine, <b>VII.7</b> Track Camera.</p>
+ <p class="lead">Chapter VII: atoms turn out to have insides, light comes in packets, electrons take the stairs, and nobody gets to know everything. Two systems: <span class="chip">IMAGING SUITE</span> <span class="chip">QUANTUM CHIPS</span>. Six files, any order (VII.2 is STRETCH). Each brings a part online: <b>VII.1</b> Beam Sensor, <b>VII.2</b> X-ray Imager, <b>VII.3</b> Scatter Radar, <b>VII.4</b> Photocell Skin, <b>VII.5</b> Level-Logic Chip, <b>VII.6</b> Probability Engine.</p>
  <div class="subs" id="subs"></div>
  <div id="va-tile-slot"></div>
 </div>
@@ -42,8 +42,7 @@ const SUBS=[
  {n:3,t:'Shooting Gallery',who:'Rutherford · Geiger · Marsden',q:'Tiny bullets at gold foil, flashes counted in the dark, and a few that bounce straight back. Plus the author, a motorcycle and a very loud lord.',href:'f3/index.html',img:'../../assets/art/ch7/p21.jpg',state:'play'},
  {n:4,t:'The Packet Law',who:'Jeans · Planck · Einstein · Compton',q:'By 1900’s rules, opening an oven should blast you with X-rays. Planck’s packets fix it; Einstein’s other 1905 paper makes them real.',href:'f4/index.html',img:'../../assets/art/ch7/p28.jpg',state:'play'},
  {n:5,t:'Bohr’s Atom and the Shell Game',who:'Bohr · Balmer · Pauli',q:'The atom should collapse in a hundred-millionth of a second. A slow-talking Dane fixes it with stairs. Also: cowboy films and the Avi effect.',href:'f5/index.html',img:'../../assets/art/ch7/p35.jpg',state:'play'},
- {n:6,t:'Waves, Odds and the Ghost Orbit',who:'de Broglie · Schrödinger · Heisenberg · Bohr · Einstein',q:'Electrons are waves, nobody gets to know everything, and in Brussels Einstein builds a box to break it. Bohr doesn’t sleep.',href:'f6/index.html',img:'../../assets/art/ch7/p45.jpg',state:'play'},
- {n:7,t:'Holes in Nothing',who:'Dirac · Anderson',q:'Particles that move toward you when you push them, an ocean in empty space, and a bubble that turns out to be real.',href:'f7/index.html',img:'../../assets/art/ch7/p52.jpg',state:'play',stretch:true}];
+ {n:6,t:'Waves, Odds and the Ghost Orbit',who:'de Broglie · Schrödinger · Heisenberg · Bohr · Einstein',q:'Electrons are waves, nobody gets to know everything, and in Brussels Einstein builds a box to break it. Bohr doesn’t sleep.',href:'f6/index.html',img:'../../assets/art/ch7/p45.jpg',state:'play'}];
 const c2=PW_STORE.chapter(7),subs=c2.subs||{},toy=c2.toy||{},ftb=c2.ft||{};
 const g=document.getElementById('subs');
 const doneOf=s=>!!subs[s.n];
@@ -55,7 +54,8 @@ SUBS.forEach(s=>{
   '<span class="btn primary go">'+(doneOf(s)?'DONE ✓  REPLAY':'PLAY')+'</span>';
  g.appendChild(a)});
 /* VERA ASKS tile (shared: assets/js/vera-tile.js) */
-PW_VERA_TILE(7,'VII',7,'va-tile-slot');
+PW_VERA_TILE(7,'VII',6,'va-tile-slot');
+if(PW_STORE.getBoosters&&PW_STORE.getBoosters()){const b=document.createElement('p');b.style.cssText='margin:14px 0 0;text-align:center;font-size:0.875rem;color:var(--amber)';b.innerHTML='Experimental Bay active: <a href="../../boosters/b1/index.html" style="color:var(--amber);font-weight:700">Booster 1 · Holes in Nothing (Antimatter) ›</a>';document.getElementById('va-tile-slot').after(b)}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script>
 <script>window.PW_ARCH_CH=7;</script>

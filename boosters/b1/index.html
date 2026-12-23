@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Booster 1 — Holes in Nothing</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="../../chapters/ch7/ch7.css">
+<link rel="stylesheet" href="../boosters.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ Experimental Bay</a>
+  <h1 class="hd"><small>SUIT BOOSTER 1 · ANTIMATTER</small>Holes in Nothing <span class="chip booster">BOOSTER</span></h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · TOY<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · FIELD TEST<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="patch">4 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">The bubble in the sea</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: the toy ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Track Reader</h2>
+  <p class="lead">Ten cloud-chamber photographs, three minutes. Each track curls in the magnet. Calibration photo first: here's an electron. Then label every track, and find the moments where light turned into a pair.</p>
+  <div id="track-root"></div>
+  <div class="drum"><div class="em">🥁</div><div><b>Drummer's tie-in.</b> Reading a drum chart: same notes, opposite stickings, and you can tell which hand played them by which way the accents lean.</div></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Energy Budget <span class="chip">BUDGET BUILD</span></h2>
+  <div class="ftscen">The lab wants to make electron-positron pairs from light. Pick a gamma source that can actually do it, and say where the leftover energy goes. Then the reverse: power a 10-watt lamp for one minute with annihilations. How many pairs?</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · Booster 1 · Holes in Nothing</h2>
+  <div class="patch">
+   <div class="pn"><h3>vB1.1 — DIRAC: THE RELATIVISTIC ELECTRON</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>An electron equation with relativity built in (electron spin comes out free).</li>
+    <li><span class="tag dep">KNOWN ISSUE</span>Negative-energy "donkey" electrons. Patch: empty space is a full sea of them; a hole = a positive particle.</li></ul></div>
+   <div class="pn"><h3>vB1.2 — ANDERSON: THE POSITRON IS REAL</h3><ul>
+    <li><span class="tag new">CONFIRMED</span>Cloud chamber in a magnet: tracks curling both ways, same mass. Light → pair; pair → light (E = mc², VI.3).</li>
+    <li><span class="tag note">LATER PATCH</span>The infinite sea is no longer needed: positrons are simply holes in empty space.</li></ul></div>
+   <div class="pn"><h3>vB1.3 — ANTIPROTON (1955) AND ANTINEUTRON (1956)</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Berkeley's accelerator: antiprotons, about one every six minutes of beam. Then antineutrons.</li>
+    <li><span class="tag note">OPEN CASE</span>Is the universe all one kind? Is a far galaxy made of antimatter?</li>
+    <li><span class="tag new">INSTALLED</span>TRACK CAMERA Mk I: helmet-side experimental hardpoint. Win the toy to bring it online.</li></ul></div>
+  </div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">TRACK CAMERA Mk I · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow">
+   <a class="btn" href="../index.html" style="text-decoration:none">◀ Experimental Bay</a>
+   <a class="btn primary" href="../b2/index.html" style="text-decoration:none">Next: Booster 2 — The Looking-Glass Zoo ▶</a>
+  </div>
+ </section>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script>window.PW_BOOSTER_ID='b1';window.PW_BOOSTER_CARD=['TRACK CAMERA Mk I','Track Camera Mk I online: experimental hardpoint active on the helmet.','Finish the Track Reader toy to bring Track Camera Mk I online.'];(function(){var p=document.getElementById('part-ic');if(p)p.innerHTML=PW_ICON('atom')})()</script>
+<script src="../boosterlib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>PW_BOOSTER.page()</script>
+</body>
+</html>

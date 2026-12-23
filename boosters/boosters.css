@@ -1,0 +1,27 @@
+/* Suit Boosters — Experimental Bay (amber off-spec theme over shared.css / ch7.css) */
+.chip.booster{background:rgba(255,184,74,.18);color:var(--amber);border:1px solid rgba(255,184,74,.6);font:800 0.6875rem var(--head);letter-spacing:.14em;padding:2px 8px;border-radius:6px;display:inline-block;vertical-align:middle}
+.bay-banner{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(160deg,rgba(45,28,8,.72),rgba(16,12,26,.9));border:1.5px solid rgba(255,184,74,.55);border-radius:14px;padding:12px 16px;margin-bottom:16px;color:#f5dfba}
+.bay-banner b.vtag{font:800 0.6875rem var(--head);letter-spacing:.14em;background:var(--amber);color:#1d1100;padding:2px 7px;border-radius:5px;margin-right:6px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.bgrid{grid-template-columns:1fr}}
+.bcard{display:flex;flex-direction:column;background:linear-gradient(165deg,#1d172c,#0d1226);border:2px solid rgba(255,184,74,.45);border-radius:16px;padding:12px;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.bcard:hover,.bcard:focus-visible{border-color:var(--amber);box-shadow:0 0 22px rgba(255,184,74,.25)}
+.bcard.done{border-color:var(--ok);box-shadow:0 0 18px rgba(93,255,176,.18)}
+.bcard .imgwrap{aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-bottom:10px;background:#070d1d}
+.bcard .imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
+.bcard .bcode{font:800 0.6875rem var(--head);letter-spacing:.16em;color:var(--amber)}
+.bcard h3{margin:4px 0 4px;font:800 1.0625rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.bcard .who{color:#c9b492;font-size:0.75rem;margin:0 0 6px}
+.bcard .hook{color:#d8e3f8;font-size:0.875rem;line-height:1.4;margin:0 0 12px;flex:1}
+.bcard .bfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.bcard .bpart{font-size:0.75rem;color:var(--dim)}
+/* Booster Referee cards inside B2 */
+.bref-card{background:var(--panel);border:2px solid rgba(255,184,74,.4);border-radius:14px;padding:14px;margin-bottom:14px}
+.bref-card.done{border-color:var(--ok)}
+.bref-card h3{margin:0 0 6px;font:800 1rem var(--head);letter-spacing:.08em;color:var(--amber)}
+.bref-card .opts{display:grid;gap:8px;margin:10px 0}
+.bref-card .opt{text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid #2b4275;background:#0c1836;color:var(--ink);cursor:pointer;font-size:0.9375rem;line-height:1.35}
+.bref-card .opt:hover:not(:disabled){border-color:var(--amber)}
+.bref-card .opt.right{border-color:var(--ok);background:rgba(93,255,176,.14);color:#e9fff4}
+.bref-card .opt.wrong{border-color:#ff6b6b;background:rgba(255,107,107,.14)}
+.bref-card .reveal{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(59,227,255,.08);border-left:3px solid var(--amber);font-size:0.9rem;line-height:1.45}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Booster 2 — The Looking-Glass Zoo</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="../../chapters/ch8/ch8.css">
+<link rel="stylesheet" href="../boosters.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ Experimental Bay</a>
+  <h1 class="hd"><small>SUIT BOOSTER 2 · MESONS · PARITY · 137 · THE ZOO</small>The Looking-Glass Zoo <span class="chip booster">BOOSTER</span></h1>
+ </div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · STORY</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · MIRROR TEST<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="field" id="tab-ft">3 · ZOO RANGER<span class="stars" id="ft-stars"></span><small>OPTIONAL</small></button>
+  <button class="tab" data-s="ref" id="tab-ref">4 · BOOSTER REFEREE</button>
+  <button class="tab" data-s="patch">5 · PATCH NOTES</button>
+ </nav>
+
+ <section class="sec" id="s-story">
+  <h2 class="hd">Mesons, mirrors and the number 137</h2>
+  <div class="panels" id="panels"></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">Next: Mirror Test ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Toy: Mirror Test</h2>
+  <p class="lead">Four experiments, each next to its mirror twin. Decide whether nature plays fair in the mirror — and watch Wu’s frozen cobalt atoms break the rule.</p>
+  <div id="mirror-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="field">Field Test: Zoo Ranger (optional) ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-field" hidden>
+  <h2 class="hd">Field Test: Zoo Ranger <span class="chip">CLASSIFY</span></h2>
+  <div class="ftscen">Cosmic rays and accelerators flooded the lab with new particles: muons, pions, kaons, lambdas, sigmas, xis. Sort the enclosures by mass, mark who lives forever alone in empty space, and spot the forged card.</div>
+  <div id="ft-root"></div>
+  <div class="nextrow"><button class="btn primary" data-go="ref">Booster Referee ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-ref" hidden>
+  <h2 class="hd">Booster Referee · Two Off-Spec Rulings</h2>
+  <p class="lead">Moved out of Chapter IX’s Core court into the Experimental Bay. Call the ruling Nature overturned in each case.</p>
+  <div id="bref-root"></div>
+  <div id="bref-done"></div>
+  <div class="nextrow"><button class="btn primary" data-go="patch">Patch notes ▶</button></div>
+ </section>
+
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · Booster 2 · The Looking-Glass Zoo</h2>
+  <div class="patch">
+   <div class="pn"><h3>vB2.1 — YUKAWA’S MESON (1935) &amp; THE MUON MIX-UP</h3><ul>
+    <li><span class="tag new">NEW FEATURE</span>Short-range nuclear glue requires a middle-weight carrier (~200–300 electron masses).</li>
+    <li><span class="tag note">PLOT TWIST</span>Cosmic rays first turned up the muon (ignores nuclei); Powell’s mountain emulsions found Yukawa’s pion in 1947.</li></ul></div>
+   <div class="pn"><h3>vB2.2 — PARITY VIOLATION (LEE, YANG &amp; WU, 1957)</h3><ul>
+    <li><span class="tag dep">OVERTURNED</span>Mirror symmetry for the weak force. Frozen cobalt-60 nuclei aligned in a magnet shoot more beta electrons out one pole than the other.</li></ul></div>
+   <div class="pn"><h3>vB2.3 — 137 &amp; THE PARTICLE ZOO</h3><ul>
+    <li><span class="tag note">OPEN CASE</span>137 (fine-structure constant): measured, not deduced from pure arithmetic.</li>
+    <li><span class="tag note">OPEN CASE</span>Light, middle, and heavy particle families — a pattern waiting for quarks.</li></ul></div>
+  </div>
+  <div class="pcard" id="part-card">
+   <div class="pic" id="part-ic"></div>
+   <div><b class="hd">LOOKING-GLASS LOG · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div>
+  </div>
+  <div class="nextrow">
+   <a class="btn" href="../b1/index.html" style="text-decoration:none">◀ Booster 1</a>
+   <a class="btn primary" href="../b3/index.html" style="text-decoration:none">Next: Booster 3 — The Unfinished Blueprints ▶</a>
+  </div>
+ </section>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script>window.PW_BOOSTER_ID='b2';window.PW_BOOSTER_CARD=['LOOKING-GLASS LOG','Booster 2 online: antimatter8, parity & zoo cards decrypted in Source Code.','Finish the Mirror Test toy to mark Booster 2 complete.'];(function(){var p=document.getElementById('part-ic');if(p)p.innerHTML=PW_ICON('core')})()</script>
+<script src="../boosterlib.js"></script>
+<script src="story.js"></script>
+<script src="toys.js"></script>
+<script src="field.js"></script>
+<script>
+/* Booster Referee: moved IX.2 rulings 9.6 (The number 137) and 9.7 (Left and right) */
+(function(){
+ const R=[
+  {v:'B2.1',t:'THE NUMBER 137',a:'A beautiful number must be something you can work out by pure thinking.',
+   d:['Numbers in physics never change when measured again.','Only astronomers are allowed to study it.'],
+   r:'The number is measured, not argued. When the measurement moved, the “proof” had to move too, and that is how you know it was not a proof.',
+   extra:'<b>VERA:</b> Being famous does not make your arithmetic true. It just makes it louder.<br><b>GEO (HOLO):</b> (glitch laugh) We wrote a joke paper about it. The joke aged better than the theory.'},
+  {v:'B2.2',t:'LEFT AND RIGHT',a:'Nature cannot tell left from right; a mirror-world would behave exactly the same.',
+   d:['Spinning things always spin left.','Cobalt is magnetic, so it doesn’t count.'],
+   scope:'It had been checked for gravity and electricity. Nobody had checked the force that makes some atoms fall apart.',
+   r:'Spinning cobalt atoms shot more particles one way than the other. Nature can tell. Is a mirror-image game still a fair game? Not this one. Chien-Shiung Wu ran the test.'}
+ ];
+ const root=document.getElementById('bref-root'),doneBox=document.getElementById('bref-done');
+ let called=0,right=0;
+ R.forEach((r,i)=>{
+  const card=document.createElement('div');card.className='bref-card';card.id='bref-'+i;
+  const opts=[r.a].concat(r.d);
+  card.innerHTML='<h3>'+r.v+' · '+r.t+'</h3>'+(r.scope?'<p class="lead" style="margin:0 0 8px">'+r.scope+'</p>':'')+'<p style="margin:0 0 6px;color:var(--dim);font-size:0.875rem">Which old assumption did Nature overturn?</p><div class="opts"></div><div class="reveal" hidden><b>RULING:</b> '+r.r+(r.extra?'<div style="margin-top:8px">'+r.extra+'</div>':'')+'</div>';
+  const obox=card.querySelector('.opts');
+  opts.forEach(txt=>{
+   const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;
+   b.onclick=()=>{
+    if(card.classList.contains('done'))return;
+    card.classList.add('done');called++;
+    const ok=(txt===r.a);if(ok)right++;
+    obox.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===r.a)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    card.querySelector('.reveal').hidden=false;
+    if(called===R.length){
+     PW_STORE.setBooster('b2',{ref:right});
+     doneBox.innerHTML='<div class="box"><p class="ok"><b>BOOSTER REFEREE COMPLETE</b> ('+right+'/2 called)</p><div class="vsay"><b>VERA</b>Referees do not take sides. They take measurements — even when the mirror breaks.</div></div>';
+    }
+   };
+   obox.appendChild(b);
+  });
+  root.appendChild(card);
+ });
+})();
+PW_BOOSTER.page();
+</script>
+</body>
+</html>

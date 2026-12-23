@@ -10,7 +10,14 @@ window.PW_SAVE=(function(){
  function encode(p,t){p=p||PW_STORE.raw();t=t==null?Math.floor(Date.now()/1000):t;const body='PWS1.'+b64e(JSON.stringify(canon({v:1,t:t,p:p})));return body+'.'+crc32(body)}
  function clean(v,depth){if(typeof v==='boolean')return v;if(typeof v==='number')return isFinite(v)?v:undefined;
    if(v&&typeof v==='object'&&!Array.isArray(v)&&depth<6){const o={};for(const k in v){const c=clean(v[k],depth+1);if(c!==undefined)o[k]=c}return o}return undefined}
- function cleanP(p){const out={};if(p&&p.ch&&typeof p.ch==='object'){out.ch={};for(const k in p.ch){if(/^([1-9]|1[01])$/.test(k)){const c=clean(p.ch[k],1);if(c)out.ch[k]=c}}}return out}
+ function cleanP(p){
+  const out={};
+  if(p&&p.ch&&typeof p.ch==='object'){out.ch={};for(const k in p.ch){if(/^([1-9]|1[01])$/.test(k)){const c=clean(p.ch[k],1);if(c)out.ch[k]=c}}}
+  if(p&&p.boosters&&typeof p.boosters==='object'){out.boosters={};for(const k of ['b1','b2','b3']){if(p.boosters[k]){const c=clean(p.boosters[k],1);if(c)out.boosters[k]=c}}}
+  if(p&&p.game&&typeof p.game==='object'){const c=clean(p.game,1);if(c)out.game=c}
+  if(p&&typeof p.v34Core87==='boolean')out.v34Core87=p.v34Core87;
+  return out;
+ }
  function decode(text){
   if(!text||!String(text).trim())return {ok:false,err:'empty'};
   let s=String(text).normalize('NFKC').replace(/[\s\u00a0\u200b-\u200d\u2060\ufeff]+/g,'').replace(/[\u2010-\u2015\u2212]/g,'-');
@@ -26,7 +33,7 @@ window.PW_SAVE=(function(){
  }
  function merge(a,b){if(typeof b==='boolean')return !!a||b;if(typeof b==='number')return typeof a==='number'?Math.max(a,b):b;
   if(b&&typeof b==='object'){const o=Object.assign({},(a&&typeof a==='object')?a:{});for(const k in b)o[k]=merge(o[k],b[k]);return o}return a===undefined?b:a}
- function files(p){const L=[];const ch=(p&&p.ch)||{};Object.keys(ch).sort((a,b)=>a-b).forEach(n=>{const c=ch[n]||{};if(+n===1&&c.built)L.push('I.1');const s=c.subs||{};Object.keys(s).sort((a,b)=>a-b).forEach(k=>{if(s[k])L.push(ROMAN[n]+'.'+k)})});return L}
+ function files(p){const L=[];const ch=(p&&p.ch)||{};Object.keys(ch).sort((a,b)=>a-b).forEach(n=>{const c=ch[n]||{};if(+n===1&&c.built)L.push('I.1');const s=c.subs||{};Object.keys(s).sort((a,b)=>a-b).forEach(k=>{if(s[k])L.push(ROMAN[n]+'.'+k)})});const bs=(p&&p.boosters)||{};['b1','b2','b3'].forEach((k,i)=>{if(bs[k]&&bs[k].done)L.push('B'+(i+1))});return L}
  function diff(before,after){const b=files(before);return files(after).filter(x=>b.indexOf(x)<0)}
  function partsOnline(p){let k=0;const save=PW_STORE.raw();PW_STORE.write(p);k=PW_STORE.partsOnline();PW_STORE.write(save);return k}
  return {encode,decode,merge,diff,files,crc32,canon,partsOnline,b64e,b64d};

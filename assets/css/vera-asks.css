@@ -211,3 +211,6 @@ img[data-zoom]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .va-rules li.lockd{opacity:.6}
 .va-rules .dot.preflight{background:#5dffb0}
 .va-tile .pls .pl.lockd{border-style:dashed;opacity:.6}
+
+/* v34: Suit Boosters badge in Vera Asks */
+.va-bbadge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;font:800 0.625rem var(--head);letter-spacing:.14em;background:rgba(255,184,74,.2);color:var(--amber);border:1px solid rgba(255,184,74,.65);vertical-align:2px}

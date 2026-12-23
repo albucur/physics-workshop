@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Booster 3 — The Unfinished Blueprints</title>
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="../../chapters/ch9/ch9.css">
+<link rel="stylesheet" href="../boosters.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="../index.html">◀ Experimental Bay</a><h1 class="hd"><small>SUIT BOOSTER 3 · FUTURE LAB ARCHIVE</small>The Unfinished Blueprints <span class="chip booster">BOOSTER</span></h1></div>
+ <nav class="tabs">
+  <button class="tab on" data-s="story">1 · BLUEPRINTS</button>
+  <button class="tab" data-s="toy" id="tab-toy">2 · SIGN-OFF<span class="stars" id="toy-stars"></span></button>
+  <button class="tab" data-s="patch">3 · PATCH NOTES</button>
+ </nav>
+ <section class="sec" id="s-story">
+  <div class="vsay"><b>VERA</b>Every file so far ended with a stamp. These four do not. Nobody has finished them. Not Newton, not Einstein, not Geo.</div>
+  <div class="cap"><p class="ln s-g"><b>GEO (HOLO)</b> Especially not Geo. I left a few on purpose. Somebody has to have fun.</p></div>
+  <p class="lead">All four are modern frontier physics, beyond the Core suit. Tap a blueprint to open it.</p>
+  <div class="bps" id="bps"></div>
+  <div class="cap box" id="bpview" hidden></div>
+  <div class="nextrow"><button class="btn primary" data-go="toy">The sign-off ▶</button></div>
+ </section>
+ <section class="sec" id="s-toy" hidden>
+  <h2 class="hd">Double sign-off</h2>
+  <div id="geo"></div>
+  <h2 class="hd" style="margin-top:18px">Avi’s card: UNDECRYPTED</h2>
+  <div class="vsay"><b>VERA</b>One hundred sixty-nine laws decoded. This one is not decoded because nobody has decoded it. Pick one.</div>
+  <div id="closer"></div>
+ </section>
+ <section class="sec" id="s-patch" hidden>
+  <h2 class="hd">Patch notes · Booster 3 · The Unfinished Blueprints</h2>
+  <div class="patch"><div class="pn"><h3>vB3.∞ — OPEN</h3><ul>
+   <li><span class="tag note">NOTE</span>QUANTUM GRAVITY · DARK MATTER · ARROW OF TIME · COLD FUSION. Status: OPEN / UNDECRYPTED.</li>
+   <li><span class="tag fix">RULE</span>Big claims welcome. Bring a second lab.</li>
+   <li><span class="tag new">INSTALLED</span>AVI’S CARD: titled with his pick, signed AVI, filed OPEN.</li>
+   <li><span class="tag note">NEXT</span>You.</li></ul></div></div>
+  <div class="pcard" id="part-card"><div class="pic" id="part-ic"></div><div><b class="hd">UNDECRYPTED CARD · <span id="part-state">OFFLINE</span></b><span id="part-msg"></span></div></div>
+  <div class="nextrow">
+   <a class="btn" href="../b2/index.html" style="text-decoration:none">◀ Booster 2</a>
+   <a class="btn primary" href="../../index.html" style="text-decoration:none">Back to the Workshop ▶</a>
+  </div>
+ </section>
+</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script>
+window.PW_BOOSTER_ID='b3';
+window.PW_BOOSTER_CARD=['UNDECRYPTED CARD','Filed. Open. Bring data.','Pick a frontier problem, take your first swing and stamp your card.'];
+(function(){var p=document.getElementById('part-ic');if(p)p.innerHTML=PW_ICON('atom')})();
+/* Minimal CH9 adapter for closer.js pointing at ../../assets/art/ch9/ */
+window.CH9=(function(){
+ const ART='../../assets/art/ch9/';
+ function el(t,a,h){const e=document.createElement(t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+ const WHO={n:'',a:'AVI',v:'VERA',g:'GEO (HOLO)'};
+ function lines(ls){return ls.map(l=>'<p class="ln s-'+l[0]+'">'+(WHO[l[0]]?'<b>'+WHO[l[0]]+'</b> ':'')+l[1]+'</p>').join('')}
+ function panel(p){const d=el('article',{class:'panel'});const art=el('div',{class:'art-placeholder has-img'});const im=new Image();im.src=ART+p.img;im.alt=p.alt||'';art.appendChild(im);d.appendChild(art);const c=el('div',{class:'cap'},lines(p.lines||[]));d.appendChild(c);return d}
+ function win(){PW_STORE.setBooster('b3',{done:true});window.dispatchEvent(new CustomEvent('pw-built'))}
+ function btn(parent,txt,cls,fn){const b=el('button',{class:'btn '+(cls||''),type:'button'},txt);b.onclick=fn;parent.appendChild(b);return b}
+ return {ART,el,btn,lines,panel,win,stars:n=>'★'.repeat(n)+'☆'.repeat(3-n),glitch:()=>{}};
+})();
+</script>
+<script src="../boosterlib.js"></script>
+<script src="closer.js"></script>
+<script>PW_BOOSTER.page()</script>
+</body>
+</html>

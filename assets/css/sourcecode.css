@@ -168,3 +168,7 @@ html.sc-lock,html.sc-lock body{overflow:hidden}
 .mh::before{content:"\0192";font:italic 800 .875rem/1 serif}
 .mh::after{content:"";position:absolute;inset:-8px}
 .mh:active{transform:scale(.94);filter:brightness(1.25)}
+
+/* v34: Suit Boosters badge on Source Code cards */
+.sc-bbadge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;font:800 0.5625rem var(--head);letter-spacing:.12em;background:rgba(255,184,74,.2);color:var(--amber);border:1px solid rgba(255,184,74,.65);vertical-align:1px}
+.sc-card.is-booster{border-color:rgba(255,184,74,.55)}

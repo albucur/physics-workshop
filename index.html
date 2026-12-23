@@ -118,6 +118,35 @@
  #demobtn{color:#2a1a00;background:#ffb84a;border-radius:8px;font-weight:800;letter-spacing:.1em}#demobtn[hidden],#demobtn[hidden]+.demosep{display:none}
  @media(max-width:900px){header{flex-wrap:wrap;align-items:flex-start}header .hbtns{flex-wrap:wrap}}
  .how{margin-top:14px;color:var(--dim);font-size:0.8125rem;text-align:center}
+ /* v34: in-world CORE SUIT | SUIT + BOOSTERS hardware switch & Experimental Bay */
+ .bench-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+ .bench-hd h2{margin:0!important}
+ .b-switch{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:#070d1e;border:1.5px solid #283b66}
+ .b-switch button{border:0;background:transparent!important;color:#8aa2cf;box-shadow:none;font:800 0.6875rem var(--head);letter-spacing:.1em;padding:6px 10px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s}
+ .b-switch button[aria-pressed="true"]{background:#163368!important;color:#fff;box-shadow:inset 0 0 0 1px rgba(59,227,255,.55)}
+ .b-switch button#bs-boost[aria-pressed="true"]{background:rgba(255,184,74,.24)!important;color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,184,74,.8)}
+ .b-switch .led{width:7px;height:7px;border-radius:50%;background:#3a4663;box-shadow:none;transition:all .2s}
+ .b-switch button#bs-boost[aria-pressed="true"] .led{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+ .b-switch .offspec{font:800 0.5625rem var(--head);letter-spacing:.14em;color:#1d1100;background:var(--amber);padding:2px 6px;border-radius:5px;margin:0 4px 0 2px}
+ .b-switch .offspec[hidden]{display:none}
+ .suit .b-hp{display:none;fill:rgba(255,184,74,.24);stroke:var(--amber);stroke-width:1.6;filter:drop-shadow(0 0 5px rgba(255,184,74,.8))}
+ .suit .b-hp.on{display:inline}
+ .ebay{margin-top:14px;padding:14px;border-radius:14px;border:2px solid rgba(255,184,74,.55);background:linear-gradient(160deg,rgba(42,26,8,.55),rgba(12,16,34,.92));box-shadow:0 0 24px rgba(255,184,74,.14)}
+ .ebay[hidden]{display:none}
+ .ebay-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+ .ebay-hd h2{margin:0;font:800 0.9375rem var(--head);letter-spacing:.14em;color:var(--amber)}
+ .ebay-hd a{font:800 0.75rem var(--head);letter-spacing:.1em;color:var(--amber);text-decoration:none;border:1px solid rgba(255,184,74,.5);padding:4px 10px;border-radius:8px}
+ .ebay-vera{margin:0 0 12px;font-size:0.8125rem;color:#ead7b7}.ebay-vera b{font:800 0.625rem var(--head);letter-spacing:.14em;background:var(--amber);color:#1d1100;padding:2px 6px;border-radius:5px;margin-right:6px}
+ .ebay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ @media(max-width:720px){.ebay-grid{grid-template-columns:1fr}}
+ .ebcard{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);background:rgba(8,14,32,.85);border:1.5px solid rgba(255,184,74,.42);transition:border-color .2s,box-shadow .2s}
+ .ebcard:hover,.ebcard:focus-visible{border-color:var(--amber);box-shadow:0 0 16px rgba(255,184,74,.25)}
+ .ebcard.done{border-color:var(--ok)}
+ .ebcard .ebtop{display:flex;align-items:center;justify-content:space-between;gap:6px;font:800 0.6875rem var(--head);letter-spacing:.14em;color:var(--amber)}
+ .ebcard.done .ebtop .ebst{color:var(--ok)}
+ .ebcard b{font:800 0.875rem var(--head);letter-spacing:.05em;text-transform:uppercase;color:#fff}
+ .ebcard small{font-size:0.75rem;color:#b8c7e4;line-height:1.35}
+
 </style>
 </head>
 <body>
@@ -132,6 +161,11 @@
 
  <section class="wall" aria-label="Blueprint wall">
   <div class="grid" id="grid"></div>
+  <section class="ebay" id="booster-bay" hidden aria-label="Experimental Bay — Suit Boosters">
+   <div class="ebay-hd"><h2 class="hd">EXPERIMENTAL BAY — SUIT BOOSTERS</h2><a href="boosters/index.html">OPEN BAY ›</a></div>
+   <p class="ebay-vera"><b>VERA</b>Flight-certified without these. Open at your own curiosity.</p>
+   <div class="ebay-grid" id="ebay-grid"></div>
+  </section>
  </section>
 
  <section class="bench" aria-label="Suit progress">
@@ -152,9 +186,22 @@
    <g class="m" data-m="rwheel"><circle cx="60" cy="99" r="6.2"/><path d="M60 93v12M54 99h12" fill="none"/></g>
    <g class="m" data-m="pbank"><rect x="44.5" y="124" width="9" height="6" rx="1.5"/><rect x="44.5" y="132" width="9" height="6" rx="1.5"/><rect x="44.5" y="140" width="9" height="6" rx="1.5"/><rect x="66.5" y="124" width="9" height="6" rx="1.5"/><rect x="66.5" y="132" width="9" height="6" rx="1.5"/><rect x="66.5" y="140" width="9" height="6" rx="1.5"/></g>
    <g class="m" data-m="zvisor"><rect x="46" y="27" width="28" height="7" rx="3.5"/><circle cx="68" cy="30.5" r="2.6"/></g>
+   <!-- v34: Experimental / Booster hardpoint layer (Track Camera Mk I pod + off-spec amber rings) -->
+   <g class="b-hp" id="b-hp">
+    <rect x="76" y="16" width="8" height="10" rx="2"/><circle cx="80" cy="21" r="2.2"/>
+    <circle cx="60" cy="24" r="19.5" fill="none" stroke-dasharray="4 3"/>
+    <circle cx="60" cy="75" r="13" fill="none" stroke-dasharray="3 3"/>
+   </g>
   </svg>
   <div class="prog">
-   <h2 class="hd">Suit status</h2>
+   <div class="bench-hd">
+    <h2 class="hd">Suit status</h2>
+    <div class="b-switch" id="b-switch" role="group" aria-label="Suit build mode">
+     <button type="button" id="bs-core" aria-pressed="true">CORE SUIT</button>
+     <button type="button" id="bs-boost" aria-pressed="false"><span class="led" aria-hidden="true"></span>SUIT + BOOSTERS</button>
+     <span class="offspec" id="bs-led" hidden>OFF-SPEC</span>
+    </div>
+   </div>
    <div class="segs" id="segs"></div>
    <p id="ptxt"></p>
    <div class="mods" id="mods" aria-label="New suit modules"></div>
@@ -229,7 +276,7 @@
    d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});
    grid.appendChild(d);
   });
-  if(window.PW_CH9){const x=PW_CH9,c9=PW_STORE.chapter(9),ixd=PW_STORE.chapterDone(9)&&(c9.subs||{})[5];const d=document.createElement('div');d.className='slot ix open'+(ixd?' built':'');d.setAttribute('role','button');d.tabIndex=0;d.id='tile-ix';
+  if(window.PW_CH9){const x=PW_CH9,c9=PW_STORE.chapter(9),ixd=PW_STORE.chapterDone(9);const d=document.createElement('div');d.className='slot ix open'+(ixd?' built':'');d.setAttribute('role','button');d.tabIndex=0;d.id='tile-ix';
    d.innerHTML='<div class="ixart"><img src="'+x.img+'" alt=""></div><div class="lab"><div><span class="rn hd" aria-label="Chapter IX">IX</span></div><div class="nm">'+x.part+'</div><div class="pp">'+x.people+'</div><div class="ft"><span class="go">'+(ixd?'INTEGRATED ✓':'OPEN FILE')+'</span>'+((c9.vera||{}).cert?'<span class="vcert hd">FLIGHT CERTIFIED</span>':'')+'</div></div>';
    const g9=()=>{location.href='chapters/ch9/index.html'};d.addEventListener('click',g9);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')g9()});grid.appendChild(d)}
   document.querySelectorAll('#suit .z').forEach(z=>{z.setAttribute('class','z '+(zones[z.dataset.z]||''))});
@@ -243,8 +290,30 @@
    mods.appendChild(e)});
   const segs=document.getElementById('segs');segs.innerHTML='';
   CH.forEach(c=>{const s=document.createElement('div');const open=c.status==='open';s.className='seg '+(open&&PW_STORE.chapterDone(c.n)?'bt':open?'un':'');segs.appendChild(s)});
-  document.getElementById('ptxt').textContent=un+' of '+N+' blueprints unlocked · '+bt+' of '+N+' parts online · '+mon+' of '+(window.PW_MODULES||[]).length+' new modules';
+  const bon=PW_STORE.getBoosters&&PW_STORE.getBoosters();
+  const bCore=document.getElementById('bs-core'),bBoost=document.getElementById('bs-boost'),bLed=document.getElementById('bs-led'),bHp=document.getElementById('b-hp'),bBay=document.getElementById('booster-bay');
+  if(bCore&&bBoost){bCore.setAttribute('aria-pressed',String(!bon));bBoost.setAttribute('aria-pressed',String(bon))}
+  if(bLed)bLed.hidden=!bon;
+  if(bHp)bHp.classList.toggle('on',!!bon);
+  if(bBay){
+   bBay.hidden=!bon;
+   const eg=document.getElementById('ebay-grid');
+   if(eg&&bon){
+    eg.innerHTML='';
+    (window.PW_BOOSTERS||[]).forEach(b=>{
+     const done=PW_STORE.boosterDone(b.id);
+     const a=document.createElement('a');a.className='ebcard'+(done?' done':'');a.href=b.href;a.dataset.booster=b.id;
+     a.innerHTML='<div class="ebtop"><span>BOOSTER '+b.code.slice(1)+'</span><span class="ebst">'+(done?'COMPLETE ✓':'OPEN ›')+'</span></div><b>'+b.title+'</b><small>'+b.hook+'</small>';
+     eg.appendChild(a);
+    });
+   }
+  }
+  const bcnt=bon?(PW_STORE.boostersDoneCount?PW_STORE.boostersDoneCount():0):0;
+  document.getElementById('ptxt').textContent=un+' of '+N+' Core blueprints · '+bt+' of '+N+' Core parts online · '+mon+' of '+(window.PW_MODULES||[]).length+' new modules'+(bon?' · '+bcnt+' of 3 Boosters':'');
  }
+ const bCoreBtn=document.getElementById('bs-core'),bBoostBtn=document.getElementById('bs-boost');
+ if(bCoreBtn)bCoreBtn.onclick=()=>{PW_STORE.setBoosters(false);render()};
+ if(bBoostBtn)bBoostBtn.onclick=()=>{PW_STORE.setBoosters(true);render()};
  document.getElementById('reset').onclick=()=>{if(confirm('Reset all progress?')){PW_STORE.reset();render()}};
  window.PW_RENDER=render;render();
  window.addEventListener('pageshow',render);

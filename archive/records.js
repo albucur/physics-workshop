@@ -877,3 +877,6 @@ Object.assign(window.ARCHIVE_RECORDS,{"kiteSafely":{"type":"FIELD NOTE","title":
 /* v33: unlock map for the interlude chapters (record.html reads ARCHIVE_UNLOCK; without an entry a record waits for Chapter I). */
 Object.assign(window.ARCHIVE_UNLOCK,{mvormv2:[10,1],countess:[10,1],whereHalf:[10,1],huygensNewton:[10,2],centrifugal:[10,2],hookeNewton:[10,3],balanceSpring:[10,3],eulerDark:[10,4],spaceWheels:[10,4],fallingCat:[10,4],
  kiteSafely:[11,1],shockParty:[11,1],wheatstone:[11,2],internalR:[11,2],dopplerStars:[11,3],sonicBoom:[11,3],leeuwenhoek:[11,4],eyeLens:[11,4],helmholtzRes:[11,5],napoleonChladni:[11,5]});
+
+/* v34: Suit Boosters archive unlock rules (B1 & B2) */
+Object.assign(window.ARCHIVE_UNLOCK,{diracBits:['b','b1'],donkey:['b','b1'],andromeda:['b','b1'],quantumStats:['b','b1'],mesonNames:['b','b2'],prank137:['b','b2'],otherHalf:['b','b2'],integerMass:['b','b2'],caseBoard:['b','b2'],gravityColdFinal:['b','b2']});

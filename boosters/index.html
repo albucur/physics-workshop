@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:,">
+<title>Experimental Bay — Suit Boosters</title>
+<link rel="stylesheet" href="../assets/css/shared.css">
+<link rel="stylesheet" href="../chapters/ch7/ch7.css">
+<link rel="stylesheet" href="boosters.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="../index.html">◀ Workshop</a>
+  <h1 class="hd"><small>EXPERIMENTAL BAY · OFF-SPEC</small>Suit Boosters <span class="chip booster">BEYOND THE CORE</span></h1>
+ </div>
+ <div class="bay-banner">
+  <div><b class="vtag">VERA</b>Flight-certified without these. Open at your own curiosity. Everything here sits past the ten-system Core: antimatter, the particle zoo, the lopsided mirror, and four blueprints nobody has finished yet.</div>
+ </div>
+ <div class="bgrid" id="bgrid"></div>
+</div>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+(function(){
+ const g=document.getElementById('bgrid');
+ (window.PW_BOOSTERS||[]).forEach(b=>{
+  const done=PW_STORE.boosterDone(b.id);
+  const a=document.createElement('a');
+  a.className='bcard'+(done?' done':'');
+  a.href=b.id+'/index.html';
+  a.innerHTML='<div class="imgwrap"><img src="../'+b.img+'" alt=""></div>'+
+   '<div class="bcode">BOOSTER '+b.code.slice(1)+' · EXPERIMENTAL</div>'+
+   '<h3>'+b.title+'</h3>'+
+   '<p class="who">'+b.who+'</p>'+
+   '<p class="hook">'+b.hook+'</p>'+
+   '<div class="bfoot"><span class="bpart">'+b.part+'</span><span class="btn '+(done?'':'primary')+'">'+(done?'COMPLETE ✓':'OPEN FILE ▶')+'</span></div>';
+  g.appendChild(a);
+ });
+})();
+</script>
+</body>
+</html>

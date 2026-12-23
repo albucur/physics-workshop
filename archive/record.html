@@ -28,8 +28,8 @@
  const id=new URLSearchParams(location.search).get('id'), r=ARCHIVE_RECORDS[id]||ARCHIVE_RECORDS.hypatia;
  document.getElementById('rt').textContent=r.type+' · '+r.sub.toUpperCase();document.getElementById('rh').textContent=r.title;
  const U=(window.ARCHIVE_UNLOCK||{})[id], R2=['','I','II','III','IV','V','VI','VII','VIII','IX','3.5','5.5'];
- const open=window.PW_ADMIN||(U?!!((PW_STORE.chapter(U[0]).subs||{})[U[1]]):PW_STORE.chapterDone(1));
- if(U){document.querySelector('#sealed div').innerHTML='<b style="font:800 0.6875rem var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> This record opens when file '+R2[U[0]]+'.'+U[1]+' is done.'}
+ const open=window.PW_ADMIN||(U?(U[0]==='b'?PW_STORE.boosterDone(U[1]):!!((PW_STORE.chapter(U[0]).subs||{})[U[1]])):PW_STORE.chapterDone(1));
+ if(U){document.querySelector('#sealed div').innerHTML='<b style="font:800 0.6875rem var(--head);letter-spacing:.14em;background:#3be3ff;color:#021a22;padding:2px 6px;border-radius:5px">VERA</b> This record opens when '+(U[0]==='b'?'Suit Booster '+U[1].toUpperCase():'file '+R2[U[0]]+'.'+U[1])+' is done.'}
  if(!open){document.getElementById('sealed').hidden=false;}
  else{
   const WHO={n:'',a:'AVI',v:'VERA',g:'GEO (HOLO)'},grid=document.getElementById('panels');
@@ -39,7 +39,7 @@
    const c=document.createElement('div');c.className='cap';
    c.innerHTML=p.lines.map(l=>'<p class="ln s-'+l[0]+'">'+(WHO[l[0]]?'<b>'+WHO[l[0]]+'</b> ':'')+l[1]+'</p>').join('');
    d.appendChild(c);grid.appendChild(d)});
-  if(r.links){const row=document.createElement('div');row.className='nextrow xlinks';r.links.forEach(L=>{const T=(window.ARCHIVE_UNLOCK||{})[L.id],ok=window.PW_ADMIN||(T?!!((PW_STORE.chapter(T[0]).subs||{})[T[1]]):true);const a=document.createElement(ok?'a':'span');a.className='btn xlink'+(ok?'':' sealed');a.dataset.to=L.id;a.style.textDecoration='none';a.textContent=ok?L.t:L.t.replace(/[›‹]/g,'').trim()+' · SEALED until '+R2[T[0]]+'.'+T[1];if(ok)a.href='record.html?id='+L.id;row.appendChild(a)});document.querySelector('.wrap').insertBefore(row,document.querySelector('.nextrow'))}
+  if(r.links){const row=document.createElement('div');row.className='nextrow xlinks';r.links.forEach(L=>{const T=(window.ARCHIVE_UNLOCK||{})[L.id],ok=window.PW_ADMIN||(T?(T[0]==='b'?PW_STORE.boosterDone(T[1]):!!((PW_STORE.chapter(T[0]).subs||{})[T[1]])):true);const a=document.createElement(ok?'a':'span');a.className='btn xlink'+(ok?'':' sealed');a.dataset.to=L.id;a.style.textDecoration='none';a.textContent=ok?L.t:L.t.replace(/[›‹]/g,'').trim()+' · SEALED until '+(T[0]==='b'?'Booster '+T[1].toUpperCase():R2[T[0]]+'.'+T[1]);if(ok)a.href='record.html?id='+L.id;row.appendChild(a)});document.querySelector('.wrap').insertBefore(row,document.querySelector('.nextrow'))}
  }
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

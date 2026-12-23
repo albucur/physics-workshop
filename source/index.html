@@ -48,14 +48,15 @@
  function render(){
   el.innerHTML='';let last=0,grid=null,open=0;
   const ORD=[1,2,3,10,4,5,11,6,7,8,9],pos=n=>{const i=ORD.indexOf(n);return i<0?99:i};
-  const list=PW_SC.map((c,i)=>[c,i]).filter(([c])=>topic==='All'||c.topic===topic).sort((a,b)=>pos(a[0].ch)-pos(b[0].ch)||a[1]-b[1]).map(x=>x[0]); /* v33: 3.5 after III, 5.5 after V */
+  const showB=!!(PW_STORE.getBoosters&&PW_STORE.getBoosters());
+  const list=PW_SC.map((c,i)=>[c,i]).filter(([c])=>(showB||!c.booster)&&(topic==='All'||c.topic===topic)).sort((a,b)=>pos(a[0].ch)-pos(b[0].ch)||a[1]-b[1]).map(x=>x[0]); /* v33: 3.5 after III, 5.5 after V */
   list.forEach((c,i)=>{
    if(c.ch!==last){last=c.ch;const h=document.createElement('h3');h.className='sec';h.textContent='CHAPTER '+X.R8[c.ch];el.appendChild(h);grid=document.createElement('div');grid.className='sc-grid';el.appendChild(grid)}
    const u=X.unlocked(c,p);if(u)open++;
-   const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked');d.dataset.id=c.id;
-   if(u){d.type='button';d.innerHTML='<span class="kind k-'+c.kind+'">'+X.KIND[c.kind]+'</span><span class="tp">'+c.topic.toUpperCase()+' · '+X.R8[c.ch]+'.'+c.sub+'</span><b>'+c.title+'</b><div class="ce"></div>';
+   const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked')+(c.booster?' is-booster':'');d.dataset.id=c.id;
+   if(u){d.type='button';d.innerHTML='<span class="kind k-'+c.kind+'">'+X.KIND[c.kind]+'</span>'+(c.booster?'<span class="sc-bbadge">BOOSTER</span>':'')+'<span class="tp">'+c.topic.toUpperCase()+' · '+(c.booster?c.booster.toUpperCase():X.R8[c.ch]+'.'+c.sub)+'</span><b>'+c.title+'</b><div class="ce"></div>';
     const ce=d.querySelector('.ce');if(c.eq)X.tex(ce,X.eqOf(c),false);else ce.innerHTML='<i>'+X.prose(c.plain)+'</i>';if(c.eqFull&&X.scMode()==='deep')d.classList.add('deepc');d.onclick=()=>show(c)}
-   else d.innerHTML='<span class="kind">ENCRYPTED</span><div class="scr" aria-hidden="true">'+X.scramble(i*7919+13,22)+'</div><small>FINISH FILE '+X.R8[c.ch]+'.'+c.sub+' TO DECRYPT</small>';
+   else d.innerHTML='<span class="kind">ENCRYPTED</span>'+(c.booster?'<span class="sc-bbadge">BOOSTER</span>':'')+'<div class="scr" aria-hidden="true">'+X.scramble(i*7919+13,22)+'</div><small>'+(c.booster?'FINISH BOOSTER '+c.booster.toUpperCase()+' TO DECRYPT':'FINISH FILE '+X.R8[c.ch]+'.'+c.sub+' TO DECRYPT')+'</small>';
    grid.appendChild(d)});
   el.querySelectorAll('.ce').forEach(X.fitEq);
   const tot=list.length;document.getElementById('count').textContent=open+' of '+tot+' decrypted'+(topic==='All'?'':' in '+topic)+(window.PW_ADMIN?' · PROFESSOR MODE: all open':'');

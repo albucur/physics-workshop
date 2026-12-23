@@ -29,7 +29,8 @@ function fmt(x,dp){if(!isFinite(x))return String(x);dp=dp==null?(Math.abs(x)>=10
 const tierOf=k=>CFG.tiers.find(t=>t.key===k);
 /* v30: Preflight Check (concepts only, ground tier) + Jupiter LOCKED. Pools differ per chapter, so draw/pass are taken per chapter;
    only the active (unlocked-by-design) tiers count toward progress. */
-const poolN=k=>D.items.filter(i=>i.tier===k).length;
+const visItems=()=>D.items.filter(i=>!i.booster||(window.PW_STORE&&PW_STORE.getBoosters&&PW_STORE.getBoosters()));
+const poolN=k=>visItems().filter(i=>i.tier===k).length;
 function eff(t){const n=poolN(t.key),draw=Math.min(t.draw,n);let pass=t.pass;if(t.passFrac!=null)pass=Math.max(0.5,Math.round(draw*t.passFrac*2)/2);return {draw,pass:Math.min(pass,draw),n}}
 const activeTiers=()=>CFG.tiers.filter(t=>!t.locked&&poolN(t.key)>0);
 const gTag=t=>t.ground?'GROUND · CONCEPTS':t.g.toFixed(2)+' g';
@@ -101,7 +102,7 @@ function showAnswer(){if(!S||!S.items[S.k])return;const fb=$('#va-fb');if(!fb)re
  if(pk.scrollIntoView)pk.scrollIntoView({behavior:'smooth',block:'start'})}
 function hideAnswer(){const pk=$('#va-peek');if(pk)pk.remove();const b=document.getElementById('pw-adm-ans');if(b){b.textContent='SHOW ANSWER';b.setAttribute('aria-pressed','false')}}
 function start(tierKey,seed,ids){const t=tierOf(tierKey);seed=seed==null?(Date.now()%2147483647):seed;const R=rng(seed);
- if(t.locked&&!ids)return;const pool=D.items.filter(i=>i.tier===tierKey);const pick=ids?ids.map(id=>D.items.find(i=>i.id===id)):R.shuffle(pool).slice(0,Math.min(t.draw,pool.length));
+ if(t.locked&&!ids)return;const pool=visItems().filter(i=>i.tier===tierKey);const pick=ids?ids.map(id=>D.items.find(i=>i.id===id)):R.shuffle(pool).slice(0,Math.min(t.draw,pool.length));
  const E=eff(t);S={tier:t,draw:E.draw,pass:E.pass,seed,R,items:pick.map(it=>({it,p:it.gen?it.gen(R,gOf(t.gTier||tierKey)):{},credit:0,hint:false,parts:[]})),k:0,fuel:CFG.fuelStart,alt:0,wrongs:0};
  renderRun()}
 /* ---------- layout: tier select ---------- */
@@ -148,7 +149,7 @@ function bar(){const t=S.tier,alt=Math.max(0,Math.min(1,S.alt/S.draw)),gl=S.pass
 function renderRun(){const cur=S.items[S.k];if(!cur){return results()}skipBtn(true);ansBtn(true);
  const it=cur.it;cur.stage=0;cur.parts=[];
  root.innerHTML='<div class="va-run"><div class="va-side">'+bar()+'</div><div class="va-main"><div class="va-head"><span class="va-tag hd">'+(S.tier.ground?preflightIcon(26)+' '+esc(S.tier.short||S.tier.name)+' · '+esc(S.tier.name):planet(S.tier.key,26)+' '+esc(S.tier.name)+' · '+S.tier.g.toFixed(2)+' g')+'</span><span class="va-fmt hd">'+FMT[it.fmt]+'</span><span class="va-chs">'+esc(it.tags||'')+'</span></div>'+
-  '<h2 class="va-title">'+esc(it.id)+' · '+esc(it.title)+'</h2>'+
+  '<h2 class="va-title">'+esc(it.id)+' · '+esc(it.title)+(it.booster?' <span class="va-bbadge">BOOSTER</span>':'')+'</h2>'+
   '<div class="va-q">'+(it.fmt==='bug'?portrait('fen-eager','sm'):'')+'<p>'+prose(it.text(cur.p))+'</p></div>'+
   '<div class="va-vera">'+portrait(it.fmt==='argue'?'v-argue':'v-sceptic','sm')+'<p><b>VERA</b>'+prose(typeof it.vera==='function'?it.vera(cur.p):it.vera)+'</p></div>'+
   '<div class="va-work" id="va-work"></div><div class="va-ctl"><button class="btn" id="va-hint" type="button"'+(S.fuel<CFG.hintCost?' disabled':'')+'>HINT · −'+CFG.hintCost+' fuel</button><span class="sp"></span><button class="btn primary" id="va-go" type="button">LOCK IT IN</button></div><div id="va-fb"></div></div></div>'+(CFG.flash?'<div class="va-flash"></div>':'');

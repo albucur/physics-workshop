@@ -47,7 +47,7 @@
  /* inline math in prose: $...$ */
  function prose(t){return esc(t).replace(/\$([^$]+)\$/g,(m,x)=>texHTML(x.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"'),false))}
  function lessonDone(p,n,k){const c=((p&&p.ch)||{})[n]||{};return n===1&&k===1?!!c.built:!!(c.subs||{})[k]}
- function unlocked(c,p){if(window.PW_ADMIN)return true;return lessonDone(p||PW_STORE.get(),c.ch,c.sub)}
+ function unlocked(c,p){if(window.PW_ADMIN)return true;if(c&&c.booster){const b=(((p||PW_STORE.get()).boosters)||{})[c.booster];return !!(b&&b.done)}return lessonDone(p||PW_STORE.get(),c.ch,c.sub)}
  const KIND={law:'LAW',prop:'PROPOSITION',dep:'DEPRECATED'};
 
  /* ---------- MATH TOOLS (reusable). Each tool: {title, def (tex), body(root) -> builds the interactive part} ---------- */
