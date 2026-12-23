@@ -11,6 +11,11 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
+## ★ v34 ZERO-START HANDOVER · Wed 2026-12-23 (ET)
+- Full zero-start handover for a new bot on a different account committed on `main` (docs and `handover/` only; app unchanged, still v34 live). **Start at [`handover/ONBOARDING.md`](handover/ONBOARDING.md).**
+- Added to `handover/`: `ONBOARDING.md`, canonical refs `refs/a1.png`, `refs/a2.png`, `refs/v.jpg`, `review/curriculum-benchmark/curriculum-attached.txt`, the v4 trailer `teaser/video/build-the-suit-teaser-v4.mp4`, the v4 rebuild pipeline `teaser/v4/`, and the original ~100 s teaser scripts `teaser/sources/original-100s/`.
+- The v4 trailer is a separate share video; the app intro is still the v32 720p teaser. Backup branches `backup/v31-pre-v32-20261213`, `backup/v32-pre-v33-20261220`, `backup/v33-pre-v34-20261222` kept.
+
 ## 0. v34 RELEASE (Option A Suit Boosters + Core Finale + 10-System Chapter IX) · Tue 2026-12-22 (ET)
 - **Live target:** `main` v34, cache `pw-v34`, `PW_BUILD='build v34'`. Previous live v33 (`9deecf4`) backed up to `backup/v33-pre-v34-20261222` while keeping `backup/v31-pre-v32-20261213` and `backup/v32-pre-v33-20261220`.
 - **Suit Boosters Experimental Bay (`boosters/`):** 3-file arc beyond serious high school — **B1** (*Holes in Nothing*, from VII.7), **B2** (*The Looking-Glass Zoo*, particle half of VIII.7 + Referee rulings 9.6/9.7), and **B3** (*The Unfinished Blueprints*, from IX.5). Automatic v33→v34 save migration in `store.js`.

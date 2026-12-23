@@ -1,5 +1,7 @@
 # Teaser / intro video: sources and masters (handover copy)
 
+> **v34 update (Dec 23, 2026):** the **v4 trailer** is at `video/build-the-suit-teaser-v4.mp4` (2560x1440, 42.47 MB; BUILDER dialog chips; full v34 stats 10 systems / 439 stories / 103 experiments / 169 laws / 47 giants). Its rebuild pipeline is in [`v4/`](v4/README.md) (`rebuild_v4.sh`, scripts, new voice takes). The first ~100 s teaser generator scripts are in `sources/original-100s/`. The learner is now **Avi**; the amber dialog chip in v4 reads **BUILDER**. "Avram" below is the old name. The app intro is still the v32 720p teaser.
+
 Everything here lived only on the previous bot's computer (`/workspace/teaser-build`, `/workspace/teaser-audio`, `/workspace/voice-samples`) or in its persistent store (`backups/v31-video/`). None of it was on GitHub before this handover; it is now on `main` under `handover/teaser/`. The finished, published video is on `main`: `assets/video/build-the-suit-teaser.mp4` (v32, 1280x720, 15,968,160 bytes) with `assets/video/teaser-poster.jpg`.
 
 ## Locked specs
@@ -30,6 +32,9 @@ Everything here lived only on the previous bot's computer (`/workspace/teaser-bu
 | `video/build-the-suit-teaser-1080p-master.mp4` | **1080p master**: 1920x1080 (20,565,225 bytes, 20.6 MB), the v26 published encode, kept in case 720p looks soft on an iPad Pro. Repo path: `handover/teaser/video/build-the-suit-teaser-1080p-master.mp4` |
 | `video/build-the-suit-teaser-final-2560x1440.mp4` | **2560x1440 final render**: 2560x1440 (41,624,768 bytes, 41.6 MB), the source of all encodes, including the live 720p one. Repo path: `handover/teaser/video/build-the-suit-teaser-final-2560x1440.mp4` |
 | `voice-samples/` | Voice audition samples (Andrew / Ava multilingual, Kokoro alternatives) used to lock the voices |
+| `video/build-the-suit-teaser-v4.mp4` | **v4 trailer** (Dec 23, 2026): 2560x1440, 42,469,465 bytes |
+| `v4/` | v4 rebuild pipeline and new voice takes (see `v4/README.md`) |
+| `sources/original-100s/` | `render.py`, `segs.py`, `hub.py`, `common.py`, `audio.py`, `stills.py` of the first ~100 s teaser (Dec 11, 2026); historical, uses old absolute paths |
 
 ## Caveats
 - Scripts use the previous computer's absolute paths (`/workspace/teaser-build/...`, `/workspace/physics-workshop/...`, `/workspace/tts-venv/bin/edge-tts`). Adjust them. Install edge-tts (`pip install edge-tts`), ffmpeg, numpy, Pillow, Playwright.
