@@ -39,12 +39,156 @@ T({id:'C9E6',heavy:1,tier:'earth',title:'The heavy hit',heavyNote:'multi-step, b
 T({id:'C9E7',tier:'earth',title:'Reaction Wheel counter-spin',tags:'Ch IX · 3.5, III',text:()=>'In free fall, the waist Reaction Wheel Mk I (moment of inertia 0.5 kg·m²) spins up from rest to 40 rad/s. The suit torso has moment of inertia 10 kg·m². How fast does the suit rotate the opposite way?',vera:'Total angular momentum stays zero: I₁ω₁ = I₂ω₂.',cards:['angmom','inertia'],ask:{q:'Suit spin rate:',val:()=>0.5*40/10,unit:'rad/s',units:['rad/s','m/s','N·m','kg·m²'],dp:1},sol:()=>['Wheel angular momentum: 0.5 × 40 = 20 kg·m²/s.','Suit rate: 20 ÷ 10 = 2.0 rad/s in the opposite direction.'],insight:'No thruster fuel needed — trade spin with an internal wheel.',wrong:'Set I_wheel × ω_wheel equal to I_suit × ω_suit.',hint:'0.5 × 40 ÷ 10.',snark:'Reaction Wheel Mk I earns its place on your waist.'}),
 T({id:'C9E8',tier:'earth',title:'Zoom Visor focus lock',tags:'Ch IX · 5.5, III',text:()=>'Zoom Visor Mk II uses a converging thin lens of focal length f = 10 cm to view a docking target at d_o = 30 cm. Using 1/f = 1/d_o + 1/d_i, how far behind the lens does the sharp image form?',vera:'1/d_i = 1/f − 1/d_o. Then flip the fraction.',cards:['thinlens','realvirtual'],ask:{q:'Image distance:',val:()=>15,unit:'cm',units:['cm','m','mm','×'],alt:{m:0.01,mm:10},dp:1},sol:()=>['1/d_i = 1/10 − 1/30 = 3/30 − 1/30 = 2/30 = 1/15.','d_i = 15 cm behind the lens.'],insight:'Thin-lens geometry puts the target sharp on the visor sensor.',wrong:'Subtract 1/30 from 1/10, then take the reciprocal.',hint:'3/30 − 1/30 = 2/30.',snark:'Sharp optics beat squinting in orbit.'}),
 /* JUPITER */
-T({id:'C9J1',tier:'jupiter',title:'Can it even lift?',tags:'Ch IX · I, III',text:()=>'Jupiter (g = 24.8 m/s²). Suit 2,000 kg, thrust 30 kN. It cannot lift. What is the largest mass that gives thrust-to-weight exactly 1?',vera:'Thrust ÷ g.',cards:['newton2','gravity'],ask:{q:'Max mass:',val:()=>30000/24.8,unit:'kg',units:['kg','N','m/s²','t'],alt:{t:0.001},dp:0},sol:()=>['Weight now = 2,000 × 24.8 = 49,600 N > 30,000 N: no lift.','m = 30,000 ÷ 24.8 ≈ 1,210 kg.'],insight:'Heavier planet, lighter suit.',wrong:'Divide thrust by g.',hint:'Weight = m × g = thrust.',snark:'Leave the snacks behind.'}),
-T({id:'C9J2',heavy:1,tier:'jupiter',title:'Coast, apogee, fall',heavyNote:'square root',tags:'Ch IX · II, III',text:()=>'Jupiter g = 24.8 m/s². The burn ends at 100 m, going up at 50 m/s. How high does the suit coast before it starts to fall?',vera:'Coast height = v² ÷ (2g). Add the 100 m.',cards:['freefall','projectile'],ask:{q:'Highest point:',val:()=>100+50*50/(2*24.8),unit:'m',units:['m','s','m/s','km'],dp:0,tol:0.02},sol:()=>['Coast: 50² ÷ (2 × 24.8) ≈ 50.4 m → about 150 m.','Up for 50 ÷ 24.8 ≈ 2.0 s; down √(2 × 150 ÷ 24.8) ≈ 3.5 s; about 5.5 s in all.'],insight:'Up and down are not the same time when you start high.',wrong:'v² ÷ 2g, then add the burn height.',hint:'2,500 ÷ 49.6.',snark:'Jupiter does not do gentle.'}),
 {id:'C9J3',tier:'preflight',fmt:'mc',title:'The whole-machine call',tags:'Ch IX · III–VIII',gen:R=>({}),text:()=>'Mid-ascent: heat climbing, power at 60%, signal fading, speed on profile. You can fix one thing at a time. Best order?',vera:'Triage. What kills you first?',opts:[{t:'Heat, then power, then signal.',ok:1,trap:'CORRECT'},{t:'Signal, then power, then heat.',trap:'A cooked suit does not need a radio.',vera:'Talking while cooking. Bold.'},{t:'Speed first.',trap:'Speed is already on profile.',vera:'Do not fix what works.'},{t:'Power, then heat, then signal.',trap:'Power can wait a minute; heat cannot.',vera:'Close. Heat first.'}],follow:{q:'Why heat before power?',opts:[{t:'Overheating fails everything at once; low power degrades slowly.',ok:1},{t:'Heat is easier to fix.'},{t:'Power never matters.'}],why:'Triage by what fails fastest.'},sol:()=>['Heat runaway takes out every system.','Then power, so the radio has something to run on.'],insight:'Fix what kills you fastest.',wrong:'Heat first.',hint:'Which one ends the flight?',snark:'Flight directors do this before breakfast.',review:['secondlaw','carnot']},
 arg('C9J4','preflight','The last question','Vera: “Fen asks you to explain one law with no numbers. You say: the suit flies because the engine pushes really hard. Done.” Defend or concede?',[{t:'Defend: pushing hard is the whole story.',push:'Pushing on what?'},{t:'Concede: the engine throws gas backwards and the gas pushes the suit forward, equal and opposite.',ok:1,push:AG},{t:'Split: it pushes on the air.',push:'There is no air in orbit. It still works.'},{t:'Dodge: Fen won’t understand anyway.',push:'Fen understood the ox.'}],['Action and reaction: thrown mass pushes back.'],'If you can say it without numbers, you understand it.',['newton3','rocket'],'Fen nodded. That is a first.'),
-T({id:'C9J5',heavy:1,tier:'jupiter',title:'One gram',heavyNote:'scientific notation',tags:'Ch IX · VI, VIII',text:()=>'How much energy is in 1 g (0.001 kg) of mass? c = 3 × 10⁸ m/s. Answer in units of 10¹³ J.',vera:'E = m c².',cards:['emc2'],ask:{q:'Energy:',val:()=>9,unit:'× 10¹³ J',units:['× 10¹³ J','J','kg','m/s'],dp:1},sol:()=>['c² = 9 × 10¹⁶.','0.001 × 9 × 10¹⁶ = 9 × 10¹³ J: nearly a hundred trillion joules.'],insight:'A little mass is a lot of energy.',wrong:'Square c, then times the mass in kg.',hint:'(3 × 10⁸)² = 9 × 10¹⁶.',snark:'There isn’t a heavier planet. There’s only up. Go.'})
 ];
+
+/* v35: 5 brand-new multi-chapter Jupiter synthesis items for Ch IX (replacing plug-and-chug C9J1, C9J2, C9J5) */
+items.push(
+ {id:'C9J1',tier:'jupiter',fmt:'argue',title:'Catching the Supply Pod',tags:'Ch IX · II, III, 3.5',
+  gen:()=>({}),
+  text:()=>'Avi is in a circular orbit around Mars, 500 m directly behind a supply pod in the exact same circular orbit.',
+  vera:'Easy rendezvous: fire your thrusters forward toward the pod to speed up and close the 500 m gap. Defend or concede.',
+  opts:[
+    {t:'Concede — firing forward boosts you into a HIGHER, SLOWER orbit, making you fall farther behind; you must BRAKE first to drop into a lower, faster orbit and overtake underneath',ok:true,
+     push:'What if you just fire very gently toward the pod — a tiny polite puff of thrust? Surely a tiny forward push closes 500 m?'},
+    {t:'Defend — firing toward the pod increases your speed so you catch up directly',ok:false,
+     push:'Wait: in a circular orbit, are higher orbits faster or slower? Check Kepler’s Third Law before you burn fuel.'},
+    {t:'Concede — you should fire straight DOWN toward Mars and stay at the same speed',ok:false,
+     push:'Firing radially tilts your ellipse without shrinking your orbital period — you’ll just bob past the pod.'}
+  ],
+  sol:()=>[
+    'In orbital mechanics, lower orbits have SHORTER periods and HIGHER speeds (Kepler III + v = √(GM/R)).',
+    'Firing forward adds energy, lifting you into a higher orbit with a LONGER period — so the pod pulls away ahead of you!',
+    'To catch a target ahead in the same orbit: brake slightly to drop lower (faster), catch up underneath, then boost back up to match orbits.'
+  ],
+  insight:'Orbital rendezvous is famously backwards: to go faster and catch someone ahead of you, you have to hit the brakes first.',
+  wrong:'Firing forward raises your orbit and slows your orbital period! Brake to drop lower and faster, overtake underneath, then boost back up.',
+  hint:'Remember Kepler’s Third Law: which orbit laps Mars faster — a higher one or a lower one?',
+  snark:'Gently still raises your orbit. Orbital mechanics doesn’t care how polite your thruster is.',
+  review:['orbitv','kepler3','mechcons']},
+
+ {id:'C9J2',tier:'jupiter',fmt:'tools',title:'Re-Entry Braking Budget',tags:'Ch IX · 3.5, IV',
+  gen:R=>R.pick([
+    {M:100,v:2000,leakPct:0.2,mVest:2.0,c:4000},
+    {M:100,v:1000,leakPct:0.8,mVest:2.0,c:4000},
+    {M:80,v:2000,leakPct:0.25,mVest:2.0,c:4000}
+  ]),
+  text:p=>'During atmospheric re-entry, Avi’s '+p.M+' kg suit brakes from '+p.v.toLocaleString('en-US')+' m/s to rest. Almost all of its kinetic energy (½ m v²) heats the glowing shock wave in the air, so only '+p.leakPct+'% ('+(p.leakPct/100)+') leaks into his '+PW_VERA.fmt(p.mVest,1)+' kg water cooling vest (c = '+p.c.toLocaleString('en-US')+' J/(kg·K)). By how many kelvin does the vest warm up?',
+  vera:'Chain kinetic energy straight into heat capacity. Keep your zeros clean.',
+  cards:['ke','heatmix','firstlaw'],
+  ask:{q:'Temperature rise ΔT of the water cooling vest?',
+    val:p=>(0.5*p.M*p.v*p.v*(p.leakPct/100))/(p.mVest*p.c),
+    unit:'K',alt:{'°C':1},units:['K','°C','J','MJ'],dp:0},
+  follow:{q:'Why do re-entry capsules use a BLUNT heat shield instead of a sleek needle nose?',
+    opts:[
+      {t:'A blunt face pushes a detached shock wave ahead of the hull so 99%+ of the kinetic energy heats the air instead of the suit',ok:true},
+      {t:'Blunt shapes have zero air resistance'},
+      {t:'Needle noses can’t fit astronauts inside'}
+    ],
+    why:'A sharp nose attaches the hot shock layer directly to the metal skin; a blunt shield stands the shock off so the air carries the heat away.'},
+  sol:p=>{
+    const KE=0.5*p.M*p.v*p.v, Q=KE*(p.leakPct/100), dT=Q/(p.mVest*p.c);
+    return [
+      'Kinetic energy: KE = ½ × '+p.M+' × '+p.v+'² = '+PW_VERA.fmt(KE/1e6,0)+' MJ ('+KE.toLocaleString('en-US')+' J).',
+      'Heat leaking into the vest ('+p.leakPct+'%): Q = '+PW_VERA.fmt(Q/1000,0)+' kJ ('+Q.toLocaleString('en-US')+' J).',
+      'Temperature rise: ΔT = Q ÷ (m × c) = '+Q.toLocaleString('en-US')+' ÷ ('+PW_VERA.fmt(p.mVest,1)+' × '+p.c+') = '+PW_VERA.fmt(dT,0)+' K.'
+    ];
+  },
+  insight:'Re-entry survival is a heat-budget problem: orbital kinetic energy is huge, so the blunt shock wave must dump 99%+ of it into the sky.',
+  wrong:'Compute KE = ½ m v², multiply by ('+0.002+' for 0.2%, etc.) to get leaked heat Q, then divide by m_vest × c.',
+  hint:'Three clean steps: KE = ½ m v² → Q = fraction × KE → ΔT = Q ÷ (m_vest × c).',
+  snark:'If 100% of that kinetic energy hit your suit instead of the air, you’d be a very bright shooting star.',
+  review:['ke','heatmix','firstlaw']},
+
+ {id:'C9J6',tier:'jupiter',fmt:'tools',title:'Solar Sail vs Gravity Well',tags:'Ch IX · III, V',
+  gen:R=>R.pick([
+    {ratio:1.5,au:5.2},{ratio:1.8,au:3.0},{ratio:2.4,au:5.2}
+  ]),
+  text:p=>'Avi deploys an ultra-thin reflective solar sail. Both sunlight intensity (radiation push) and the Sun’s gravitational pull fall off as 1/r² with distance from the Sun. At Earth’s orbit (1.0 AU), the outward light push is '+PW_VERA.fmt(p.ratio,1)+' times the Sun’s inward gravitational pull. When the sail reaches Jupiter’s distance ('+PW_VERA.fmt(p.au,1)+' AU), what is the ratio of light push to gravitational pull?',
+  vera:p=>'Two inverse-square laws racing side by side. Don’t multiply by '+PW_VERA.fmt(p.au,1)+'² unless you enjoy wasting ink.',
+  cards:['gravity','emwave'],
+  ask:{q:p=>'Ratio of outward light push to inward gravity at '+PW_VERA.fmt(p.au,1)+' AU (dimensionless ×)?',val:p=>p.ratio,unit:'×',units:['×','N','AU','W'],dp:1},
+  follow:{q:'Why does a solar sail with ratio > 1 keep accelerating outward forever (as long as the sail stays aimed at the Sun)?',
+    opts:[
+      {t:'Because BOTH forces weaken by the exact same 1/r² factor, light push stays stronger than gravity at every distance',ok:true},
+      {t:'Because sunlight gets stronger near Jupiter'},
+      {t:'Because the Sun’s gravity stops at Mars'}
+    ],
+    why:'F_light / F_grav = (A/r²) / (B/r²) = A/B — a constant independent of distance r!'},
+  sol:p=>[
+    'Sun’s gravity falls as 1/r²; sunlight intensity (and radiation pressure) also falls as 1/r².',
+    'At '+PW_VERA.fmt(p.au,1)+' AU, BOTH forces drop by the exact same factor ('+PW_VERA.fmt(p.au,1)+'²), so the 1/r² cancels out of their ratio.',
+    'The ratio stays '+PW_VERA.fmt(p.ratio,1)+'× — identical to Earth’s orbit!'
+  ],
+  insight:'Whenever two competing effects obey the same inverse-square law, their ratio is a universal constant independent of distance.',
+  wrong:p=>'Both sunlight and gravity drop as 1/r², so their ratio is completely unchanged: still '+PW_VERA.fmt(p.ratio,1)+'×.',
+  hint:'Write F_light ∝ 1/r² and F_grav ∝ 1/r², then divide one by the other. What happens to r²?',
+  snark:'You reached for '+5.2+'², didn’t you? Inverse-square cancels inverse-square.',
+  review:['gravity','emwave','newton2']},
+
+ {id:'C9J7',tier:'jupiter',fmt:'bug',title:'GPS Clock Drift Diagnosis',tags:'Ch IX · VI',
+  gen:()=>({sr:7,gr:45,c:300}),
+  text:()=>'Fen calculates how far Avi’s suit GPS would drift in ONE DAY if engineers forgot Einstein’s relativity corrections. High orbital speed slows the satellite clock by 7 μs/day (Special Relativity), while weaker gravity high above Earth SPEEDS the satellite clock up by 45 μs/day (General Relativity). Find Fen’s ONE wrong line, then compute the true daily position error (using c = 300 m/μs).',
+  vera:'Two relativity effects, opposite directions. Watch Fen’s signs.',
+  lines:()=>[
+    'Special Relativity (high orbital speed): satellite clock runs 7 μs/day SLOWER (−7 μs/day).',
+    'General Relativity (weaker gravity aloft): satellite clock runs 45 μs/day FASTER (+45 μs/day).',
+    'Total daily clock error = 45 + 7 = 52 μs/day.',
+    'Position error = c × Δt = 300 m/μs × 52 μs = 15,600 m (15.6 km/day).'
+  ],
+  bad:2,
+  why:[
+    {t:'The two effects act in OPPOSITE directions (+45 and −7), so you subtract them to get +38 μs/day, not 52 μs/day',ok:true},
+    {t:'Speed of light is 30 m/μs, not 300 m/μs'},
+    {t:'General relativity slows clocks down in weaker gravity'}
+  ],
+  ask:{q:'True daily GPS position error in kilometers (km)?',val:()=>38*300/1000,unit:'km',alt:{m:1000},units:['km','m','μs','m/s'],dp:1},
+  sol:()=>[
+    'Line 3 is wrong: −7 μs/day (slower) and +45 μs/day (faster) partially cancel: 45 − 7 = +38 μs/day.',
+    'Light travels 300 m per microsecond: 38 × 300 = 11,400 m = 11.4 km of position drift every single day!',
+    'Without BOTH Special and General Relativity, GPS would miss Spaceport Ferrum by 11.4 km by tomorrow.'
+  ],
+  insight:'GPS is a daily proof of both Special and General Relativity working in opposite directions — and general relativity wins by 38 μs/day.',
+  wrong:'Subtract opposite signs: 45 − 7 = 38 μs/day, then multiply by 300 m/μs = 11,400 m = 11.4 km.',
+  hint:'One clock effect is SLOWER (−7) and the other is FASTER (+45). Check line 3.',
+  snark:'Fen’s GPS would land you in the next county. Twice.',
+  review:['timedilation','equivalence','lightspeed']},
+
+ {id:'C9J5',tier:'jupiter',fmt:'plan',title:'The Suit’s Ultimate Limit',tags:'Ch IX · IV, VIII',
+  gen:()=>({}),
+  text:()=>'Avi’s suit Core can generate massive nuclear power in deep vacuum, yet Vera caps his maximum sustained output. Build the thermodynamic chain that sets the hard ceiling on suit power in space, leaving out the impossible decoys.',
+  vera:'Space is cold, right? So why does every real spacecraft fight overheating? Put the chain in order.',
+  steps:()=>[
+    'The nuclear Core supplies hot thermal power to the suit’s heat engine',
+    'By the Second Law (Carnot ceiling), only a fraction turns into useful work — the rest is unavoidable waste heat',
+    'In vacuum (no air for conduction or convection), ALL waste heat must leave strictly via T⁴ thermal radiation',
+    'Therefore radiator area and maximum safe radiator temperature cap how much Core power the suit can run'
+  ],
+  decoys:()=>[
+    'Open an intake scoop to blow cold space air across the Core fins',
+    'Run an electric fan over the radiator panels in vacuum to double cooling'
+  ],
+  follow:{q:'Why is "cold empty space" actually one of the HARDEST environments for cooling a high-power suit?',
+    opts:[
+      {t:'Vacuum is a giant thermos bottle — with no air molecules for conduction or convection, radiation is the only exit for waste heat',ok:true},
+      {t:'Empty space is hotter than Jupiter’s atmosphere'},
+      {t:'The Second Law stops working in vacuum'}
+    ],
+    why:'Thermos flasks use vacuum to TRAP heat. In space, every watt of waste heat has to leave as infrared light (P ∝ A T⁴).'},
+  sol:()=>[
+    'Step 1: Core produces thermal power.',
+    'Step 2: Second Law forces a large fraction of that heat to be dumped as waste heat.',
+    'Step 3: Vacuum blocks conduction and convection, leaving only Stefan–Boltzmann radiation (P ∝ A T⁴).',
+    'Step 4: Radiator size and max temperature therefore set the true power limit of the entire suit.'
+  ],
+  insight:'In space, power isn’t limited by fuel — it’s limited by how fast your radiators can glow away the Second Law’s waste heat.',
+  wrong:'Trace the energy flow: Core heat → Carnot waste heat → vacuum allows radiation only → radiator area & T⁴ cap total power.',
+  hint:'Think about how a thermos flask keeps coffee hot: vacuum blocks conduction and convection!',
+  snark:'Fans in vacuum are great for burning battery and moving zero air.',
+  review:['carnot','stefan','firstlaw','secondlaw']}
+);
+
 window.PW_VERA_DATA={ch:9,part:'The Whole Machine',items,
  homeLine:'An all-up test means every system flies together for the first time. No partial credit for parts that worked alone. Units on every answer. Good pilots follow checklists. Pick a planet.',
  certLine:'All-up test passed. Every system, one flight. I’m writing it down so nobody can argue later.',

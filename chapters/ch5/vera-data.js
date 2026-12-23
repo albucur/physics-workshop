@@ -372,6 +372,147 @@ const items=[
  wrong:'Units set the label; a speed that matches light’s measured speed is a real result.',
  hint:'Did the factor come out as a pure number, or with units of speed?',snark:'Maxwell said light is waves. Hertz said: prove it. Then proved it.',review:['emwave','maxwell','hertz','soundT']}
 ];
+
+/* v35: Jupiter (2.53 g) — 5 handcrafted creative synthesis items (lower high-school math, zero plug-and-chug) */
+items.push(
+ {id:'C5J7',tier:'jupiter',fmt:'tools',title:'Stretched Wire, Squared Resistance',tags:'Ch V',
+  gen:R=>R.pick([
+    {R0:3,k:2},{R0:4,k:2},{R0:5,k:2},{R0:2,k:3}
+  ]),
+  text:p=>'Avi has a copper jumper wire of resistance '+p.R0+' Ω. To reach a distant sensor, he pulls the same piece of copper through a drawing die until it is '+p.k+' times as long — keeping the total volume of copper (area × length) unchanged. Since R ∝ L / A, what is the wire’s new resistance?',
+  vera:'Same metal, same volume. Pulling it longer does TWO things to the resistance at once.',
+  cards:['resist'],
+  ask:{q:'New resistance of the stretched wire?',val:p=>p.R0*p.k*p.k,unit:'Ω',units:['Ω','V','A','W'],dp:0},
+  follow:{q:'Why did stretching the wire to k× its length multiply resistance by k² instead of just k?',
+    opts:[
+      {t:'The path got k× longer AND the cross-section got k× narrower to keep copper volume constant — both factors multiply R',ok:true},
+      {t:'Stretching copper turns it into an insulator'},
+      {t:'Resistance always scales with length cubed'}
+    ],
+    why:'Volume V = A·L is fixed, so L → kL forces A → A/k, making R ∝ L/A scale as k².'},
+  sol:p=>[
+    'Total copper volume A × L stays constant: stretching length by '+p.k+'× shrinks cross-sectional area to 1/'+p.k+'.',
+    'Resistance R ∝ L / A therefore multiplies by '+p.k+' ÷ (1/'+p.k+') = '+(p.k*p.k)+'×.',
+    'R_new = '+p.R0+' × '+(p.k*p.k)+' = '+(p.R0*p.k*p.k)+' Ω.'
+  ],
+  insight:'Hidden conservation constraints (like constant volume!) turn a linear formula into a square law. Always check what else changes when you stretch a system.',
+  wrong:p=>'Keeping volume A×L constant means multiplying length by '+p.k+' divides area by '+p.k+', so R multiplies by '+p.k+'² = '+(p.k*p.k)+'.',
+  hint:'If the wire keeps the same volume of copper and gets longer, what happens to its cross-sectional area?',
+  snark:'Longer road, narrower lane. Double traffic jam.',
+  review:['resist','ohm']},
+
+ {id:'C5J8',tier:'jupiter',fmt:'tools',title:'The Step-Up Power Line',tags:'Ch V',
+  gen:R=>R.pick([
+    {P:1200,Rline:2,V1:60,V2:600},
+    {P:2400,Rline:3,V1:120,V2:1200},
+    {P:1000,Rline:5,V1:50,V2:500}
+  ]),
+  text:p=>'A base generator sends '+p.P+' W to Avi’s charging cradle over a '+p.Rline+' Ω tether cable. At '+p.V1+' V, the current is '+(p.P/p.V1)+' A and the cable wastes I²R = '+(Math.pow(p.P/p.V1,2)*p.Rline)+' W as heat! A transformer steps the transmission voltage up 10× to '+p.V2+' V for the same '+p.P+' W. How much power does the cable waste now?',
+  vera:'This is the single reason power grids run at hundreds of thousands of volts.',
+  cards:['volt','ohm','faradaylaw'],
+  ask:{q:'Cable heat loss (I²R) at the higher voltage?',val:p=>Math.pow(p.P/p.V2,2)*p.Rline,unit:'W',units:['W','V','A','Ω'],dp:1},
+  follow:{q:'Stepping voltage up by 10× cut cable heat loss by a factor of 100 — why?',
+    opts:[
+      {t:'For the same power P = V·I, 10× voltage means 1/10 the current, and heat loss scales as current SQUARED (I²R)',ok:true},
+      {t:'Higher voltage cools down copper wire'},
+      {t:'Transformers erase resistance from the cable'}
+    ],
+    why:'P = V·I cuts I by 10×, and P_loss = I²R cuts waste heat by 10² = 100×.'},
+  sol:p=>{
+    const I2=p.P/p.V2, loss=I2*I2*p.Rline;
+    return [
+      'Same power at '+p.V2+' V: I = P ÷ V = '+p.P+' ÷ '+p.V2+' = '+PW_VERA.fmt(I2,1)+' A.',
+      'Cable heat loss: P_loss = I² × R = '+PW_VERA.fmt(I2,1)+'² × '+p.Rline+' = '+PW_VERA.fmt(loss,1)+' W.',
+      'Raising voltage 10× dropped wasted heat by 100×!'
+    ];
+  },
+  insight:'Transmitting power at high voltage slashes current — and because wire heating goes as I²R, cutting current 10× cuts waste heat 100×.',
+  wrong:'First find the new current I = P ÷ V_high, then compute cable heat loss I² × R.',
+  hint:'Find I = P ÷ V_new first, then plug into P_loss = I² × R.',
+  snark:'Tesla and Westinghouse won the War of the Currents with that single exponent.',
+  review:['volt','ohm','faradaylaw']},
+
+ {id:'C5J9',tier:'jupiter',fmt:'tools',title:'Three Charges on a Line',tags:'Ch V',
+  gen:R=>R.pick([
+    {L:3.0},{L:6.0},{L:9.0}
+  ]),
+  text:p=>'On a static-test rail, a fixed charge +Q sits at x = 0 and a stronger fixed charge +4Q sits at x = '+PW_VERA.fmt(p.L,1)+' m. Where between them can Avi park a small test charge so the two electric pushes cancel to ZERO? (No quadratic formula needed — take the square root of both sides!)',
+  vera:'Inverse-square tug-of-war. Balance the two pushes and take a clean square root.',
+  cards:['coulomb','field'],
+  ask:{q:'Position x measured from the +Q charge?',val:p=>p.L/3,unit:'m',units:['m','N','C','V'],dp:1},
+  follow:{q:'Does the balance point move if Avi swaps the test charge from +q to −q (or doubles its charge)?',
+    opts:[
+      {t:'No — the test charge cancels from both forces, so the zero-field point belongs to the space itself',ok:true},
+      {t:'Yes — a negative test charge flips the balance point to the +4Q side'},
+      {t:'Yes — a bigger test charge gets pushed closer to +Q'}
+    ],
+    why:'Electric field E = F/q is independent of the test charge; wherever E = 0, ANY charge feels zero force.'},
+  sol:p=>[
+    'Set the two Coulomb forces equal: Q / x² = 4Q / ('+PW_VERA.fmt(p.L,1)+' − x)².',
+    'Cancel Q and take the positive square root of both sides: 1 / x = 2 / ('+PW_VERA.fmt(p.L,1)+' − x).',
+    'Cross-multiply: '+PW_VERA.fmt(p.L,1)+' − x = 2x → 3x = '+PW_VERA.fmt(p.L,1)+' → x = '+PW_VERA.fmt(p.L/3,1)+' m.'
+  ],
+  insight:'With a 4:1 charge ratio, the balance point sits at a 2:1 distance ratio (1/3 of the way from the smaller charge) — pure inverse-square symmetry.',
+  wrong:'Set Q/x² = 4Q/(L−x)², take the square root to get 1/x = 2/(L−x), so L−x = 2x → x = L/3.',
+  hint:'Set 1/x² = 4/(L−x)² and take the square root of BOTH sides!',
+  snark:'Four times the charge needs twice the distance. Square root beats quadratic formula every time.',
+  review:['coulomb','field']},
+
+ {id:'C5J10',tier:'jupiter',fmt:'plan',title:'Dropping a Magnet Through Copper',tags:'Ch V · 3.5',
+  gen:()=>({}),
+  text:()=>'Avi drops a strong neodymium magnet down a thick vertical COPPER pipe. Copper is completely non-magnetic — yet the magnet glides down in eerie slow motion as if falling through honey. Build the exact physical chain of cause and effect.',
+  vera:'Copper won’t stick to a fridge magnet. So what is holding the magnet up?',
+  steps:()=>[
+    'The falling magnet creates a changing magnetic flux through the copper pipe walls',
+    'By Faraday’s law, that changing flux induces swirling eddy currents in the conducting copper',
+    'Those eddy currents create their own magnetic field that opposes the magnet’s motion, braking its fall'
+  ],
+  decoys:()=>[
+    'Copper is secretly ferromagnetic like iron and attracts the magnet to the walls',
+    'Gravity is shielded inside hollow metal cylinders'
+  ],
+  follow:{q:'The magnet fell much slower than free fall — where did its missing gravitational potential energy go?',
+    opts:[
+      {t:'Into heating the copper pipe via I²R from the swirling eddy currents',ok:true},
+      {t:'It vanished because magnetic forces don’t conserve energy'},
+      {t:'Into making the magnet permanently stronger'}
+    ],
+    why:'Eddy currents meet copper’s electrical resistance and dissipate the missing mechanical energy as heat — the exact principle behind magnetic brakes.'},
+  sol:()=>[
+    'Step 1: Moving magnet → changing magnetic flux through the copper.',
+    'Step 2: Faraday’s law → induced eddy currents in the copper wall.',
+    'Step 3: Lenz’s law → the eddy currents’ magnetic field pushes upward against the falling magnet, turning gravitational energy into heat.'
+  ],
+  insight:'You don’t need magnetic metal for electromagnetic braking — you only need a good electrical conductor and a changing magnetic field.',
+  wrong:'Trace Faraday’s law: moving magnet → changing flux → induced eddy currents → opposing magnetic field → braking.',
+  hint:'Copper isn’t magnetic, but it IS a great conductor. What does a moving magnet induce in a conductor?',
+  snark:'Roller coasters use this exact trick for fail-safe brakes. No pads, no power, no wear.',
+  review:['faradaylaw','oersted','field']},
+
+ {id:'C5J11',tier:'jupiter',fmt:'argue',title:'The Forever Generator',tags:'Ch V · IV',
+  gen:()=>({}),
+  text:()=>'Avi mounts a frictionless copper coil on jewel bearings inside a permanent magnet and gives the crank one spin to start it turning.',
+  vera:'Since there’s zero bearing friction, once the coil is spinning it will generate electric current forever and light up the whole workshop for free. Defend or concede.',
+  opts:[
+    {t:'Concede — the instant you draw current to light a bulb, the coil’s own magnetic field opposes the spin and brakes the rotor',ok:true,
+     push:'Even with zero mechanical friction? What could possibly slow down a coil that touches nothing?'},
+    {t:'Defend — permanent magnets never run out, so a frictionless generator runs forever',ok:false,
+     push:'Plug a heavy heater into a hand-crank generator and try turning it. Does it stay just as easy to crank?'},
+    {t:'Concede — only because the permanent magnet loses all its magnetism in two seconds',ok:false,
+     push:'The magnet stays magnetized! The energy doesn’t come from draining the magnet — it comes from the shaft.'}
+  ],
+  sol:()=>[
+    'With the circuit OPEN (no current), a frictionless coil really would coast — while delivering zero power.',
+    'Close the circuit and draw current: by Lenz’s law / motor effect, the current-carrying coil feels a magnetic torque opposing the spin.',
+    'Every watt lighting the workshop must be supplied as mechanical work pushing the crank against that magnetic drag.'
+  ],
+  insight:'A generator doesn’t create energy from magnets — it converts mechanical work into electrical energy via the opposing magnetic drag of the load current.',
+  wrong:'Drawing current creates an opposing magnetic torque (Lenz’s law) that brakes the rotor unless you keep pushing the crank.',
+  hint:'What happens to a current-carrying wire sitting inside a magnetic field? It feels a force!',
+  snark:'Free energy machines always look great until you actually plug a lamp into them.',
+  review:['faradaylaw','motor','firstlaw']}
+);
+
 window.PW_VERA_DATA={ch:5,part:'Power, Coils & Radio',items,
  homeLine:'I’m the examiner. You’re the pilot, allegedly. Chapter V: sparks, cells, coils and a field that turned out to be light, plus whatever from Chapters I to IV I feel like. Pick a planet.',
  certLine:'Glasses off. Power, motors and a radio, and the books balance. Don’t let it go to your head; it’s already live.',

@@ -157,7 +157,7 @@ function renderRun(){const cur=S.items[S.k];if(!cur){return results()}skipBtn(tr
  $('#va-hint').onclick=()=>{if(cur.hint||S.fuel<CFG.hintCost)return;cur.hint=true;S.fuel-=CFG.hintCost;$('.va-side').innerHTML=bar();
   const d=document.createElement('div');d.className='va-hintbox';d.innerHTML='<p><b>HINT</b>'+prose(it.hint)+'</p><p class="snark"><b>VERA</b>'+prose(it.snark)+'</p>';$('#va-work').before(d);$('#va-hint').disabled=true};
  stage()}
-function stages(it){const a={tools:['deck','num'],mc:['mc','follow'],commit:['predict','num','follow'],bug:['line','why','num'],plan:['order','num','follow'],argue:['stance','hold']}[it.fmt];
+function stages(it){const a={tools:['deck','num','follow'],mc:['mc','follow'],commit:['predict','num','follow'],bug:['line','why','num'],plan:['order','num','follow'],argue:['stance','hold']}[it.fmt];
  return a.filter(s=>s==='num'?!!it.ask:s==='follow'?!!it.follow:true)}
 function stage(){const cur=S.items[S.k],it=cur.it,st=stages(it)[cur.stage],w=$('#va-work'),go=$('#va-go');
  const box=document.createElement('div');box.className='va-part va-'+st;w.appendChild(box);go.disabled=false;go.textContent='LOCK IT IN';

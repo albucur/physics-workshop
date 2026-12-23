@@ -283,6 +283,155 @@ const items=[
  hint:'Which part of the jack\u2019s promise is about force, and which is about distance?',snark:'Two parts. I counted them for you. Charged for both.',review:['pascal','pulley']}
 
 ];
+
+/* v35: Jupiter (2.53 g) — 5 handcrafted creative synthesis items (lower high-school math, zero plug-and-chug) */
+items.push(
+ {id:'C3J5',tier:'jupiter',fmt:'tools',title:'Two Shoves, One Drift',tags:'Ch III',
+  gen:R=>R.pick([
+    {M:80,m:20,u:6.0},
+    {M:80,m:10,u:9.0},
+    {M:60,m:20,u:8.0}
+  ]),
+  text:p=>{
+    const vAll=(2*p.m/(p.M+2*p.m))*p.u;
+    return 'Avi ('+p.M+' kg in his suit) is floating motionless holding two '+p.m+' kg dead batteries ('+(p.M+2*p.m)+' kg total). Each shove creates a '+PW_VERA.fmt(p.u,1)+' m/s separation speed between him and whatever he pushes away. If he shoves both batteries together, he gets '+PW_VERA.fmt(vAll,2)+' m/s. What final speed does he reach if he shoves them ONE AT A TIME?';
+  },
+  vera:'Same batteries, same push, different sequence. Do it in two steps and watch what appears.',
+  cards:['recoil','rocket'],
+  ask:{q:'Avi’s final speed after shoving the batteries one at a time?',
+    val:p=>(p.m/(p.M+2*p.m))*p.u + (p.m/(p.M+p.m))*p.u,
+    unit:'m/s',units:['m/s','kg·m/s','N','m/s²'],dp:2},
+  follow:{q:'Why did two smaller shoves beat one big shove with the exact same separation speed?',
+    opts:[
+      {t:'On the second shove Avi is lighter (no longer hauling the first dead battery), so the same push buys a bigger speed kick',ok:true},
+      {t:'Throwing two things breaks momentum conservation and creates free speed'},
+      {t:'The first battery bounces back and pushes him a second time'}
+    ],
+    why:'Dropping dead mass early means later pushes accelerate less mass — the exact secret behind multi-stage rockets.'},
+  sol:p=>{
+    const dv1=(p.m/(p.M+2*p.m))*p.u, dv2=(p.m/(p.M+p.m))*p.u, tot=dv1+dv2;
+    return [
+      'Shove 1 ('+p.m+' kg pushed off '+(p.M+2*p.m)+' kg total): Δv₁ = ('+p.m+' ÷ '+(p.M+2*p.m)+') × '+PW_VERA.fmt(p.u,1)+' = '+PW_VERA.fmt(dv1,2)+' m/s.',
+      'Now Avi + 1 battery weighs only '+(p.M+p.m)+' kg.',
+      'Shove 2 ('+p.m+' kg pushed off '+(p.M+p.m)+' kg): Δv₂ = ('+p.m+' ÷ '+(p.M+p.m)+') × '+PW_VERA.fmt(p.u,1)+' = '+PW_VERA.fmt(dv2,2)+' m/s.',
+      'Total speed = '+PW_VERA.fmt(dv1,2)+' + '+PW_VERA.fmt(dv2,2)+' = '+PW_VERA.fmt(tot,2)+' m/s — faster than shoving both at once!'
+    ];
+  },
+  insight:'Applying momentum conservation recursively one piece at a time reveals why rockets drop empty stages instead of carrying them to orbit.',
+  wrong:'Compute each shove separately: Δv = (thrown mass ÷ current total mass) × separation speed, then add Δv₁ + Δv₂.',
+  hint:'On Shove 1, total mass includes both batteries. On Shove 2, the first battery is already gone!',
+  snark:'You just reinvented the rocket equation without touching a logarithm.',
+  review:['recoil','rocket','newton3']},
+
+ {id:'C3J6',tier:'jupiter',fmt:'tools',title:'Hydraulic Suit-Jack on Jupiter',tags:'Ch III',
+  gen:(R,g)=>R.pick([
+    {M:400,K:4,g:24.8},{M:900,K:3,g:24.8},{M:500,K:5,g:24.8}
+  ]),
+  text:p=>'On a Jupiter landing pad (g = 24.8 m/s²), Avi needs to lift a '+p.M+' kg rover wheel with a hydraulic jack. The wide lifting piston has '+p.K+' times the DIAMETER of the narrow pump piston. What minimum force on the narrow piston holds the wheel up?',
+  vera:'Watch the word "diameter." A lot of rookies lose a factor right here.',
+  cards:['pascal','newton2'],
+  ask:{q:'Minimum force on the narrow pump piston?',val:p=>(p.M*p.g)/(p.K*p.K),unit:'N',alt:{kN:0.001},units:['N','kN','Pa','kg'],dp:0},
+  follow:{q:'To lift the rover wheel by 1 cm, how far must Avi push the narrow pump piston down?',
+    opts:[
+      {t:'By the same area-ratio factor (diameter ratio squared) — fluids cannot create free work',ok:true},
+      {t:'1 cm — pressure is equal everywhere, so distance is equal too'},
+      {t:'By the diameter ratio alone, not squared'}
+    ],
+    why:'Fluid volume is conserved: A₁ d₁ = A₂ d₂. Multiplying force by K² requires K² times the stroke.'},
+  sol:p=>{
+    const W=p.M*p.g, A=p.K*p.K, F=W/A;
+    return [
+      'Weight of the rover wheel on Jupiter: W = m × g = '+p.M+' × 24.8 = '+PW_VERA.fmt(W,0)+' N.',
+      'Area scales as diameter squared: '+p.K+'× the diameter means '+A+'× the area.',
+      'Pascal’s law: equal pressure means F₁ = W ÷ '+A+' = '+PW_VERA.fmt(F,0)+' N.'
+    ];
+  },
+  insight:'Hydraulic force scales with piston AREA (diameter squared), not diameter — and you always pay for force multiplication with extra stroke distance.',
+  wrong:'Weight is m × 24.8 N, and area scales as diameter squared. Divide weight by (diameter ratio)².',
+  hint:'Find the weight (m × 24.8), then remember area scales with diameter SQUARED.',
+  snark:'Diameter is 1D. Pistons are 2D. Hydraulics care about area.',
+  review:['pascal','newton2']},
+
+ {id:'C3J7',tier:'jupiter',fmt:'tools',title:'Escape vs Orbit, No Constants Needed',tags:'Ch III',
+  gen:R=>R.pick([
+    {v:1000},{v:1500},{v:2000},{v:2500}
+  ]),
+  text:p=>'A scout pod skims in a low circular orbit around an uncharted moon at '+p.v+' m/s. Avi doesn’t know the moon’s mass or radius, yet Vera asks what speed the pod needs right there to escape the moon’s gravity forever. (Use √2 = 1.414.)',
+  vera:'You don’t need G, M, or R. The ratio between orbiting and escaping is a pure number.',
+  cards:['orbitv','escape'],
+  ask:{q:'Escape speed from that orbit?',val:p=>p.v*1.414,unit:'m/s',alt:{'km/s':0.001},units:['m/s','km/s','m/s²','N'],dp:0},
+  follow:{q:'Since the pod is already moving at orbital speed, how much EXTRA speed (Δv) must its thrusters add to escape?',
+    opts:[
+      {t:'Only 41.4% of its orbital speed — it already has most of the speed it needs',ok:true},
+      {t:'Another 100% of its orbital speed (double its current speed)'},
+      {t:'Zero — a circular orbit already escapes if you wait long enough'}
+    ],
+    why:'Escape speed is √2 ≈ 1.414 times circular orbital speed, so you only add 0.414 × v_orb.'},
+  sol:p=>[
+    'Circular orbital speed is v_orb = √(GM/R); escape speed is v_esc = √(2GM/R) = √2 × v_orb.',
+    'G, M, and R cancel out of the ratio completely.',
+    'v_esc = 1.414 × '+p.v+' = '+PW_VERA.fmt(p.v*1.414,0)+' m/s.'
+  ],
+  insight:'Escape speed is always √2 (1.414×) circular orbital speed at the same altitude — universal for every planet, moon, or star.',
+  wrong:'Escape speed is √2 (1.414) times the circular orbital speed at that same height.',
+  hint:'Compare the formulas for orbital speed and escape speed: what constant sits inside one square root that isn’t in the other?',
+  snark:'Once you’re in low orbit, you’re more than halfway to anywhere.',
+  review:['orbitv','escape','gravity']},
+
+ {id:'C3J8',tier:'jupiter',fmt:'plan',title:'Two-Stage Coolant Throat',tags:'Ch III',
+  gen:R=>R.pick([
+    {v1:2,v2:8,rho:1000},{v1:3,v2:12,rho:1000},{v1:2,v2:6,rho:1000}
+  ]),
+  text:p=>'A suit coolant pipe (density '+p.rho+' kg/m³) narrows to a tight nozzle so the coolant speeds up from '+p.v1+' m/s to '+p.v2+' m/s. Avi needs to check if the pressure drop ΔP = ½ ρ (v₂² − v₁²) will make the coolant boil inside the nozzle. Build the diagnostic plan, then compute the pressure drop.',
+  vera:'Fast fluid means low pressure. Put the steps in order and leave the nonsense on the bench.',
+  steps:()=>[
+    'Confirm the narrow throat forces the coolant to speed up to keep flow rate constant',
+    'Apply Bernoulli’s principle: higher flow speed inside the throat lowers the internal pressure',
+    'Compute the pressure drop ΔP = ½ ρ (v₂² − v₁²) and compare it against the coolant’s boiling margin'
+  ],
+  decoys:()=>[
+    'Assume pressure rises in the narrow throat because the fluid is squeezed tighter',
+    'Multiply by Jupiter’s 24.8 m/s² even though the pipe is horizontal'
+  ],
+  ask:{q:'Pressure drop ΔP in the nozzle (in kPa, where 1 kPa = 1,000 Pa)?',
+    val:p=>0.5*p.rho*(p.v2*p.v2-p.v1*p.v1)/1000,unit:'kPa',alt:{Pa:1000},units:['kPa','Pa','N','m/s'],dp:1},
+  sol:p=>{
+    const dP=0.5*p.rho*(p.v2*p.v2-p.v1*p.v1);
+    return [
+      'A narrower pipe forces fluid faster (conservation of flow), and Bernoulli says faster flow means lower pressure.',
+      'ΔP = ½ × '+p.rho+' × ('+p.v2+'² − '+p.v1+'²) = 500 × ('+(p.v2*p.v2)+' − '+(p.v1*p.v1)+') = '+PW_VERA.fmt(dP,0)+' Pa = '+PW_VERA.fmt(dP/1000,1)+' kPa.'
+    ];
+  },
+  insight:'Narrowing a pipe does NOT raise fluid pressure — it accelerates the fluid and drops the pressure, which can even boil coolant at room temperature.',
+  wrong:'In a horizontal constriction, speed goes UP and pressure goes DOWN by ½ ρ (v₂² − v₁²). Divide Pa by 1,000 for kPa.',
+  hint:'Narrower pipe → faster fluid → lower pressure. Then compute ½ × 1000 × (v₂² − v₁²) and convert to kPa.',
+  snark:'Everyone guesses "squeezed pipe = higher pressure." Bernoulli collects a lot of lunch money on that one.',
+  review:['bernoulli','pascal']},
+
+ {id:'C3J9',tier:'jupiter',fmt:'argue',title:'The Tug-of-War in Free Fall',tags:'Ch III',
+  gen:()=>({}),
+  text:()=>'Avi (80 kg) and a 400 kg cargo pod float motionless in deep space, linked by a taut cable. Avi hauls on the cable with 100 N of force.',
+  vera:'The cargo pod is five times heavier than Avi, so it pulls back on him five times harder — 500 N — which is why he shoots toward it while the pod barely budges. Defend or concede.',
+  opts:[
+    {t:'Concede — the pod pulls Avi with the exact same 100 N; he accelerates 5× faster only because his mass is 5× smaller',ok:true,
+     push:'Wait — if both forces are identical (100 N), why doesn’t Avi meet the pod halfway?'},
+    {t:'Defend — a heavier object always exerts a bigger reaction force',ok:false,
+     push:'Does a cable know how much mass is tied to its other end? Check Newton’s Third Law.'},
+    {t:'Concede, because in zero gravity neither of them can accelerate at all',ok:false,
+     push:'Zero gravity is not zero mass. Pull a cable in space and both ends definitely move.'}
+  ],
+  sol:()=>[
+    'Newton’s Third Law: every interaction is an equal-and-opposite pair. The cable pulls both Avi and the pod with 100 N.',
+    'Newton’s Second Law (a = F/m): Avi gets a = 100/80 = 1.25 m/s², while the pod gets 100/400 = 0.25 m/s².',
+    'Equal forces, unequal masses → unequal accelerations.'
+  ],
+  insight:'Newton’s Third Law guarantees equal forces; Newton’s Second Law explains why the lighter body does almost all the moving.',
+  wrong:'Forces in a tug-of-war cable are always equal (100 N on both ends). Different masses produce different accelerations.',
+  hint:'Separate force (Third Law) from acceleration (Second Law: a = F/m).',
+  snark:'A mosquito and a windshield feel the exact same force too. Only one of them regrets it.',
+  review:['newton3','newton2','recoil']}
+);
+
 window.PW_VERA_DATA={ch:3,part:'Thrust & Flight',items,
  homeLine:'I\u2019m the examiner. You\u2019re the pilot, allegedly. Chapter III: Newton, plus anything from Chapters I and II I feel like. Pick a planet.',
  certLine:'Glasses off. That was flying. Don\u2019t let it go to your head; it\u2019s already big enough.'};

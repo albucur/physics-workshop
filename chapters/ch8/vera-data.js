@@ -44,10 +44,93 @@ Object.assign(arg('C8E8','earth','Lopsided mirror','Vera: “Physics is the same
 C({id:'C8J1',tier:'jupiter',title:'Which way to the energy?',tags:'Ch VIII',sim:'ironpeak',gen:R=>({}),text:()=>'Torque has a crate of uranium and a crate of hydrogen. He says only the uranium can give energy, since “splitting releases, joining costs”. Commit.',vera:'Look at the curve before you answer.',predict:{q:'Which crates can release nuclear energy?',opts:[{t:'only uranium (fission).'},{t:'only hydrogen (fusion).'},{t:'both: each moves toward iron on the binding curve.',ok:1}],reveal:'Binding per nucleon peaks at iron. Hydrogen fusing climbs from the left; uranium splitting climbs from the right.'},ask:{q:'Uranium-235 at 7.6 MeV/nucleon splits into pieces at 8.5 MeV/nucleon. Energy released by 235 nucleons:',val:()=>235*0.9,unit:'MeV',units:['MeV','u','J','kg'],dp:0},sol:()=>['Gain per nucleon 8.5 − 7.6 = 0.9 MeV.','235 × 0.9 ≈ 212 MeV.'],insight:'Energy flows toward iron.',wrong:'Difference × nucleons.',hint:'Per nucleon first.',snark:'Torque is now sitting on both crates. Carefully.',review:['ironpeak','massdefect']}),
 arg('C8J2','preflight','Whole suit: one law','Vera: “Each chapter of the suit runs on its own separate rules. Nothing from the Thrust system matters in the Core.” Defend or concede?',[{t:'Defend: nuclear physics is a new world.',push:'Momentum conservation (Ch III) closed the neutrino triangle. Energy conservation (Ch IV) found the ghost.'},{t:'Concede: the same conservation laws, energy, momentum, charge, run from Archimedes’ lever to the neutrino.',ok:1,push:AG},{t:'Split: classical for big, new rules for small.',push:SPLIT_PUSH},{t:'Dodge: the suit works, who cares.',push:'Your checkride does.'}],['Conservation of energy, momentum and charge never broke.','E = mc² (Ch VI) powers the Core.'],'Eight chapters, one rulebook with appendices.',['neutrino','massdefect'],'The suit is a single argument. You just made it.'),
 Object.assign(arg('C8J3','preflight','137','Vera: “The number 137 must follow from simple arithmetic. Eddington derived it, so the case is closed.” Defend or concede?',[{t:'Defend: Eddington was a great astronomer.',push:'He first “derived” 136. Then 137. A parody paper derived absolute zero from it.'},{t:'Concede: no one has derived 137; it is measured. Numerology without a mechanism proves nothing.',ok:1,push:AG},{t:'Split: 137 is exact, the derivation is close.',push:SPLIT_PUSH},{t:'Dodge: it’s just a number.',push:'It sets how strongly light and electrons couple.'}],['Matching a number is not explaining it.'],'Open cases stay open honestly.',['zoo'],'I don’t know. First time I’ve said it.'),{booster:'b2'}),
-T({id:'C8J4',heavy:1,heavyNote:'multi-step',tier:'jupiter',title:'Helium from four protons',tags:'Ch VIII',gen:R=>({}),text:()=>'A proton has 1.0073 u; helium-4 has 4.0015 u. Four protons make one helium (ignore the small positron bookkeeping). What fraction of the mass is lost, in %? And how much energy is released (1 u ↔ 931 MeV)?',vera:'Mass lost first, then both answers.',cards:['fusion','massdefect'],ask:{q:'Energy released:',val:()=>(4*1.0073-4.0015)*931,unit:'MeV',units:['MeV','u','%','J'],dp:1},sol:()=>['4 × 1.0073 = 4.0292 u.','Δm = 4.0292 − 4.0015 = 0.0277 u (≈ 0.69%).','0.0277 × 931 ≈ '+F((4*1.0073-4.0015)*931,1)+' MeV.'],insight:'0.7% of the mass becomes sunshine.',wrong:'Δm × 931.',hint:'Four protons, minus one helium.',snark:'The Sun does this 10³⁸ times a second.'}),
 arg('C8J5','preflight','Why the Sun lasts','Vera: “The Sun is a huge coal fire. Or it’s shrinking. Either explains billions of years.” Defend or concede?',[{t:'Defend: it’s big enough to burn for ages.',push:'Coal: a few thousand years. Shrinking: tens of millions.'},{t:'Concede: only nuclear fusion, mass to energy, lasts billions of years; fossils and rocks demand that long.',ok:1,push:AG},{t:'Split: coal outside, fusion inside.',push:SPLIT_PUSH},{t:'Dodge: we can’t see inside the Sun.',push:'Neutrinos from its core have been caught.'}],['Chemical energy per kg is a million times too small.'],'The Sun’s clock is nuclear.',['fusion'],'Gram for gram, you outshine the Sun. Don’t let it go to your head.'),
 T({id:'C8J6',tier:'jupiter',title:'Final log: what’s left',tags:'Ch VIII · I–VIII',gen:R=>({}),text:()=>'Final diagnostic. A Core cell has a half-life of 30 years. The suit is certified while more than 1/16 of the cell is left. For how many years is it certified?',vera:'Last numerical of the book. Make it count.',cards:['halflife'],ask:{q:'Certified for:',val:()=>120,unit:'years',units:['years','days','%','MeV'],dp:0},sol:()=>['1/16 = (1/2)⁴: 4 half-lives.','4 × 30 = 120 years.'],insight:'Halvings count backward from the fraction.',wrong:'How many halvings give 1/16?',hint:'2⁴ = 16.',snark:'Plenty of time. NEXT: you.'})
 ];
+
+/* v35: 3 new creative Jupiter items for Ch VIII (replacing heavy C8J4; keeping C8J1 & C8J6) */
+items.push(
+ {id:'C8J7',tier:'jupiter',fmt:'tools',title:'Dating the Meteorite Without Logs',tags:'Ch VIII',
+  gen:R=>R.pick([
+    {parent:1,daughter:7,halves:3,T:1.2},
+    {parent:1,daughter:3,halves:2,T:1.5},
+    {parent:1,daughter:15,halves:4,T:1.0}
+  ]),
+  text:p=>'Avi analyzes a meteorite fragment and finds '+p.parent+' radioactive parent atom for every '+p.daughter+' stable daughter atoms (assuming zero daughter atoms were present when the rock solidified). The parent isotope’s half-life is '+PW_VERA.fmt(p.T,1)+' billion years. How old is the meteorite?',
+  vera:'Count how many times the parent cut itself in half. Watch the denominator: total original parent = parent + daughter.',
+  cards:['halflife','radioactivity'],
+  ask:{q:'Age of the meteorite (in billion years)?',val:p=>p.halves*p.T,unit:'Gyr',alt:{'billion yr':1},units:['Gyr','billion yr','yr','MeV'],dp:1},
+  follow:{q:'Why didn’t Avi need to know how many grams of parent isotope were originally in the meteorite?',
+    opts:[
+      {t:'Every decayed parent became a daughter atom, so parent ÷ (parent + daughter) directly gives the exact fraction remaining',ok:true},
+      {t:'All meteorites start with exactly 100 grams of parent isotope'},
+      {t:'Half-life depends on the size of the rock'}
+    ],
+    why:'Daughter atoms preserve the count of decayed parents, turning the rock into a self-contained clock.'},
+  sol:p=>[
+    'Total original parent atoms = '+p.parent+' remaining + '+p.daughter+' turned into daughter = '+(p.parent+p.daughter)+'.',
+    'Fraction of parent left = '+p.parent+'/'+(p.parent+p.daughter)+' = (½)^'+p.halves+' → exactly '+p.halves+' half-lives have passed.',
+    'Age = '+p.halves+' × '+PW_VERA.fmt(p.T,1)+' = '+PW_VERA.fmt(p.halves*p.T,1)+' billion years (Gyr).'
+  ],
+  insight:'Parent-to-daughter ratios let geologists date rocks billions of years old without ever knowing the starting sample size.',
+  wrong:'Original parent = parent + daughter = '+(1)+' + daughter. Count how many halvings reach 1/(parent+daughter), then multiply by the half-life.',
+  hint:'Add parent + daughter first! That tells you how many parent atoms you started with.',
+  snark:'A rock carries its own stopwatch. You just have to count both sides of the hourglass.',
+  review:['halflife','radioactivity']},
+
+ {id:'C8J8',tier:'jupiter',fmt:'tools',title:'The Missing Momentum',tags:'Ch VIII · III',
+  gen:R=>R.pick([
+    {px:3,py:4,pnu:5},{px:6,py:8,pnu:10},{px:5,py:12,pnu:13}
+  ]),
+  text:p=>'A motionless radioactive nucleus undergoes beta decay. The detector catches an electron shooting RIGHT with momentum '+p.px+' units and the recoiling nucleus kicking DOWN with momentum '+p.py+' units — nothing else is visible! By conservation of momentum, an invisible neutrino must have flown off up-and-left to balance both axes. What is the magnitude of the neutrino’s momentum?',
+  vera:'Momentum is a vector. If right and down don’t cancel, something invisible carried the diagonal.',
+  cards:['neutrino','recoil'],
+  ask:{q:'Magnitude of the invisible neutrino’s momentum?',val:p=>p.pnu,unit:'units',units:['units','MeV','m/s','kg'],dp:0},
+  follow:{q:'Why did Wolfgang Pauli propose an invisible, nearly undetectable particle (the neutrino) instead of just abandoning momentum conservation?',
+    opts:[
+      {t:'Conservation of momentum and energy held in every other test in physics — predicting a hidden carrier proved right when neutrinos were finally detected',ok:true},
+      {t:'He wanted a particle named after himself'},
+      {t:'Electrons don’t carry momentum in nuclear decay'}
+    ],
+    why:'Trusting conservation laws led Pauli to predict the neutrino 26 years before it was directly observed.'},
+  sol:p=>[
+    'Total initial momentum was 0, so the neutrino must cancel BOTH '+p.px+' (right) and '+p.py+' (down).',
+    'The two perpendicular components form a right triangle: p_ν = √('+p.px+'² + '+p.py+'²).',
+    'p_ν = √('+(p.px*p.px)+' + '+(p.py*p.py)+') = √'+(p.pnu*p.pnu)+' = '+p.pnu+' units.'
+  ],
+  insight:'You can weigh and track a ghost with nothing but Pythagoras and momentum conservation.',
+  wrong:'The neutrino cancels both perpendicular momenta, so p_ν = √(p_x² + p_y²).',
+  hint:'Draw the two perpendicular momentum arrows (right and down). The balancing vector is the hypotenuse!',
+  snark:'Pauli apologized for predicting an invisible particle. Then they found it.',
+  review:['neutrino','recoil','azrule']},
+
+ {id:'C8J4',tier:'jupiter',fmt:'tools',title:'Cyclotron Double-Radius',tags:'Ch VIII · V',
+  gen:R=>R.pick([
+    {r1:0.20,T1:40},{r1:0.25,T1:50},{r1:0.30,T1:60}
+  ]),
+  text:p=>'Inside a cyclotron magnet, a proton circles at radius r = '+PW_VERA.fmt(p.r1,2)+' m and completes one full lap every '+p.T1+' ns. After several electric kicks, its speed DOUBLES (2v). Because magnetic orbit radius r = m v ÷ (q B) is proportional to speed, its orbit radius also DOUBLES to '+PW_VERA.fmt(2*p.r1,2)+' m. How long does ONE full lap take now?',
+  vera:'Twice the speed, twice the circumference. Do the ratio before you touch a calculator.',
+  cards:['cyclotron','gyroradius'],
+  ask:{q:'Time for one full lap at double the speed (in ns)?',val:p=>p.T1,unit:'ns',units:['ns','m','m/s','T'],dp:0},
+  follow:{q:'Why is that constant lap time the secret that makes a cyclotron work?',
+    opts:[
+      {t:'A single fixed-frequency AC oscillator stays perfectly in sync with the proton on every lap, even as it spirals outward faster and faster',ok:true},
+      {t:'The proton stops accelerating once its lap time is constant'},
+      {t:'It means the magnet can be turned off halfway through'}
+    ],
+    why:'Because T = 2πr/v = 2πm/(qB) is independent of v, one fixed AC rhythm kicks the particle at the exact right moment every half-turn.'},
+  sol:p=>[
+    'Lap time is circumference divided by speed: T = 2πr ÷ v.',
+    'When speed doubles (v → 2v), magnetic radius r = mv/(qB) also doubles (r → 2r), so circumference doubles too.',
+    'The factors of 2 cancel: T_new = 2π(2r) ÷ (2v) = T_old = '+p.T1+' ns!'
+  ],
+  insight:'In a uniform magnetic field, faster particles trace proportionally wider circles in the EXACT same lap time — the cancellation that invented the cyclotron.',
+  wrong:p=>'Doubling speed doubles orbit circumference (r ∝ v), so lap time T = 2πr/v stays unchanged at '+p.T1+' ns.',
+  hint:'T = circumference ÷ speed = 2πr ÷ v. If BOTH r and v double, what happens to r ÷ v?',
+  snark:'Ernest Lawrence sketched that cancellation on a napkin and built the first atom smasher.',
+  review:['cyclotron','gyroradius']}
+);
+
 window.PW_VERA_DATA={ch:8,part:'Core',items,
  homeLine:'I’m the examiner. Final Core file, final Core checkride. Chapter VIII: decays and half-lives, tunnelling, the ghost particle, chains, and the Sun’s recipe, plus anything from Chapters I to VII. Pick a planet.',
  certLine:'Glasses off. Core certified. That’s the whole Core suit. Ten systems, one pilot. I’m not going to say it twice: well flown.',
