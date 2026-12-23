@@ -28,6 +28,8 @@
  .vcard{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
  .vcard .meta{color:var(--dim);font-size:0.8125rem;margin-top:3px}
  .cert{font:800 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:#0d3a24;color:var(--ok);border:1px solid var(--ok)}
+ .tpbadge{font:900 0.625rem var(--head);letter-spacing:.14em;padding:3px 7px;border-radius:5px;background:linear-gradient(135deg,#ffd266,#ff9f2e);color:#1f1200;border:1px solid #ffd266;box-shadow:0 0 10px rgba(255,184,74,.3)}
+ .tp.clr[data-t="jupiter"]{background:rgba(255,184,74,.18);border-color:#ffd266;color:#ffd266}
  .tbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
  .tp{font:800 0.625rem var(--head);letter-spacing:.12em;padding:4px 7px;border-radius:6px;border:1px solid #2d4f96;background:#0e1d40;color:#c9d8ff;white-space:nowrap}
  .tp.pf{border-color:#5dffb0;color:#5dffb0}
@@ -60,7 +62,7 @@
   const d=document.createElement('div');d.className='lcard vcard';
   d.innerHTML='<div><h3><small>CHAPTER '+R[n]+' · '+name+'</small>VERA ASKS · '+T[n]+'</h3>'+'<div class="tbar">'+act.map(t=>'<span class="tp'+(t.key==='preflight'?' pf':'')+((vt[t.key]||{}).cleared?' clr':'')+'" data-t="'+t.key+'">'+(t.key==='preflight'?'PREFLIGHT · '+(PF[n]||0):t.name.toUpperCase())+((vt[t.key]||{}).cleared?' ✓':'')+'</span>').join('')+lk.map(t=>'<span class="tp lk" data-t="'+t.key+'" title="'+(t.lockMsg||'')+'">'+t.name.toUpperCase()+' 🔒 LOCKED</span>').join('')+'</div>'+
    '<div class="prog"><span class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="'+act.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(100*done/act.length)+'%"></i></span><span class="pc">'+done+' / '+act.length+' active tiers cleared · '+Math.round(100*done/act.length)+'%</span></div></div>'+
-   '<div class="lrow" style="flex:0 0 auto;align-items:center">'+(v.cert?'<span class="cert">FLIGHT CERTIFIED</span>':'<span class="pend">NOT CERTIFIED YET</span>')+
+   '<div class="lrow" style="flex:0 0 auto;align-items:center">'+(v.cert?'<span class="cert">FLIGHT CERTIFIED</span>':'<span class="pend">NOT CERTIFIED YET</span>')+((vt.jupiter||{}).cleared?'<span class="tpbadge">★ TEST PILOT</span>':'')+
    '<a class="toy" style="flex:0 0 auto" href="chapters/ch'+n+'/vera.html?from=checkrides"><span>LAUNCH ›</span></a></div>';
   L.appendChild(d)});
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});

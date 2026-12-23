@@ -13,7 +13,7 @@ window.PW_VERA_CONFIG={
   {key:'moon',   name:'Moon',   g:0.17, draw:5, pass:4,   unlock:'chapter'},
   {key:'mars',   name:'Mars',   g:0.38, draw:4, pass:3,   unlock:'moon'},
   {key:'earth',  name:'Earth',  g:1.00, draw:3, pass:2,   unlock:'mars', certifies:true},
-  {key:'jupiter',name:'Jupiter',g:2.53, draw:3, pass:2,   unlock:'perfect:earth', locked:true, lockMsg:'JUPITER · CLASSIFIED — Coming in a future mission. Complete Preflight through Earth first.'}
+  {key:'jupiter',name:'Jupiter',g:2.53, draw:3, pass:2,   unlock:'earth', badge:'TEST PILOT'}
  ],
  /* v30: Preflight Check pool size per chapter (the conceptual items moved out of Jupiter). Used by the All Checkrides hub; tools/test_v30.py checks it against the data files. */
  preflightCounts:{2:4,3:4,10:4,11:4,4:6,5:6,6:2,7:2,8:3,9:2},

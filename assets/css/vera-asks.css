@@ -214,3 +214,14 @@ img[data-zoom]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
 /* v34: Suit Boosters badge in Vera Asks */
 .va-bbadge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;font:800 0.625rem var(--head);letter-spacing:.14em;background:rgba(255,184,74,.2);color:var(--amber);border:1px solid rgba(255,184,74,.65);vertical-align:2px}
+
+/* v35: Jupiter (2.53 g) gold TEST PILOT badge */
+.va-tpline{margin-top:6px;color:#ffd266;letter-spacing:.14em;font-size:.9375rem;text-shadow:0 0 12px rgba(255,184,74,.35)}
+.va-brief b.tp{color:#ffd266}
+.va-tier.badged{border-color:#ffb84a;box-shadow:0 0 20px rgba(255,184,74,.28);background:linear-gradient(180deg,rgba(255,184,74,.14),transparent 65%),var(--panel)}
+.va-tpchip{position:absolute;top:8px;right:8px;font-size:.5625rem;letter-spacing:.14em;padding:3px 6px;border-radius:5px;background:linear-gradient(135deg,#ffd266,#ff9f2e);color:#1f1200;font-weight:900;box-shadow:0 0 10px rgba(255,184,74,.4)}
+.va-stamp-gold{border-color:#ffd266;color:#ffd266;background:linear-gradient(145deg,rgba(42,26,4,.9),rgba(14,10,4,.88));box-shadow:0 0 24px rgba(255,184,74,.35)}
+.va-results.up.tp .va-rbody{border-color:#ffb84a}
+.va-tile .pls .pl.tp{color:#ffd266;border-color:#ffb84a;background:rgba(255,184,74,.12)}
+.va-tile .pls .pl.tp i{opacity:1}
+.va-tile .va-tp-tag{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;font:900 0.6875rem var(--head);letter-spacing:.14em;background:linear-gradient(135deg,#ffd266,#ff9f2e);color:#1f1200;vertical-align:2px}
