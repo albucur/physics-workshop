@@ -18,6 +18,12 @@ Repo: `albucur/physics-workshop`. Store root (current bot): `/cursor/stores/stor
 
 **New here? Read `docs/HANDOVER.md` first (everything a zero-knowledge bot needs), then this file.**
 
+## ★ v35 ZERO-START HANDOVER · Wed 2026-12-23, evening (ET)
+- Zero-start handover updated from v34 to **v35** on `main` (docs and `handover/` only; app unchanged, still v35 live). **Start at [`handover/ONBOARDING.md`](handover/ONBOARDING.md).**
+- `handover/ONBOARDING.md` and `handover/README.md` now describe v35 (Jupiter `2.53 g` VERA ASKS tier after Earth, 50 Core Jupiter items / 51 total, gold ★ TEST PILOT badge, `tools/test_v35_jupiter.py` 49/49, backup branch `backup/v34-pre-v35-20261223`, all four backup branches kept).
+- Added `handover/pdfs/`: `Build-the-Suit-Checkrides-by-Planet-v35.pdf` (237 pp, 305 questions) and `Build-the-Suit-Toys-and-Field-Tests-v35.pdf` (72 pp, 107 cards). Keep the two separate; keep nested bookmarks.
+- `handover/teaser/README.md`: new **Suno v6.1 Soundtrack Notes** (account, prompting rules, v3 finalist candidates, clean-stem swap rule).
+
 ## ★ v34 ZERO-START HANDOVER · Wed 2026-12-23 (ET)
 - Full zero-start handover for a new bot on a different account committed on `main` (docs and `handover/` only; app unchanged, still v34 live). **Start at [`handover/ONBOARDING.md`](handover/ONBOARDING.md).**
 - Added to `handover/`: `ONBOARDING.md`, canonical refs `refs/a1.png`, `refs/a2.png`, `refs/v.jpg`, `review/curriculum-benchmark/curriculum-attached.txt`, the v4 trailer `teaser/video/build-the-suit-teaser-v4.mp4`, the v4 rebuild pipeline `teaser/v4/`, and the original ~100 s teaser scripts `teaser/sources/original-100s/`.

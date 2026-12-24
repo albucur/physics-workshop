@@ -40,3 +40,28 @@ Everything here lived only on the previous bot's computer (`/workspace/teaser-bu
 - Scripts use the previous computer's absolute paths (`/workspace/teaser-build/...`, `/workspace/physics-workshop/...`, `/workspace/tts-venv/bin/edge-tts`). Adjust them. Install edge-tts (`pip install edge-tts`), ffmpeg, numpy, Pillow, Playwright.
 - Not included (large intermediate renders, reproducible): raw frame folders (`clips/` 559 MB, `verify/` 130 MB), working site copies, old 2560x1440 backups (v2–v4, ~40 MB each), WAV intermediates. They remain only on the previous bot's computer.
 - Future changes noted, not planned: teaser captions/speech for chapters 3.5 / 5.5 ("eight chapters", flashed counts); a name-free narration if a generic learner is introduced.
+
+## Suno v6.1 Soundtrack Notes
+
+Added in the v35 handover (Dec 23, 2026, ET). Alex is trying Suno-generated music as a possible soundtrack for the trailer.
+
+### Account
+- Alex's **Suno Pro** account (`albucur`), model **v6.1**. The plan allows **20 downloads per month**: **never download a track until Alex picks a finalist.** Share the Suno song links instead.
+
+### Prompting rules Alex established
+- Keep tracks **`Instrumental`**: in Advanced mode, leave **Lyrics empty**.
+- Give a **broad composer/film style cue**, e.g. *"in the style of Hans Zimmer"*, grandiose, soaring, superhero. Suno auto-replaces artist names, but Alex wants the name included anyway to steer the mood.
+- Give **only scene timings + moods/visuals** and let Suno pick its own instruments. **Do not micromanage instruments.**
+- Keep prompts **under ~920 characters**, so Suno's replacement never hits the **1,000-character Styles cap**.
+- Set **More options -> Duration -> Custom** about **10–15 s longer** than the target runtime.
+
+### Build the Suit v3 soundtrack: finalist candidates
+Generated with Custom Duration **3:15**; 0 downloads used. Alex called them *"pretty close"*.
+- Take 1 (3:15): https://suno.com/song/c8412acf-cc3c-4507-9c28-a35f9b833b28
+- Take 2 (3:08): https://suno.com/song/f687071e-2d43-4c2b-b514-f63c7c1172b7
+
+Neither has been chosen or put into the trailer yet; wait for Alex.
+
+### Swapping in a chosen Suno track
+- When swapping a chosen Suno track into the v4 trailer, **always rebuild from the clean VO/SFX stems** (`handover/teaser/sources/`, plus the v4 pipeline in `v4/`), **never by subtracting VO from a compressed master** (see the audio lesson in section 4 of `../ONBOARDING.md` and `v4/README.md`).
+- Keep the v4 output specs: **2560x1440, 30 fps, under 50 MB, `+faststart`, -14 LUFS, frame 0 is the title card.**
